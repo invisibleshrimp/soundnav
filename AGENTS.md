@@ -20,6 +20,8 @@ Jetpack Compose UI, Media3 playback service, SharedPreferences-backed local stor
 3. Prefer small, focused diffs — no drive-by refactors or unrelated files.
 4. Do **not** commit unless the user asks. Do **not** push unless asked.
 5. Ignore local junk: `.gradle*`, `.jdk17/`, `tools/__pycache__/`, unsigned art dumps.
+6. Commit with the repository's configured git identity. Do not add `Co-Authored-By` or other AI attribution lines to commit messages.
+7. This repository is public: never commit internal hostnames, IP addresses, local paths, personal emails or secrets.
 
 ## Build
 
