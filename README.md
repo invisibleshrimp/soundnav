@@ -10,6 +10,28 @@ Soundnav is an open source Android client for self-hosted music and audiobooks. 
 - Your media and credentials only go to the servers you configure
 - Licensed under [GPL-3.0](LICENSE)
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/01-home-music.png" alt="Home with liked songs and recently added music" width="200">
+  <img src="docs/screenshots/02-home-audiobooks.png" alt="Home with continue listening for audiobooks" width="200">
+  <img src="docs/screenshots/03-search.png" alt="Search with library and genre exploration" width="200">
+</p>
+<p align="center">
+  <img src="docs/screenshots/04-audiobooks.png" alt="Audiobooks library grouped by series with progress" width="200">
+  <img src="docs/screenshots/05-stats.png" alt="Listening statistics" width="200">
+  <img src="docs/screenshots/06-settings.png" alt="Settings overview" width="200">
+</p>
+<p align="center">
+  <img src="docs/screenshots/07-appearance-theme.png" alt="Appearance: accent color and accent contrast" width="200">
+  <img src="docs/screenshots/08-appearance-players.png" alt="Appearance: mini player styles" width="200">
+  <img src="docs/screenshots/09-appearance-navigation.png" alt="Appearance: bottom menu icons, labels, opacity and selection style" width="200">
+</p>
+
+The screenshots show one possible look. Almost every part of the interface can be customized (see [Appearance](#appearance) below), so your Soundnav can look quite different.
+
+*Albums, songs, artists and books in the screenshots are only there for illustration. Soundnav ships no media: everything you see comes from your own servers.*
+
 ## Download
 
 Get the latest signed APK from [Releases](https://github.com/invisibleshrimp/soundnav/releases) and install it on Android 8.0 (API 26) or newer. Each release also lists the APK's SHA-256 checksum.
@@ -24,8 +46,19 @@ Get the latest signed APK from [Releases](https://github.com/invisibleshrimp/sou
 - **Stats:** local listening history plus Audiobookshelf and Navidrome statistics.
 - **Android Auto and Chromecast.**
 - **Backup:** export settings, local stats, bookmark notes and followed artists/authors to a JSON file and restore them on another install (no passwords included).
-- **Appearance:** accent colors, light/dark/AMOLED themes, mini player and full player styles, bottom navigation icons/order/labels/opacity, library density, cover corners, motion intensity and stats chart themes.
+- **Appearance:** extensive customization, see below.
 - **Languages:** English, Swedish and the other Nordic and EU official languages, Simplified Chinese and Hindi.
+
+### Appearance
+
+Soundnav is built to be shaped to your taste, far beyond what the screenshots show. All options are free and live under Settings → Appearance:
+
+- **Theme and accent:** light, dark and AMOLED themes; 16 accent colors with selectable contrast color (auto, black, white or grey) for text and icons on accent backgrounds; optionally tint the whole app from the cover art of what's playing.
+- **Mini player:** floating card, attached full-width bar or accent pill, with its own color mode, solid color and play button style. Swipe it aside to minimize it into a play button.
+- **Full player:** look presets, color mode (from cover art or a solid color) and now-playing indicator style.
+- **Bottom navigation:** pick an icon for each tab, drag tabs into any order, show icons with labels or icons only, choose how the selected tab is highlighted, and set how see-through the bar is in light and dark themes. Music, Audiobooks and Stats tabs can be hidden.
+- **Library and covers:** list density, compact genre grid, cover corner style and artwork treatment.
+- **Motion and charts:** animation intensity and themes for the stats charts.
 
 ## Getting started
 
