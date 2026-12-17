@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Farby, prehrávače, ikony a rozloženie</string>
     <string name="settings_appearance_reset_defaults_hint">Obnoviť všetky nastavenia vzhľadu na predvolené.</string>
     <string name="settings_appearance_reset_defaults_done">Vzhľad bol obnovený na predvolený.</string>
+    <string name="settings_section_backup">Záloha</string>
+    <string name="settings_backup_hint">Uložiť do súboru nastavenia, vzhľad, miestne štatistiky počúvania, poznámky k záložkám a sledovaných interpretov a autorov. Heslá k serverom a stiahnuté súbory nie sú zahrnuté.</string>
+    <string name="settings_backup_export">Exportovať zálohu</string>
+    <string name="settings_backup_import">Obnoviť zálohu</string>
+    <string name="settings_backup_exported">Záloha uložená</string>
+    <string name="settings_backup_export_failed">Zálohu sa nepodarilo uložiť</string>
+    <string name="settings_backup_restore_confirm_title">Obnoviť zálohu?</string>
+    <string name="settings_backup_restore_confirm_body">Aktuálne nastavenia a miestne údaje sa nahradia zálohou. Soundnav sa potom reštartuje.</string>
+    <string name="settings_backup_restore_confirm">Obnoviť</string>
+    <string name="settings_backup_invalid">Tento súbor nie je záloha Soundnav</string>
+    <string name="settings_backup_restore_failed">Zálohu sa nepodarilo obnoviť</string>
 </resources>

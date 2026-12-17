@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Kuluri, plejers, ikoni u tqassim</string>
     <string name="settings_appearance_reset_defaults_hint">Erġa\' lura s-settings kollha tad-dehra għad-default.</string>
     <string name="settings_appearance_reset_defaults_done">Id-dehra reġgħet għad-default.</string>
+    <string name="settings_section_backup">Backup</string>
+    <string name="settings_backup_hint">Issejvja f\'fajl is-settings, id-dehra, l-istatistika lokali tas-smigħ, in-noti tal-bookmarks u l-artisti u l-awturi li ssegwi. Il-passwords tas-servers u d-downloads mhumiex inklużi.</string>
+    <string name="settings_backup_export">Esporta l-backup</string>
+    <string name="settings_backup_import">Irrestawra l-backup</string>
+    <string name="settings_backup_exported">Il-backup ġie ssejvjat</string>
+    <string name="settings_backup_export_failed">Ma setax jiġi ssejvjat il-backup</string>
+    <string name="settings_backup_restore_confirm_title">Tirrestawra l-backup?</string>
+    <string name="settings_backup_restore_confirm_body">Is-settings u d-data lokali attwali se jiġu sostitwiti bil-backup. Soundnav jerġa\' jibda wara.</string>
+    <string name="settings_backup_restore_confirm">Irrestawra</string>
+    <string name="settings_backup_invalid">Dan il-fajl mhuwiex backup ta\' Soundnav</string>
+    <string name="settings_backup_restore_failed">Ma setax jiġi rrestawrat il-backup</string>
 </resources>

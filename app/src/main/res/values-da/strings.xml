@@ -988,4 +988,15 @@
     <string name="settings_hub_appearance_subtitle">Farver, afspillere, ikoner og layout</string>
     <string name="settings_appearance_reset_defaults_hint">Gendan alle udseendeindstillinger til standard.</string>
     <string name="settings_appearance_reset_defaults_done">Udseende nulstillet til standard.</string>
+    <string name="settings_section_backup">Sikkerhedskopi</string>
+    <string name="settings_backup_hint">Gem indstillinger, udseende, lokal lyttestatistik, bogmærkenoter og fulgte kunstnere og forfattere i en fil. Serveradgangskoder og downloads er ikke med.</string>
+    <string name="settings_backup_export">Eksportér sikkerhedskopi</string>
+    <string name="settings_backup_import">Gendan sikkerhedskopi</string>
+    <string name="settings_backup_exported">Sikkerhedskopien er gemt</string>
+    <string name="settings_backup_export_failed">Sikkerhedskopien kunne ikke gemmes</string>
+    <string name="settings_backup_restore_confirm_title">Gendan sikkerhedskopi?</string>
+    <string name="settings_backup_restore_confirm_body">Dine nuværende indstillinger og lokale data erstattes med sikkerhedskopien. Soundnav genstarter bagefter.</string>
+    <string name="settings_backup_restore_confirm">Gendan</string>
+    <string name="settings_backup_invalid">Filen er ikke en Soundnav-sikkerhedskopi</string>
+    <string name="settings_backup_restore_failed">Sikkerhedskopien kunne ikke gendannes</string>
 </resources>

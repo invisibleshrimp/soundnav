@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Kleuren, spelers, pictogrammen en indeling</string>
     <string name="settings_appearance_reset_defaults_hint">Zet alle weergave-instellingen terug naar standaard.</string>
     <string name="settings_appearance_reset_defaults_done">Weergave teruggezet naar standaard.</string>
+    <string name="settings_section_backup">Back-up</string>
+    <string name="settings_backup_hint">Sla instellingen, weergave, lokale luisterstatistieken, bladwijzernotities en gevolgde artiesten en auteurs op in een bestand. Serverwachtwoorden en downloads worden niet meegenomen.</string>
+    <string name="settings_backup_export">Back-up exporteren</string>
+    <string name="settings_backup_import">Back-up terugzetten</string>
+    <string name="settings_backup_exported">Back-up opgeslagen</string>
+    <string name="settings_backup_export_failed">Back-up kon niet worden opgeslagen</string>
+    <string name="settings_backup_restore_confirm_title">Back-up terugzetten?</string>
+    <string name="settings_backup_restore_confirm_body">Je huidige instellingen en lokale gegevens worden vervangen door de back-up. Soundnav start daarna opnieuw.</string>
+    <string name="settings_backup_restore_confirm">Terugzetten</string>
+    <string name="settings_backup_invalid">Dit bestand is geen Soundnav-back-up</string>
+    <string name="settings_backup_restore_failed">Back-up kon niet worden teruggezet</string>
 </resources>

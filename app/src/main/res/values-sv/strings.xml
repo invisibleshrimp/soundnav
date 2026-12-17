@@ -1004,4 +1004,17 @@
     <string name="settings_appearance_reset_defaults_done">Utseendet återställt till standard.</string>
     <string name="changelog_v1100_title">Version 1.1.0</string>
     <string name="changelog_v1100_body">- Soundnav är nu öppen källkod (GPL-3.0) och distribueras som APK på GitHub.\n- Alla utseendeval är tillgängliga för alla; Soundnav Plus och köp i appen har tagits bort.\n- Inställningar → Utseende ersätter Plus-sidan.</string>
+    <string name="settings_section_backup">Säkerhetskopia</string>
+    <string name="settings_backup_hint">Spara inställningar, utseende, lokal lyssningsstatistik, bokmärkesanteckningar och följda artister och författare i en fil. Serverlösenord och nedladdningar ingår inte.</string>
+    <string name="settings_backup_export">Exportera säkerhetskopia</string>
+    <string name="settings_backup_import">Återställ säkerhetskopia</string>
+    <string name="settings_backup_exported">Säkerhetskopian sparades</string>
+    <string name="settings_backup_export_failed">Kunde inte spara säkerhetskopian</string>
+    <string name="settings_backup_restore_confirm_title">Återställa säkerhetskopia?</string>
+    <string name="settings_backup_restore_confirm_body">Dina nuvarande inställningar och lokala data ersätts med säkerhetskopian. Soundnav startar om efteråt.</string>
+    <string name="settings_backup_restore_confirm">Återställ</string>
+    <string name="settings_backup_invalid">Filen är inte en säkerhetskopia från Soundnav</string>
+    <string name="settings_backup_restore_failed">Kunde inte återställa säkerhetskopian</string>
+    <string name="changelog_v1200_title">Version 1.2.0</string>
+    <string name="changelog_v1200_body">- Inställningar → Data → Säkerhetskopia exporterar inställningar, utseende, lokal lyssningsstatistik, bokmärkesanteckningar och följda artister och författare till en JSON-fil och återställer dem i en annan installation. Serverlösenord och nedladdningar ingår inte.</string>
 </resources>

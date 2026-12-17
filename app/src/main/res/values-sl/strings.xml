@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Barve, predvajalniki, ikone in postavitev</string>
     <string name="settings_appearance_reset_defaults_hint">Ponastavi vse nastavitve videza na privzete.</string>
     <string name="settings_appearance_reset_defaults_done">Videz ponastavljen na privzeto.</string>
+    <string name="settings_section_backup">Varnostna kopija</string>
+    <string name="settings_backup_hint">V datoteko shranite nastavitve, videz, lokalno statistiko poslušanja, opombe zaznamkov ter izvajalce in avtorje, ki jim sledite. Gesla strežnikov in prenosi niso vključeni.</string>
+    <string name="settings_backup_export">Izvozi varnostno kopijo</string>
+    <string name="settings_backup_import">Obnovi varnostno kopijo</string>
+    <string name="settings_backup_exported">Varnostna kopija je shranjena</string>
+    <string name="settings_backup_export_failed">Varnostne kopije ni bilo mogoče shraniti</string>
+    <string name="settings_backup_restore_confirm_title">Obnovim varnostno kopijo?</string>
+    <string name="settings_backup_restore_confirm_body">Trenutne nastavitve in lokalni podatki bodo zamenjani z varnostno kopijo. Soundnav se nato znova zažene.</string>
+    <string name="settings_backup_restore_confirm">Obnovi</string>
+    <string name="settings_backup_invalid">Ta datoteka ni varnostna kopija Soundnav</string>
+    <string name="settings_backup_restore_failed">Varnostne kopije ni bilo mogoče obnoviti</string>
 </resources>

@@ -988,4 +988,15 @@
     <string name="settings_hub_appearance_subtitle">Farben, Player, Symbole und Layout</string>
     <string name="settings_appearance_reset_defaults_hint">Alle Darstellungseinstellungen auf Standard zurücksetzen.</string>
     <string name="settings_appearance_reset_defaults_done">Darstellung auf Standard zurückgesetzt.</string>
+    <string name="settings_section_backup">Sicherung</string>
+    <string name="settings_backup_hint">Einstellungen, Darstellung, lokale Hörstatistik, Lesezeichennotizen sowie gefolgte Künstler und Autoren in einer Datei speichern. Serverpasswörter und Downloads sind nicht enthalten.</string>
+    <string name="settings_backup_export">Sicherung exportieren</string>
+    <string name="settings_backup_import">Sicherung wiederherstellen</string>
+    <string name="settings_backup_exported">Sicherung gespeichert</string>
+    <string name="settings_backup_export_failed">Sicherung konnte nicht gespeichert werden</string>
+    <string name="settings_backup_restore_confirm_title">Sicherung wiederherstellen?</string>
+    <string name="settings_backup_restore_confirm_body">Deine aktuellen Einstellungen und lokalen Daten werden durch die Sicherung ersetzt. Soundnav startet danach neu.</string>
+    <string name="settings_backup_restore_confirm">Wiederherstellen</string>
+    <string name="settings_backup_invalid">Diese Datei ist keine Soundnav-Sicherung</string>
+    <string name="settings_backup_restore_failed">Sicherung konnte nicht wiederhergestellt werden</string>
 </resources>

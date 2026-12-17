@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Spalvos, grotuvai, piktogramos ir išdėstymas</string>
     <string name="settings_appearance_reset_defaults_hint">Atkurti visus išvaizdos nustatymus į numatytuosius.</string>
     <string name="settings_appearance_reset_defaults_done">Išvaizda atkurta į numatytąją.</string>
+    <string name="settings_section_backup">Atsarginė kopija</string>
+    <string name="settings_backup_hint">Išsaugokite faile nustatymus, išvaizdą, vietinę klausymosi statistiką, žymių pastabas ir sekamus atlikėjus bei autorius. Serverių slaptažodžiai ir atsisiuntimai neįtraukiami.</string>
+    <string name="settings_backup_export">Eksportuoti atsarginę kopiją</string>
+    <string name="settings_backup_import">Atkurti atsarginę kopiją</string>
+    <string name="settings_backup_exported">Atsarginė kopija išsaugota</string>
+    <string name="settings_backup_export_failed">Nepavyko išsaugoti atsarginės kopijos</string>
+    <string name="settings_backup_restore_confirm_title">Atkurti atsarginę kopiją?</string>
+    <string name="settings_backup_restore_confirm_body">Dabartiniai nustatymai ir vietiniai duomenys bus pakeisti atsargine kopija. Po to Soundnav pasileis iš naujo.</string>
+    <string name="settings_backup_restore_confirm">Atkurti</string>
+    <string name="settings_backup_invalid">Šis failas nėra Soundnav atsarginė kopija</string>
+    <string name="settings_backup_restore_failed">Nepavyko atkurti atsarginės kopijos</string>
 </resources>

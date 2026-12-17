@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Krāsas, atskaņotāji, ikonas un izkārtojums</string>
     <string name="settings_appearance_reset_defaults_hint">Atjaunot visus izskata iestatījumus uz noklusējuma vērtībām.</string>
     <string name="settings_appearance_reset_defaults_done">Izskats atiestatīts uz noklusējumu.</string>
+    <string name="settings_section_backup">Rezerves kopija</string>
+    <string name="settings_backup_hint">Saglabājiet failā iestatījumus, izskatu, vietējo klausīšanās statistiku, grāmatzīmju piezīmes un sekotos izpildītājus un autorus. Serveru paroles un lejupielādes netiek iekļautas.</string>
+    <string name="settings_backup_export">Eksportēt rezerves kopiju</string>
+    <string name="settings_backup_import">Atjaunot rezerves kopiju</string>
+    <string name="settings_backup_exported">Rezerves kopija saglabāta</string>
+    <string name="settings_backup_export_failed">Neizdevās saglabāt rezerves kopiju</string>
+    <string name="settings_backup_restore_confirm_title">Atjaunot rezerves kopiju?</string>
+    <string name="settings_backup_restore_confirm_body">Pašreizējie iestatījumi un vietējie dati tiks aizstāti ar rezerves kopiju. Pēc tam Soundnav restartēsies.</string>
+    <string name="settings_backup_restore_confirm">Atjaunot</string>
+    <string name="settings_backup_invalid">Šis fails nav Soundnav rezerves kopija</string>
+    <string name="settings_backup_restore_failed">Neizdevās atjaunot rezerves kopiju</string>
 </resources>

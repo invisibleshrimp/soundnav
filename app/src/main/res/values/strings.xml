@@ -1008,4 +1008,17 @@
     <string name="settings_appearance_reset_defaults_done">Appearance reset to default.</string>
     <string name="changelog_v1100_title">Version 1.1.0</string>
     <string name="changelog_v1100_body">- Soundnav is now open source (GPL-3.0) and distributed as an APK on GitHub.\n- All appearance options are available to everyone; Soundnav Plus and in-app purchases have been removed.\n- Settings → Appearance replaces the Plus page.</string>
+    <string name="settings_section_backup">Backup</string>
+    <string name="settings_backup_hint">Save settings, appearance, local listening stats, bookmark notes and followed artists and authors to a file. Server passwords and downloads are not included.</string>
+    <string name="settings_backup_export">Export backup</string>
+    <string name="settings_backup_import">Restore backup</string>
+    <string name="settings_backup_exported">Backup saved</string>
+    <string name="settings_backup_export_failed">Could not save the backup</string>
+    <string name="settings_backup_restore_confirm_title">Restore backup?</string>
+    <string name="settings_backup_restore_confirm_body">This replaces your current settings and local data with the backup. Soundnav restarts afterwards.</string>
+    <string name="settings_backup_restore_confirm">Restore</string>
+    <string name="settings_backup_invalid">This file is not a Soundnav backup</string>
+    <string name="settings_backup_restore_failed">Could not restore the backup</string>
+    <string name="changelog_v1200_title">Version 1.2.0</string>
+    <string name="changelog_v1200_body">- Settings → Data → Backup exports settings, appearance, local listening stats, bookmark notes and followed artists and authors to a JSON file, and restores them on another install. Server passwords and downloads are not included.</string>
 </resources>

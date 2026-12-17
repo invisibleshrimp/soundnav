@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Χρώματα, αναπαραγωγείς, εικονίδια και διάταξη</string>
     <string name="settings_appearance_reset_defaults_hint">Επαναφορά όλων των ρυθμίσεων εμφάνισης στις προεπιλογές.</string>
     <string name="settings_appearance_reset_defaults_done">Η εμφάνιση επανήλθε στις προεπιλογές.</string>
+    <string name="settings_section_backup">Αντίγραφο ασφαλείας</string>
+    <string name="settings_backup_hint">Αποθηκεύστε σε αρχείο ρυθμίσεις, εμφάνιση, τοπικά στατιστικά ακρόασης, σημειώσεις σελιδοδεικτών και τους καλλιτέχνες και συγγραφείς που ακολουθείτε. Οι κωδικοί διακομιστών και οι λήψεις δεν περιλαμβάνονται.</string>
+    <string name="settings_backup_export">Εξαγωγή αντιγράφου ασφαλείας</string>
+    <string name="settings_backup_import">Επαναφορά αντιγράφου ασφαλείας</string>
+    <string name="settings_backup_exported">Το αντίγραφο ασφαλείας αποθηκεύτηκε</string>
+    <string name="settings_backup_export_failed">Δεν ήταν δυνατή η αποθήκευση του αντιγράφου ασφαλείας</string>
+    <string name="settings_backup_restore_confirm_title">Επαναφορά αντιγράφου ασφαλείας;</string>
+    <string name="settings_backup_restore_confirm_body">Οι τρέχουσες ρυθμίσεις και τα τοπικά δεδομένα θα αντικατασταθούν από το αντίγραφο ασφαλείας. Το Soundnav θα επανεκκινηθεί μετά.</string>
+    <string name="settings_backup_restore_confirm">Επαναφορά</string>
+    <string name="settings_backup_invalid">Αυτό το αρχείο δεν είναι αντίγραφο ασφαλείας του Soundnav</string>
+    <string name="settings_backup_restore_failed">Δεν ήταν δυνατή η επαναφορά του αντιγράφου ασφαλείας</string>
 </resources>

@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Culori, playere, pictograme și aspect</string>
     <string name="settings_appearance_reset_defaults_hint">Resetează toate setările de aspect la valorile implicite.</string>
     <string name="settings_appearance_reset_defaults_done">Aspectul a fost resetat la implicit.</string>
+    <string name="settings_section_backup">Copie de rezervă</string>
+    <string name="settings_backup_hint">Salvează într-un fișier setările, aspectul, statisticile locale de ascultare, notițele marcajelor și artiștii și autorii urmăriți. Parolele serverelor și descărcările nu sunt incluse.</string>
+    <string name="settings_backup_export">Exportă copia de rezervă</string>
+    <string name="settings_backup_import">Restaurează copia de rezervă</string>
+    <string name="settings_backup_exported">Copia de rezervă a fost salvată</string>
+    <string name="settings_backup_export_failed">Copia de rezervă nu a putut fi salvată</string>
+    <string name="settings_backup_restore_confirm_title">Restaurezi copia de rezervă?</string>
+    <string name="settings_backup_restore_confirm_body">Setările și datele locale actuale vor fi înlocuite cu copia de rezervă. Soundnav repornește apoi.</string>
+    <string name="settings_backup_restore_confirm">Restaurează</string>
+    <string name="settings_backup_invalid">Acest fișier nu este o copie de rezervă Soundnav</string>
+    <string name="settings_backup_restore_failed">Copia de rezervă nu a putut fi restaurată</string>
 </resources>

@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Värvid, mängijad, ikoonid ja paigutus</string>
     <string name="settings_appearance_reset_defaults_hint">Taasta kõik välimuse seaded vaikeväärtustele.</string>
     <string name="settings_appearance_reset_defaults_done">Välimus lähtestati vaikeväärtustele.</string>
+    <string name="settings_section_backup">Varukoopia</string>
+    <string name="settings_backup_hint">Salvesta faili seaded, välimus, kohalik kuulamisstatistika, järjehoidjate märkmed ning jälgitavad esitajad ja autorid. Serveriparoolid ja allalaadimised ei ole kaasas.</string>
+    <string name="settings_backup_export">Ekspordi varukoopia</string>
+    <string name="settings_backup_import">Taasta varukoopia</string>
+    <string name="settings_backup_exported">Varukoopia salvestatud</string>
+    <string name="settings_backup_export_failed">Varukoopia salvestamine ebaõnnestus</string>
+    <string name="settings_backup_restore_confirm_title">Kas taastada varukoopia?</string>
+    <string name="settings_backup_restore_confirm_body">Praegused seaded ja kohalikud andmed asendatakse varukoopiaga. Seejärel Soundnav taaskäivitub.</string>
+    <string name="settings_backup_restore_confirm">Taasta</string>
+    <string name="settings_backup_invalid">See fail ei ole Soundnavi varukoopia</string>
+    <string name="settings_backup_restore_failed">Varukoopia taastamine ebaõnnestus</string>
 </resources>

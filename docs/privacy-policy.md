@@ -22,6 +22,8 @@ Credentials are **excluded from Android Auto Backup / cloud backup** where the a
 
 You can clear local search history and related local data from **Settings → Data**.
 
+**Settings → Data → Backup** can export settings, appearance, local listening stats, bookmark notes, followed artists/authors and saved notifications to a JSON file at a location you choose, and restore them later. The file never contains server passwords or tokens, and Soundnav does not upload it anywhere.
+
 ## Network traffic
 
 ### Your servers

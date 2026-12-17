@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Dathanna, seinnteoirí, deilbhíní agus leagan amach</string>
     <string name="settings_appearance_reset_defaults_hint">Athshocraigh gach socrú cuma go dtí na réamhshocruithe.</string>
     <string name="settings_appearance_reset_defaults_done">Athshocraíodh an chuma go dtí an réamhshocrú.</string>
+    <string name="settings_section_backup">Cúltaca</string>
+    <string name="settings_backup_hint">Sábháil socruithe, cuma, staitisticí éisteachta áitiúla, nótaí leabharmharcanna agus na healaíontóirí agus na húdair a leanann tú i gcomhad. Ní chuirtear pasfhocail freastalaí ná íoslódálacha san áireamh.</string>
+    <string name="settings_backup_export">Easpórtáil cúltaca</string>
+    <string name="settings_backup_import">Athchóirigh cúltaca</string>
+    <string name="settings_backup_exported">Sábháladh an cúltaca</string>
+    <string name="settings_backup_export_failed">Níorbh fhéidir an cúltaca a shábháil</string>
+    <string name="settings_backup_restore_confirm_title">An cúltaca a athchóiriú?</string>
+    <string name="settings_backup_restore_confirm_body">Cuirfear an cúltaca in ionad do shocruithe agus do shonraí áitiúla reatha. Atosófar Soundnav ina dhiaidh sin.</string>
+    <string name="settings_backup_restore_confirm">Athchóirigh</string>
+    <string name="settings_backup_invalid">Ní cúltaca Soundnav é an comhad seo</string>
+    <string name="settings_backup_restore_failed">Níorbh fhéidir an cúltaca a athchóiriú</string>
 </resources>

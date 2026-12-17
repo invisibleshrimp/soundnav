@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Farger, spillere, ikoner og oppsett</string>
     <string name="settings_appearance_reset_defaults_hint">Tilbakestill alle utseendeinnstillinger til standard.</string>
     <string name="settings_appearance_reset_defaults_done">Utseende tilbakestilt til standard.</string>
+    <string name="settings_section_backup">Sikkerhetskopi</string>
+    <string name="settings_backup_hint">Lagre innstillinger, utseende, lokal lyttestatistikk, bokmerkenotater og fulgte artister og forfattere i en fil. Serverpassord og nedlastinger er ikke med.</string>
+    <string name="settings_backup_export">Eksporter sikkerhetskopi</string>
+    <string name="settings_backup_import">Gjenopprett sikkerhetskopi</string>
+    <string name="settings_backup_exported">Sikkerhetskopien er lagret</string>
+    <string name="settings_backup_export_failed">Kunne ikke lagre sikkerhetskopien</string>
+    <string name="settings_backup_restore_confirm_title">Gjenopprette sikkerhetskopi?</string>
+    <string name="settings_backup_restore_confirm_body">Gjeldende innstillinger og lokale data erstattes med sikkerhetskopien. Soundnav starter på nytt etterpå.</string>
+    <string name="settings_backup_restore_confirm">Gjenopprett</string>
+    <string name="settings_backup_invalid">Filen er ikke en Soundnav-sikkerhetskopi</string>
+    <string name="settings_backup_restore_failed">Kunne ikke gjenopprette sikkerhetskopien</string>
 </resources>

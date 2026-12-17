@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Cores, leitores, ícones e esquema</string>
     <string name="settings_appearance_reset_defaults_hint">Repor todas as definições de aparência para os valores predefinidos.</string>
     <string name="settings_appearance_reset_defaults_done">Aparência reposta para o predefinido.</string>
+    <string name="settings_section_backup">Cópia de segurança</string>
+    <string name="settings_backup_hint">Guarde num ficheiro as definições, a aparência, as estatísticas de audição locais, as notas de marcadores e os artistas e autores que segue. As palavras-passe dos servidores e as transferências não estão incluídas.</string>
+    <string name="settings_backup_export">Exportar cópia de segurança</string>
+    <string name="settings_backup_import">Restaurar cópia de segurança</string>
+    <string name="settings_backup_exported">Cópia de segurança guardada</string>
+    <string name="settings_backup_export_failed">Não foi possível guardar a cópia de segurança</string>
+    <string name="settings_backup_restore_confirm_title">Restaurar cópia de segurança?</string>
+    <string name="settings_backup_restore_confirm_body">As definições e os dados locais atuais serão substituídos pela cópia de segurança. O Soundnav reinicia em seguida.</string>
+    <string name="settings_backup_restore_confirm">Restaurar</string>
+    <string name="settings_backup_invalid">Este ficheiro não é uma cópia de segurança do Soundnav</string>
+    <string name="settings_backup_restore_failed">Não foi possível restaurar a cópia de segurança</string>
 </resources>

@@ -1003,4 +1003,15 @@
     <string name="settings_hub_appearance_subtitle">颜色、播放器、图标和布局</string>
     <string name="settings_appearance_reset_defaults_hint">将所有外观设置恢复为默认值。</string>
     <string name="settings_appearance_reset_defaults_done">外观已恢复为默认值。</string>
+    <string name="settings_section_backup">备份</string>
+    <string name="settings_backup_hint">将设置、外观、本地收听统计、书签笔记以及关注的艺术家和作者保存到文件。不包括服务器密码和下载内容。</string>
+    <string name="settings_backup_export">导出备份</string>
+    <string name="settings_backup_import">恢复备份</string>
+    <string name="settings_backup_exported">备份已保存</string>
+    <string name="settings_backup_export_failed">无法保存备份</string>
+    <string name="settings_backup_restore_confirm_title">恢复备份？</string>
+    <string name="settings_backup_restore_confirm_body">当前的设置和本地数据将被备份替换。之后 Soundnav 会重新启动。</string>
+    <string name="settings_backup_restore_confirm">恢复</string>
+    <string name="settings_backup_invalid">此文件不是 Soundnav 备份</string>
+    <string name="settings_backup_restore_failed">无法恢复备份</string>
 </resources>

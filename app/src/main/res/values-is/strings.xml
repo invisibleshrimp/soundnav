@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Litir, spilarar, tákn og útlit</string>
     <string name="settings_appearance_reset_defaults_hint">Endurstilla allar útlitsstillingar á sjálfgefið.</string>
     <string name="settings_appearance_reset_defaults_done">Útlit endurstillt á sjálfgefið.</string>
+    <string name="settings_section_backup">Öryggisafrit</string>
+    <string name="settings_backup_hint">Vista stillingar, útlit, staðbundna hlustunartölfræði, bókamerkjaminnispunkta og listamenn og höfunda sem þú fylgir í skrá. Lykilorð netþjóna og niðurhal fylgja ekki.</string>
+    <string name="settings_backup_export">Flytja út öryggisafrit</string>
+    <string name="settings_backup_import">Endurheimta öryggisafrit</string>
+    <string name="settings_backup_exported">Öryggisafrit vistað</string>
+    <string name="settings_backup_export_failed">Ekki tókst að vista öryggisafritið</string>
+    <string name="settings_backup_restore_confirm_title">Endurheimta öryggisafrit?</string>
+    <string name="settings_backup_restore_confirm_body">Núverandi stillingum og staðbundnum gögnum er skipt út fyrir öryggisafritið. Soundnav endurræsist á eftir.</string>
+    <string name="settings_backup_restore_confirm">Endurheimta</string>
+    <string name="settings_backup_invalid">Þessi skrá er ekki öryggisafrit frá Soundnav</string>
+    <string name="settings_backup_restore_failed">Ekki tókst að endurheimta öryggisafritið</string>
 </resources>

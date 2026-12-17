@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Kolory, odtwarzacze, ikony i układ</string>
     <string name="settings_appearance_reset_defaults_hint">Przywróć wszystkie ustawienia wyglądu do domyślnych.</string>
     <string name="settings_appearance_reset_defaults_done">Wygląd przywrócony do domyślnego.</string>
+    <string name="settings_section_backup">Kopia zapasowa</string>
+    <string name="settings_backup_hint">Zapisz w pliku ustawienia, wygląd, lokalne statystyki słuchania, notatki zakładek oraz obserwowanych wykonawców i autorów. Hasła do serwerów i pobrane pliki nie są uwzględniane.</string>
+    <string name="settings_backup_export">Eksportuj kopię zapasową</string>
+    <string name="settings_backup_import">Przywróć kopię zapasową</string>
+    <string name="settings_backup_exported">Kopia zapasowa zapisana</string>
+    <string name="settings_backup_export_failed">Nie udało się zapisać kopii zapasowej</string>
+    <string name="settings_backup_restore_confirm_title">Przywrócić kopię zapasową?</string>
+    <string name="settings_backup_restore_confirm_body">Bieżące ustawienia i dane lokalne zostaną zastąpione kopią zapasową. Soundnav uruchomi się potem ponownie.</string>
+    <string name="settings_backup_restore_confirm">Przywróć</string>
+    <string name="settings_backup_invalid">Ten plik nie jest kopią zapasową Soundnav</string>
+    <string name="settings_backup_restore_failed">Nie udało się przywrócić kopii zapasowej</string>
 </resources>

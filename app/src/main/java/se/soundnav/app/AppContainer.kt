@@ -105,6 +105,7 @@ class AppContainer(context: Context) {
         audiobookshelfRepository::authenticatedAudioPath,
     )
     val playlistOverlayStore = PlaylistOverlayStore(context.applicationContext)
+    val backupService = se.soundnav.app.data.backup.BackupService(context.applicationContext)
 
     fun homeConnectionScope(): String {
         val music = credentialsStore.getCredentials()

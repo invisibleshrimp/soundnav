@@ -988,4 +988,15 @@
     <string name="settings_hub_appearance_subtitle">Цветове, плейъри, икони и оформление</string>
     <string name="settings_appearance_reset_defaults_hint">Възстановете всички настройки за външен вид по подразбиране.</string>
     <string name="settings_appearance_reset_defaults_done">Външният вид е възстановен по подразбиране.</string>
+    <string name="settings_section_backup">Резервно копие</string>
+    <string name="settings_backup_hint">Запазете във файл настройките, външния вид, локалната статистика за слушане, бележките към отметките и следваните изпълнители и автори. Паролите за сървърите и изтеглянията не се включват.</string>
+    <string name="settings_backup_export">Експортиране на резервно копие</string>
+    <string name="settings_backup_import">Възстановяване на резервно копие</string>
+    <string name="settings_backup_exported">Резервното копие е запазено</string>
+    <string name="settings_backup_export_failed">Резервното копие не можа да бъде запазено</string>
+    <string name="settings_backup_restore_confirm_title">Възстановяване на резервно копие?</string>
+    <string name="settings_backup_restore_confirm_body">Текущите настройки и локални данни ще бъдат заменени с резервното копие. След това Soundnav ще се рестартира.</string>
+    <string name="settings_backup_restore_confirm">Възстановяване</string>
+    <string name="settings_backup_invalid">Този файл не е резервно копие на Soundnav</string>
+    <string name="settings_backup_restore_failed">Резервното копие не можа да бъде възстановено</string>
 </resources>

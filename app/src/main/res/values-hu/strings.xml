@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Színek, lejátszók, ikonok és elrendezés</string>
     <string name="settings_appearance_reset_defaults_hint">Az összes megjelenési beállítás visszaállítása alapértelmezettre.</string>
     <string name="settings_appearance_reset_defaults_done">A megjelenés visszaállítva alapértelmezettre.</string>
+    <string name="settings_section_backup">Biztonsági mentés</string>
+    <string name="settings_backup_hint">Mentse fájlba a beállításokat, a megjelenést, a helyi hallgatási statisztikát, a könyvjelző-jegyzeteket és a követett előadókat és szerzőket. A szerverjelszavak és a letöltések nem részei.</string>
+    <string name="settings_backup_export">Biztonsági mentés exportálása</string>
+    <string name="settings_backup_import">Biztonsági mentés visszaállítása</string>
+    <string name="settings_backup_exported">Biztonsági mentés elmentve</string>
+    <string name="settings_backup_export_failed">Nem sikerült menteni a biztonsági mentést</string>
+    <string name="settings_backup_restore_confirm_title">Visszaállítja a biztonsági mentést?</string>
+    <string name="settings_backup_restore_confirm_body">A jelenlegi beállításokat és helyi adatokat a biztonsági mentés váltja fel. A Soundnav ezután újraindul.</string>
+    <string name="settings_backup_restore_confirm">Visszaállítás</string>
+    <string name="settings_backup_invalid">Ez a fájl nem Soundnav biztonsági mentés</string>
+    <string name="settings_backup_restore_failed">Nem sikerült visszaállítani a biztonsági mentést</string>
 </resources>

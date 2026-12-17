@@ -987,4 +987,15 @@
     <string name="settings_hub_appearance_subtitle">Värit, soittimet, kuvakkeet ja asettelu</string>
     <string name="settings_appearance_reset_defaults_hint">Palauta kaikki ulkoasuasetukset oletuksiin.</string>
     <string name="settings_appearance_reset_defaults_done">Ulkoasu palautettu oletuksiin.</string>
+    <string name="settings_section_backup">Varmuuskopio</string>
+    <string name="settings_backup_hint">Tallenna asetukset, ulkoasu, paikalliset kuuntelutilastot, kirjanmerkkien muistiinpanot sekä seuratut artistit ja kirjailijat tiedostoon. Palvelinsalasanat ja lataukset eivät sisälly.</string>
+    <string name="settings_backup_export">Vie varmuuskopio</string>
+    <string name="settings_backup_import">Palauta varmuuskopio</string>
+    <string name="settings_backup_exported">Varmuuskopio tallennettu</string>
+    <string name="settings_backup_export_failed">Varmuuskopion tallennus epäonnistui</string>
+    <string name="settings_backup_restore_confirm_title">Palautetaanko varmuuskopio?</string>
+    <string name="settings_backup_restore_confirm_body">Nykyiset asetukset ja paikalliset tiedot korvataan varmuuskopiolla. Soundnav käynnistyy sen jälkeen uudelleen.</string>
+    <string name="settings_backup_restore_confirm">Palauta</string>
+    <string name="settings_backup_invalid">Tiedosto ei ole Soundnav-varmuuskopio</string>
+    <string name="settings_backup_restore_failed">Varmuuskopion palautus epäonnistui</string>
 </resources>
