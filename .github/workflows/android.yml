@@ -20,7 +20,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-          cache: gradle
+          # Runner caches outside GitHub can hang on save, so only cache on GitHub.
+          cache: ${{ github.server_url == 'https://github.com' && 'gradle' || '' }}
 
       - name: Android SDK
         run: bash .github/scripts/ensure-android-sdk.sh
@@ -50,7 +51,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-          cache: gradle
+          # Runner caches outside GitHub can hang on save, so only cache on GitHub.
+          cache: ${{ github.server_url == 'https://github.com' && 'gradle' || '' }}
 
       - name: Android SDK
         run: bash .github/scripts/ensure-android-sdk.sh
