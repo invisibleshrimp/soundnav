@@ -105,6 +105,7 @@ When shipping a meaningful release:
 4. Confirm non-changelog i18n completeness (`python3 tools/audit_locale_strings.py`)
 5. Commit only when the user asks; push only when asked
 6. Release by pushing a `vX.Y.Z` tag matching `VERSION_NAME`; GitHub Actions builds and publishes the signed APK
+7. Maintainer agents: when a commit on `main` bumps `VERSION_NAME` and CI for that commit passes, create the annotated tag `vX.Y.Z` on that commit and push it without asking. Never tag a red build, never move or reuse an existing tag, and never tag without a version bump.
 
 ## Testing expectations
 
