@@ -999,4 +999,17 @@
     <string name="settings_backup_restore_confirm">Възстановяване</string>
     <string name="settings_backup_invalid">Този файл не е резервно копие на Soundnav</string>
     <string name="settings_backup_restore_failed">Резервното копие не можа да бъде възстановено</string>
+    <string name="settings_section_updates">Актуализации</string>
+    <string name="settings_update_auto_check">Автоматична проверка за актуализации</string>
+    <string name="settings_update_auto_check_hint">Търси нова версия в GitHub най-много веднъж на ден.</string>
+    <string name="settings_update_check_now">Провери за актуализация сега</string>
+    <string name="settings_update_installed_version">Инсталирана версия %1$s</string>
+    <string name="update_available_title">Налична е актуализация</string>
+    <string name="update_available_body">Наличен е Soundnav %1$s. Имате %2$s.</string>
+    <string name="update_download">Изтегляне</string>
+    <string name="update_later">По-късно</string>
+    <string name="update_skip_version">Пропусни тази версия</string>
+    <string name="update_up_to_date">Soundnav е актуален</string>
+    <string name="update_check_failed">Проверката за актуализации не бе успешна</string>
+    <string name="update_open_failed">Връзката за изтегляне не можа да се отвори</string>
 </resources>

@@ -1017,4 +1017,19 @@
     <string name="settings_backup_restore_failed">Kunde inte återställa säkerhetskopian</string>
     <string name="changelog_v1200_title">Version 1.2.0</string>
     <string name="changelog_v1200_body">- Inställningar → Data → Säkerhetskopia exporterar inställningar, utseende, lokal lyssningsstatistik, bokmärkesanteckningar och följda artister och författare till en JSON-fil och återställer dem i en annan installation. Serverlösenord och nedladdningar ingår inte.</string>
+    <string name="settings_section_updates">Uppdateringar</string>
+    <string name="settings_update_auto_check">Sök efter uppdateringar automatiskt</string>
+    <string name="settings_update_auto_check_hint">Letar efter en ny version på GitHub högst en gång per dygn.</string>
+    <string name="settings_update_check_now">Sök efter uppdatering nu</string>
+    <string name="settings_update_installed_version">Installerad version %1$s</string>
+    <string name="update_available_title">Uppdatering tillgänglig</string>
+    <string name="update_available_body">Soundnav %1$s finns. Du har %2$s.</string>
+    <string name="update_download">Ladda ner</string>
+    <string name="update_later">Senare</string>
+    <string name="update_skip_version">Hoppa över den här versionen</string>
+    <string name="update_up_to_date">Soundnav är uppdaterad</string>
+    <string name="update_check_failed">Kunde inte söka efter uppdateringar</string>
+    <string name="update_open_failed">Kunde inte öppna nedladdningslänken</string>
+    <string name="changelog_v1300_title">Version 1.3.0</string>
+    <string name="changelog_v1300_body">- Soundnav letar efter nya versioner på GitHub högst en gång per dygn och erbjuder nedladdning av APK:n. Stäng av eller sök manuellt under Inställningar → Appinställningar → Uppdateringar.</string>
 </resources>

@@ -55,6 +55,10 @@ If you follow artists and leave notifications enabled, Soundnav may periodically
 
 If you follow audiobook authors and leave notifications enabled, Soundnav may periodically query Open Library for recent works by those authors (author name / Open Library ID only — not your Audiobookshelf credentials).
 
+### Update check (optional, on by default)
+
+At most once a day, and when you tap **Check for updates now**, Soundnav requests the latest release information from the public GitHub API (`api.github.com/repos/invisibleshrimp/soundnav/releases/latest`). The request contains only a User-Agent with the app version; no account, library or device data is sent. GitHub's privacy policy applies to that request. Turn it off in **Settings → App Settings → Updates**. Downloading an update opens the APK link in your browser.
+
 ### Online lyrics (optional)
 
 If you enable lyrics and choose the **Online** source, Soundnav may request plain lyrics from [LRCLIB](https://lrclib.net/). Requests include artist name, track title, and optionally duration — not your server credentials. Choosing the **Server** source uses only your music server.

@@ -998,4 +998,17 @@
     <string name="settings_backup_restore_confirm">Atjaunot</string>
     <string name="settings_backup_invalid">Šis fails nav Soundnav rezerves kopija</string>
     <string name="settings_backup_restore_failed">Neizdevās atjaunot rezerves kopiju</string>
+    <string name="settings_section_updates">Atjauninājumi</string>
+    <string name="settings_update_auto_check">Automātiski meklēt atjauninājumus</string>
+    <string name="settings_update_auto_check_hint">Meklē jaunu versiju GitHub ne biežāk kā reizi dienā.</string>
+    <string name="settings_update_check_now">Meklēt atjauninājumu tagad</string>
+    <string name="settings_update_installed_version">Instalētā versija %1$s</string>
+    <string name="update_available_title">Pieejams atjauninājums</string>
+    <string name="update_available_body">Pieejams Soundnav %1$s. Jums ir %2$s.</string>
+    <string name="update_download">Lejupielādēt</string>
+    <string name="update_later">Vēlāk</string>
+    <string name="update_skip_version">Izlaist šo versiju</string>
+    <string name="update_up_to_date">Soundnav ir atjaunināts</string>
+    <string name="update_check_failed">Neizdevās meklēt atjauninājumus</string>
+    <string name="update_open_failed">Neizdevās atvērt lejupielādes saiti</string>
 </resources>

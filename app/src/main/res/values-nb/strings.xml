@@ -998,4 +998,17 @@
     <string name="settings_backup_restore_confirm">Gjenopprett</string>
     <string name="settings_backup_invalid">Filen er ikke en Soundnav-sikkerhetskopi</string>
     <string name="settings_backup_restore_failed">Kunne ikke gjenopprette sikkerhetskopien</string>
+    <string name="settings_section_updates">Oppdateringer</string>
+    <string name="settings_update_auto_check">Se etter oppdateringer automatisk</string>
+    <string name="settings_update_auto_check_hint">Ser etter en ny versjon på GitHub høyst én gang om dagen.</string>
+    <string name="settings_update_check_now">Se etter oppdatering nå</string>
+    <string name="settings_update_installed_version">Installert versjon %1$s</string>
+    <string name="update_available_title">Oppdatering tilgjengelig</string>
+    <string name="update_available_body">Soundnav %1$s er tilgjengelig. Du har %2$s.</string>
+    <string name="update_download">Last ned</string>
+    <string name="update_later">Senere</string>
+    <string name="update_skip_version">Hopp over denne versjonen</string>
+    <string name="update_up_to_date">Soundnav er oppdatert</string>
+    <string name="update_check_failed">Kunne ikke se etter oppdateringer</string>
+    <string name="update_open_failed">Kunne ikke åpne nedlastingslenken</string>
 </resources>

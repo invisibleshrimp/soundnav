@@ -1014,4 +1014,17 @@
     <string name="settings_backup_restore_confirm">恢复</string>
     <string name="settings_backup_invalid">此文件不是 Soundnav 备份</string>
     <string name="settings_backup_restore_failed">无法恢复备份</string>
+    <string name="settings_section_updates">更新</string>
+    <string name="settings_update_auto_check">自动检查更新</string>
+    <string name="settings_update_auto_check_hint">每天最多在 GitHub 上检查一次新版本。</string>
+    <string name="settings_update_check_now">立即检查更新</string>
+    <string name="settings_update_installed_version">已安装版本 %1$s</string>
+    <string name="update_available_title">有可用更新</string>
+    <string name="update_available_body">Soundnav %1$s 已发布。你当前的版本是 %2$s。</string>
+    <string name="update_download">下载</string>
+    <string name="update_later">稍后</string>
+    <string name="update_skip_version">跳过此版本</string>
+    <string name="update_up_to_date">Soundnav 已是最新版本</string>
+    <string name="update_check_failed">无法检查更新</string>
+    <string name="update_open_failed">无法打开下载链接</string>
 </resources>

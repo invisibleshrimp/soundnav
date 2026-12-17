@@ -998,4 +998,17 @@
     <string name="settings_backup_restore_confirm">Restaurează</string>
     <string name="settings_backup_invalid">Acest fișier nu este o copie de rezervă Soundnav</string>
     <string name="settings_backup_restore_failed">Copia de rezervă nu a putut fi restaurată</string>
+    <string name="settings_section_updates">Actualizări</string>
+    <string name="settings_update_auto_check">Caută automat actualizări</string>
+    <string name="settings_update_auto_check_hint">Caută o versiune nouă pe GitHub cel mult o dată pe zi.</string>
+    <string name="settings_update_check_now">Caută actualizări acum</string>
+    <string name="settings_update_installed_version">Versiunea instalată %1$s</string>
+    <string name="update_available_title">Actualizare disponibilă</string>
+    <string name="update_available_body">Soundnav %1$s este disponibil. Ai %2$s.</string>
+    <string name="update_download">Descarcă</string>
+    <string name="update_later">Mai târziu</string>
+    <string name="update_skip_version">Omite această versiune</string>
+    <string name="update_up_to_date">Soundnav este actualizat</string>
+    <string name="update_check_failed">Nu s-a putut căuta actualizări</string>
+    <string name="update_open_failed">Linkul de descărcare nu a putut fi deschis</string>
 </resources>

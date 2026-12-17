@@ -998,4 +998,17 @@
     <string name="settings_backup_restore_confirm">Palauta</string>
     <string name="settings_backup_invalid">Tiedosto ei ole Soundnav-varmuuskopio</string>
     <string name="settings_backup_restore_failed">Varmuuskopion palautus epäonnistui</string>
+    <string name="settings_section_updates">Päivitykset</string>
+    <string name="settings_update_auto_check">Tarkista päivitykset automaattisesti</string>
+    <string name="settings_update_auto_check_hint">Etsii uutta versiota GitHubista enintään kerran päivässä.</string>
+    <string name="settings_update_check_now">Tarkista päivitykset nyt</string>
+    <string name="settings_update_installed_version">Asennettu versio %1$s</string>
+    <string name="update_available_title">Päivitys saatavilla</string>
+    <string name="update_available_body">Soundnav %1$s on saatavilla. Sinulla on %2$s.</string>
+    <string name="update_download">Lataa</string>
+    <string name="update_later">Myöhemmin</string>
+    <string name="update_skip_version">Ohita tämä versio</string>
+    <string name="update_up_to_date">Soundnav on ajan tasalla</string>
+    <string name="update_check_failed">Päivitysten tarkistus epäonnistui</string>
+    <string name="update_open_failed">Latauslinkkiä ei voitu avata</string>
 </resources>

@@ -106,6 +106,11 @@ class AppContainer(context: Context) {
     )
     val playlistOverlayStore = PlaylistOverlayStore(context.applicationContext)
     val backupService = se.soundnav.app.data.backup.BackupService(context.applicationContext)
+    val updatePreferenceStore = se.soundnav.app.data.local.UpdatePreferenceStore(context.applicationContext)
+    val updateChecker = se.soundnav.app.data.update.UpdateChecker(
+        currentVersion = BuildConfig.VERSION_NAME,
+        userAgent = "Soundnav/${BuildConfig.VERSION_NAME} ($PROJECT_URL)",
+    )
 
     fun homeConnectionScope(): String {
         val music = credentialsStore.getCredentials()

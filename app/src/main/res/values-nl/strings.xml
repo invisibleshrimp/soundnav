@@ -998,4 +998,17 @@
     <string name="settings_backup_restore_confirm">Terugzetten</string>
     <string name="settings_backup_invalid">Dit bestand is geen Soundnav-back-up</string>
     <string name="settings_backup_restore_failed">Back-up kon niet worden teruggezet</string>
+    <string name="settings_section_updates">Updates</string>
+    <string name="settings_update_auto_check">Automatisch naar updates zoeken</string>
+    <string name="settings_update_auto_check_hint">Zoekt hooguit één keer per dag op GitHub naar een nieuwe versie.</string>
+    <string name="settings_update_check_now">Nu naar updates zoeken</string>
+    <string name="settings_update_installed_version">Geïnstalleerde versie %1$s</string>
+    <string name="update_available_title">Update beschikbaar</string>
+    <string name="update_available_body">Soundnav %1$s is beschikbaar. Je hebt %2$s.</string>
+    <string name="update_download">Downloaden</string>
+    <string name="update_later">Later</string>
+    <string name="update_skip_version">Deze versie overslaan</string>
+    <string name="update_up_to_date">Soundnav is up-to-date</string>
+    <string name="update_check_failed">Kon niet naar updates zoeken</string>
+    <string name="update_open_failed">Kon de downloadlink niet openen</string>
 </resources>

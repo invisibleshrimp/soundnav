@@ -998,4 +998,17 @@
     <string name="settings_backup_restore_confirm">Taasta</string>
     <string name="settings_backup_invalid">See fail ei ole Soundnavi varukoopia</string>
     <string name="settings_backup_restore_failed">Varukoopia taastamine ebaõnnestus</string>
+    <string name="settings_section_updates">Värskendused</string>
+    <string name="settings_update_auto_check">Otsi värskendusi automaatselt</string>
+    <string name="settings_update_auto_check_hint">Otsib GitHubist uut versiooni kõige rohkem kord päevas.</string>
+    <string name="settings_update_check_now">Otsi värskendust kohe</string>
+    <string name="settings_update_installed_version">Paigaldatud versioon %1$s</string>
+    <string name="update_available_title">Värskendus on saadaval</string>
+    <string name="update_available_body">Soundnav %1$s on saadaval. Sul on %2$s.</string>
+    <string name="update_download">Laadi alla</string>
+    <string name="update_later">Hiljem</string>
+    <string name="update_skip_version">Jäta see versioon vahele</string>
+    <string name="update_up_to_date">Soundnav on ajakohane</string>
+    <string name="update_check_failed">Värskenduste otsimine ebaõnnestus</string>
+    <string name="update_open_failed">Allalaadimislinki ei õnnestunud avada</string>
 </resources>

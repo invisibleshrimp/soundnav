@@ -998,4 +998,17 @@
     <string name="settings_backup_restore_confirm">Visszaállítás</string>
     <string name="settings_backup_invalid">Ez a fájl nem Soundnav biztonsági mentés</string>
     <string name="settings_backup_restore_failed">Nem sikerült visszaállítani a biztonsági mentést</string>
+    <string name="settings_section_updates">Frissítések</string>
+    <string name="settings_update_auto_check">Frissítések automatikus keresése</string>
+    <string name="settings_update_auto_check_hint">Naponta legfeljebb egyszer keres új verziót a GitHubon.</string>
+    <string name="settings_update_check_now">Frissítések keresése most</string>
+    <string name="settings_update_installed_version">Telepített verzió: %1$s</string>
+    <string name="update_available_title">Frissítés érhető el</string>
+    <string name="update_available_body">Elérhető a Soundnav %1$s. Önnél a %2$s van.</string>
+    <string name="update_download">Letöltés</string>
+    <string name="update_later">Később</string>
+    <string name="update_skip_version">Verzió kihagyása</string>
+    <string name="update_up_to_date">A Soundnav naprakész</string>
+    <string name="update_check_failed">Nem sikerült frissítéseket keresni</string>
+    <string name="update_open_failed">Nem sikerült megnyitni a letöltési linket</string>
 </resources>

@@ -998,4 +998,17 @@
     <string name="settings_backup_restore_confirm">Επαναφορά</string>
     <string name="settings_backup_invalid">Αυτό το αρχείο δεν είναι αντίγραφο ασφαλείας του Soundnav</string>
     <string name="settings_backup_restore_failed">Δεν ήταν δυνατή η επαναφορά του αντιγράφου ασφαλείας</string>
+    <string name="settings_section_updates">Ενημερώσεις</string>
+    <string name="settings_update_auto_check">Αυτόματος έλεγχος για ενημερώσεις</string>
+    <string name="settings_update_auto_check_hint">Αναζητά νέα έκδοση στο GitHub το πολύ μία φορά την ημέρα.</string>
+    <string name="settings_update_check_now">Έλεγχος για ενημέρωση τώρα</string>
+    <string name="settings_update_installed_version">Εγκατεστημένη έκδοση %1$s</string>
+    <string name="update_available_title">Διαθέσιμη ενημέρωση</string>
+    <string name="update_available_body">Το Soundnav %1$s είναι διαθέσιμο. Έχετε την %2$s.</string>
+    <string name="update_download">Λήψη</string>
+    <string name="update_later">Αργότερα</string>
+    <string name="update_skip_version">Παράλειψη αυτής της έκδοσης</string>
+    <string name="update_up_to_date">Το Soundnav είναι ενημερωμένο</string>
+    <string name="update_check_failed">Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις</string>
+    <string name="update_open_failed">Δεν ήταν δυνατό το άνοιγμα του συνδέσμου λήψης</string>
 </resources>

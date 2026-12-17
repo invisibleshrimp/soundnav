@@ -998,4 +998,17 @@
     <string name="settings_backup_restore_confirm">Atkurti</string>
     <string name="settings_backup_invalid">Šis failas nėra Soundnav atsarginė kopija</string>
     <string name="settings_backup_restore_failed">Nepavyko atkurti atsarginės kopijos</string>
+    <string name="settings_section_updates">Naujiniai</string>
+    <string name="settings_update_auto_check">Automatiškai ieškoti naujinių</string>
+    <string name="settings_update_auto_check_hint">Naujos versijos GitHub ieško ne dažniau kaip kartą per dieną.</string>
+    <string name="settings_update_check_now">Ieškoti naujinio dabar</string>
+    <string name="settings_update_installed_version">Įdiegta versija %1$s</string>
+    <string name="update_available_title">Yra naujinys</string>
+    <string name="update_available_body">Yra Soundnav %1$s. Jūs turite %2$s.</string>
+    <string name="update_download">Atsisiųsti</string>
+    <string name="update_later">Vėliau</string>
+    <string name="update_skip_version">Praleisti šią versiją</string>
+    <string name="update_up_to_date">Soundnav yra naujausias</string>
+    <string name="update_check_failed">Nepavyko ieškoti naujinių</string>
+    <string name="update_open_failed">Nepavyko atidaryti atsisiuntimo nuorodos</string>
 </resources>

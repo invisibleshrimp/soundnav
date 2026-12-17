@@ -998,4 +998,17 @@
     <string name="settings_backup_restore_confirm">Irrestawra</string>
     <string name="settings_backup_invalid">Dan il-fajl mhuwiex backup ta\' Soundnav</string>
     <string name="settings_backup_restore_failed">Ma setax jiġi rrestawrat il-backup</string>
+    <string name="settings_section_updates">Aġġornamenti</string>
+    <string name="settings_update_auto_check">Fittex għal aġġornamenti awtomatikament</string>
+    <string name="settings_update_auto_check_hint">Ifittex verżjoni ġdida fuq GitHub l-aktar darba kuljum.</string>
+    <string name="settings_update_check_now">Fittex għal aġġornament issa</string>
+    <string name="settings_update_installed_version">Verżjoni installata %1$s</string>
+    <string name="update_available_title">Hemm aġġornament disponibbli</string>
+    <string name="update_available_body">Soundnav %1$s huwa disponibbli. Għandek %2$s.</string>
+    <string name="update_download">Niżżel</string>
+    <string name="update_later">Aktar tard</string>
+    <string name="update_skip_version">Aqbeż din il-verżjoni</string>
+    <string name="update_up_to_date">Soundnav huwa aġġornat</string>
+    <string name="update_check_failed">Ma setax isir tfittxija għal aġġornamenti</string>
+    <string name="update_open_failed">Ma setax jinfetaħ il-link tat-tniżżil</string>
 </resources>

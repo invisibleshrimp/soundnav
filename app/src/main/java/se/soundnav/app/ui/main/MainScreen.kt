@@ -410,6 +410,59 @@ fun MainScreen(
         }
     }
 
+    var availableUpdate by remember { mutableStateOf<se.soundnav.app.data.update.AvailableUpdate?>(null) }
+    LaunchedEffect(Unit) {
+        // Debug builds are installed next to releases and should not nag about them.
+        if (BuildConfig.DEBUG) return@LaunchedEffect
+        val updatePrefs = container.updatePreferenceStore
+        val now = System.currentTimeMillis()
+        if (!updatePrefs.isAutoCheckDue(now)) return@LaunchedEffect
+        runCatching { container.updateChecker.check() }.onSuccess { update ->
+            updatePrefs.markChecked(now)
+            if (update != null && update.version != updatePrefs.skippedVersion()) {
+                availableUpdate = update
+            }
+        }
+    }
+    fun checkForUpdatesNow() {
+        scope.launch {
+            runCatching { container.updateChecker.check() }
+                .onSuccess { update ->
+                    container.updatePreferenceStore.markChecked(System.currentTimeMillis())
+                    if (update != null) {
+                        availableUpdate = update
+                    } else {
+                        toastHostState.showSuccess(context.getString(R.string.update_up_to_date))
+                    }
+                }
+                .onFailure { error ->
+                    if (error is CancellationException) throw error
+                    toastHostState.showWarning(context.getString(R.string.update_check_failed))
+                }
+        }
+    }
+    availableUpdate?.let { update ->
+        se.soundnav.app.ui.update.UpdateAvailableDialog(
+            update = update,
+            onDownload = {
+                availableUpdate = null
+                runCatching {
+                    context.startActivity(
+                        android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse(update.downloadUrl))
+                            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                }.onFailure {
+                    scope.launch { toastHostState.showWarning(context.getString(R.string.update_open_failed)) }
+                }
+            },
+            onSkipVersion = {
+                container.updatePreferenceStore.skipVersion(update.version)
+                availableUpdate = null
+            },
+            onDismiss = { availableUpdate = null },
+        )
+    }
+
     var showCreateSheet by remember { mutableStateOf(false) }
     var showCreateSeries by remember { mutableStateOf(false) }
     var createSeriesBooks by remember {
@@ -2896,6 +2949,7 @@ fun MainScreen(
                                         },
                                         onHapticLevelChanged = onHapticLevelChanged,
                                         onOrientationLockChanged = onOrientationLockChanged,
+                                        onCheckForUpdates = ::checkForUpdatesNow,
                                     )
                                 }
                             }

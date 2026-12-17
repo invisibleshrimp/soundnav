@@ -998,4 +998,17 @@
     <string name="settings_backup_restore_confirm">Vrati</string>
     <string name="settings_backup_invalid">Ova datoteka nije sigurnosna kopija Soundnava</string>
     <string name="settings_backup_restore_failed">Sigurnosnu kopiju nije moguće vratiti</string>
+    <string name="settings_section_updates">Ažuriranja</string>
+    <string name="settings_update_auto_check">Automatski provjeravaj ažuriranja</string>
+    <string name="settings_update_auto_check_hint">Traži novu verziju na GitHubu najviše jednom dnevno.</string>
+    <string name="settings_update_check_now">Provjeri ažuriranja sada</string>
+    <string name="settings_update_installed_version">Instalirana verzija %1$s</string>
+    <string name="update_available_title">Dostupno je ažuriranje</string>
+    <string name="update_available_body">Dostupan je Soundnav %1$s. Imate %2$s.</string>
+    <string name="update_download">Preuzmi</string>
+    <string name="update_later">Kasnije</string>
+    <string name="update_skip_version">Preskoči ovu verziju</string>
+    <string name="update_up_to_date">Soundnav je ažuran</string>
+    <string name="update_check_failed">Provjera ažuriranja nije uspjela</string>
+    <string name="update_open_failed">Poveznicu za preuzimanje nije moguće otvoriti</string>
 </resources>

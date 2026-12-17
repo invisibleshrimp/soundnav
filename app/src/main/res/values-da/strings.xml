@@ -999,4 +999,17 @@
     <string name="settings_backup_restore_confirm">Gendan</string>
     <string name="settings_backup_invalid">Filen er ikke en Soundnav-sikkerhedskopi</string>
     <string name="settings_backup_restore_failed">Sikkerhedskopien kunne ikke gendannes</string>
+    <string name="settings_section_updates">Opdateringer</string>
+    <string name="settings_update_auto_check">Søg automatisk efter opdateringer</string>
+    <string name="settings_update_auto_check_hint">Leder efter en ny version på GitHub højst én gang om dagen.</string>
+    <string name="settings_update_check_now">Søg efter opdatering nu</string>
+    <string name="settings_update_installed_version">Installeret version %1$s</string>
+    <string name="update_available_title">Opdatering tilgængelig</string>
+    <string name="update_available_body">Soundnav %1$s er tilgængelig. Du har %2$s.</string>
+    <string name="update_download">Download</string>
+    <string name="update_later">Senere</string>
+    <string name="update_skip_version">Spring denne version over</string>
+    <string name="update_up_to_date">Soundnav er opdateret</string>
+    <string name="update_check_failed">Kunne ikke søge efter opdateringer</string>
+    <string name="update_open_failed">Kunne ikke åbne downloadlinket</string>
 </resources>

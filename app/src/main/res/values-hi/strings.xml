@@ -1014,4 +1014,17 @@
     <string name="settings_backup_restore_confirm">पुनर्स्थापित करें</string>
     <string name="settings_backup_invalid">यह फ़ाइल Soundnav बैकअप नहीं है</string>
     <string name="settings_backup_restore_failed">बैकअप पुनर्स्थापित नहीं किया जा सका</string>
+    <string name="settings_section_updates">अपडेट</string>
+    <string name="settings_update_auto_check">अपडेट अपने आप जाँचें</string>
+    <string name="settings_update_auto_check_hint">GitHub पर नया संस्करण दिन में अधिकतम एक बार खोजता है।</string>
+    <string name="settings_update_check_now">अभी अपडेट जाँचें</string>
+    <string name="settings_update_installed_version">इंस्टॉल किया गया संस्करण %1$s</string>
+    <string name="update_available_title">अपडेट उपलब्ध है</string>
+    <string name="update_available_body">Soundnav %1$s उपलब्ध है। आपके पास %2$s है।</string>
+    <string name="update_download">डाउनलोड करें</string>
+    <string name="update_later">बाद में</string>
+    <string name="update_skip_version">यह संस्करण छोड़ें</string>
+    <string name="update_up_to_date">Soundnav अप-टू-डेट है</string>
+    <string name="update_check_failed">अपडेट जाँचे नहीं जा सके</string>
+    <string name="update_open_failed">डाउनलोड लिंक नहीं खोला जा सका</string>
 </resources>

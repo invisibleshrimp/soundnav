@@ -998,4 +998,17 @@
     <string name="settings_backup_restore_confirm">Obnoviť</string>
     <string name="settings_backup_invalid">Tento súbor nie je záloha Soundnav</string>
     <string name="settings_backup_restore_failed">Zálohu sa nepodarilo obnoviť</string>
+    <string name="settings_section_updates">Aktualizácie</string>
+    <string name="settings_update_auto_check">Automaticky kontrolovať aktualizácie</string>
+    <string name="settings_update_auto_check_hint">Hľadá novú verziu na GitHube najviac raz denne.</string>
+    <string name="settings_update_check_now">Skontrolovať aktualizácie teraz</string>
+    <string name="settings_update_installed_version">Nainštalovaná verzia %1$s</string>
+    <string name="update_available_title">Je dostupná aktualizácia</string>
+    <string name="update_available_body">Je dostupný Soundnav %1$s. Máte %2$s.</string>
+    <string name="update_download">Stiahnuť</string>
+    <string name="update_later">Neskôr</string>
+    <string name="update_skip_version">Preskočiť túto verziu</string>
+    <string name="update_up_to_date">Soundnav je aktuálny</string>
+    <string name="update_check_failed">Aktualizácie sa nepodarilo skontrolovať</string>
+    <string name="update_open_failed">Odkaz na stiahnutie sa nepodarilo otvoriť</string>
 </resources>

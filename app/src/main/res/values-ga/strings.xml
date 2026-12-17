@@ -998,4 +998,17 @@
     <string name="settings_backup_restore_confirm">Athchóirigh</string>
     <string name="settings_backup_invalid">Ní cúltaca Soundnav é an comhad seo</string>
     <string name="settings_backup_restore_failed">Níorbh fhéidir an cúltaca a athchóiriú</string>
+    <string name="settings_section_updates">Nuashonruithe</string>
+    <string name="settings_update_auto_check">Seiceáil le haghaidh nuashonruithe go huathoibríoch</string>
+    <string name="settings_update_auto_check_hint">Lorgaíonn sé leagan nua ar GitHub uair sa lá ar a mhéad.</string>
+    <string name="settings_update_check_now">Seiceáil le haghaidh nuashonraithe anois</string>
+    <string name="settings_update_installed_version">Leagan suiteáilte %1$s</string>
+    <string name="update_available_title">Nuashonrú ar fáil</string>
+    <string name="update_available_body">Tá Soundnav %1$s ar fáil. Tá %2$s agat.</string>
+    <string name="update_download">Íoslódáil</string>
+    <string name="update_later">Níos déanaí</string>
+    <string name="update_skip_version">Scipeáil an leagan seo</string>
+    <string name="update_up_to_date">Tá Soundnav cothrom le dáta</string>
+    <string name="update_check_failed">Níorbh fhéidir nuashonruithe a sheiceáil</string>
+    <string name="update_open_failed">Níorbh fhéidir an nasc íoslódála a oscailt</string>
 </resources>

@@ -174,6 +174,7 @@ fun SettingsScreen(
     onHapticLevelChanged: (HapticFeedbackLevel) -> Unit = {},
     onOrientationLockChanged: () -> Unit = {},
     onRegisterDrawerBackIntercept: ((() -> Boolean)?) -> Unit = {},
+    onCheckForUpdates: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val toastHostState = LocalSoundnavToastHostState.current
@@ -321,6 +322,9 @@ fun SettingsScreen(
     var showSleepTimerDialog by remember { mutableStateOf(false) }
     var orientationLock by remember { mutableStateOf(appPrefs.getScreenOrientationLock()) }
     var hapticLevel by remember { mutableStateOf(appPrefs.getHapticFeedbackLevel()) }
+    var autoUpdateCheckEnabled by remember {
+        mutableStateOf(container.updatePreferenceStore.isAutoCheckEnabled())
+    }
     var sleepFadeOutEnabled by remember { mutableStateOf(sleepTimerPrefs.isSleepFadeOutEnabled()) }
     var autoSleepTimerEnabled by remember { mutableStateOf(sleepTimerPrefs.isAutoSleepTimerEnabled()) }
     var autoSleepStartMinutes by remember { mutableStateOf(sleepTimerPrefs.getAutoSleepTimerStartMinutes()) }
@@ -788,6 +792,28 @@ fun SettingsScreen(
                         homeSectionConfigStore = container.homeSectionConfigStore,
                         onLayoutChanged = onHomeLayoutChanged,
                     )
+                    SettingsHubSection(title = stringResource(R.string.settings_section_updates)) {
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_update_auto_check),
+                            subtitle = stringResource(R.string.settings_update_auto_check_hint),
+                            checked = autoUpdateCheckEnabled,
+                            onCheckedChange = { enabled ->
+                                autoUpdateCheckEnabled = enabled
+                                container.updatePreferenceStore.setAutoCheckEnabled(enabled)
+                            },
+                            icon = Icons.Default.NotificationsActive,
+                            showDivider = true,
+                        )
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_update_check_now),
+                            subtitle = stringResource(
+                                R.string.settings_update_installed_version,
+                                se.soundnav.app.BuildConfig.VERSION_NAME,
+                            ),
+                            icon = Icons.Default.Schedule,
+                            onClick = onCheckForUpdates,
+                        )
+                    }
                     SettingsHubSection(title = stringResource(R.string.settings_section_about)) {
                         SettingsClickRow(
                             title = stringResource(R.string.settings_privacy_policy),
@@ -1855,6 +1881,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v1300_title to R.string.changelog_v1300_body,
                             R.string.changelog_v1200_title to R.string.changelog_v1200_body,
                             R.string.changelog_v1100_title to R.string.changelog_v1100_body,
                         )

@@ -998,4 +998,17 @@
     <string name="settings_backup_restore_confirm">Przywróć</string>
     <string name="settings_backup_invalid">Ten plik nie jest kopią zapasową Soundnav</string>
     <string name="settings_backup_restore_failed">Nie udało się przywrócić kopii zapasowej</string>
+    <string name="settings_section_updates">Aktualizacje</string>
+    <string name="settings_update_auto_check">Automatycznie sprawdzaj aktualizacje</string>
+    <string name="settings_update_auto_check_hint">Szuka nowej wersji na GitHubie najwyżej raz dziennie.</string>
+    <string name="settings_update_check_now">Sprawdź aktualizacje teraz</string>
+    <string name="settings_update_installed_version">Zainstalowana wersja %1$s</string>
+    <string name="update_available_title">Dostępna aktualizacja</string>
+    <string name="update_available_body">Dostępny jest Soundnav %1$s. Masz %2$s.</string>
+    <string name="update_download">Pobierz</string>
+    <string name="update_later">Później</string>
+    <string name="update_skip_version">Pomiń tę wersję</string>
+    <string name="update_up_to_date">Soundnav jest aktualny</string>
+    <string name="update_check_failed">Nie udało się sprawdzić aktualizacji</string>
+    <string name="update_open_failed">Nie udało się otworzyć linku do pobrania</string>
 </resources>

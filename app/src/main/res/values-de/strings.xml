@@ -999,4 +999,17 @@
     <string name="settings_backup_restore_confirm">Wiederherstellen</string>
     <string name="settings_backup_invalid">Diese Datei ist keine Soundnav-Sicherung</string>
     <string name="settings_backup_restore_failed">Sicherung konnte nicht wiederhergestellt werden</string>
+    <string name="settings_section_updates">Updates</string>
+    <string name="settings_update_auto_check">Automatisch nach Updates suchen</string>
+    <string name="settings_update_auto_check_hint">Sucht höchstens einmal täglich auf GitHub nach einer neuen Version.</string>
+    <string name="settings_update_check_now">Jetzt nach Updates suchen</string>
+    <string name="settings_update_installed_version">Installierte Version %1$s</string>
+    <string name="update_available_title">Update verfügbar</string>
+    <string name="update_available_body">Soundnav %1$s ist verfügbar. Du hast %2$s.</string>
+    <string name="update_download">Herunterladen</string>
+    <string name="update_later">Später</string>
+    <string name="update_skip_version">Diese Version überspringen</string>
+    <string name="update_up_to_date">Soundnav ist auf dem neuesten Stand</string>
+    <string name="update_check_failed">Suche nach Updates fehlgeschlagen</string>
+    <string name="update_open_failed">Download-Link konnte nicht geöffnet werden</string>
 </resources>

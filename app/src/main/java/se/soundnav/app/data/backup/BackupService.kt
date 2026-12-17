@@ -189,6 +189,7 @@ class BackupService(
             "soundnav_followed_authors",
             "soundnav_saved_notifications",
             "soundnav_search_history",
+            "soundnav_update_prefs",
         )
 
         /** Transient state that must not travel between devices or installs. */
@@ -200,6 +201,7 @@ class BackupService(
                 "auto_sleep_schedule_active",
             ),
             "soundnav_app_prefs" to setOf("notifications_permission_prompted"),
+            "soundnav_update_prefs" to setOf("last_check_millis"),
         )
 
         /** Directories under filesDir that hold small local JSON documents. */

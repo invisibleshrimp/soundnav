@@ -998,4 +998,17 @@
     <string name="settings_backup_restore_confirm">Obnovi</string>
     <string name="settings_backup_invalid">Ta datoteka ni varnostna kopija Soundnav</string>
     <string name="settings_backup_restore_failed">Varnostne kopije ni bilo mogoče obnoviti</string>
+    <string name="settings_section_updates">Posodobitve</string>
+    <string name="settings_update_auto_check">Samodejno preverjaj posodobitve</string>
+    <string name="settings_update_auto_check_hint">Na GitHubu poišče novo različico največ enkrat na dan.</string>
+    <string name="settings_update_check_now">Preveri posodobitve zdaj</string>
+    <string name="settings_update_installed_version">Nameščena različica %1$s</string>
+    <string name="update_available_title">Na voljo je posodobitev</string>
+    <string name="update_available_body">Na voljo je Soundnav %1$s. Imate %2$s.</string>
+    <string name="update_download">Prenesi</string>
+    <string name="update_later">Pozneje</string>
+    <string name="update_skip_version">Preskoči to različico</string>
+    <string name="update_up_to_date">Soundnav je posodobljen</string>
+    <string name="update_check_failed">Posodobitev ni bilo mogoče preveriti</string>
+    <string name="update_open_failed">Povezave za prenos ni bilo mogoče odpreti</string>
 </resources>

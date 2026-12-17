@@ -45,6 +45,7 @@ Get the latest signed APK from [Releases](https://github.com/invisibleshrimp/sou
 - **Home:** liked songs, favorites, recently added/played music and audiobook continue-listening, with encrypted previews that show instantly and refresh per section.
 - **Stats:** local listening history plus Audiobookshelf and Navidrome statistics.
 - **Android Auto and Chromecast.**
+- **Update check:** optionally looks for a new GitHub release once a day and offers to download it.
 - **Backup:** export settings, local stats, bookmark notes and followed artists/authors to a JSON file and restore them on another install (no passwords included).
 - **Appearance:** extensive customization, see below.
 - **Languages:** English, Swedish and the other Nordic and EU official languages, Simplified Chinese and Hindi.
