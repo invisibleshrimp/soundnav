@@ -1,0 +1,3107 @@
+package se.soundnav.app.ui.settings
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.Category
+import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.Forward10
+import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Lyrics
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.DeleteForever
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Opacity
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.ScreenRotation
+import androidx.compose.material.icons.filled.Vibration
+import androidx.compose.material.icons.filled.ViewModule
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import se.soundnav.app.AppContainer
+import se.soundnav.app.R
+import se.soundnav.app.data.audiobookshelf.AbsLibrary
+import se.soundnav.app.data.local.BottomNavOpacityLevel
+import se.soundnav.app.data.local.BottomNavSelectionStyle
+import se.soundnav.app.data.local.ArtworkTreatment
+import se.soundnav.app.data.local.BottomNavLabelMode
+import se.soundnav.app.data.offline.DownloadQueueWorker
+import se.soundnav.app.data.local.CoverCornerStyle
+import se.soundnav.app.data.local.FullPlayerLookPreset
+import se.soundnav.app.data.local.HapticFeedbackLevel
+import se.soundnav.app.data.local.LibraryDensityLevel
+import se.soundnav.app.data.local.LyricsSource
+import se.soundnav.app.data.local.MiniPlayerPlayButtonStyle
+import se.soundnav.app.data.local.MiniPlayerStyle
+import se.soundnav.app.data.local.MotionIntensityLevel
+import se.soundnav.app.data.local.NowPlayingIndicatorStyle
+import se.soundnav.app.data.local.PlayerColorMode
+import se.soundnav.app.data.local.AppearanceDefaults
+import se.soundnav.app.data.local.ScreenOrientationLock
+import se.soundnav.app.data.local.AppLanguage
+import se.soundnav.app.data.local.AudiobookSkipIntervalSeconds
+import se.soundnav.app.data.local.BottomNavIconPreferences
+import se.soundnav.app.data.local.BottomNavTabId
+import se.soundnav.app.data.local.ServerCredentials
+import se.soundnav.app.data.network.model.Genre
+import se.soundnav.app.data.network.CastServerUrlPreference
+import se.soundnav.app.data.network.resolvePrimaryServerUrl
+import se.soundnav.app.data.local.SleepTimerMode
+import se.soundnav.app.data.local.SoundnavAccentColor
+import se.soundnav.app.data.local.SoundnavOnAccentColor
+import se.soundnav.app.data.local.SoundnavThemeMode
+import se.soundnav.app.data.local.StatsChartTheme
+import se.soundnav.app.data.local.SavedNotification
+import se.soundnav.app.data.local.SavedNotificationKind
+import se.soundnav.app.data.metadata.SeriesLookupSource
+import android.text.format.DateUtils
+import se.soundnav.app.ui.common.LocalSoundnavToastHostState
+import se.soundnav.app.ui.theme.PitchBlack
+import se.soundnav.app.ui.audiobooks.AudiobooksFilter
+import se.soundnav.app.ui.library.LibraryFilter
+import se.soundnav.app.ui.theme.SoundnavPurple
+import se.soundnav.app.ui.theme.SoundnavPurpleLight
+import kotlin.math.roundToInt
+
+enum class SettingsCategory {
+    App,
+    Appearance,
+    Data,
+    Music,
+    Audiobooks,
+    Stats,
+    Downloaded,
+    Notifications,
+    Changelog,
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsScreen(
+    container: AppContainer,
+    category: SettingsCategory,
+    onBack: () -> Unit,
+    onServerChanged: () -> Unit = {},
+    onMusicChanged: () -> Unit = {},
+    onAudiobooksChanged: () -> Unit = {},
+    onStatsChanged: () -> Unit = {},
+    onSleepTimerChanged: () -> Unit = {},
+    onHomeLayoutChanged: () -> Unit = {},
+    onImportPlaylist: () -> Unit = {},
+    onImportSeries: () -> Unit = {},
+    onLibraryCacheCleared: () -> Unit = {},
+    onAudiobooksLibraryChanged: () -> Unit = {},
+    onMusicDefaultViewChanged: () -> Unit = {},
+    onAudiobooksDefaultViewChanged: () -> Unit = {},
+    onAudiobooksLibraryPillsVisibilityChanged: () -> Unit = {},
+    onAccentColorChanged: (SoundnavAccentColor) -> Unit = {},
+    onOnAccentColorChanged: (SoundnavOnAccentColor) -> Unit = {},
+    onThemeModeChanged: (SoundnavThemeMode) -> Unit = {},
+    onMiniPlayerStyleChanged: (MiniPlayerStyle) -> Unit = {},
+    onMiniPlayerPlayButtonStyleChanged: (MiniPlayerPlayButtonStyle) -> Unit = {},
+    onMiniPlayerColorModeChanged: (PlayerColorMode) -> Unit = {},
+    onMiniPlayerSolidColorChanged: (SoundnavAccentColor) -> Unit = {},
+    onFullPlayerColorModeChanged: (PlayerColorMode) -> Unit = {},
+    onFullPlayerSolidColorChanged: (SoundnavAccentColor) -> Unit = {},
+    onBottomNavIconsChanged: (BottomNavIconPreferences) -> Unit = {},
+    onBottomNavTabOrderChanged: (List<BottomNavTabId>) -> Unit = {},
+    onCompactGenreGridChanged: (Boolean) -> Unit = {},
+    onBottomNavOpacityChanged: (BottomNavOpacityLevel) -> Unit = {},
+    onBottomNavSelectionStyleChanged: (BottomNavSelectionStyle) -> Unit = {},
+    onArtworkTreatmentChanged: (ArtworkTreatment) -> Unit = {},
+    onNowPlayingIndicatorStyleChanged: (NowPlayingIndicatorStyle) -> Unit = {},
+    onLibraryDensityChanged: (LibraryDensityLevel) -> Unit = {},
+    onMotionIntensityChanged: (MotionIntensityLevel) -> Unit = {},
+    onMatchAccentToCoverChanged: (Boolean) -> Unit = {},
+    onFullPlayerLookChanged: (FullPlayerLookPreset) -> Unit = {},
+    onCoverCornerStyleChanged: (CoverCornerStyle) -> Unit = {},
+    onBottomNavLabelModeChanged: (BottomNavLabelMode) -> Unit = {},
+    onStatsChartThemeChanged: (StatsChartTheme) -> Unit = {},
+    onHapticLevelChanged: (HapticFeedbackLevel) -> Unit = {},
+    onOrientationLockChanged: () -> Unit = {},
+    onRegisterDrawerBackIntercept: ((() -> Boolean)?) -> Unit = {},
+) {
+    val context = LocalContext.current
+    val toastHostState = LocalSoundnavToastHostState.current
+    val toastScope = rememberCoroutineScope()
+    val localeStore = container.localePreferenceStore
+    val appPrefs = container.appPreferenceStore
+    val credentialsStore = container.credentialsStore
+    val absCredentialsStore = container.audiobookshelfCredentialsStore
+    val audiobooksPrefs = container.audiobooksPreferenceStore
+    val musicPrefs = container.musicPreferenceStore
+    val statsPrefs = container.statsPreferenceStore
+    val sleepTimerPrefs = container.sleepTimerPreferenceStore
+    val downloadPrefs = container.downloadPreferenceStore
+    val absRepository = container.audiobookshelfRepository
+    val repository = container.repository
+    val scope = rememberCoroutineScope()
+
+    var selected by remember { mutableStateOf(localeStore.getLanguage()) }
+    var accentColor by remember { mutableStateOf(appPrefs.getAccentColor()) }
+    var onAccentColor by remember { mutableStateOf(appPrefs.getOnAccentColor()) }
+    var themeMode by remember { mutableStateOf(appPrefs.getThemeMode()) }
+    var miniPlayerStyle by remember { mutableStateOf(appPrefs.getMiniPlayerStyle()) }
+    var miniPlayerPlayButtonStyle by remember {
+        mutableStateOf(appPrefs.getMiniPlayerPlayButtonStyle())
+    }
+    var miniPlayerColorMode by remember { mutableStateOf(appPrefs.getMiniPlayerColorMode()) }
+    var miniPlayerSolidColor by remember { mutableStateOf(appPrefs.getMiniPlayerSolidColor()) }
+    var fullPlayerColorMode by remember { mutableStateOf(appPrefs.getFullPlayerColorMode()) }
+    var fullPlayerSolidColor by remember { mutableStateOf(appPrefs.getFullPlayerSolidColor()) }
+    var bottomNavIcons by remember { mutableStateOf(appPrefs.getBottomNavIconPreferences()) }
+    var bottomNavTabOrder by remember { mutableStateOf(appPrefs.getBottomNavTabOrder()) }
+    var compactGenreGridEnabled by remember { mutableStateOf(appPrefs.isCompactGenreGridEnabled()) }
+    var bottomNavOpacityLevel by remember {
+        mutableStateOf(appPrefs.getBottomNavOpacityLevel())
+    }
+    var bottomNavSelectionStyle by remember {
+        mutableStateOf(appPrefs.getBottomNavSelectionStyle())
+    }
+    var artworkTreatment by remember {
+        mutableStateOf(appPrefs.getArtworkTreatment())
+    }
+    var nowPlayingIndicatorStyle by remember {
+        mutableStateOf(appPrefs.getNowPlayingIndicatorStyle())
+    }
+    var libraryDensityLevel by remember {
+        mutableStateOf(appPrefs.getLibraryDensityLevel())
+    }
+    var motionIntensityLevel by remember {
+        mutableStateOf(appPrefs.getMotionIntensityLevel())
+    }
+    var matchAccentToCover by remember {
+        mutableStateOf(appPrefs.isMatchAccentToCoverEnabled())
+    }
+    var fullPlayerLook by remember {
+        mutableStateOf(appPrefs.getFullPlayerLookPreset())
+    }
+    var coverCornerStyle by remember {
+        mutableStateOf(appPrefs.getCoverCornerStyle())
+    }
+    var bottomNavLabelMode by remember {
+        mutableStateOf(appPrefs.getBottomNavLabelMode())
+    }
+    var statsChartTheme by remember {
+        mutableStateOf(appPrefs.getStatsChartTheme())
+    }
+    var credentials by remember { mutableStateOf(credentialsStore.getCredentials()) }
+    var absCredentials by remember { mutableStateOf(absCredentialsStore.getCredentials()) }
+    var audiobooksTabEnabled by remember { mutableStateOf(audiobooksPrefs.isTabEnabled()) }
+    var musicTabEnabled by remember { mutableStateOf(musicPrefs.isTabEnabled()) }
+    var statsTabEnabled by remember { mutableStateOf(statsPrefs.isTabEnabled()) }
+    var statsAudiobookEnabled by remember { mutableStateOf(statsPrefs.isAudiobookStatsEnabled()) }
+    var statsMusicEnabled by remember { mutableStateOf(statsPrefs.isMusicStatsEnabled()) }
+    var statsSoundnavEnabled by remember { mutableStateOf(statsPrefs.isSoundnavStatsEnabled()) }
+    var statsRecentSessionsEnabled by remember { mutableStateOf(statsPrefs.isRecentSessionsEnabled()) }
+    var maxBitRateKbps by remember { mutableStateOf(musicPrefs.getMaxBitRateKbps()) }
+    var onlineCoverFallbackEnabled by remember { mutableStateOf(musicPrefs.isOnlineCoverFallbackEnabled()) }
+    var lyricsEnabled by remember { mutableStateOf(musicPrefs.isLyricsEnabled()) }
+    var lyricsSource by remember { mutableStateOf(musicPrefs.getLyricsSource()) }
+    var crossfadeSeconds by remember { mutableStateOf(musicPrefs.getCrossfadeDurationSeconds()) }
+    var followedArtistNotificationsEnabled by remember {
+        mutableStateOf(musicPrefs.isFollowedArtistNotificationsEnabled())
+    }
+    var followedAuthorNotificationsEnabled by remember {
+        mutableStateOf(audiobooksPrefs.isFollowedAuthorNotificationsEnabled())
+    }
+    var savedNotifications by remember {
+        mutableStateOf(container.savedNotificationsStore.all())
+    }
+    var defaultPlaybackSpeed by remember { mutableStateOf(audiobooksPrefs.getDefaultPlaybackSpeed()) }
+    var audiobookSkipInterval by remember {
+        mutableStateOf(audiobooksPrefs.getSkipIntervalSeconds())
+    }
+    var defaultMusicFilter by remember { mutableStateOf(musicPrefs.getDefaultLibraryFilter()) }
+    var defaultAudiobooksFilter by remember { mutableStateOf(audiobooksPrefs.getDefaultAudiobooksFilter()) }
+    var defaultAudiobooksNotCompleted by remember {
+        mutableStateOf(audiobooksPrefs.isDefaultShowOnlyNotCompleted())
+    }
+    var hideLibraryPills by remember {
+        mutableStateOf(audiobooksPrefs.hideLibraryPills())
+    }
+    var askOnProgressConflict by remember {
+        mutableStateOf(audiobooksPrefs.isAskOnProgressConflictEnabled())
+    }
+    var showMissingSeriesBooks by remember {
+        mutableStateOf(audiobooksPrefs.showMissingSeriesBooks())
+    }
+    var missingSeriesSourceHardcover by remember {
+        mutableStateOf(audiobooksPrefs.isMissingSeriesSourceEnabled(SeriesLookupSource.Hardcover))
+    }
+    var missingSeriesSourceGoodreads by remember {
+        mutableStateOf(audiobooksPrefs.isMissingSeriesSourceEnabled(SeriesLookupSource.Goodreads))
+    }
+    var missingSeriesSourceOpenLibrary by remember {
+        mutableStateOf(audiobooksPrefs.isMissingSeriesSourceEnabled(SeriesLookupSource.OpenLibrary))
+    }
+    var missingSeriesSourceGoogleBooks by remember {
+        mutableStateOf(audiobooksPrefs.isMissingSeriesSourceEnabled(SeriesLookupSource.GoogleBooks))
+    }
+    var sleepRewindMinutes by remember { mutableStateOf(sleepTimerPrefs.getAudiobookSleepRewindMinutes()) }
+    var downloadStorageLimitBytes by remember { mutableStateOf(downloadPrefs.getStorageLimitBytes()) }
+    var concurrentDownloads by remember { mutableStateOf(downloadPrefs.getConcurrentDownloads()) }
+    var autoDownloadNextAudiobook by remember {
+        mutableStateOf(downloadPrefs.isAutoDownloadNextAudiobookEnabled())
+    }
+    var wifiOnlyDownloads by remember { mutableStateOf(downloadPrefs.isWifiOnly()) }
+    var requireChargingDownloads by remember { mutableStateOf(downloadPrefs.isRequireCharging()) }
+    var absLibraries by remember { mutableStateOf<List<AbsLibrary>>(emptyList()) }
+    var selectedLibraryId by remember { mutableStateOf(absRepository.currentLibraryId()) }
+    var isLoadingLibraries by remember { mutableStateOf(false) }
+    var dataActionMessage by remember { mutableStateOf<String?>(null) }
+    var showServerEditor by remember { mutableStateOf(false) }
+    var showAbsEditor by remember { mutableStateOf(false) }
+    var showRemoveConfirm by remember { mutableStateOf(false) }
+    var showAbsRemoveConfirm by remember { mutableStateOf(false) }
+    var pendingDeleteNotification by remember { mutableStateOf<SavedNotification?>(null) }
+    var showClearNotificationsConfirm by remember { mutableStateOf(false) }
+    var isSaving by remember { mutableStateOf(false) }
+    var isAbsSaving by remember { mutableStateOf(false) }
+    var serverError by remember { mutableStateOf<String?>(null) }
+    var absError by remember { mutableStateOf<String?>(null) }
+    var statusMessage by remember { mutableStateOf<String?>(null) }
+    var absStatusMessage by remember { mutableStateOf<String?>(null) }
+    var sleepTimerMinutes by remember { mutableStateOf(sleepTimerPrefs.activeDurationMinutes()) }
+    var sleepTimerMode by remember { mutableStateOf(sleepTimerPrefs.getMode()) }
+    var showSleepTimerDialog by remember { mutableStateOf(false) }
+    var orientationLock by remember { mutableStateOf(appPrefs.getScreenOrientationLock()) }
+    var hapticLevel by remember { mutableStateOf(appPrefs.getHapticFeedbackLevel()) }
+    var sleepFadeOutEnabled by remember { mutableStateOf(sleepTimerPrefs.isSleepFadeOutEnabled()) }
+    var autoSleepTimerEnabled by remember { mutableStateOf(sleepTimerPrefs.isAutoSleepTimerEnabled()) }
+    var autoSleepStartMinutes by remember { mutableStateOf(sleepTimerPrefs.getAutoSleepTimerStartMinutes()) }
+    var autoSleepEndMinutes by remember { mutableStateOf(sleepTimerPrefs.getAutoSleepTimerEndMinutes()) }
+    var autoSleepDurationMinutes by remember { mutableStateOf(sleepTimerPrefs.getAutoSleepTimerDurationMinutes()) }
+    var sleepRewindEnabled by remember { mutableStateOf(sleepTimerPrefs.isAudiobookSleepRewindEnabled()) }
+    var castServerUrlPreference by remember {
+        mutableStateOf(appPrefs.getCastServerUrlPreference())
+    }
+    var showHiddenGenresEditor by remember { mutableStateOf(false) }
+    var availableGenres by remember { mutableStateOf<List<Genre>>(emptyList()) }
+    var isLoadingGenres by remember { mutableStateOf(false) }
+    var hiddenGenres by remember { mutableStateOf(musicPrefs.getHiddenGenres()) }
+
+    LaunchedEffect(category) {
+        when (category) {
+            SettingsCategory.App -> {
+                sleepTimerMinutes = sleepTimerPrefs.activeDurationMinutes()
+                sleepTimerMode = sleepTimerPrefs.getMode()
+                sleepRewindMinutes = sleepTimerPrefs.getAudiobookSleepRewindMinutes()
+                sleepRewindEnabled = sleepTimerPrefs.isAudiobookSleepRewindEnabled()
+                sleepFadeOutEnabled = sleepTimerPrefs.isSleepFadeOutEnabled()
+                autoSleepTimerEnabled = sleepTimerPrefs.isAutoSleepTimerEnabled()
+                autoSleepStartMinutes = sleepTimerPrefs.getAutoSleepTimerStartMinutes()
+                autoSleepEndMinutes = sleepTimerPrefs.getAutoSleepTimerEndMinutes()
+                autoSleepDurationMinutes = sleepTimerPrefs.getAutoSleepTimerDurationMinutes()
+                orientationLock = appPrefs.getScreenOrientationLock()
+                hapticLevel = appPrefs.getHapticFeedbackLevel()
+                themeMode = appPrefs.getThemeMode()
+            }
+            SettingsCategory.Appearance -> {
+                accentColor = appPrefs.getAccentColor()
+                onAccentColor = appPrefs.getOnAccentColor()
+                miniPlayerStyle = appPrefs.getMiniPlayerStyle()
+                miniPlayerPlayButtonStyle = appPrefs.getMiniPlayerPlayButtonStyle()
+                miniPlayerColorMode = appPrefs.getMiniPlayerColorMode()
+                miniPlayerSolidColor = appPrefs.getMiniPlayerSolidColor()
+                fullPlayerColorMode = appPrefs.getFullPlayerColorMode()
+                fullPlayerSolidColor = appPrefs.getFullPlayerSolidColor()
+                bottomNavIcons = appPrefs.getBottomNavIconPreferences()
+                bottomNavTabOrder = appPrefs.getBottomNavTabOrder()
+                compactGenreGridEnabled = appPrefs.isCompactGenreGridEnabled()
+                bottomNavOpacityLevel = appPrefs.getBottomNavOpacityLevel()
+                bottomNavSelectionStyle = appPrefs.getBottomNavSelectionStyle()
+                artworkTreatment = appPrefs.getArtworkTreatment()
+                nowPlayingIndicatorStyle = appPrefs.getNowPlayingIndicatorStyle()
+                libraryDensityLevel = appPrefs.getLibraryDensityLevel()
+                motionIntensityLevel = appPrefs.getMotionIntensityLevel()
+                matchAccentToCover = appPrefs.isMatchAccentToCoverEnabled()
+                fullPlayerLook = appPrefs.getFullPlayerLookPreset()
+                coverCornerStyle = appPrefs.getCoverCornerStyle()
+                bottomNavLabelMode = appPrefs.getBottomNavLabelMode()
+                statsChartTheme = appPrefs.getStatsChartTheme()
+            }
+            SettingsCategory.Data -> {
+                credentials = credentialsStore.getCredentials()
+                dataActionMessage = null
+            }
+            SettingsCategory.Music -> {
+                maxBitRateKbps = musicPrefs.getMaxBitRateKbps()
+                onlineCoverFallbackEnabled = musicPrefs.isOnlineCoverFallbackEnabled()
+                lyricsEnabled = musicPrefs.isLyricsEnabled()
+                lyricsSource = musicPrefs.getLyricsSource()
+                crossfadeSeconds = musicPrefs.getCrossfadeDurationSeconds()
+                defaultMusicFilter = musicPrefs.getDefaultLibraryFilter()
+                castServerUrlPreference = appPrefs.getCastServerUrlPreference()
+                hiddenGenres = musicPrefs.getHiddenGenres()
+                if (credentialsStore.hasCredentials()) {
+                    isLoadingGenres = true
+                    availableGenres = runCatching {
+                        withContext(Dispatchers.IO) {
+                            repository.getGenres()
+                        }
+                    }.getOrDefault(emptyList())
+                    isLoadingGenres = false
+                } else {
+                    availableGenres = emptyList()
+                    isLoadingGenres = false
+                }
+            }
+            SettingsCategory.Audiobooks -> {
+                defaultPlaybackSpeed = audiobooksPrefs.getDefaultPlaybackSpeed()
+                audiobookSkipInterval = audiobooksPrefs.getSkipIntervalSeconds()
+                defaultAudiobooksFilter = audiobooksPrefs.getDefaultAudiobooksFilter()
+                defaultAudiobooksNotCompleted = audiobooksPrefs.isDefaultShowOnlyNotCompleted()
+                hideLibraryPills = audiobooksPrefs.hideLibraryPills()
+                askOnProgressConflict = audiobooksPrefs.isAskOnProgressConflictEnabled()
+                showMissingSeriesBooks = audiobooksPrefs.showMissingSeriesBooks()
+                missingSeriesSourceHardcover =
+                    audiobooksPrefs.isMissingSeriesSourceEnabled(SeriesLookupSource.Hardcover)
+                missingSeriesSourceGoodreads =
+                    audiobooksPrefs.isMissingSeriesSourceEnabled(SeriesLookupSource.Goodreads)
+                missingSeriesSourceOpenLibrary =
+                    audiobooksPrefs.isMissingSeriesSourceEnabled(SeriesLookupSource.OpenLibrary)
+                missingSeriesSourceGoogleBooks =
+                    audiobooksPrefs.isMissingSeriesSourceEnabled(SeriesLookupSource.GoogleBooks)
+                selectedLibraryId = absRepository.currentLibraryId()
+                if (absCredentialsStore.hasCredentials()) {
+                    isLoadingLibraries = true
+                    absLibraries = runCatching {
+                        withContext(Dispatchers.IO) {
+                            absRepository.getLibraries(bookOnly = true)
+                        }
+                    }.getOrDefault(emptyList())
+                    isLoadingLibraries = false
+                } else {
+                    absLibraries = emptyList()
+                }
+            }
+            SettingsCategory.Downloaded -> {
+                downloadStorageLimitBytes = downloadPrefs.getStorageLimitBytes()
+                concurrentDownloads = downloadPrefs.getConcurrentDownloads()
+                autoDownloadNextAudiobook = downloadPrefs.isAutoDownloadNextAudiobookEnabled()
+                wifiOnlyDownloads = downloadPrefs.isWifiOnly()
+                requireChargingDownloads = downloadPrefs.isRequireCharging()
+            }
+            SettingsCategory.Stats -> {
+                statsTabEnabled = statsPrefs.isTabEnabled()
+                statsAudiobookEnabled = statsPrefs.isAudiobookStatsEnabled()
+                statsMusicEnabled = statsPrefs.isMusicStatsEnabled()
+                statsSoundnavEnabled = statsPrefs.isSoundnavStatsEnabled()
+                statsRecentSessionsEnabled = statsPrefs.isRecentSessionsEnabled()
+            }
+            SettingsCategory.Notifications -> {
+                followedArtistNotificationsEnabled = musicPrefs.isFollowedArtistNotificationsEnabled()
+                followedAuthorNotificationsEnabled =
+                    audiobooksPrefs.isFollowedAuthorNotificationsEnabled()
+                savedNotifications = container.savedNotificationsStore.all()
+            }
+            SettingsCategory.Changelog -> Unit
+        }
+    }
+
+    val titleRes = when (category) {
+        SettingsCategory.App -> R.string.settings_title_app
+        SettingsCategory.Appearance -> R.string.settings_section_appearance
+        SettingsCategory.Data -> R.string.settings_title_data
+        SettingsCategory.Music -> R.string.settings_title_music
+        SettingsCategory.Audiobooks -> R.string.settings_title_audiobooks
+        SettingsCategory.Stats -> R.string.settings_title_stats
+        SettingsCategory.Downloaded -> R.string.settings_title_downloaded
+        SettingsCategory.Notifications -> R.string.settings_title_notifications
+        SettingsCategory.Changelog -> R.string.settings_title_changelog
+    }
+
+    val hasSettingsOverlay = showSleepTimerDialog || showServerEditor || showAbsEditor ||
+        showRemoveConfirm || showAbsRemoveConfirm || pendingDeleteNotification != null ||
+        showClearNotificationsConfirm
+    SideEffect {
+        if (category == SettingsCategory.Downloaded) return@SideEffect
+        onRegisterDrawerBackIntercept(
+            if (hasSettingsOverlay) {
+                {
+                    when {
+                        showSleepTimerDialog -> {
+                            showSleepTimerDialog = false
+                            true
+                        }
+                        showServerEditor && !isSaving -> {
+                            showServerEditor = false
+                            serverError = null
+                            true
+                        }
+                        showAbsEditor && !isAbsSaving -> {
+                            showAbsEditor = false
+                            absError = null
+                            true
+                        }
+                        showRemoveConfirm -> {
+                            showRemoveConfirm = false
+                            true
+                        }
+                        showAbsRemoveConfirm -> {
+                            showAbsRemoveConfirm = false
+                            true
+                        }
+                        pendingDeleteNotification != null -> {
+                            pendingDeleteNotification = null
+                            true
+                        }
+                        showClearNotificationsConfirm -> {
+                            showClearNotificationsConfirm = false
+                            true
+                        }
+                        else -> false
+                    }
+                }
+            } else {
+                null
+            },
+        )
+    }
+    DisposableEffect(Unit) {
+        onDispose { onRegisterDrawerBackIntercept(null) }
+    }
+
+    Scaffold(
+        containerColor = PitchBlack,
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(titleRes)) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.settings_back),
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = PitchBlack,
+                    scrolledContainerColor = PitchBlack,
+                ),
+                expandedHeight = 48.dp,
+            )
+        },
+    ) { padding ->
+        if (category == SettingsCategory.Downloaded) {
+            DownloadedSettingsContent(
+                container = container,
+                contentPadding = padding,
+                downloadStorageLimitBytes = downloadStorageLimitBytes,
+                onDownloadStorageLimitChanged = { bytes ->
+                    downloadStorageLimitBytes = bytes
+                    downloadPrefs.setStorageLimitBytes(bytes)
+                },
+                concurrentDownloads = concurrentDownloads,
+                onConcurrentDownloadsChanged = { count ->
+                    concurrentDownloads = count
+                    downloadPrefs.setConcurrentDownloads(count)
+                },
+                autoDownloadNextAudiobook = autoDownloadNextAudiobook,
+                onAutoDownloadNextAudiobookChanged = { enabled ->
+                    autoDownloadNextAudiobook = enabled
+                    downloadPrefs.setAutoDownloadNextAudiobookEnabled(enabled)
+                },
+                wifiOnlyDownloads = wifiOnlyDownloads,
+                onWifiOnlyDownloadsChanged = { enabled ->
+                    wifiOnlyDownloads = enabled
+                    downloadPrefs.setWifiOnly(enabled)
+                    DownloadQueueWorker.schedule(container.applicationContext)
+                },
+                requireChargingDownloads = requireChargingDownloads,
+                onRequireChargingDownloadsChanged = { enabled ->
+                    requireChargingDownloads = enabled
+                    downloadPrefs.setRequireCharging(enabled)
+                    DownloadQueueWorker.schedule(container.applicationContext)
+                },
+                onRegisterDrawerBackIntercept = onRegisterDrawerBackIntercept,
+            )
+            return@Scaffold
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
+            when (category) {
+                SettingsCategory.App -> {
+                    SettingsHubSection(title = stringResource(R.string.settings_section_appearance)) {
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_language),
+                            subtitle = stringResource(R.string.settings_language_hint),
+                            icon = Icons.Default.Language,
+                            showDivider = true,
+                        ) {
+                            LanguageDropdown(
+                                selected = selected,
+                                onLanguageSelected = { language ->
+                                    selected = language
+                                    localeStore.setLanguage(language)
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_theme),
+                            subtitle = stringResource(R.string.settings_theme_hint),
+                            icon = Icons.Default.DarkMode,
+                            showDivider = true,
+                        ) {
+                            ThemeModeDropdown(
+                                selected = themeMode,
+                                onSelected = { mode ->
+                                    themeMode = mode
+                                    appPrefs.setThemeMode(mode)
+                                    onThemeModeChanged(mode)
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_orientation_lock),
+                            subtitle = stringResource(R.string.settings_orientation_lock_hint),
+                            icon = Icons.Default.ScreenRotation,
+                            showDivider = true,
+                        ) {
+                            OrientationLockDropdown(
+                                selected = orientationLock,
+                                onSelected = { lock ->
+                                    orientationLock = lock
+                                    appPrefs.setScreenOrientationLock(lock)
+                                    onOrientationLockChanged()
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_haptics),
+                            subtitle = stringResource(R.string.settings_haptics_hint),
+                            icon = Icons.Default.Vibration,
+                            showDivider = true,
+                        ) {
+                            HapticLevelDropdown(
+                                selected = hapticLevel,
+                                onSelected = { level ->
+                                    hapticLevel = level
+                                    appPrefs.setHapticFeedbackLevel(level)
+                                    onHapticLevelChanged(level)
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_motion_intensity),
+                            subtitle = stringResource(R.string.settings_motion_intensity_hint),
+                            icon = Icons.Default.Speed,
+                        ) {
+                            MotionIntensitySlider(
+                                selected = motionIntensityLevel,
+                                onSelected = { level ->
+                                    motionIntensityLevel = level
+                                    appPrefs.setMotionIntensityLevel(level)
+                                    onMotionIntensityChanged(level)
+                                },
+                            )
+                        }
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_sleep)) {
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_sleep_timer),
+                            subtitle = sleepTimerMinutes?.let { minutes ->
+                                stringResource(R.string.settings_sleep_timer_active, minutes)
+                            } ?: stringResource(R.string.settings_sleep_timer_off),
+                            icon = Icons.Default.Schedule,
+                            onClick = { showSleepTimerDialog = true },
+                            showDivider = true,
+                        )
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_sleep_timer_mode),
+                            subtitle = stringResource(R.string.settings_sleep_timer_mode_hint),
+                            showDivider = true,
+                        ) {
+                            SleepTimerModeOption(
+                                label = stringResource(R.string.settings_sleep_timer_mode_strict),
+                                description = stringResource(R.string.settings_sleep_timer_mode_strict_hint),
+                                selected = sleepTimerMode == SleepTimerMode.STRICT,
+                                onClick = {
+                                    sleepTimerMode = SleepTimerMode.STRICT
+                                    sleepTimerPrefs.setMode(SleepTimerMode.STRICT)
+                                    onSleepTimerChanged()
+                                },
+                            )
+                            SleepTimerModeOption(
+                                label = stringResource(R.string.settings_sleep_timer_mode_idle),
+                                description = stringResource(R.string.settings_sleep_timer_mode_idle_hint),
+                                selected = sleepTimerMode == SleepTimerMode.IDLE_AWARE,
+                                onClick = {
+                                    sleepTimerMode = SleepTimerMode.IDLE_AWARE
+                                    sleepTimerPrefs.setMode(SleepTimerMode.IDLE_AWARE)
+                                    onSleepTimerChanged()
+                                },
+                            )
+                        }
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_sleep_fadeout),
+                            subtitle = stringResource(R.string.settings_sleep_fadeout_hint),
+                            checked = sleepFadeOutEnabled,
+                            onCheckedChange = { enabled ->
+                                sleepFadeOutEnabled = enabled
+                                sleepTimerPrefs.setSleepFadeOutEnabled(enabled)
+                            },
+                            showDivider = true,
+                        )
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_auto_sleep_timer),
+                            subtitle = stringResource(R.string.settings_auto_sleep_timer_hint),
+                            checked = autoSleepTimerEnabled,
+                            onCheckedChange = { enabled ->
+                                autoSleepTimerEnabled = enabled
+                                sleepTimerPrefs.setAutoSleepTimerEnabled(enabled)
+                                sleepTimerPrefs.applyAutoSleepSchedule()
+                                onSleepTimerChanged()
+                            },
+                            showDivider = true,
+                        )
+                        if (autoSleepTimerEnabled) {
+                            SettingsFieldBlock(
+                                title = stringResource(R.string.settings_auto_sleep_timer_start),
+                                showDivider = true,
+                            ) {
+                                TimeOfDayDropdown(
+                                    selectedMinutes = autoSleepStartMinutes,
+                                    onSelected = { minutes ->
+                                        autoSleepStartMinutes = minutes
+                                        sleepTimerPrefs.setAutoSleepTimerStartMinutes(minutes)
+                                        sleepTimerPrefs.applyAutoSleepSchedule()
+                                        onSleepTimerChanged()
+                                    },
+                                )
+                            }
+                            SettingsFieldBlock(
+                                title = stringResource(R.string.settings_auto_sleep_timer_end),
+                                showDivider = true,
+                            ) {
+                                TimeOfDayDropdown(
+                                    selectedMinutes = autoSleepEndMinutes,
+                                    onSelected = { minutes ->
+                                        autoSleepEndMinutes = minutes
+                                        sleepTimerPrefs.setAutoSleepTimerEndMinutes(minutes)
+                                        sleepTimerPrefs.applyAutoSleepSchedule()
+                                        onSleepTimerChanged()
+                                    },
+                                )
+                            }
+                            SettingsFieldBlock(
+                                title = stringResource(R.string.settings_auto_sleep_timer_duration),
+                                showDivider = true,
+                            ) {
+                                SleepTimerDurationDropdown(
+                                    selectedMinutes = autoSleepDurationMinutes,
+                                    onSelected = { minutes ->
+                                        autoSleepDurationMinutes = minutes
+                                        sleepTimerPrefs.setAutoSleepTimerDurationMinutes(minutes)
+                                        sleepTimerPrefs.applyAutoSleepSchedule()
+                                        onSleepTimerChanged()
+                                    },
+                                )
+                            }
+                        }
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_sleep_rewind),
+                            subtitle = stringResource(R.string.settings_sleep_rewind_hint),
+                            checked = sleepRewindEnabled,
+                            onCheckedChange = { enabled ->
+                                sleepRewindEnabled = enabled
+                                sleepTimerPrefs.setAudiobookSleepRewindEnabled(enabled)
+                            },
+                            showDivider = sleepRewindEnabled,
+                        )
+                        if (sleepRewindEnabled) {
+                            SettingsFieldBlock(
+                                title = stringResource(R.string.settings_sleep_rewind_enabled),
+                            ) {
+                                SleepRewindDropdown(
+                                    selectedMinutes = sleepRewindMinutes,
+                                    onSelected = { minutes ->
+                                        sleepRewindMinutes = minutes
+                                        sleepTimerPrefs.setAudiobookSleepRewindMinutes(minutes)
+                                    },
+                                )
+                            }
+                        }
+                    }
+                    HomeLayoutSettingsCard(
+                        homeSectionConfigStore = container.homeSectionConfigStore,
+                        onLayoutChanged = onHomeLayoutChanged,
+                    )
+                    SettingsHubSection(title = stringResource(R.string.settings_section_about)) {
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_privacy_policy),
+                            subtitle = stringResource(R.string.settings_privacy_policy_hint),
+                            icon = Icons.Default.Link,
+                            onClick = {
+                                val url = context.getString(R.string.privacy_policy_url)
+                                val opened = runCatching {
+                                    context.startActivity(
+                                        android.content.Intent(
+                                            android.content.Intent.ACTION_VIEW,
+                                            android.net.Uri.parse(url),
+                                        ),
+                                    )
+                                }.isSuccess
+                                if (!opened) {
+                                    toastScope.launch {
+                                        toastHostState.showWarning(
+                                            context.getString(R.string.settings_privacy_policy_open_failed),
+                                        )
+                                    }
+                                }
+                            },
+                        )
+                    }
+                }
+
+                SettingsCategory.Appearance -> {
+                    SettingsHubSection(title = stringResource(R.string.settings_section_theme_accent)) {
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_match_accent_to_cover),
+                            subtitle = stringResource(R.string.settings_match_accent_to_cover_hint),
+                            checked = matchAccentToCover,
+                            onCheckedChange = { enabled ->
+                                matchAccentToCover = enabled
+                                appPrefs.setMatchAccentToCoverEnabled(enabled)
+                                onMatchAccentToCoverChanged(enabled)
+                            },
+                            icon = Icons.Default.Palette,
+                            showDivider = true,
+                        )
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_accent_color),
+                            subtitle = stringResource(R.string.settings_accent_color_hint),
+                            icon = Icons.Default.Palette,
+                            showDivider = true,
+                        ) {
+                            AccentColorPicker(
+                                selectedAccent = accentColor,
+                                onAccentOverride = onAccentColor,
+                                onSelected = { color ->
+                                    accentColor = color
+                                    appPrefs.setAccentColor(color)
+                                    onAccentColorChanged(color)
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_on_accent_color),
+                            subtitle = stringResource(R.string.settings_on_accent_color_hint),
+                        ) {
+                            OnAccentColorPicker(
+                                selectedAccent = accentColor,
+                                selectedOnAccent = onAccentColor,
+                                onSelected = { color ->
+                                    onAccentColor = color
+                                    appPrefs.setOnAccentColor(color)
+                                    onOnAccentColorChanged(color)
+                                },
+                            )
+                        }
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_players)) {
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_mini_player),
+                            subtitle = stringResource(R.string.settings_mini_player_hint),
+                            icon = Icons.Default.MusicNote,
+                            showDivider = true,
+                        ) {
+                            MiniPlayerStylePicker(
+                                selected = miniPlayerStyle,
+                                onSelected = { style ->
+                                    miniPlayerStyle = style
+                                    appPrefs.setMiniPlayerStyle(style)
+                                    onMiniPlayerStyleChanged(style)
+                                },
+                            )
+                            Spacer(modifier = Modifier.height(12.dp))
+                            Text(
+                                text = stringResource(R.string.settings_mini_player_swipe_hint),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
+                            )
+                            Spacer(modifier = Modifier.height(12.dp))
+                            SettingsOutlineButton(
+                                onClick = { appPrefs.setMiniPlayerGestureHintShown(false) },
+                            ) {
+                                Text(stringResource(R.string.settings_mini_player_reset_hint))
+                            }
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_mini_player_play_button),
+                            subtitle = stringResource(R.string.settings_mini_player_play_button_hint),
+                            icon = Icons.Default.PlayArrow,
+                            showDivider = true,
+                        ) {
+                            MiniPlayerPlayButtonStylePicker(
+                                selected = miniPlayerPlayButtonStyle,
+                                onSelected = { style ->
+                                    miniPlayerPlayButtonStyle = style
+                                    appPrefs.setMiniPlayerPlayButtonStyle(style)
+                                    onMiniPlayerPlayButtonStyleChanged(style)
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_mini_player_color),
+                            subtitle = stringResource(R.string.settings_player_color_hint),
+                            icon = Icons.Default.Palette,
+                            showDivider = true,
+                        ) {
+                            PlayerColorModePicker(
+                                selected = miniPlayerColorMode,
+                                onSelected = { mode ->
+                                    miniPlayerColorMode = mode
+                                    appPrefs.setMiniPlayerColorMode(mode)
+                                    onMiniPlayerColorModeChanged(mode)
+                                },
+                            )
+                            if (miniPlayerColorMode == PlayerColorMode.SOLID) {
+                                Spacer(modifier = Modifier.height(12.dp))
+                                Text(
+                                    text = stringResource(R.string.settings_player_solid_color),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+                                AccentColorPicker(
+                                    selectedAccent = miniPlayerSolidColor,
+                                    onAccentOverride = onAccentColor,
+                                    onSelected = { color ->
+                                        miniPlayerSolidColor = color
+                                        appPrefs.setMiniPlayerSolidColor(color)
+                                        onMiniPlayerSolidColorChanged(color)
+                                    },
+                                )
+                            }
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_full_player_look),
+                            subtitle = stringResource(R.string.settings_full_player_look_hint),
+                            icon = Icons.Default.Image,
+                            showDivider = true,
+                        ) {
+                            FullPlayerLookPicker(
+                                selected = fullPlayerLook,
+                                onSelected = { preset ->
+                                    fullPlayerLook = preset
+                                    appPrefs.setFullPlayerLookPreset(preset)
+                                    onFullPlayerLookChanged(preset)
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_full_player_color),
+                            subtitle = stringResource(R.string.settings_player_color_hint),
+                            icon = Icons.Default.Palette,
+                            showDivider = true,
+                        ) {
+                            PlayerColorModePicker(
+                                selected = fullPlayerColorMode,
+                                onSelected = { mode ->
+                                    fullPlayerColorMode = mode
+                                    appPrefs.setFullPlayerColorMode(mode)
+                                    onFullPlayerColorModeChanged(mode)
+                                },
+                            )
+                            if (fullPlayerColorMode == PlayerColorMode.SOLID) {
+                                Spacer(modifier = Modifier.height(12.dp))
+                                Text(
+                                    text = stringResource(R.string.settings_player_solid_color),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+                                AccentColorPicker(
+                                    selectedAccent = fullPlayerSolidColor,
+                                    onAccentOverride = onAccentColor,
+                                    onSelected = { color ->
+                                        fullPlayerSolidColor = color
+                                        appPrefs.setFullPlayerSolidColor(color)
+                                        onFullPlayerSolidColorChanged(color)
+                                    },
+                                )
+                            }
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_now_playing_indicator_style),
+                            subtitle = stringResource(R.string.settings_now_playing_indicator_style_hint),
+                            icon = Icons.Default.GraphicEq,
+                        ) {
+                            NowPlayingIndicatorStylePicker(
+                                selected = nowPlayingIndicatorStyle,
+                                onSelected = { style ->
+                                    nowPlayingIndicatorStyle = style
+                                    appPrefs.setNowPlayingIndicatorStyle(style)
+                                    onNowPlayingIndicatorStyleChanged(style)
+                                },
+                            )
+                        }
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_navigation)) {
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_bottom_nav_icons),
+                            subtitle = stringResource(R.string.settings_bottom_nav_icons_hint),
+                            icon = Icons.Default.Apps,
+                            showDivider = true,
+                        ) {
+                            BottomNavIconSettings(
+                                preferences = bottomNavIcons,
+                                tabOrder = bottomNavTabOrder,
+                                bottomNavOpacity = bottomNavOpacityLevel.alpha,
+                                showLabels = bottomNavLabelMode.showLabels,
+                                onHomeSelected = { icon ->
+                                    val updated = bottomNavIcons.copy(home = icon)
+                                    bottomNavIcons = updated
+                                    appPrefs.setHomeBottomNavIcon(icon)
+                                    onBottomNavIconsChanged(updated)
+                                },
+                                onSearchSelected = { icon ->
+                                    val updated = bottomNavIcons.copy(search = icon)
+                                    bottomNavIcons = updated
+                                    appPrefs.setSearchBottomNavIcon(icon)
+                                    onBottomNavIconsChanged(updated)
+                                },
+                                onMusicSelected = { icon ->
+                                    val updated = bottomNavIcons.copy(music = icon)
+                                    bottomNavIcons = updated
+                                    appPrefs.setMusicBottomNavIcon(icon)
+                                    onBottomNavIconsChanged(updated)
+                                },
+                                onAudiobooksSelected = { icon ->
+                                    val updated = bottomNavIcons.copy(audiobooks = icon)
+                                    bottomNavIcons = updated
+                                    appPrefs.setAudiobooksBottomNavIcon(icon)
+                                    onBottomNavIconsChanged(updated)
+                                },
+                                onStatsSelected = { icon ->
+                                    val updated = bottomNavIcons.copy(stats = icon)
+                                    bottomNavIcons = updated
+                                    appPrefs.setStatsBottomNavIcon(icon)
+                                    onBottomNavIconsChanged(updated)
+                                },
+                                onTabOrderChanged = { order ->
+                                    bottomNavTabOrder = order
+                                    appPrefs.setBottomNavTabOrder(order)
+                                    onBottomNavTabOrderChanged(order)
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_bottom_nav_labels),
+                            subtitle = stringResource(R.string.settings_bottom_nav_labels_hint),
+                            icon = Icons.Default.ViewModule,
+                            showDivider = true,
+                        ) {
+                            BottomNavLabelModePicker(
+                                selected = bottomNavLabelMode,
+                                onSelected = { mode ->
+                                    bottomNavLabelMode = mode
+                                    appPrefs.setBottomNavLabelMode(mode)
+                                    onBottomNavLabelModeChanged(mode)
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_bottom_nav_opacity),
+                            subtitle = stringResource(R.string.settings_bottom_nav_opacity_hint),
+                            icon = Icons.Default.Opacity,
+                            showDivider = true,
+                        ) {
+                            BottomNavOpacitySlider(
+                                selected = bottomNavOpacityLevel,
+                                onSelected = { level ->
+                                    bottomNavOpacityLevel = level
+                                    appPrefs.setBottomNavOpacityLevel(level)
+                                    onBottomNavOpacityChanged(level)
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_bottom_nav_selection_style),
+                            subtitle = stringResource(R.string.settings_bottom_nav_selection_style_hint),
+                            icon = Icons.Default.Palette,
+                        ) {
+                            BottomNavSelectionStylePicker(
+                                selected = bottomNavSelectionStyle,
+                                onSelected = { style ->
+                                    bottomNavSelectionStyle = style
+                                    appPrefs.setBottomNavSelectionStyle(style)
+                                    onBottomNavSelectionStyleChanged(style)
+                                },
+                            )
+                        }
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_library_look)) {
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_library_density),
+                            subtitle = stringResource(R.string.settings_library_density_hint),
+                            icon = Icons.Default.ViewModule,
+                            showDivider = true,
+                        ) {
+                            LibraryDensitySlider(
+                                selected = libraryDensityLevel,
+                                onSelected = { level ->
+                                    libraryDensityLevel = level
+                                    appPrefs.setLibraryDensityLevel(level)
+                                    onLibraryDensityChanged(level)
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_cover_corner_style),
+                            subtitle = stringResource(R.string.settings_cover_corner_style_hint),
+                            icon = Icons.Default.Category,
+                            showDivider = true,
+                        ) {
+                            CoverCornerStyleSlider(
+                                selected = coverCornerStyle,
+                                onSelected = { style ->
+                                    coverCornerStyle = style
+                                    appPrefs.setCoverCornerStyle(style)
+                                    onCoverCornerStyleChanged(style)
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_genre_layout),
+                            subtitle = stringResource(R.string.settings_genre_layout_hint),
+                            icon = Icons.Default.ViewModule,
+                            showDivider = true,
+                        ) {
+                            GenreLayoutPicker(
+                                compactGridEnabled = compactGenreGridEnabled,
+                                onSelected = { enabled ->
+                                    compactGenreGridEnabled = enabled
+                                    appPrefs.setCompactGenreGridEnabled(enabled)
+                                    onCompactGenreGridChanged(enabled)
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_artwork_treatment),
+                            subtitle = stringResource(R.string.settings_artwork_treatment_hint),
+                            icon = Icons.Default.Image,
+                        ) {
+                            ArtworkTreatmentPicker(
+                                selected = artworkTreatment,
+                                onSelected = { treatment ->
+                                    artworkTreatment = treatment
+                                    appPrefs.setArtworkTreatment(treatment)
+                                    onArtworkTreatmentChanged(treatment)
+                                },
+                            )
+                        }
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_appearance_stats)) {
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_stats_chart_theme),
+                            subtitle = stringResource(R.string.settings_stats_chart_theme_hint),
+                            icon = Icons.Default.Palette,
+                        ) {
+                            StatsChartThemePicker(
+                                selected = statsChartTheme,
+                                onSelected = { theme ->
+                                    statsChartTheme = theme
+                                    appPrefs.setStatsChartTheme(theme)
+                                    onStatsChartThemeChanged(theme)
+                                },
+                            )
+                        }
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_appearance_reset)) {
+                        SettingsGroupContent {
+                            Text(
+                                text = stringResource(R.string.settings_appearance_reset_defaults_hint),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
+                            SettingsOutlineButton(
+                                onClick = {
+                                    AppearanceDefaults.reset(appPrefs)
+                                    accentColor = appPrefs.getAccentColor()
+                                    onAccentColor = appPrefs.getOnAccentColor()
+                                    miniPlayerStyle = appPrefs.getMiniPlayerStyle()
+                                    miniPlayerPlayButtonStyle = appPrefs.getMiniPlayerPlayButtonStyle()
+                                    miniPlayerColorMode = appPrefs.getMiniPlayerColorMode()
+                                    miniPlayerSolidColor = appPrefs.getMiniPlayerSolidColor()
+                                    fullPlayerColorMode = appPrefs.getFullPlayerColorMode()
+                                    fullPlayerSolidColor = appPrefs.getFullPlayerSolidColor()
+                                    bottomNavIcons = appPrefs.getBottomNavIconPreferences()
+                                    bottomNavTabOrder = appPrefs.getBottomNavTabOrder()
+                                    compactGenreGridEnabled = appPrefs.isCompactGenreGridEnabled()
+                                    bottomNavOpacityLevel = appPrefs.getBottomNavOpacityLevel()
+                                    bottomNavSelectionStyle = appPrefs.getBottomNavSelectionStyle()
+                                    artworkTreatment = appPrefs.getArtworkTreatment()
+                                    nowPlayingIndicatorStyle =
+                                        appPrefs.getNowPlayingIndicatorStyle()
+                                    libraryDensityLevel = appPrefs.getLibraryDensityLevel()
+                                    motionIntensityLevel = appPrefs.getMotionIntensityLevel()
+                                    matchAccentToCover = appPrefs.isMatchAccentToCoverEnabled()
+                                    fullPlayerLook = appPrefs.getFullPlayerLookPreset()
+                                    coverCornerStyle = appPrefs.getCoverCornerStyle()
+                                    bottomNavLabelMode = appPrefs.getBottomNavLabelMode()
+                                    statsChartTheme = appPrefs.getStatsChartTheme()
+                                    onAccentColorChanged(accentColor)
+                                    onOnAccentColorChanged(onAccentColor)
+                                    onMiniPlayerStyleChanged(miniPlayerStyle)
+                                    onMiniPlayerPlayButtonStyleChanged(miniPlayerPlayButtonStyle)
+                                    onMiniPlayerColorModeChanged(miniPlayerColorMode)
+                                    onMiniPlayerSolidColorChanged(miniPlayerSolidColor)
+                                    onFullPlayerColorModeChanged(fullPlayerColorMode)
+                                    onFullPlayerSolidColorChanged(fullPlayerSolidColor)
+                                    onBottomNavIconsChanged(bottomNavIcons)
+                                    onBottomNavTabOrderChanged(bottomNavTabOrder)
+                                    onCompactGenreGridChanged(compactGenreGridEnabled)
+                                    onBottomNavOpacityChanged(bottomNavOpacityLevel)
+                                    onBottomNavSelectionStyleChanged(bottomNavSelectionStyle)
+                                    onArtworkTreatmentChanged(artworkTreatment)
+                                    onNowPlayingIndicatorStyleChanged(nowPlayingIndicatorStyle)
+                                    onLibraryDensityChanged(libraryDensityLevel)
+                                    onMotionIntensityChanged(motionIntensityLevel)
+                                    onMatchAccentToCoverChanged(matchAccentToCover)
+                                    onFullPlayerLookChanged(fullPlayerLook)
+                                    onCoverCornerStyleChanged(coverCornerStyle)
+                                    onBottomNavLabelModeChanged(bottomNavLabelMode)
+                                    onStatsChartThemeChanged(statsChartTheme)
+                                    toastScope.launch {
+                                        toastHostState.showSuccess(
+                                            context.getString(R.string.settings_appearance_reset_defaults_done),
+                                        )
+                                    }
+                                },
+                            ) {
+                                Text(stringResource(R.string.settings_appearance_reset_defaults))
+                            }
+                        }
+                    }
+                }
+
+                SettingsCategory.Data -> {
+                    SettingsHubSection(title = stringResource(R.string.settings_section_clear_data)) {
+                        SettingsGroupContent {
+                            Text(
+                                text = stringResource(R.string.settings_data_clear_hint),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
+                            SettingsOutlineButton(
+                                onClick = {
+                                    container.searchHistoryStore.clear()
+                                    toastScope.launch { toastHostState.showSuccess(context.getString(R.string.settings_data_search_cleared)) }
+                                    dataActionMessage = null
+                                },
+                            ) {
+                                Text(stringResource(R.string.settings_data_clear_search))
+                            }
+                            Spacer(modifier = Modifier.height(8.dp))
+                            SettingsOutlineButton(
+                                onClick = {
+                                    container.lastPlayedSongsStore.clear()
+                                    toastScope.launch { toastHostState.showSuccess(context.getString(R.string.settings_data_recent_songs_cleared)) }
+                                    dataActionMessage = null
+                                },
+                            ) {
+                                Text(stringResource(R.string.settings_data_clear_recent_songs))
+                            }
+                            Spacer(modifier = Modifier.height(8.dp))
+                            SettingsOutlineButton(
+                                onClick = {
+                                    container.localListeningStatsStore.clear()
+                                    onStatsChanged()
+                                    toastScope.launch { toastHostState.showSuccess(context.getString(R.string.settings_data_listening_stats_cleared)) }
+                                    dataActionMessage = null
+                                },
+                            ) {
+                                Text(stringResource(R.string.settings_data_clear_listening_stats))
+                            }
+                            Spacer(modifier = Modifier.height(8.dp))
+                            SettingsOutlineButton(
+                                onClick = {
+                                    repository.invalidateCache()
+                                    container.homeFeedCacheStore.clear()
+                                    container.audiobookSearchIndex.clear()
+                                    onLibraryCacheCleared()
+                                    toastScope.launch { toastHostState.showSuccess(context.getString(R.string.settings_data_cache_cleared)) }
+                                    dataActionMessage = null
+                                },
+                                enabled = credentials != null || absCredentials != null,
+                            ) {
+                                Text(stringResource(R.string.settings_data_clear_cache))
+                            }
+                        }
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_import)) {
+                        SettingsGroupContent {
+                            Text(
+                                text = stringResource(R.string.settings_import_hint),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
+                            SettingsOutlineButton(onClick = onImportPlaylist) {
+                                Text(stringResource(R.string.settings_import_playlist))
+                            }
+                            Spacer(modifier = Modifier.height(8.dp))
+                            SettingsOutlineButton(onClick = onImportSeries) {
+                                Text(stringResource(R.string.settings_import_series))
+                            }
+                        }
+                    }
+                    dataActionMessage?.let { message ->
+                        Text(text = message, color = SoundnavPurpleLight)
+                    }
+                }
+
+                SettingsCategory.Music -> {
+                    val musicTabVisible = musicTabEnabled && credentials != null
+                    val audiobooksTabVisible = audiobooksTabEnabled && absCredentials != null
+                    val canDisableMusicTab = !musicTabVisible || audiobooksTabVisible
+                    SettingsHubSection(title = stringResource(R.string.settings_section_tab)) {
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_music_show),
+                            subtitle = stringResource(
+                                if (canDisableMusicTab || credentials == null) {
+                                    R.string.settings_music_show_hint
+                                } else {
+                                    R.string.settings_library_tab_required
+                                },
+                            ),
+                            checked = musicTabVisible,
+                            enabled = credentials != null && canDisableMusicTab,
+                            onCheckedChange = { enabled ->
+                                if (!enabled && !audiobooksTabVisible) return@SettingsToggleRow
+                                musicTabEnabled = enabled
+                                musicPrefs.setTabEnabled(enabled)
+                                onMusicChanged()
+                            },
+                        )
+                    }
+                    ServerSettingsCard(
+                        hint = stringResource(R.string.settings_server_hint),
+                        serverUrl = credentials?.displayLabel(),
+                        signedInAs = credentials?.username,
+                        emptyMessage = stringResource(R.string.settings_server_none),
+                        primaryAction = {
+                            serverError = null
+                            statusMessage = null
+                            showServerEditor = true
+                        },
+                        primaryLabel = stringResource(
+                            if (credentials != null) R.string.settings_server_change
+                            else R.string.settings_server_add,
+                        ),
+                        removeAction = if (credentials != null) ({ showRemoveConfirm = true }) else null,
+                        removeLabel = stringResource(R.string.settings_server_remove),
+                        statusMessage = statusMessage,
+                    )
+                    SettingsHubSection(title = stringResource(R.string.settings_section_playback)) {
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_cast_server_url),
+                            subtitle = stringResource(R.string.settings_cast_server_url_hint),
+                            icon = Icons.Default.Link,
+                            showDivider = true,
+                        ) {
+                            CastServerUrlPreferenceDropdown(
+                                selected = castServerUrlPreference,
+                                onSelected = { preference ->
+                                    castServerUrlPreference = preference
+                                    appPrefs.setCastServerUrlPreference(preference)
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_stream_bitrate),
+                            subtitle = stringResource(R.string.settings_stream_bitrate_hint),
+                            icon = Icons.Default.Speed,
+                            showDivider = true,
+                        ) {
+                            StreamBitrateDropdown(
+                                selectedKbps = maxBitRateKbps,
+                                onSelected = { kbps ->
+                                    maxBitRateKbps = kbps
+                                    musicPrefs.setMaxBitRateKbps(kbps)
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_crossfade),
+                            subtitle = stringResource(R.string.settings_crossfade_hint),
+                            icon = Icons.Default.GraphicEq,
+                            showDivider = true,
+                        ) {
+                            CrossfadeDurationDropdown(
+                                selectedSeconds = crossfadeSeconds,
+                                onSelected = { seconds ->
+                                    crossfadeSeconds = seconds
+                                    musicPrefs.setCrossfadeDurationSeconds(seconds)
+                                },
+                            )
+                        }
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_cover_fallback_toggle),
+                            subtitle = stringResource(R.string.settings_cover_fallback_toggle_hint),
+                            icon = Icons.Default.Image,
+                            checked = onlineCoverFallbackEnabled,
+                            onCheckedChange = { enabled ->
+                                onlineCoverFallbackEnabled = enabled
+                                musicPrefs.setOnlineCoverFallbackEnabled(enabled)
+                            },
+                            showDivider = true,
+                        )
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_music_lyrics),
+                            subtitle = stringResource(R.string.settings_music_lyrics_hint),
+                            icon = Icons.Default.Lyrics,
+                            checked = lyricsEnabled,
+                            onCheckedChange = { enabled ->
+                                lyricsEnabled = enabled
+                                musicPrefs.setLyricsEnabled(enabled)
+                            },
+                            showDivider = lyricsEnabled,
+                        )
+                        if (lyricsEnabled) {
+                            SettingsFieldBlock(
+                                title = stringResource(R.string.settings_music_lyrics_source),
+                                subtitle = stringResource(R.string.settings_music_lyrics_source_hint),
+                                icon = Icons.Default.Language,
+                            ) {
+                                LyricsSourceDropdown(
+                                    selected = lyricsSource,
+                                    onSelected = { source ->
+                                        lyricsSource = source
+                                        musicPrefs.setLyricsSource(source)
+                                    },
+                                )
+                            }
+                        }
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_library)) {
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_music_default_view),
+                            subtitle = stringResource(R.string.settings_music_default_view_hint),
+                            icon = Icons.Default.FilterList,
+                            showDivider = true,
+                        ) {
+                            LibraryFilterDropdown(
+                                selected = defaultMusicFilter,
+                                onSelected = { filter ->
+                                    defaultMusicFilter = filter
+                                    musicPrefs.setDefaultLibraryFilter(filter)
+                                    onMusicDefaultViewChanged()
+                                },
+                            )
+                        }
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_music_hidden_genres),
+                            subtitle = stringResource(
+                                R.string.settings_music_hidden_genres_count,
+                                hiddenGenres.size,
+                            ),
+                            icon = Icons.Default.Category,
+                            enabled = credentials != null && !isLoadingGenres && availableGenres.isNotEmpty(),
+                            onClick = { showHiddenGenresEditor = true },
+                        )
+                    }
+                }
+
+                SettingsCategory.Audiobooks -> {
+                    val musicTabVisible = musicTabEnabled && credentials != null
+                    val audiobooksTabVisible = audiobooksTabEnabled && absCredentials != null
+                    val canDisableAudiobooksTab = !audiobooksTabVisible || musicTabVisible
+                    SettingsHubSection(title = stringResource(R.string.settings_section_tab)) {
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_audiobooks_show),
+                            subtitle = stringResource(
+                                if (canDisableAudiobooksTab || absCredentials == null) {
+                                    R.string.settings_audiobooks_show_hint
+                                } else {
+                                    R.string.settings_library_tab_required
+                                },
+                            ),
+                            checked = audiobooksTabVisible,
+                            enabled = absCredentials != null && canDisableAudiobooksTab,
+                            onCheckedChange = { enabled ->
+                                if (!enabled && !musicTabVisible) return@SettingsToggleRow
+                                audiobooksTabEnabled = enabled
+                                audiobooksPrefs.setTabEnabled(enabled)
+                                onAudiobooksChanged()
+                            },
+                        )
+                    }
+                    ServerSettingsCard(
+                        hint = stringResource(R.string.settings_audiobooks_hint),
+                        serverUrl = absCredentials?.displayLabel(),
+                        signedInAs = absCredentials?.username,
+                        emptyMessage = stringResource(R.string.settings_abs_none),
+                        primaryAction = {
+                            absError = null
+                            absStatusMessage = null
+                            showAbsEditor = true
+                        },
+                        primaryLabel = stringResource(
+                            if (absCredentials != null) R.string.settings_abs_change
+                            else R.string.settings_abs_add,
+                        ),
+                        removeAction = if (absCredentials != null) ({ showAbsRemoveConfirm = true }) else null,
+                        removeLabel = stringResource(R.string.settings_abs_remove),
+                        statusMessage = absStatusMessage,
+                    )
+                    if (absCredentials != null) {
+                        SettingsHubSection(title = stringResource(R.string.settings_section_library)) {
+                            SettingsFieldBlock(
+                                title = stringResource(R.string.settings_abs_library),
+                                subtitle = stringResource(R.string.settings_abs_library_hint),
+                                icon = Icons.Default.ViewModule,
+                                showDivider = true,
+                            ) {
+                                if (isLoadingLibraries) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                                        color = SoundnavPurpleLight,
+                                    )
+                                } else if (absLibraries.isEmpty()) {
+                                    Text(
+                                        text = stringResource(R.string.settings_abs_library_empty),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                } else {
+                                    AbsLibraryDropdown(
+                                        libraries = absLibraries,
+                                        selectedLibraryId = selectedLibraryId,
+                                        onSelected = { libraryId ->
+                                            if (libraryId == selectedLibraryId) return@AbsLibraryDropdown
+                                            scope.launch {
+                                                try {
+                                                    withContext(Dispatchers.IO) {
+                                                        absRepository.setLibraryId(libraryId)
+                                                    }
+                                                    selectedLibraryId = libraryId
+                                                    onAudiobooksLibraryChanged()
+                                                } catch (_: Exception) {
+                                                    toastScope.launch { toastHostState.showWarning(context.getString(R.string.error_switch_library)) }
+                                                    absStatusMessage = null
+                                                }
+                                            }
+                                        },
+                                    )
+                                }
+                            }
+                            SettingsToggleRow(
+                                title = stringResource(R.string.settings_audiobooks_hide_library_pills),
+                                subtitle = stringResource(R.string.settings_audiobooks_hide_library_pills_hint),
+                                checked = hideLibraryPills,
+                                onCheckedChange = { enabled ->
+                                    hideLibraryPills = enabled
+                                    audiobooksPrefs.setHideLibraryPills(enabled)
+                                    onAudiobooksLibraryPillsVisibilityChanged()
+                                },
+                                showDivider = true,
+                            )
+                            SettingsToggleRow(
+                                title = stringResource(R.string.settings_audiobooks_show_missing_series_books),
+                                subtitle = stringResource(R.string.settings_audiobooks_show_missing_series_books_hint),
+                                checked = showMissingSeriesBooks,
+                                onCheckedChange = { enabled ->
+                                    showMissingSeriesBooks = enabled
+                                    audiobooksPrefs.setShowMissingSeriesBooks(enabled)
+                                },
+                                showDivider = true,
+                            )
+                            if (showMissingSeriesBooks) {
+                                SettingsToggleRow(
+                                    title = stringResource(R.string.settings_audiobooks_missing_series_source_hardcover),
+                                    subtitle = stringResource(R.string.settings_audiobooks_missing_series_source_hardcover_hint),
+                                    checked = missingSeriesSourceHardcover,
+                                    onCheckedChange = { enabled ->
+                                        missingSeriesSourceHardcover = enabled
+                                        audiobooksPrefs.setMissingSeriesSourceEnabled(
+                                            SeriesLookupSource.Hardcover,
+                                            enabled,
+                                        )
+                                    },
+                                    showDivider = true,
+                                )
+                                SettingsToggleRow(
+                                    title = stringResource(R.string.settings_audiobooks_missing_series_source_goodreads),
+                                    subtitle = stringResource(R.string.settings_audiobooks_missing_series_source_goodreads_hint),
+                                    checked = missingSeriesSourceGoodreads,
+                                    onCheckedChange = { enabled ->
+                                        missingSeriesSourceGoodreads = enabled
+                                        audiobooksPrefs.setMissingSeriesSourceEnabled(
+                                            SeriesLookupSource.Goodreads,
+                                            enabled,
+                                        )
+                                    },
+                                    showDivider = true,
+                                )
+                                SettingsToggleRow(
+                                    title = stringResource(R.string.settings_audiobooks_missing_series_source_open_library),
+                                    subtitle = stringResource(R.string.settings_audiobooks_missing_series_source_open_library_hint),
+                                    checked = missingSeriesSourceOpenLibrary,
+                                    onCheckedChange = { enabled ->
+                                        missingSeriesSourceOpenLibrary = enabled
+                                        audiobooksPrefs.setMissingSeriesSourceEnabled(
+                                            SeriesLookupSource.OpenLibrary,
+                                            enabled,
+                                        )
+                                    },
+                                    showDivider = true,
+                                )
+                                SettingsToggleRow(
+                                    title = stringResource(R.string.settings_audiobooks_missing_series_source_google_books),
+                                    subtitle = stringResource(R.string.settings_audiobooks_missing_series_source_google_books_hint),
+                                    checked = missingSeriesSourceGoogleBooks,
+                                    onCheckedChange = { enabled ->
+                                        missingSeriesSourceGoogleBooks = enabled
+                                        audiobooksPrefs.setMissingSeriesSourceEnabled(
+                                            SeriesLookupSource.GoogleBooks,
+                                            enabled,
+                                        )
+                                    },
+                                    showDivider = true,
+                                )
+                            }
+                            SettingsFieldBlock(
+                                title = stringResource(R.string.settings_audiobooks_default_view),
+                                subtitle = stringResource(R.string.settings_audiobooks_default_view_hint),
+                                icon = Icons.Default.FilterList,
+                                showDivider = true,
+                            ) {
+                                AudiobooksFilterDropdown(
+                                    selected = defaultAudiobooksFilter,
+                                    onSelected = { filter ->
+                                        defaultAudiobooksFilter = filter
+                                        audiobooksPrefs.setDefaultAudiobooksFilter(filter)
+                                        if (
+                                            filter != null &&
+                                            filter != AudiobooksFilter.Books &&
+                                            filter != AudiobooksFilter.Series
+                                        ) {
+                                            defaultAudiobooksNotCompleted = false
+                                            audiobooksPrefs.setDefaultShowOnlyNotCompleted(false)
+                                        }
+                                        onAudiobooksDefaultViewChanged()
+                                    },
+                                )
+                            }
+                            val supportsNotCompleted = defaultAudiobooksFilter == null ||
+                                defaultAudiobooksFilter == AudiobooksFilter.Books ||
+                                defaultAudiobooksFilter == AudiobooksFilter.Series
+                            if (supportsNotCompleted) {
+                                SettingsToggleRow(
+                                    title = stringResource(R.string.settings_audiobooks_default_not_completed),
+                                    subtitle = stringResource(R.string.settings_audiobooks_default_not_completed_hint),
+                                    checked = defaultAudiobooksNotCompleted,
+                                    onCheckedChange = { enabled ->
+                                        defaultAudiobooksNotCompleted = enabled
+                                        audiobooksPrefs.setDefaultShowOnlyNotCompleted(enabled)
+                                        onAudiobooksDefaultViewChanged()
+                                    },
+                                    showDivider = true,
+                                )
+                            }
+                            SettingsFieldBlock(
+                                title = stringResource(R.string.settings_audiobook_speed),
+                                subtitle = stringResource(R.string.settings_audiobook_speed_hint),
+                                icon = Icons.Default.Speed,
+                                showDivider = true,
+                            ) {
+                                PlaybackSpeedDropdown(
+                                    selectedSpeed = defaultPlaybackSpeed,
+                                    onSelected = { speed ->
+                                        defaultPlaybackSpeed = speed
+                                        audiobooksPrefs.setDefaultPlaybackSpeed(speed)
+                                    },
+                                )
+                            }
+                            SettingsFieldBlock(
+                                title = stringResource(R.string.settings_audiobooks_skip_interval),
+                                subtitle = stringResource(R.string.settings_audiobooks_skip_interval_hint),
+                                icon = Icons.Default.Forward10,
+                                showDivider = true,
+                            ) {
+                                AudiobookSkipIntervalDropdown(
+                                    selected = audiobookSkipInterval,
+                                    onSelected = { interval ->
+                                        audiobookSkipInterval = interval
+                                        audiobooksPrefs.setSkipIntervalSeconds(interval)
+                                    },
+                                )
+                            }
+                            SettingsToggleRow(
+                                title = stringResource(R.string.settings_audiobooks_ask_progress_conflict),
+                                subtitle = stringResource(R.string.settings_audiobooks_ask_progress_conflict_hint),
+                                checked = askOnProgressConflict,
+                                onCheckedChange = { enabled ->
+                                    askOnProgressConflict = enabled
+                                    audiobooksPrefs.setAskOnProgressConflictEnabled(enabled)
+                                    // Turning it off resolves any waiting conflicts in favour of the device.
+                                    if (!enabled) se.soundnav.app.data.sync.AudiobookProgressSyncWorker.schedule(context)
+                                },
+                            )
+                        }
+                    }
+                }
+                SettingsCategory.Stats -> {
+                    SettingsHubSection(title = stringResource(R.string.settings_section_tab)) {
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_stats_show),
+                            subtitle = stringResource(R.string.settings_stats_show_hint),
+                            checked = statsTabEnabled,
+                            onCheckedChange = { enabled ->
+                                statsTabEnabled = enabled
+                                statsPrefs.setTabEnabled(enabled)
+                                onStatsChanged()
+                            },
+                        )
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_stats_sources)) {
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_stats_soundnav),
+                            subtitle = stringResource(R.string.settings_stats_soundnav_hint),
+                            checked = statsSoundnavEnabled,
+                            showDivider = true,
+                            onCheckedChange = { enabled ->
+                                statsSoundnavEnabled = enabled
+                                statsPrefs.setSoundnavStatsEnabled(enabled)
+                                onStatsChanged()
+                            },
+                        )
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_stats_audiobooks),
+                            subtitle = stringResource(R.string.settings_stats_audiobooks_hint),
+                            checked = statsAudiobookEnabled,
+                            showDivider = true,
+                            onCheckedChange = { enabled ->
+                                statsAudiobookEnabled = enabled
+                                statsPrefs.setAudiobookStatsEnabled(enabled)
+                                onStatsChanged()
+                            },
+                        )
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_stats_music),
+                            subtitle = stringResource(R.string.settings_stats_music_hint),
+                            checked = statsMusicEnabled,
+                            showDivider = true,
+                            onCheckedChange = { enabled ->
+                                statsMusicEnabled = enabled
+                                statsPrefs.setMusicStatsEnabled(enabled)
+                                onStatsChanged()
+                            },
+                        )
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_stats_recent_sessions),
+                            subtitle = stringResource(R.string.settings_stats_recent_sessions_hint),
+                            checked = statsRecentSessionsEnabled,
+                            enabled = statsAudiobookEnabled,
+                            onCheckedChange = { enabled ->
+                                statsRecentSessionsEnabled = enabled
+                                statsPrefs.setRecentSessionsEnabled(enabled)
+                                onStatsChanged()
+                            },
+                        )
+                    }
+                }
+                SettingsCategory.Downloaded -> Unit
+                SettingsCategory.Notifications -> {
+                    SettingsHubSection(title = stringResource(R.string.settings_section_notifications)) {
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_followed_artist_notifications),
+                            subtitle = stringResource(R.string.settings_followed_artist_notifications_hint),
+                            icon = Icons.Default.NotificationsActive,
+                            checked = followedArtistNotificationsEnabled,
+                            onCheckedChange = { enabled ->
+                                followedArtistNotificationsEnabled = enabled
+                                musicPrefs.setFollowedArtistNotificationsEnabled(enabled)
+                                se.soundnav.app.notifications.FollowedArtistReleaseWorker
+                                    .rescheduleIfNeeded(context)
+                            },
+                            showDivider = true,
+                        )
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_followed_author_notifications),
+                            subtitle = stringResource(R.string.settings_followed_author_notifications_hint),
+                            icon = Icons.Default.NotificationsActive,
+                            checked = followedAuthorNotificationsEnabled,
+                            onCheckedChange = { enabled ->
+                                followedAuthorNotificationsEnabled = enabled
+                                audiobooksPrefs.setFollowedAuthorNotificationsEnabled(enabled)
+                                se.soundnav.app.notifications.FollowedAuthorReleaseWorker
+                                    .rescheduleIfNeeded(context)
+                            },
+                        )
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_notifications_history)) {
+                        if (savedNotifications.isEmpty()) {
+                            SettingsGroupContent {
+                                Text(
+                                    text = stringResource(R.string.settings_notifications_empty),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        } else {
+                            SettingsClickRow(
+                                title = stringResource(R.string.settings_notifications_clear),
+                                subtitle = stringResource(R.string.settings_notifications_clear_hint),
+                                icon = Icons.Default.DeleteForever,
+                                showChevron = false,
+                                onClick = { showClearNotificationsConfirm = true },
+                                showDivider = true,
+                            )
+                            savedNotifications.forEachIndexed { index, item ->
+                                val kindLabel = stringResource(
+                                    when (item.kind) {
+                                        SavedNotificationKind.Album ->
+                                            R.string.settings_notifications_type_album
+                                        SavedNotificationKind.Book ->
+                                            R.string.settings_notifications_type_book
+                                    },
+                                )
+                                val whenLabel = DateUtils.getRelativeTimeSpanString(
+                                    item.createdAtEpochMs,
+                                    System.currentTimeMillis(),
+                                    DateUtils.MINUTE_IN_MILLIS,
+                                ).toString()
+                                key(item.id) {
+                                    SavedNotificationSwipeRow(
+                                        title = item.releaseTitle.ifBlank { item.title },
+                                        subtitle = stringResource(
+                                            R.string.settings_notifications_item_subtitle,
+                                            kindLabel,
+                                            item.creatorName,
+                                            whenLabel,
+                                        ),
+                                        showDivider = index != savedNotifications.lastIndex,
+                                        onSwipeToDelete = { pendingDeleteNotification = item },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+                SettingsCategory.Changelog -> {
+                    SettingsHubSection(title = stringResource(R.string.settings_section_whats_new)) {
+                        SettingsGroupContent {
+                            Text(
+                                text = stringResource(R.string.settings_changelog_intro),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        val entries = listOf(
+                            R.string.changelog_v1100_title to R.string.changelog_v1100_body,
+                        )
+                        entries.forEachIndexed { index, (titleRes, bodyRes) ->
+                            SettingsFieldBlock(
+                                title = stringResource(titleRes),
+                                subtitle = stringResource(bodyRes),
+                                showDivider = index != entries.lastIndex,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (showSleepTimerDialog) {
+        SleepTimerDialog(
+            selectedMinutes = sleepTimerMinutes,
+            onDismiss = { showSleepTimerDialog = false },
+            onSelect = { minutes ->
+                if (minutes == null) {
+                    sleepTimerPrefs.clearTimer()
+                } else {
+                    sleepTimerPrefs.setTimer(minutes)
+                }
+                sleepTimerMinutes = minutes
+                showSleepTimerDialog = false
+                onSleepTimerChanged()
+            },
+        )
+    }
+
+    if (showServerEditor) {
+        ServerEditorDialog(
+            initial = credentials,
+            isSaving = isSaving,
+            errorMessage = serverError,
+            onDismiss = {
+                if (!isSaving) {
+                    showServerEditor = false
+                    serverError = null
+                }
+            },
+            onSave = { name, internalUrl, externalUrl, username, password ->
+                scope.launch {
+                    isSaving = true
+                    serverError = null
+                    try {
+                        val passwordToUse = password.ifBlank {
+                            credentials?.password.orEmpty()
+                        }
+                        if (username.isBlank() || passwordToUse.isBlank()) {
+                            serverError = context.getString(R.string.settings_server_required)
+                            isSaving = false
+                            return@launch
+                        }
+                        val primaryUrl = resolvePrimaryServerUrl(
+                            internalUrl = internalUrl,
+                            externalUrl = externalUrl,
+                            fallbackUrl = credentials?.serverUrl,
+                        )
+                        if (primaryUrl == null) {
+                            serverError = context.getString(R.string.settings_server_url_required)
+                            isSaving = false
+                            return@launch
+                        }
+                        withContext(Dispatchers.IO) {
+                            repository.ping(primaryUrl, username, passwordToUse)
+                            credentialsStore.saveCredentials(
+                                serverUrl = primaryUrl,
+                                username = username,
+                                password = passwordToUse,
+                                serverName = name.ifBlank { null },
+                                internalUrl = internalUrl.ifBlank { null },
+                                externalUrl = externalUrl.ifBlank { null },
+                            )
+                            repository.invalidateCache()
+                        }
+                        credentials = credentialsStore.getCredentials()
+                        if (!musicPrefs.isTabEnabled()) {
+                            musicPrefs.setTabEnabled(true)
+                            musicTabEnabled = true
+                        }
+                        isSaving = false
+                        showServerEditor = false
+                        toastScope.launch { toastHostState.showSuccess(context.getString(R.string.settings_server_connected)) }
+                        statusMessage = null
+                        onServerChanged()
+                        onMusicChanged()
+                    } catch (e: Exception) {
+                        isSaving = false
+                        serverError = context.getString(R.string.settings_server_failed)
+                        toastScope.launch { toastHostState.showWarning(context.getString(R.string.settings_server_failed)) }
+                    }
+                }
+            },
+        )
+    }
+
+    if (showRemoveConfirm) {
+        AlertDialog(
+            onDismissRequest = { showRemoveConfirm = false },
+            title = { Text(stringResource(R.string.settings_server_remove_title)) },
+            text = { Text(stringResource(R.string.settings_server_remove_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        credentialsStore.clearCredentials()
+                        repository.invalidateCache()
+                        credentials = null
+                        showRemoveConfirm = false
+                        statusMessage = null
+                        onServerChanged()
+                        onMusicChanged()
+                    },
+                ) {
+                    Text(stringResource(R.string.settings_server_remove))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showRemoveConfirm = false }) {
+                    Text(stringResource(R.string.common_cancel))
+                }
+            },
+        )
+    }
+
+    if (showAbsEditor) {
+        ServerEditorDialog(
+            initial = absCredentials?.let {
+                ServerCredentials(
+                    serverUrl = it.serverUrl,
+                    username = it.username,
+                    password = it.password,
+                    serverName = it.serverName,
+                    internalUrl = it.internalUrl,
+                    externalUrl = it.externalUrl,
+                )
+            },
+            isSaving = isAbsSaving,
+            errorMessage = absError,
+            titleRes = R.string.settings_abs_editor_title,
+            onDismiss = {
+                if (!isAbsSaving) {
+                    showAbsEditor = false
+                    absError = null
+                }
+            },
+            onSave = { name, internalUrl, externalUrl, username, password ->
+                scope.launch {
+                    isAbsSaving = true
+                    absError = null
+                    try {
+                        val passwordToUse = password.ifBlank {
+                            absCredentials?.password.orEmpty()
+                        }
+                        if (username.isBlank() || passwordToUse.isBlank()) {
+                            absError = context.getString(R.string.settings_server_required)
+                            isAbsSaving = false
+                            return@launch
+                        }
+                        val primaryUrl = resolvePrimaryServerUrl(
+                            internalUrl = internalUrl,
+                            externalUrl = externalUrl,
+                            fallbackUrl = absCredentials?.serverUrl,
+                        )
+                        if (primaryUrl == null) {
+                            absError = context.getString(R.string.settings_server_url_required)
+                            isAbsSaving = false
+                            return@launch
+                        }
+                        withContext(Dispatchers.IO) {
+                            absRepository.loginAndSave(primaryUrl, username, passwordToUse)
+                            val saved = absCredentialsStore.getCredentials()
+                            if (saved != null) {
+                                absCredentialsStore.saveCredentials(
+                                    serverUrl = saved.serverUrl,
+                                    username = saved.username,
+                                    password = saved.password,
+                                    token = saved.token,
+                                    libraryId = saved.libraryId,
+                                    serverName = name.ifBlank { null },
+                                    internalUrl = internalUrl.ifBlank { null },
+                                    externalUrl = externalUrl.ifBlank { null },
+                                )
+                            }
+                        }
+                        absCredentials = absCredentialsStore.getCredentials()
+                        if (!audiobooksPrefs.isTabEnabled()) {
+                            audiobooksPrefs.setTabEnabled(true)
+                            audiobooksTabEnabled = true
+                        }
+                        isAbsSaving = false
+                        showAbsEditor = false
+                        toastScope.launch { toastHostState.showSuccess(context.getString(R.string.settings_abs_saved)) }
+                        absStatusMessage = null
+                        onAudiobooksChanged()
+                    } catch (e: Exception) {
+                        isAbsSaving = false
+                        absError = context.getString(R.string.settings_server_failed)
+                        toastScope.launch { toastHostState.showWarning(context.getString(R.string.settings_server_failed)) }
+                    }
+                }
+            },
+        )
+    }
+
+    if (showAbsRemoveConfirm) {
+        AlertDialog(
+            onDismissRequest = { showAbsRemoveConfirm = false },
+            title = { Text(stringResource(R.string.settings_abs_remove_title)) },
+            text = { Text(stringResource(R.string.settings_abs_remove_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        absCredentialsStore.clearCredentials()
+                        absCredentials = null
+                        showAbsRemoveConfirm = false
+                        absStatusMessage = null
+                        onAudiobooksChanged()
+                    },
+                ) {
+                    Text(stringResource(R.string.settings_abs_remove))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showAbsRemoveConfirm = false }) {
+                    Text(stringResource(R.string.common_cancel))
+                }
+            },
+        )
+    }
+
+    pendingDeleteNotification?.let { item ->
+        val displayTitle = item.releaseTitle.ifBlank { item.title }
+        AlertDialog(
+            onDismissRequest = { pendingDeleteNotification = null },
+            title = { Text(stringResource(R.string.settings_notifications_delete_title)) },
+            text = {
+                Text(
+                    stringResource(
+                        R.string.settings_notifications_delete_message,
+                        displayTitle,
+                    ),
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        savedNotifications = container.savedNotificationsStore.remove(item.id)
+                        pendingDeleteNotification = null
+                    },
+                ) {
+                    Text(stringResource(R.string.settings_notifications_delete_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDeleteNotification = null }) {
+                    Text(stringResource(R.string.common_cancel))
+                }
+            },
+        )
+    }
+
+    if (showClearNotificationsConfirm) {
+        AlertDialog(
+            onDismissRequest = { showClearNotificationsConfirm = false },
+            title = { Text(stringResource(R.string.settings_notifications_clear_title)) },
+            text = {
+                Text(
+                    stringResource(
+                        R.string.settings_notifications_clear_message,
+                        savedNotifications.size,
+                    ),
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        container.savedNotificationsStore.clear()
+                        savedNotifications = emptyList()
+                        showClearNotificationsConfirm = false
+                    },
+                ) {
+                    Text(stringResource(R.string.settings_notifications_clear))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showClearNotificationsConfirm = false }) {
+                    Text(stringResource(R.string.common_cancel))
+                }
+            },
+        )
+    }
+
+    if (showHiddenGenresEditor) {
+        HiddenGenresDialog(
+            genres = availableGenres,
+            hiddenGenres = hiddenGenres,
+            onDismiss = { showHiddenGenresEditor = false },
+            onToggleGenre = { genre, hidden ->
+                val key = genre.trim().lowercase()
+                val updated = hiddenGenres.toMutableSet().apply {
+                    if (hidden) add(key) else remove(key)
+                }
+                hiddenGenres = updated
+                musicPrefs.setHiddenGenres(updated)
+                onMusicChanged()
+            },
+            onClearAll = {
+                hiddenGenres = emptySet()
+                musicPrefs.setHiddenGenres(emptySet())
+                onMusicChanged()
+            },
+        )
+    }
+}
+
+@Composable
+private fun ServerSettingsCard(
+    hint: String,
+    serverUrl: String?,
+    signedInAs: String?,
+    emptyMessage: String,
+    primaryAction: () -> Unit,
+    primaryLabel: String,
+    removeAction: (() -> Unit)?,
+    removeLabel: String,
+    statusMessage: String?,
+) {
+    SettingsHubSection(title = stringResource(R.string.settings_section_server)) {
+        SettingsGroupContent {
+            Text(
+                text = hint,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            if (serverUrl != null && signedInAs != null) {
+                SettingsConnectionInfo(
+                    serverUrl = serverUrl,
+                    signedInAs = stringResource(R.string.settings_server_user, signedInAs),
+                    linkIcon = Icons.Default.Link,
+                    personIcon = Icons.Default.Person,
+                )
+                Spacer(modifier = Modifier.height(20.dp))
+            } else {
+                Text(
+                    text = emptyMessage,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+            SettingsPrimaryButton(onClick = primaryAction) {
+                Text(primaryLabel)
+            }
+            removeAction?.let {
+                Spacer(modifier = Modifier.height(8.dp))
+                SettingsOutlineButton(onClick = it) {
+                    Text(removeLabel)
+                }
+            }
+            statusMessage?.let { message ->
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(text = message, color = SoundnavPurpleLight)
+            }
+        }
+    }
+}
+
+@Composable
+private fun SleepTimerDialog(
+    selectedMinutes: Int?,
+    onDismiss: () -> Unit,
+    onSelect: (Int?) -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_sleep_timer)) },
+        text = {
+            Column {
+                SleepTimerOption(
+                    label = stringResource(R.string.settings_sleep_timer_off),
+                    selected = selectedMinutes == null,
+                    onClick = { onSelect(null) },
+                )
+                listOf(15, 30, 45, 60).forEach { minutes ->
+                    SleepTimerOption(
+                        label = stringResource(R.string.settings_sleep_timer_duration, minutes),
+                        selected = selectedMinutes == minutes,
+                        onClick = { onSelect(minutes) },
+                    )
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.common_cancel))
+            }
+        },
+    )
+}
+
+@Composable
+private fun SleepTimerModeOption(
+    label: String,
+    description: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        RadioButton(
+            selected = selected,
+            onClick = onClick,
+            colors = RadioButtonDefaults.colors(selectedColor = SoundnavPurpleLight),
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Column {
+            Text(text = label, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun SleepTimerOption(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(
+            selected = selected,
+            onClick = onClick,
+            colors = RadioButtonDefaults.colors(selectedColor = SoundnavPurpleLight),
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(text = label, style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+@Composable
+private fun HiddenGenresDialog(
+    genres: List<Genre>,
+    hiddenGenres: Set<String>,
+    onDismiss: () -> Unit,
+    onToggleGenre: (genre: String, hidden: Boolean) -> Unit,
+    onClearAll: () -> Unit,
+) {
+    val sortedGenres = genres
+        .filter { it.value.isNotBlank() }
+        .sortedBy { it.value.lowercase() }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_music_hidden_genres)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                sortedGenres.forEach { genre ->
+                    val key = genre.value.trim().lowercase()
+                    val checked = key in hiddenGenres
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onToggleGenre(genre.value, !checked) }
+                            .padding(vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        androidx.compose.material3.Checkbox(
+                            checked = checked,
+                            onCheckedChange = { onToggleGenre(genre.value, it) },
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = genre.value,
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Text(
+                            text = genre.songCount.toString(),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.common_save))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onClearAll, enabled = hiddenGenres.isNotEmpty()) {
+                Text(stringResource(R.string.settings_music_hidden_genres_clear))
+            }
+        },
+    )
+}
+
+@Composable
+private fun ServerEditorDialog(
+    initial: ServerCredentials?,
+    isSaving: Boolean,
+    errorMessage: String?,
+    onDismiss: () -> Unit,
+    onSave: (
+        serverName: String,
+        internalUrl: String,
+        externalUrl: String,
+        username: String,
+        password: String,
+    ) -> Unit,
+    titleRes: Int? = null,
+) {
+    var serverName by remember(initial) { mutableStateOf(initial?.serverName.orEmpty()) }
+    var internalUrl by remember(initial) {
+        mutableStateOf(
+            initial?.internalUrl.orEmpty().ifBlank {
+                if (initial?.externalUrl.isNullOrBlank()) initial?.serverUrl.orEmpty() else ""
+            },
+        )
+    }
+    var externalUrl by remember(initial) { mutableStateOf(initial?.externalUrl.orEmpty()) }
+    var username by remember(initial) { mutableStateOf(initial?.username.orEmpty()) }
+    var password by remember(initial) { mutableStateOf("") }
+    val editing = initial != null
+    val scrollState = rememberScrollState()
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                stringResource(
+                    titleRes ?: if (editing) {
+                        R.string.settings_server_change
+                    } else {
+                        R.string.settings_server_add
+                    },
+                ),
+            )
+        },
+        text = {
+            Column(modifier = Modifier.verticalScroll(scrollState)) {
+                OutlinedTextField(
+                    value = serverName,
+                    onValueChange = { serverName = it },
+                    label = { Text(stringResource(R.string.settings_server_name)) },
+                    placeholder = { Text(stringResource(R.string.settings_server)) },
+                    singleLine = true,
+                    enabled = !isSaving,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = internalUrl,
+                    onValueChange = { internalUrl = it },
+                    label = { Text(stringResource(R.string.settings_server_url_internal)) },
+                    placeholder = { Text("http://192.168.1.10:4533") },
+                    singleLine = true,
+                    enabled = !isSaving,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = externalUrl,
+                    onValueChange = { externalUrl = it },
+                    label = { Text(stringResource(R.string.settings_server_url_external)) },
+                    placeholder = { Text("https://music.example.com") },
+                    singleLine = true,
+                    enabled = !isSaving,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = username,
+                    onValueChange = { username = it },
+                    label = { Text(stringResource(R.string.settings_server_username)) },
+                    singleLine = true,
+                    enabled = !isSaving,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = password,
+                    onValueChange = { password = it },
+                    label = {
+                        Text(
+                            stringResource(
+                                if (editing) {
+                                    R.string.settings_server_password_keep
+                                } else {
+                                    R.string.settings_server_password
+                                },
+                            ),
+                        )
+                    },
+                    singleLine = true,
+                    enabled = !isSaving,
+                    visualTransformation = PasswordVisualTransformation(),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                errorMessage?.let {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(text = it, color = MaterialTheme.colorScheme.error)
+                }
+                if (isSaving) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    CircularProgressIndicator(
+                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                        color = SoundnavPurpleLight,
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    onSave(
+                        serverName.trim(),
+                        internalUrl.trim(),
+                        externalUrl.trim(),
+                        username.trim(),
+                        password,
+                    )
+                },
+                enabled = !isSaving,
+            ) {
+                Text(stringResource(R.string.settings_server_save))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, enabled = !isSaving) {
+                Text(stringResource(R.string.common_cancel))
+            }
+        },
+    )
+}
+
+@Composable
+private fun CastServerUrlPreferenceDropdown(
+    selected: CastServerUrlPreference,
+    onSelected: (CastServerUrlPreference) -> Unit,
+) {
+    val options = CastServerUrlPreference.entries
+    val labels = mapOf(
+        CastServerUrlPreference.INTERNAL to stringResource(R.string.settings_cast_server_url_internal),
+        CastServerUrlPreference.EXTERNAL to stringResource(R.string.settings_cast_server_url_external),
+    )
+    SettingsDropdown(
+        selectedLabel = labels.getValue(selected),
+        options = options.map { preference -> preference.storageValue to labels.getValue(preference) },
+        onOptionSelected = { value ->
+            onSelected(CastServerUrlPreference.fromStorage(value))
+        },
+    )
+}
+
+@Composable
+private fun LanguageDropdown(
+    selected: AppLanguage,
+    onLanguageSelected: (AppLanguage) -> Unit,
+) {
+    val languages = AppLanguage.pickerEntries()
+    SettingsDropdown(
+        selectedLabel = stringResource(selected.labelRes),
+        options = languages.map { language ->
+            language.storageValue to stringResource(language.labelRes)
+        },
+        onOptionSelected = { value ->
+            onLanguageSelected(AppLanguage.fromStorage(value))
+        },
+    )
+}
+
+@Composable
+private fun ThemeModeDropdown(
+    selected: SoundnavThemeMode,
+    onSelected: (SoundnavThemeMode) -> Unit,
+) {
+    val options = listOf(
+        SoundnavThemeMode.SYSTEM to stringResource(R.string.settings_theme_system),
+        SoundnavThemeMode.DARK to stringResource(R.string.settings_theme_dark),
+        SoundnavThemeMode.LIGHT to stringResource(R.string.settings_theme_light),
+        SoundnavThemeMode.AMOLED to stringResource(R.string.settings_theme_amoled),
+    )
+    SettingsDropdown(
+        selectedLabel = options.first { it.first == selected }.second,
+        options = options.map { (mode, label) -> mode.storageValue to label },
+        onOptionSelected = { value -> onSelected(SoundnavThemeMode.fromStorage(value)) },
+    )
+}
+
+@Composable
+private fun SleepRewindDropdown(
+    selectedMinutes: Int,
+    onSelected: (Int) -> Unit,
+) {
+    val options = listOf(0, 1, 3, 5, 10)
+    val labels = options.associateWith { minutes ->
+        if (minutes == 0) {
+            stringResource(R.string.settings_sleep_rewind_off)
+        } else {
+            stringResource(R.string.settings_sleep_rewind_minutes, minutes)
+        }
+    }
+    SettingsDropdown(
+        selectedLabel = labels.getValue(selectedMinutes),
+        options = options.map { minutes -> minutes.toString() to labels.getValue(minutes) },
+        onOptionSelected = { value -> onSelected(value.toInt()) },
+    )
+}
+
+@Composable
+private fun StreamBitrateDropdown(
+    selectedKbps: Int,
+    onSelected: (Int) -> Unit,
+) {
+    val options = listOf(0, 320, 192, 128)
+    val labels = mapOf(
+        0 to stringResource(R.string.settings_stream_bitrate_original),
+        320 to stringResource(R.string.settings_stream_bitrate_kbps, 320),
+        192 to stringResource(R.string.settings_stream_bitrate_kbps, 192),
+        128 to stringResource(R.string.settings_stream_bitrate_kbps, 128),
+    )
+    SettingsDropdown(
+        selectedLabel = labels.getValue(selectedKbps),
+        options = options.map { kbps -> kbps.toString() to labels.getValue(kbps) },
+        onOptionSelected = { value -> onSelected(value.toInt()) },
+    )
+}
+
+@Composable
+private fun CrossfadeDurationDropdown(
+    selectedSeconds: Int,
+    onSelected: (Int) -> Unit,
+) {
+    val options = listOf(0, 3, 5, 8, 12)
+    val labels = options.associateWith { seconds ->
+        if (seconds == 0) {
+            stringResource(R.string.settings_crossfade_off)
+        } else {
+            stringResource(R.string.settings_crossfade_seconds, seconds)
+        }
+    }
+    SettingsDropdown(
+        selectedLabel = labels.getValue(selectedSeconds),
+        options = options.map { seconds -> seconds.toString() to labels.getValue(seconds) },
+        onOptionSelected = { value -> onSelected(value.toInt()) },
+    )
+}
+
+@Composable
+private fun LyricsSourceDropdown(
+    selected: LyricsSource,
+    onSelected: (LyricsSource) -> Unit,
+) {
+    val options = listOf(
+        LyricsSource.SERVER to stringResource(R.string.settings_music_lyrics_source_server),
+        LyricsSource.LRCLIB to stringResource(R.string.settings_music_lyrics_source_lrclib),
+    )
+    SettingsDropdown(
+        selectedLabel = options.first { it.first == selected }.second,
+        options = options.map { (source, label) -> source.storageValue to label },
+        onOptionSelected = { value ->
+            onSelected(LyricsSource.fromStorage(value))
+        },
+    )
+}
+
+@Composable
+private fun AbsLibraryDropdown(
+    libraries: List<AbsLibrary>,
+    selectedLibraryId: String?,
+    onSelected: (String) -> Unit,
+) {
+    val selectedName = libraries.firstOrNull { it.id == selectedLibraryId }?.name
+        ?: stringResource(R.string.settings_abs_library_none)
+    SettingsDropdown(
+        selectedLabel = selectedName,
+        options = libraries.map { it.id to it.name },
+        onOptionSelected = onSelected,
+    )
+}
+
+@Composable
+private fun LibraryFilterDropdown(
+    selected: LibraryFilter?,
+    onSelected: (LibraryFilter?) -> Unit,
+) {
+    val options = buildList {
+        add(null to stringResource(R.string.settings_default_view_all))
+        LibraryFilter.entries.forEach { filter ->
+            add(filter to libraryFilterLabel(filter))
+        }
+    }
+    SettingsDropdown(
+        selectedLabel = libraryFilterLabel(selected),
+        options = options.map { (filter, label) ->
+            (filter?.storageValue ?: "") to label
+        },
+        onOptionSelected = { value ->
+            onSelected(LibraryFilter.fromStorage(value.ifEmpty { null }))
+        },
+    )
+}
+
+@Composable
+private fun libraryFilterLabel(filter: LibraryFilter?): String {
+    return when (filter) {
+        null -> stringResource(R.string.settings_default_view_all)
+        LibraryFilter.Playlists -> stringResource(R.string.library_filter_playlists)
+        LibraryFilter.Songs -> stringResource(R.string.library_filter_songs)
+        LibraryFilter.Albums -> stringResource(R.string.library_filter_albums)
+        LibraryFilter.Artists -> stringResource(R.string.library_filter_artists)
+    }
+}
+
+@Composable
+private fun AudiobooksFilterDropdown(
+    selected: AudiobooksFilter?,
+    onSelected: (AudiobooksFilter?) -> Unit,
+) {
+    val options = buildList {
+        add(null to stringResource(R.string.settings_default_view_all))
+        AudiobooksFilter.entries.forEach { filter ->
+            add(filter to audiobooksFilterLabel(filter))
+        }
+    }
+    SettingsDropdown(
+        selectedLabel = audiobooksFilterLabel(selected),
+        options = options.map { (filter, label) ->
+            (filter?.storageValue ?: "") to label
+        },
+        onOptionSelected = { value ->
+            onSelected(AudiobooksFilter.fromStorage(value.ifEmpty { null }))
+        },
+    )
+}
+
+@Composable
+private fun audiobooksFilterLabel(filter: AudiobooksFilter?): String {
+    return when (filter) {
+        null -> stringResource(R.string.settings_default_view_all)
+        AudiobooksFilter.Books -> stringResource(R.string.audiobooks_filter_books)
+        AudiobooksFilter.Series -> stringResource(R.string.audiobooks_filter_series)
+        AudiobooksFilter.Collections -> stringResource(R.string.audiobooks_filter_collections)
+        AudiobooksFilter.Authors -> stringResource(R.string.audiobooks_filter_authors)
+    }
+}
+
+@Composable
+private fun AudiobookSkipIntervalDropdown(
+    selected: AudiobookSkipIntervalSeconds,
+    onSelected: (AudiobookSkipIntervalSeconds) -> Unit,
+) {
+    val options = AudiobookSkipIntervalSeconds.entries
+    val labels = options.associateWith { interval ->
+        stringResource(R.string.settings_audiobooks_skip_interval_value, interval.seconds)
+    }
+    SettingsDropdown(
+        selectedLabel = labels.getValue(selected),
+        options = options.map { interval -> interval.storageValue to labels.getValue(interval) },
+        onOptionSelected = { value -> onSelected(AudiobookSkipIntervalSeconds.fromStorage(value)) },
+    )
+}
+
+@Composable
+private fun PlaybackSpeedDropdown(
+    selectedSpeed: Float,
+    onSelected: (Float) -> Unit,
+) {
+    val speeds = listOf(0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
+    val labels = speeds.associateWith { speed ->
+        stringResource(R.string.settings_audiobook_speed_value, speed)
+    }
+    val selectedLabel = labels.entries.firstOrNull { kotlin.math.abs(it.key - selectedSpeed) < 0.01f }?.value
+        ?: stringResource(R.string.settings_audiobook_speed_value, selectedSpeed)
+    SettingsDropdown(
+        selectedLabel = selectedLabel,
+        options = speeds.map { speed -> speed.toString() to labels.getValue(speed) },
+        onOptionSelected = { value -> onSelected(value.toFloat()) },
+    )
+}
+
+@Composable
+private fun OrientationLockDropdown(
+    selected: ScreenOrientationLock,
+    onSelected: (ScreenOrientationLock) -> Unit,
+) {
+    val options = listOf(
+        ScreenOrientationLock.SYSTEM to stringResource(R.string.settings_orientation_system),
+        ScreenOrientationLock.PORTRAIT to stringResource(R.string.settings_orientation_portrait),
+        ScreenOrientationLock.LANDSCAPE to stringResource(R.string.settings_orientation_landscape),
+    )
+    SettingsDropdown(
+        selectedLabel = options.first { it.first == selected }.second,
+        options = options.map { (mode, label) -> mode.storageValue to label },
+        onOptionSelected = { value -> onSelected(ScreenOrientationLock.fromStorage(value)) },
+    )
+}
+
+@Composable
+private fun BottomNavOpacitySlider(
+    selected: BottomNavOpacityLevel,
+    onSelected: (BottomNavOpacityLevel) -> Unit,
+) {
+    val levels = BottomNavOpacityLevel.entries
+    val labels = mapOf(
+        BottomNavOpacityLevel.OFF to stringResource(R.string.settings_bottom_nav_opacity_off),
+        BottomNavOpacityLevel.LIGHT to stringResource(R.string.settings_bottom_nav_opacity_light),
+        BottomNavOpacityLevel.MEDIUM to stringResource(R.string.settings_bottom_nav_opacity_medium),
+        BottomNavOpacityLevel.HEAVY to stringResource(R.string.settings_bottom_nav_opacity_heavy),
+    )
+    DiscreteSettingsSlider(
+        levels = levels,
+        selected = selected,
+        labels = labels,
+        onSelected = onSelected,
+    )
+}
+
+@Composable
+private fun LibraryDensitySlider(
+    selected: LibraryDensityLevel,
+    onSelected: (LibraryDensityLevel) -> Unit,
+) {
+    val levels = LibraryDensityLevel.entries
+    val labels = mapOf(
+        LibraryDensityLevel.COMFORTABLE to stringResource(R.string.settings_library_density_comfortable),
+        LibraryDensityLevel.DEFAULT to stringResource(R.string.settings_library_density_default),
+        LibraryDensityLevel.COMPACT to stringResource(R.string.settings_library_density_compact),
+    )
+    DiscreteSettingsSlider(
+        levels = levels,
+        selected = selected,
+        labels = labels,
+        onSelected = onSelected,
+    )
+}
+
+@Composable
+private fun MotionIntensitySlider(
+    selected: MotionIntensityLevel,
+    onSelected: (MotionIntensityLevel) -> Unit,
+) {
+    val levels = MotionIntensityLevel.entries
+    val labels = mapOf(
+        MotionIntensityLevel.REDUCED to stringResource(R.string.settings_motion_intensity_reduced),
+        MotionIntensityLevel.NORMAL to stringResource(R.string.settings_motion_intensity_normal),
+        MotionIntensityLevel.PLAYFUL to stringResource(R.string.settings_motion_intensity_playful),
+    )
+    DiscreteSettingsSlider(
+        levels = levels,
+        selected = selected,
+        labels = labels,
+        onSelected = onSelected,
+    )
+}
+
+@Composable
+private fun FullPlayerLookPicker(
+    selected: FullPlayerLookPreset,
+    onSelected: (FullPlayerLookPreset) -> Unit,
+) {
+    val levels = FullPlayerLookPreset.entries
+    val labels = mapOf(
+        FullPlayerLookPreset.DEFAULT to stringResource(R.string.settings_full_player_look_default),
+        FullPlayerLookPreset.VIVID to stringResource(R.string.settings_full_player_look_vivid),
+        FullPlayerLookPreset.MINIMAL to stringResource(R.string.settings_full_player_look_minimal),
+    )
+    DiscreteSettingsSlider(
+        levels = levels,
+        selected = selected,
+        labels = labels,
+        onSelected = onSelected,
+    )
+}
+
+@Composable
+private fun PlayerColorModePicker(
+    selected: PlayerColorMode,
+    onSelected: (PlayerColorMode) -> Unit,
+) {
+    val levels = listOf(
+        PlayerColorMode.FROM_COVER,
+        PlayerColorMode.ACCENT,
+        PlayerColorMode.SOLID,
+    )
+    val labels = mapOf(
+        PlayerColorMode.FROM_COVER to stringResource(R.string.settings_player_color_from_cover),
+        PlayerColorMode.ACCENT to stringResource(R.string.settings_player_color_accent),
+        PlayerColorMode.SOLID to stringResource(R.string.settings_player_color_solid),
+    )
+    DiscreteSettingsSlider(
+        levels = levels,
+        selected = selected,
+        labels = labels,
+        onSelected = onSelected,
+    )
+}
+
+@Composable
+private fun MiniPlayerPlayButtonStylePicker(
+    selected: MiniPlayerPlayButtonStyle,
+    onSelected: (MiniPlayerPlayButtonStyle) -> Unit,
+) {
+    val levels = listOf(
+        MiniPlayerPlayButtonStyle.SQUARE,
+        MiniPlayerPlayButtonStyle.ROUND,
+        MiniPlayerPlayButtonStyle.TRANSPARENT,
+    )
+    val labels = mapOf(
+        MiniPlayerPlayButtonStyle.SQUARE to stringResource(R.string.settings_mini_player_play_button_square),
+        MiniPlayerPlayButtonStyle.ROUND to stringResource(R.string.settings_mini_player_play_button_round),
+        MiniPlayerPlayButtonStyle.TRANSPARENT to stringResource(R.string.settings_mini_player_play_button_transparent),
+    )
+    DiscreteSettingsSlider(
+        levels = levels,
+        selected = selected,
+        labels = labels,
+        onSelected = onSelected,
+    )
+}
+
+@Composable
+private fun CoverCornerStyleSlider(
+    selected: CoverCornerStyle,
+    onSelected: (CoverCornerStyle) -> Unit,
+) {
+    val levels = listOf(
+        CoverCornerStyle.SHARP,
+        CoverCornerStyle.SOFT,
+        CoverCornerStyle.ROUND,
+    )
+    val labels = mapOf(
+        CoverCornerStyle.SHARP to stringResource(R.string.settings_cover_corner_sharp),
+        CoverCornerStyle.SOFT to stringResource(R.string.settings_cover_corner_soft),
+        CoverCornerStyle.ROUND to stringResource(R.string.settings_cover_corner_round),
+    )
+    DiscreteSettingsSlider(
+        levels = levels,
+        selected = selected,
+        labels = labels,
+        onSelected = onSelected,
+    )
+}
+
+@Composable
+private fun BottomNavLabelModePicker(
+    selected: BottomNavLabelMode,
+    onSelected: (BottomNavLabelMode) -> Unit,
+) {
+    val options = listOf(
+        BottomNavLabelMode.LABELS to stringResource(R.string.settings_bottom_nav_labels_show),
+        BottomNavLabelMode.ICONS_ONLY to stringResource(R.string.settings_bottom_nav_labels_icons_only),
+    )
+    SettingsDropdown(
+        selectedLabel = options.first { it.first == selected }.second,
+        options = options.map { (mode, label) -> mode.storageValue to label },
+        onOptionSelected = { value ->
+            onSelected(BottomNavLabelMode.fromStorage(value))
+        },
+    )
+}
+
+@Composable
+private fun BottomNavSelectionStylePicker(
+    selected: BottomNavSelectionStyle,
+    onSelected: (BottomNavSelectionStyle) -> Unit,
+) {
+    val options = listOf(
+        BottomNavSelectionStyle.FILLED_PILL to
+            stringResource(R.string.settings_bottom_nav_selection_filled_pill),
+        BottomNavSelectionStyle.UNDERLINE to
+            stringResource(R.string.settings_bottom_nav_selection_underline),
+        BottomNavSelectionStyle.ACCENT_GLOW to
+            stringResource(R.string.settings_bottom_nav_selection_accent_glow),
+        BottomNavSelectionStyle.ICON_TINT to
+            stringResource(R.string.settings_bottom_nav_selection_icon_tint),
+    )
+    SettingsDropdown(
+        selectedLabel = options.first { it.first == selected }.second,
+        options = options.map { (style, label) -> style.storageValue to label },
+        onOptionSelected = { value ->
+            onSelected(BottomNavSelectionStyle.fromStorage(value))
+        },
+    )
+}
+
+@Composable
+private fun ArtworkTreatmentPicker(
+    selected: ArtworkTreatment,
+    onSelected: (ArtworkTreatment) -> Unit,
+) {
+    val options = listOf(
+        ArtworkTreatment.FLAT to stringResource(R.string.settings_artwork_treatment_flat),
+        ArtworkTreatment.SOFT_SHADOW to
+            stringResource(R.string.settings_artwork_treatment_soft_shadow),
+        ArtworkTreatment.ACCENT_GLOW to
+            stringResource(R.string.settings_artwork_treatment_accent_glow),
+        ArtworkTreatment.AMBIENT_HALO to
+            stringResource(R.string.settings_artwork_treatment_ambient_halo),
+    )
+    SettingsDropdown(
+        selectedLabel = options.first { it.first == selected }.second,
+        options = options.map { (treatment, label) -> treatment.storageValue to label },
+        onOptionSelected = { value ->
+            onSelected(ArtworkTreatment.fromStorage(value))
+        },
+    )
+}
+
+@Composable
+private fun NowPlayingIndicatorStylePicker(
+    selected: NowPlayingIndicatorStyle,
+    onSelected: (NowPlayingIndicatorStyle) -> Unit,
+) {
+    val options = listOf(
+        NowPlayingIndicatorStyle.ANIMATED_BARS to
+            stringResource(R.string.settings_now_playing_indicator_animated_bars),
+        NowPlayingIndicatorStyle.PULSING_DOT to
+            stringResource(R.string.settings_now_playing_indicator_pulsing_dot),
+        NowPlayingIndicatorStyle.STATIC_DOT to
+            stringResource(R.string.settings_now_playing_indicator_static_dot),
+        NowPlayingIndicatorStyle.COVER_BORDER to
+            stringResource(R.string.settings_now_playing_indicator_cover_border),
+    )
+    SettingsDropdown(
+        selectedLabel = options.first { it.first == selected }.second,
+        options = options.map { (style, label) -> style.storageValue to label },
+        onOptionSelected = { value ->
+            onSelected(NowPlayingIndicatorStyle.fromStorage(value))
+        },
+    )
+}
+
+@Composable
+private fun <T> DiscreteSettingsSlider(
+    levels: List<T>,
+    selected: T,
+    labels: Map<T, String>,
+    onSelected: (T) -> Unit,
+) {
+    var sliderValue by remember(selected) {
+        mutableStateOf(levels.indexOf(selected).coerceAtLeast(0).toFloat())
+    }
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Slider(
+            value = sliderValue,
+            onValueChange = { value ->
+                sliderValue = value
+                onSelected(levels[value.roundToInt().coerceIn(0, levels.lastIndex)])
+            },
+            valueRange = 0f..(levels.lastIndex.toFloat()),
+            steps = (levels.size - 2).coerceAtLeast(0),
+            modifier = Modifier.fillMaxWidth(),
+            colors = SliderDefaults.colors(
+                thumbColor = SoundnavPurple,
+                activeTrackColor = SoundnavPurple,
+                inactiveTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.18f),
+            ),
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            levels.forEach { level ->
+                Text(
+                    text = labels.getValue(level),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (level == selected) {
+                        SoundnavPurpleLight
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f)
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun HapticLevelDropdown(
+    selected: HapticFeedbackLevel,
+    onSelected: (HapticFeedbackLevel) -> Unit,
+) {
+    val options = listOf(
+        HapticFeedbackLevel.OFF to stringResource(R.string.settings_haptics_off),
+        HapticFeedbackLevel.LIGHT to stringResource(R.string.settings_haptics_light),
+        HapticFeedbackLevel.HEAVY to stringResource(R.string.settings_haptics_heavy),
+    )
+    SettingsDropdown(
+        selectedLabel = options.first { it.first == selected }.second,
+        options = options.map { (level, label) -> level.storageValue to label },
+        onOptionSelected = { value -> onSelected(HapticFeedbackLevel.fromStorage(value)) },
+    )
+}
+
+@Composable
+private fun TimeOfDayDropdown(
+    selectedMinutes: Int,
+    onSelected: (Int) -> Unit,
+) {
+    val options = (0 until 24).map { hour -> hour * 60 }
+    val labels = options.associateWith { minutes ->
+        stringResource(
+            R.string.settings_time_of_day,
+            minutes / 60,
+            minutes % 60,
+        )
+    }
+    SettingsDropdown(
+        selectedLabel = labels.getValue(selectedMinutes.coerceIn(0, 23 * 60)),
+        options = options.map { minutes -> minutes.toString() to labels.getValue(minutes) },
+        onOptionSelected = { value -> onSelected(value.toInt()) },
+    )
+}
+
+@Composable
+private fun SleepTimerDurationDropdown(
+    selectedMinutes: Int,
+    onSelected: (Int) -> Unit,
+) {
+    val options = listOf(15, 30, 45, 60, 90, 120)
+    val labels = options.associateWith { minutes ->
+        stringResource(R.string.settings_sleep_timer_duration, minutes)
+    }
+    SettingsDropdown(
+        selectedLabel = labels.getValue(selectedMinutes),
+        options = options.map { minutes -> minutes.toString() to labels.getValue(minutes) },
+        onOptionSelected = { value -> onSelected(value.toInt()) },
+    )
+}

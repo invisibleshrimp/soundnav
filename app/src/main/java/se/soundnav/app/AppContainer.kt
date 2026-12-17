@@ -1,0 +1,127 @@
+package se.soundnav.app
+
+import android.content.Context
+import se.soundnav.app.data.audiobookshelf.AudiobookshelfRepository
+import se.soundnav.app.data.local.AudiobookshelfCredentialsStore
+import se.soundnav.app.data.local.AudiobooksPreferenceStore
+import se.soundnav.app.data.local.AppPreferenceStore
+import se.soundnav.app.data.local.DownloadPreferenceStore
+import se.soundnav.app.data.local.BookmarkNotesStore
+import se.soundnav.app.data.local.FollowedArtistsStore
+import se.soundnav.app.data.local.FollowedAuthorsStore
+import se.soundnav.app.data.local.HomeSectionConfigStore
+import se.soundnav.app.data.local.AudiobookProgressStore
+import se.soundnav.app.data.local.LastPlayedAudiobookStore
+import se.soundnav.app.data.local.LastPlayedSongsStore
+import se.soundnav.app.data.local.LocalListeningStatsStore
+import se.soundnav.app.data.local.LocalePreferenceStore
+import se.soundnav.app.data.local.MusicPreferenceStore
+import se.soundnav.app.data.local.PlaylistOverlayStore
+import se.soundnav.app.data.local.SearchHistoryStore
+import se.soundnav.app.data.local.SavedNotificationsStore
+import se.soundnav.app.data.local.ServerCredentialsStore
+import se.soundnav.app.data.local.SleepTimerPreferenceStore
+import se.soundnav.app.data.local.StatsPreferenceStore
+import se.soundnav.app.data.network.LrcLibClient
+import se.soundnav.app.data.network.MusicBrainzReleaseClient
+import se.soundnav.app.data.network.NavidromeRepository
+import se.soundnav.app.data.network.OpenLibraryAuthorClient
+import se.soundnav.app.data.metadata.SeriesMissingBooksLookup
+import se.soundnav.app.data.local.MissingSeriesBooksStore
+import se.soundnav.app.data.offline.OfflineBookStore
+import se.soundnav.app.data.offline.OfflineLibrary
+import se.soundnav.app.data.offline.DownloadQueueStore
+import se.soundnav.app.data.search.AudiobookSearchIndex
+import se.soundnav.app.data.home.HomeFeedCacheStore
+import se.soundnav.app.data.local.connectionScope
+import se.soundnav.app.data.local.AudiobookSeekUndoStore
+import se.soundnav.app.data.local.progressScope
+import se.soundnav.app.data.sync.AudiobookProgressSync
+
+/** Public project page; used as contact info in User-Agent headers for open metadata APIs. */
+const val PROJECT_URL = "https://github.com/invisibleshrimp/soundnav"
+
+class AppContainer(context: Context) {
+    val applicationContext: Context = context.applicationContext
+    val credentialsStore = ServerCredentialsStore(context.applicationContext)
+    val localePreferenceStore = LocalePreferenceStore(context.applicationContext)
+    val appPreferenceStore = AppPreferenceStore(context.applicationContext)
+    val audiobookshelfCredentialsStore = AudiobookshelfCredentialsStore(context.applicationContext)
+    val audiobooksPreferenceStore = AudiobooksPreferenceStore(context.applicationContext)
+    val musicPreferenceStore = MusicPreferenceStore(context.applicationContext)
+    val statsPreferenceStore = StatsPreferenceStore(context.applicationContext)
+    val downloadPreferenceStore = DownloadPreferenceStore(context.applicationContext)
+    val downloadQueueStore = DownloadQueueStore(context.applicationContext)
+    val bookmarkNotesStore = BookmarkNotesStore(context.applicationContext)
+    val lastPlayedAudiobookStore = LastPlayedAudiobookStore(context.applicationContext)
+    val audiobookProgressStore = AudiobookProgressStore(context.applicationContext) {
+        audiobookshelfCredentialsStore.getCredentials()?.progressScope()
+    }
+    val audiobookSeekUndoStore = AudiobookSeekUndoStore(context.applicationContext) {
+        audiobookshelfCredentialsStore.getCredentials()?.progressScope()
+    }
+    val lastPlayedSongsStore = LastPlayedSongsStore(context.applicationContext)
+    val localListeningStatsStore = LocalListeningStatsStore(context.applicationContext)
+    val homeFeedCacheStore = HomeFeedCacheStore(context.applicationContext)
+    val homeSectionConfigStore = HomeSectionConfigStore(context.applicationContext)
+    val sleepTimerPreferenceStore = SleepTimerPreferenceStore(context.applicationContext)
+    val searchHistoryStore = SearchHistoryStore(context.applicationContext)
+    val followedArtistsStore = FollowedArtistsStore(context.applicationContext)
+    val followedAuthorsStore = FollowedAuthorsStore(context.applicationContext)
+    val savedNotificationsStore = SavedNotificationsStore(context.applicationContext)
+    val repository = NavidromeRepository(credentialsStore, musicPreferenceStore)
+    val lrcLibClient = LrcLibClient(
+        userAgent = "Soundnav/${BuildConfig.VERSION_NAME} (Android)",
+    )
+    val musicBrainzReleaseClient = MusicBrainzReleaseClient(
+        userAgent = "Soundnav/${BuildConfig.VERSION_NAME} ($PROJECT_URL)",
+    )
+    val openLibraryAuthorClient = OpenLibraryAuthorClient(
+        userAgent = "Soundnav/${BuildConfig.VERSION_NAME} ($PROJECT_URL)",
+    )
+    val audiobookshelfRepository = AudiobookshelfRepository(audiobookshelfCredentialsStore, audiobookProgressStore::observeServer)
+    val audiobookSearchIndex = AudiobookSearchIndex(context.applicationContext,
+        scopeProvider = { audiobookshelfCredentialsStore.getCredentials()?.let {
+            connectionScope(it.serverUrl, it.username, it.libraryId, it.token) } },
+        loadBooks = audiobookshelfRepository::getBooks)
+    val audiobookProgressSync = AudiobookProgressSync(audiobookProgressStore,
+        readRemote = { audiobookshelfRepository.getRemoteProgress(it.bookId, it.scope) },
+        askOnConflict = audiobooksPreferenceStore::isAskOnProgressConflictEnabled) { value ->
+        audiobookshelfRepository.reportProgress(value.bookId, value.currentTimeSeconds,
+            value.durationSeconds, expectedScope = value.scope)
+    }
+    val seriesMissingBooksLookup = SeriesMissingBooksLookup()
+    val missingSeriesBooksStore = MissingSeriesBooksStore(context.applicationContext)
+    val offlineBookStore = OfflineBookStore(context.applicationContext) {
+        audiobookshelfCredentialsStore.getCredentials()?.progressScope()
+    }
+    val offlineLibrary = OfflineLibrary(
+        context.applicationContext,
+        repository,
+        musicPreferenceStore,
+        downloadPreferenceStore,
+        downloadQueueStore,
+        offlineBookStore,
+        audiobookshelfRepository::authenticatedAudioPath,
+    )
+    val playlistOverlayStore = PlaylistOverlayStore(context.applicationContext)
+
+    fun homeConnectionScope(): String {
+        val music = credentialsStore.getCredentials()
+        val books = audiobookshelfCredentialsStore.getCredentials()
+        return connectionScope(music?.serverUrl.orEmpty(), music?.username.orEmpty(),
+            books?.serverUrl.orEmpty(), books?.username.orEmpty(), books?.libraryId.orEmpty(), books?.token.orEmpty())
+    }
+
+    fun isMusicTabVisible(): Boolean {
+        return musicPreferenceStore.isTabEnabled() &&
+            credentialsStore.hasCredentials()
+    }
+
+    fun isAudiobooksTabVisible(): Boolean {
+        return audiobooksPreferenceStore.isTabEnabled() &&
+            audiobookshelfCredentialsStore.hasCredentials()
+    }
+
+    fun isStatsTabVisible(): Boolean = statsPreferenceStore.isTabEnabled()
+}

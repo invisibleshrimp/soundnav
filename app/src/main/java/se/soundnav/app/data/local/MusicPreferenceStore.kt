@@ -1,0 +1,164 @@
+package se.soundnav.app.data.local
+
+import android.content.Context
+import android.content.SharedPreferences
+import se.soundnav.app.ui.library.LibraryFilter
+
+enum class LyricsSource(val storageValue: String) {
+    SERVER("server"),
+    LRCLIB("lrclib"),
+    ;
+
+    companion object {
+        fun fromStorage(value: String?): LyricsSource {
+            return entries.firstOrNull { it.storageValue == value } ?: SERVER
+        }
+    }
+}
+
+class MusicPreferenceStore(context: Context) {
+
+    private val prefs: SharedPreferences =
+        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
+    /** User wants the Music tab visible (still requires Navidrome credentials). */
+    fun isTabEnabled(): Boolean = prefs.getBoolean(KEY_TAB_ENABLED, true)
+
+    fun setTabEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_TAB_ENABLED, enabled).apply()
+    }
+
+    /** 0 = original quality (no maxBitRate param). Otherwise kbps for Subsonic stream.view. */
+    fun getMaxBitRateKbps(): Int = prefs.getInt(KEY_MAX_BITRATE_KBPS, DEFAULT_MAX_BITRATE_KBPS)
+
+    fun setMaxBitRateKbps(kbps: Int) {
+        prefs.edit().putInt(KEY_MAX_BITRATE_KBPS, kbps).apply()
+    }
+
+    /** If enabled, try MusicBrainz/Cover Art Archive for tracks without server artwork. */
+    fun isOnlineCoverFallbackEnabled(): Boolean = prefs.getBoolean(KEY_ONLINE_COVER_FALLBACK, false)
+
+    fun setOnlineCoverFallbackEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_ONLINE_COVER_FALLBACK, enabled).apply()
+    }
+
+    /** If enabled, show a lyrics button in the full-screen music player. */
+    fun isLyricsEnabled(): Boolean = prefs.getBoolean(KEY_LYRICS_ENABLED, false)
+
+    fun setLyricsEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_LYRICS_ENABLED, enabled).apply()
+    }
+
+    fun getLyricsSource(): LyricsSource {
+        return LyricsSource.fromStorage(prefs.getString(KEY_LYRICS_SOURCE, null))
+    }
+
+    fun setLyricsSource(source: LyricsSource) {
+        prefs.edit().putString(KEY_LYRICS_SOURCE, source.storageValue).apply()
+    }
+
+    /** Music-only volume overlap between tracks. Off when duration is 0. */
+    fun isCrossfadeEnabled(): Boolean = getCrossfadeDurationSeconds() > 0
+
+    fun getCrossfadeDurationSeconds(): Int =
+        prefs.getInt(KEY_CROSSFADE_SECONDS, DEFAULT_CROSSFADE_SECONDS).coerceIn(0, MAX_CROSSFADE_SECONDS)
+
+    fun setCrossfadeDurationSeconds(seconds: Int) {
+        prefs.edit().putInt(KEY_CROSSFADE_SECONDS, seconds.coerceIn(0, MAX_CROSSFADE_SECONDS)).apply()
+    }
+
+    /** Notify when followed artists get new albums (WorkManager poll). */
+    fun isFollowedArtistNotificationsEnabled(): Boolean =
+        prefs.getBoolean(KEY_FOLLOWED_ARTIST_NOTIFICATIONS, true)
+
+    fun setFollowedArtistNotificationsEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_FOLLOWED_ARTIST_NOTIFICATIONS, enabled).apply()
+    }
+
+    fun getDefaultLibraryFilter(): LibraryFilter? =
+        LibraryFilter.fromStorage(prefs.getString(KEY_DEFAULT_LIBRARY_FILTER, null))
+
+    fun setDefaultLibraryFilter(filter: LibraryFilter?) {
+        prefs.edit().apply {
+            if (filter == null) {
+                remove(KEY_DEFAULT_LIBRARY_FILTER)
+            } else {
+                putString(KEY_DEFAULT_LIBRARY_FILTER, filter.storageValue)
+            }
+        }.apply()
+    }
+
+    fun getLibraryViewMode(): LibraryViewMode =
+        LibraryViewMode.fromStorage(prefs.getString(KEY_LIBRARY_VIEW_MODE, null))
+
+    fun setLibraryViewMode(mode: LibraryViewMode) {
+        prefs.edit().putString(KEY_LIBRARY_VIEW_MODE, mode.storageValue).apply()
+    }
+
+    fun getLibrarySortOrder(): LibrarySortOrder =
+        LibrarySortOrder.fromStorage(prefs.getString(KEY_LIBRARY_SORT_ORDER, null))
+
+    fun setLibrarySortOrder(order: LibrarySortOrder) {
+        prefs.edit().putString(KEY_LIBRARY_SORT_ORDER, order.storageValue).apply()
+    }
+
+    fun getSecondaryFilterType(): LibrarySecondaryFilterType? =
+        LibrarySecondaryFilterType.fromStorage(prefs.getString(KEY_SECONDARY_FILTER_TYPE, null))
+
+    fun getSecondaryFilterValue(): String? =
+        prefs.getString(KEY_SECONDARY_FILTER_VALUE, null)?.takeIf { it.isNotBlank() }
+
+    fun setSecondaryFilter(type: LibrarySecondaryFilterType?, value: String?) {
+        prefs.edit().apply {
+            if (type == null || value.isNullOrBlank()) {
+                remove(KEY_SECONDARY_FILTER_TYPE)
+                remove(KEY_SECONDARY_FILTER_VALUE)
+            } else {
+                putString(KEY_SECONDARY_FILTER_TYPE, type.storageValue)
+                putString(KEY_SECONDARY_FILTER_VALUE, value)
+            }
+        }.apply()
+    }
+
+    fun getHiddenGenres(): Set<String> {
+        return prefs.getStringSet(KEY_HIDDEN_GENRES, emptySet())
+            .orEmpty()
+            .mapNotNull { normalizeGenreKey(it) }
+            .toSet()
+    }
+
+    fun setHiddenGenres(genres: Set<String>) {
+        val normalized = genres.mapNotNull(::normalizeGenreKey).toSet()
+        prefs.edit().putStringSet(KEY_HIDDEN_GENRES, normalized).apply()
+    }
+
+    fun isGenreHidden(genre: String?): Boolean {
+        val key = normalizeGenreKey(genre) ?: return false
+        return getHiddenGenres().contains(key)
+    }
+
+    private fun normalizeGenreKey(value: String?): String? {
+        val normalized = value?.trim()?.lowercase()
+        return normalized?.takeIf { it.isNotBlank() }
+    }
+
+    private companion object {
+        const val PREFS_NAME = "soundnav_music_prefs"
+        const val KEY_TAB_ENABLED = "music_tab_enabled"
+        const val KEY_MAX_BITRATE_KBPS = "max_bitrate_kbps"
+        const val KEY_ONLINE_COVER_FALLBACK = "online_cover_fallback_enabled"
+        const val KEY_LYRICS_ENABLED = "lyrics_enabled"
+        const val KEY_LYRICS_SOURCE = "lyrics_source"
+        const val KEY_CROSSFADE_SECONDS = "crossfade_seconds"
+        const val KEY_FOLLOWED_ARTIST_NOTIFICATIONS = "followed_artist_notifications_enabled"
+        const val KEY_DEFAULT_LIBRARY_FILTER = "default_library_filter"
+        const val DEFAULT_CROSSFADE_SECONDS = 0
+        const val MAX_CROSSFADE_SECONDS = 12
+        const val KEY_LIBRARY_VIEW_MODE = "library_view_mode"
+        const val KEY_LIBRARY_SORT_ORDER = "library_sort_order"
+        const val KEY_SECONDARY_FILTER_TYPE = "library_secondary_filter_type"
+        const val KEY_SECONDARY_FILTER_VALUE = "library_secondary_filter_value"
+        const val KEY_HIDDEN_GENRES = "hidden_genres"
+        const val DEFAULT_MAX_BITRATE_KBPS = 0
+    }
+}

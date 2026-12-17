@@ -1,0 +1,117 @@
+# AGENTS.md — guidance for AI coding assistants
+
+This file helps Cursor, GitHub Copilot, Codex, and similar tools continue work on Soundnav without rediscovering project conventions.
+
+Human-oriented product/build docs live in [`README.md`](README.md). Prefer this file for implementation rules.
+
+## What Soundnav is
+
+Android music + audiobook client (`se.soundnav.app`) for:
+
+- **Navidrome / Subsonic** (music)
+- **Audiobookshelf** (audiobooks)
+
+Jetpack Compose UI, Media3 playback service, SharedPreferences-backed local stores (no Room yet).
+
+## Before changing code
+
+1. Read `README.md` for build, versioning, and CI.
+2. Match existing Kotlin/Compose style in the touched package.
+3. Prefer small, focused diffs — no drive-by refactors or unrelated files.
+4. Do **not** commit unless the user asks. Do **not** push unless asked.
+5. Ignore local junk: `.gradle*`, `.jdk17/`, `tools/__pycache__/`, unsigned art dumps.
+
+## Build
+
+- JDK **17** required (system JDK 25+ breaks the Kotlin DSL used here).
+- Useful tasks:
+  - `./gradlew assembleDebug`
+  - `./gradlew testDebugUnitTest`
+  - `./gradlew :app:compileDebugKotlin` (fast compile check)
+- There are no product flavors and no in-app purchases. All features are free; do not add billing, ads or analytics.
+- Version: edit `app/version.properties` (`VERSION_NAME` + `VERSION_CODE`).
+
+## Architecture map
+
+| Concern | Start here |
+|---|---|
+| App wiring / stores | `app/src/main/java/se/soundnav/app/AppContainer.kt` |
+| Playback, Auto, Cast, ABS session sync | `.../playback/SoundnavMusicService.kt` |
+| Music networking | `.../data/network/NavidromeRepository.kt` |
+| Audiobookshelf networking | `.../data/audiobookshelf/AudiobookshelfRepository.kt` |
+| Local prefs / listening history | `.../data/local/` |
+| Bottom nav + main host | `.../ui/main/MainScreen.kt` |
+| Stats tab | `.../ui/stats/` |
+| Settings | `.../ui/settings/` |
+| List bottom inset | `LocalMiniPlayerOverlap` in `.../ui/player/MiniPlayerInsets.kt` |
+
+`AppContainer` is the composition root. New stores belong there.
+
+## Important product rules
+
+### Bottom chrome padding
+
+Screens with scrolling content under the bottom bar / mini-player must use:
+
+```kotlin
+val miniPlayerOverlap = LocalMiniPlayerOverlap.current
+// contentPadding bottom = base + miniPlayerOverlap
+```
+
+Do not rely on Scaffold `innerPadding` alone — the bar is overlaid in `MainScreen`.
+
+### Audiobookshelf listening stats
+
+ABS `/api/me/listening-stats` **days/today** come from **playback sessions**, not from `PATCH /api/me/progress`.
+
+When playing audiobooks, Soundnav must:
+
+1. `POST /api/items/{id}/play` → open session
+2. Periodically `POST /api/session/{id}/sync` with incremental `timeListened`
+3. `POST /api/session/{id}/close` on pause/stop
+
+Progress PATCH alone will not update the Stats day chart.
+
+### Soundnav local stats
+
+`LocalListeningStatsStore` records device-owned listening (music + audiobooks; ready for future local files). Stats settings can enable Soundnav, ABS, and/or Navidrome independently.
+
+### Settings tab toggles
+
+On Music / Audiobooks / Stats settings subpages, the “show tab” toggle stays at the **top** of the page.
+
+## Localization
+
+- Base: `app/src/main/res/values/strings.xml`
+- Locales: `values-*/strings.xml`
+- After adding UI strings:
+  1. Add EN keys
+  2. Add SV
+  3. Fill other locales (same keys)
+  4. Escape `'` as `\'` (French/Italian/etc. break aapt otherwise)
+  5. Keep `%1$s` / `%1$d` placeholders
+- Changelog strings (`changelog_*`) may stay EN (+ SV). Other locales can fall back to English for changelog only.
+- Re-audit with a key-diff against `values/strings.xml` before release.
+
+## Changelog / release checklist
+
+When shipping a meaningful release:
+
+1. Bump `app/version.properties` (`VERSION_NAME` + monotonically increasing `VERSION_CODE`)
+2. Add `changelog_vNNNN_title` + `_body` in EN and SV (`NNNN` = version digits, e.g. 1.1.0 → `v1100`)
+3. Prepend the pair to the changelog `entries` list in `SettingsScreen.kt`
+4. Confirm non-changelog i18n completeness (`python3 tools/audit_locale_strings.py`)
+5. Commit only when the user asks; push only when asked
+6. Release by pushing a `vX.Y.Z` tag matching `VERSION_NAME`; GitHub Actions builds and publishes the signed APK
+
+## Testing expectations
+
+- Prefer compiling the touched surface (`compileDebugKotlin`) after non-trivial Kotlin/resource changes.
+- Manual: Stats tab padding, ABS day chart after audiobook play/pause, Soundnav hour chart after local listening, settings tab toggles order.
+
+## Do not
+
+- Write exploits, malware, or attack tooling.
+- Commit secrets (`.env`, keystores, tokens).
+- Rewrite large unrelated areas “while here.”
+- Add Room/DataStore unless explicitly requested — prefer existing SharedPreferences store patterns.

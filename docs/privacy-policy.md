@@ -1,0 +1,69 @@
+# Soundnav Privacy Policy
+
+**Last updated:** 17 December 2026
+**App:** Soundnav (`se.soundnav.app`)
+**Contact:** open an issue at <https://github.com/invisibleshrimp/soundnav/issues>
+
+This policy describes how Soundnav handles information when you use the Android app.
+
+## Summary
+
+Soundnav is an open source client for **self-hosted** music (Navidrome / Subsonic-compatible) and audiobooks (Audiobookshelf). Your media stays on **your** servers. Soundnav has no account system, no backend of its own, no ads, no analytics and no in-app purchases.
+
+## Information stored on your device
+
+| Data | Purpose | Storage |
+|---|---|---|
+| Server URL, username, and password (music / audiobooks) | Sign in to your servers | Encrypted SharedPreferences when Android cryptography is available; otherwise app-private preferences |
+| Audiobookshelf session token | Stay signed in to Audiobookshelf | Same as above |
+| Playback progress, downloads, local listening stats, search history, UI preferences | App features | App-private storage on the device |
+
+Credentials are **excluded from Android Auto Backup / cloud backup** where the app controls backup rules.
+
+You can clear local search history and related local data from **Settings → Data**.
+
+## Network traffic
+
+### Your servers
+
+When you add a Navidrome/Subsonic or Audiobookshelf server, Soundnav connects to the URLs **you** configure. That may include:
+
+- HTTPS on the public internet, or
+- **Cleartext HTTP** on a local / trusted network (for example `http://192.168.x.x`), which the app allows so self-hosted LAN servers work.
+
+Credentials and media requests go to **your** infrastructure. Music playback may report plays (scrobble) to your Navidrome / Subsonic server. Lyrics may be requested from your music server when that source is selected.
+
+### Optional missing-series lookups
+
+If you enable **missing books in a series** and choose catalog sources, Soundnav may contact the third-party catalog services you select (for example Hardcover, Goodreads, Open Library, or Google Books) to look up known titles in a series. These lookups are optional and controlled in Audiobooks settings.
+
+### Chromecast and Android Auto
+
+Casting and Android Auto use Google / device platform components. Media URLs are served from **your** configured server (subject to Cast/network reachability). Platform privacy policies apply to Cast and Auto.
+
+### Cover fallback (optional)
+
+If you enable fetching missing music covers online, Soundnav may request artwork from MusicBrainz / Cover Art Archive for titles that have **no** server artwork. Existing server artwork is not replaced.
+
+### Followed-artist new releases (optional)
+
+If you follow artists and leave notifications enabled, Soundnav may periodically query MusicBrainz for recent release groups by those artists (artist name / MusicBrainz ID only — not your server credentials).
+
+### Followed-author new releases (optional)
+
+If you follow audiobook authors and leave notifications enabled, Soundnav may periodically query Open Library for recent works by those authors (author name / Open Library ID only — not your Audiobookshelf credentials).
+
+### Online lyrics (optional)
+
+If you enable lyrics and choose the **Online** source, Soundnav may request plain lyrics from [LRCLIB](https://lrclib.net/). Requests include artist name, track title, and optionally duration — not your server credentials. Choosing the **Server** source uses only your music server.
+
+## What Soundnav does not do
+
+- No advertising
+- No analytics or crash-reporting SDKs
+- No sale or sharing of personal data
+- No in-app purchases
+
+## Changes
+
+This policy may be updated when the app's data practices change. The "Last updated" date at the top will change accordingly, and the history is visible in the repository.

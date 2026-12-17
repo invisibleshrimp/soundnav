@@ -1,0 +1,96 @@
+package se.soundnav.app.ui.search
+
+import android.content.Context
+import java.io.IOException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.test.resetMain
+import org.junit.Assert.*
+import org.junit.Test
+import org.mockito.Mockito
+import se.soundnav.app.R
+import se.soundnav.app.data.audiobookshelf.AbsBook
+import se.soundnav.app.data.audiobookshelf.AudiobookshelfRepository
+import se.soundnav.app.data.local.MusicPreferenceStore
+import se.soundnav.app.data.local.SearchHistoryStore
+import se.soundnav.app.data.local.ServerCredentialsStore
+import se.soundnav.app.data.network.NavidromeRepository
+import se.soundnav.app.data.network.model.Song
+import se.soundnav.app.data.search.AudiobookSearchIndex
+import se.soundnav.app.testing.MemoryPreferences
+
+@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+class SearchViewModelTest {
+    @Test fun musicAppearsWhileBookIndexIsStillLoading() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        try {
+            val gate = CompletableDeferred<List<AbsBook>>()
+            val repo = Mockito.mock(NavidromeRepository::class.java)
+            Mockito.`when`(repo.search("term")).thenReturn(listOf(Song("song", "Song")))
+            val vm = model(repo, AudiobookSearchIndex(MemoryPreferences(), { "a" }, { gate.await() }, workScope = backgroundScope, ioDispatcher = StandardTestDispatcher(testScheduler), computeDispatcher = StandardTestDispatcher(testScheduler)))
+            vm.updateQuery("term")
+            advanceTimeBy(351); runCurrent()
+            assertEquals("song", vm.uiState.value.musicResults.single().id)
+            assertFalse(vm.uiState.value.musicLoading)
+            assertTrue(vm.uiState.value.booksLoading)
+            gate.complete(listOf(AbsBook("book", "Term book")))
+            // Wait for the query's Default-dispatcher filtering via a state-flow predicate.
+            kotlinx.coroutines.withTimeout(5_000) {
+                vm.uiState.first { !it.booksLoading }
+            }
+            assertEquals("book", vm.uiState.value.audiobookResults.single().id)
+        } finally { Dispatchers.resetMain() }
+    }
+
+    @Test fun oneFailedSourceDoesNotHideOtherResultsAndRetryIsIndependent() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        try {
+            val repo = Mockito.mock(NavidromeRepository::class.java)
+            Mockito.`when`(repo.search("term")).thenAnswer { throw IOException("music offline") }
+            var bookFetches = 0
+            val index = AudiobookSearchIndex(MemoryPreferences(), { "a" }, {
+                bookFetches++; listOf(AbsBook("book", "Term book"))
+            }, workScope = backgroundScope, ioDispatcher = StandardTestDispatcher(testScheduler), computeDispatcher = StandardTestDispatcher(testScheduler))
+            val vm = model(repo, index)
+            vm.updateQuery("term")
+            advanceTimeBy(351); runCurrent()
+            kotlinx.coroutines.withTimeout(5_000) { vm.uiState.first { !it.isLoading } }
+            assertNotNull(vm.uiState.value.musicError)
+            assertNull(vm.uiState.value.booksError)
+            assertEquals("book", vm.uiState.value.audiobookResults.single().id)
+            Mockito.doReturn(listOf(Song("song", "Song"))).`when`(repo).search("term")
+            vm.retryMusic(); runCurrent()
+            assertEquals("song", vm.uiState.value.musicResults.single().id)
+            assertEquals(1, bookFetches)
+            assertEquals("book", vm.uiState.value.audiobookResults.single().id)
+        } finally { Dispatchers.resetMain() }
+    }
+
+    private suspend fun model(repo: NavidromeRepository, index: AudiobookSearchIndex): SearchViewModel {
+        Mockito.`when`(repo.getGenres()).thenReturn(emptyList())
+        Mockito.`when`(repo.getAlbums(300)).thenReturn(emptyList())
+        Mockito.`when`(repo.getArtists()).thenReturn(emptyList())
+        Mockito.`when`(repo.getLibrarySongs(300)).thenReturn(emptyList())
+        Mockito.`when`(repo.getPlaylists()).thenReturn(emptyList())
+        val abs = Mockito.mock(AudiobookshelfRepository::class.java)
+        Mockito.`when`(abs.hasConfiguredBackend()).thenReturn(true)
+        Mockito.`when`(abs.getAuthors()).thenReturn(emptyList())
+        Mockito.`when`(abs.getSeries()).thenReturn(emptyList())
+        val prefs = Mockito.mock(MusicPreferenceStore::class.java)
+        Mockito.`when`(prefs.getHiddenGenres()).thenReturn(emptySet())
+        val history = Mockito.mock(SearchHistoryStore::class.java)
+        Mockito.`when`(history.recentQueries()).thenReturn(emptyList())
+        Mockito.`when`(history.add("term")).thenReturn(listOf("term"))
+        val credentials = Mockito.mock(ServerCredentialsStore::class.java)
+        Mockito.`when`(credentials.hasCredentials()).thenReturn(true)
+        val context = Mockito.mock(Context::class.java)
+        Mockito.`when`(context.getString(R.string.search_failed)).thenReturn("Search failed")
+        return SearchViewModel(repo, abs, index, prefs, history, credentials, context)
+    }
+}

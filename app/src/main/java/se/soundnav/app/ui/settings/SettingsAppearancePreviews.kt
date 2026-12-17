@@ -1,0 +1,584 @@
+package se.soundnav.app.ui.settings
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.SkipNext
+import androidx.compose.material.icons.filled.SkipPrevious
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.fillMaxHeight
+import se.soundnav.app.R
+import se.soundnav.app.data.local.MiniPlayerStyle
+import se.soundnav.app.data.local.StatsChartTheme
+import se.soundnav.app.ui.common.genreGradient
+import se.soundnav.app.ui.common.genreIcon
+import se.soundnav.app.ui.player.MiniPlayerDockedFabSize
+import se.soundnav.app.ui.player.MiniPlayerHeight
+import se.soundnav.app.ui.theme.DarkGray
+import se.soundnav.app.ui.theme.DarkSoundnavColors
+import se.soundnav.app.ui.theme.LightSoundnavColors
+import se.soundnav.app.ui.theme.LocalSoundnavColors
+import se.soundnav.app.ui.theme.OnSoundnavPurple
+import se.soundnav.app.ui.theme.SoundnavColors
+import se.soundnav.app.ui.theme.SoundnavPurple
+import se.soundnav.app.ui.theme.SoundnavPurpleLight
+import se.soundnav.app.ui.theme.SoundnavRadii
+import se.soundnav.app.ui.theme.SoundnavSpacing
+import se.soundnav.app.ui.theme.toPalette
+
+private val PreviewGenreNames = listOf("Rock", "Jazz", "Electronic", "Podcast")
+private val CompactGenreCellHeight = 56.dp
+private val CompactGenreDividerThickness = 2.dp
+private val GenreCardPreviewHeight = 72.dp
+
+@Composable
+fun MiniPlayerStylePicker(
+    selected: MiniPlayerStyle,
+    onSelected: (MiniPlayerStyle) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val previewColors = currentThemePreviewColors()
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        MiniPlayerStyle.entries.forEach { style ->
+            val label = when (style) {
+                MiniPlayerStyle.FLOATING -> stringResource(R.string.settings_mini_player_floating)
+                MiniPlayerStyle.ATTACHED -> stringResource(R.string.settings_mini_player_attached)
+                MiniPlayerStyle.PILL -> stringResource(R.string.settings_mini_player_pill)
+            }
+            val hint = when (style) {
+                MiniPlayerStyle.FLOATING -> stringResource(R.string.settings_mini_player_floating_hint)
+                MiniPlayerStyle.ATTACHED -> stringResource(R.string.settings_mini_player_attached_hint)
+                MiniPlayerStyle.PILL -> stringResource(R.string.settings_mini_player_pill_hint)
+            }
+            SelectableAppearanceOption(
+                title = label,
+                subtitle = hint,
+                selected = selected == style,
+                onClick = { onSelected(style) },
+            ) {
+                ThemePreviewFrame(colors = previewColors) {
+                    MiniPlayerPreviewBar(style = style)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun GenreLayoutPicker(
+    compactGridEnabled: Boolean,
+    onSelected: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val previewColors = currentThemePreviewColors()
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        SelectableAppearanceOption(
+            title = stringResource(R.string.settings_genre_layout_cards),
+            subtitle = stringResource(R.string.settings_genre_layout_cards_hint),
+            selected = !compactGridEnabled,
+            onClick = { onSelected(false) },
+        ) {
+            ThemePreviewFrame(colors = previewColors) {
+                GenreLayoutPreviewContent(compactGridEnabled = false)
+            }
+        }
+        SelectableAppearanceOption(
+            title = stringResource(R.string.settings_compact_genre_grid),
+            subtitle = stringResource(R.string.settings_compact_genre_grid_hint),
+            selected = compactGridEnabled,
+            onClick = { onSelected(true) },
+        ) {
+            ThemePreviewFrame(colors = previewColors) {
+                GenreLayoutPreviewContent(compactGridEnabled = true)
+            }
+        }
+    }
+}
+
+@Composable
+fun StatsChartThemePicker(
+    selected: StatsChartTheme,
+    onSelected: (StatsChartTheme) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val previewColors = currentThemePreviewColors()
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        StatsChartTheme.entries.forEach { theme ->
+            val title = when (theme) {
+                StatsChartTheme.ACCENT -> stringResource(R.string.settings_stats_chart_theme_accent)
+                StatsChartTheme.MONO -> stringResource(R.string.settings_stats_chart_theme_mono)
+                StatsChartTheme.SUNSET -> stringResource(R.string.settings_stats_chart_theme_sunset)
+                StatsChartTheme.OCEAN -> stringResource(R.string.settings_stats_chart_theme_ocean)
+            }
+            val subtitle = when (theme) {
+                StatsChartTheme.ACCENT -> stringResource(R.string.settings_stats_chart_theme_accent_hint)
+                StatsChartTheme.MONO -> stringResource(R.string.settings_stats_chart_theme_mono_hint)
+                StatsChartTheme.SUNSET -> stringResource(R.string.settings_stats_chart_theme_sunset_hint)
+                StatsChartTheme.OCEAN -> stringResource(R.string.settings_stats_chart_theme_ocean_hint)
+            }
+            SelectableAppearanceOption(
+                title = title,
+                subtitle = subtitle,
+                selected = selected == theme,
+                onClick = { onSelected(theme) },
+            ) {
+                ThemePreviewFrame(colors = previewColors) {
+                    StatsChartThemePreviewContent(theme = theme)
+                }
+            }
+        }
+    }
+}
+
+/** Kept for any callers that still want a non-interactive dual-theme preview. */
+@Composable
+fun MiniPlayerStylePreview(
+    style: MiniPlayerStyle,
+    modifier: Modifier = Modifier,
+) {
+    ThemePreviewFrame(
+        colors = currentThemePreviewColors(),
+        modifier = modifier,
+    ) {
+        MiniPlayerPreviewBar(style = style)
+    }
+}
+
+/** Kept for any callers that still want a non-interactive dual-theme preview. */
+@Composable
+fun GenreLayoutPreview(
+    compactGridEnabled: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    ThemePreviewFrame(
+        colors = currentThemePreviewColors(),
+        modifier = modifier,
+    ) {
+        GenreLayoutPreviewContent(compactGridEnabled = compactGridEnabled)
+    }
+}
+
+@Composable
+private fun currentThemePreviewColors(): SoundnavColors {
+    return if (LocalSoundnavColors.current.isDark) {
+        DarkSoundnavColors
+    } else {
+        LightSoundnavColors
+    }
+}
+
+@Composable
+private fun SelectableAppearanceOption(
+    title: String,
+    subtitle: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    preview: @Composable () -> Unit,
+) {
+    val shape = RoundedCornerShape(SoundnavRadii.Md)
+    val borderColor = when {
+        selected -> SoundnavPurpleLight
+        else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
+    }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .border(width = if (selected) 2.dp else 1.dp, color = borderColor, shape = shape)
+            .clickable(onClick = onClick)
+            .semantics {
+                role = Role.RadioButton
+                this.selected = selected
+                contentDescription = title
+            }
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        preview()
+    }
+}
+
+@Composable
+private fun ThemePreviewFrame(
+    colors: SoundnavColors,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    CompositionLocalProvider(LocalSoundnavColors provides colors) {
+        val shape = RoundedCornerShape(12.dp)
+        Box(
+            modifier = modifier
+                .fillMaxWidth()
+                .clip(shape)
+                .border(width = 1.dp, color = colors.sheetBorder, shape = shape)
+                .background(colors.background)
+                .padding(10.dp),
+        ) {
+            content()
+        }
+    }
+}
+
+@Composable
+private fun MiniPlayerPreviewBar(
+    style: MiniPlayerStyle,
+) {
+    val isFloating = style == MiniPlayerStyle.FLOATING
+    val isPill = style == MiniPlayerStyle.PILL
+    val isDark = LocalSoundnavColors.current.isDark
+    val shellBackground = when {
+        isPill -> SoundnavPurple
+        isDark -> Color(0xFF19171B)
+        else -> Color(0xFFF7F5F9)
+    }
+    val shellBorder = when {
+        isPill -> OnSoundnavPurple.copy(alpha = 0.22f)
+        isDark -> Color.White.copy(alpha = if (isFloating) 0.18f else 0.12f)
+        else -> Color.Black.copy(alpha = if (isFloating) 0.1f else 0.08f)
+    }
+    val shape = when {
+        isPill -> RoundedCornerShape(SoundnavRadii.Pill)
+        isFloating -> RoundedCornerShape(SoundnavRadii.Md)
+        else -> RoundedCornerShape(0.dp)
+    }
+    val primaryContent = if (isPill) {
+        OnSoundnavPurple
+    } else if (isDark) {
+        Color.White
+    } else {
+        Color(0xFF171419)
+    }
+    val secondaryContent = primaryContent.copy(alpha = if (isPill) 0.84f else 0.72f)
+    val playBackground = if (isPill) {
+        OnSoundnavPurple.copy(alpha = 0.2f)
+    } else if (isDark) {
+        Color.White
+    } else {
+        Color(0xFF171419)
+    }
+    val playContent = if (isPill) {
+        OnSoundnavPurple
+    } else if (isDark) {
+        Color(0xFF171419)
+    } else {
+        Color.White
+    }
+    val height = if (isPill) MiniPlayerDockedFabSize else MiniPlayerHeight
+    val elevation = when {
+        isPill -> 4.dp
+        isFloating -> 8.dp
+        else -> 2.dp
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(if (isFloating) Modifier.padding(horizontal = 4.dp) else Modifier)
+            .shadow(elevation = elevation, shape = shape, clip = false)
+            .clip(shape)
+            .background(shellBackground)
+            .border(width = 1.dp, color = shellBorder, shape = shape)
+            .height(height)
+            .padding(horizontal = SoundnavSpacing.Sm),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(if (isPill) 40.dp else 44.dp)
+                    .clip(if (isPill) CircleShape else RoundedCornerShape(SoundnavRadii.Sm))
+                    .background(
+                        if (isPill) {
+                            OnSoundnavPurple.copy(alpha = 0.18f)
+                        } else {
+                            SoundnavPurple.copy(alpha = 0.35f)
+                        },
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Default.MusicNote,
+                    contentDescription = null,
+                    tint = primaryContent.copy(alpha = 0.9f),
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.settings_mini_player_preview_title),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = primaryContent,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = stringResource(R.string.settings_mini_player_preview_artist),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = secondaryContent,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Icon(
+                imageVector = Icons.Default.SkipPrevious,
+                contentDescription = null,
+                tint = primaryContent.copy(alpha = 0.85f),
+                modifier = Modifier.size(20.dp),
+            )
+            Box(
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(CircleShape)
+                    .background(playBackground),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Pause,
+                    contentDescription = null,
+                    tint = playContent,
+                    modifier = Modifier.size(18.dp),
+                )
+            }
+            Icon(
+                imageVector = Icons.Default.SkipNext,
+                contentDescription = null,
+                tint = primaryContent.copy(alpha = 0.85f),
+                modifier = Modifier.size(20.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun GenreLayoutPreviewContent(
+    compactGridEnabled: Boolean,
+) {
+    if (compactGridEnabled) {
+        CompactGenrePreviewGrid()
+    } else {
+        GenreCardsPreviewRow()
+    }
+}
+
+@Composable
+private fun CompactGenrePreviewGrid() {
+    val dividerColor = LocalSoundnavColors.current.background
+    val cardBackground = DarkGray
+    val rows = PreviewGenreNames.chunked(2)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(SoundnavRadii.Md))
+            .background(cardBackground),
+    ) {
+        rows.forEachIndexed { rowIndex, rowNames ->
+            Row(modifier = Modifier.fillMaxWidth()) {
+                rowNames.forEachIndexed { columnIndex, name ->
+                    if (columnIndex > 0) {
+                        Box(
+                            modifier = Modifier
+                                .width(CompactGenreDividerThickness)
+                                .height(CompactGenreCellHeight)
+                                .background(dividerColor),
+                        )
+                    }
+                    CompactGenrePreviewCell(
+                        name = name,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+            if (rowIndex < rows.lastIndex) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(CompactGenreDividerThickness)
+                        .background(dividerColor),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CompactGenrePreviewCell(
+    name: String,
+    modifier: Modifier = Modifier,
+) {
+    val (genreColor, _) = genreGradient(name)
+    Row(
+        modifier = modifier
+            .height(CompactGenreCellHeight)
+            .padding(horizontal = SoundnavSpacing.Md),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = name,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Medium,
+            color = LocalSoundnavColors.current.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Icon(
+            imageVector = genreIcon(name),
+            contentDescription = null,
+            tint = genreColor,
+            modifier = Modifier.size(22.dp),
+        )
+    }
+}
+
+@Composable
+private fun GenreCardsPreviewRow() {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(SoundnavSpacing.Sm),
+    ) {
+        PreviewGenreNames.take(2).forEach { name ->
+            val (start, end) = genreGradient(name)
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(GenreCardPreviewHeight)
+                    .clip(RoundedCornerShape(SoundnavRadii.Md))
+                    .background(Brush.linearGradient(listOf(start, end)))
+                    .padding(SoundnavSpacing.Sm),
+            ) {
+                Text(
+                    text = name,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.align(Alignment.TopStart),
+                )
+                Icon(
+                    imageVector = genreIcon(name),
+                    contentDescription = null,
+                    tint = Color.White.copy(alpha = 0.28f),
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .size(36.dp),
+                )
+            }
+        }
+    }
+}
+
+private val PreviewDayFractions = listOf(0.35f, 0.55f, 0.25f, 0.8f, 0.45f, 0.2f, 0.6f)
+private val PreviewHourFractions = listOf(
+    0.1f, 0.05f, 0.08f, 0.12f, 0.2f, 0.35f, 0.5f, 0.7f,
+    0.85f, 0.95f, 0.75f, 0.55f, 0.4f, 0.3f, 0.25f, 0.35f,
+    0.5f, 0.65f, 0.8f, 1f, 0.7f, 0.45f, 0.25f, 0.15f,
+)
+
+@Composable
+private fun StatsChartThemePreviewContent(theme: StatsChartTheme) {
+    val palette = theme.toPalette(accentPeak = SoundnavPurpleLight)
+    val track = LocalSoundnavColors.current.onSurface.copy(alpha = 0.08f)
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            PreviewDayFractions.forEach { fraction ->
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(6.dp)
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(track),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(fraction.coerceIn(0.08f, 1f))
+                            .fillMaxHeight()
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(palette.peakFill),
+                    )
+                }
+            }
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(44.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            verticalAlignment = Alignment.Bottom,
+        ) {
+            val peakIndex = PreviewHourFractions.indices.maxByOrNull { PreviewHourFractions[it] } ?: 0
+            PreviewHourFractions.forEachIndexed { index, fraction ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(fraction.coerceIn(0.06f, 1f))
+                        .clip(RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp))
+                        .background(
+                            if (index == peakIndex) palette.peakFill else palette.fill,
+                        ),
+                )
+            }
+        }
+    }
+}
