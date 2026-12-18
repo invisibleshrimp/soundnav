@@ -50,6 +50,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.ui.graphics.lerp
+import androidx.core.text.HtmlCompat
+import se.soundnav.app.ui.theme.extractCoverAccentColor
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -1076,19 +1080,30 @@ private fun LastPlayedAudiobookSection(
         narrator = book.narrator,
         series = detail.series,
     )
-    val isDarkTheme = LocalSoundnavColors.current.isDark
-    val cardBackground = if (isDarkTheme) {
-        Color(0xFF1D1B1F)
-    } else {
-        Color(0xFFFFFFFF)
+    val context = LocalContext.current
+    // Card is tinted from the cover, like a featured episode card; falls back to a warm grey.
+    var coverTint by remember(book.coverUrl) { mutableStateOf<Color?>(null) }
+    LaunchedEffect(book.coverUrl) {
+        coverTint = extractCoverAccentColor(context, book.coverUrl)
     }
-    val cardBorderColor = if (isCurrent) {
-        SoundnavPurple.copy(alpha = 0.45f)
-    } else if (isDarkTheme) {
-        Color(0xFF403942)
-    } else {
-        Color(0xFFE2E0E8)
+    val cardBackground by animateColorAsState(
+        targetValue = coverTint?.let { lerp(it, Color.Black, 0.62f) } ?: ContinueCardFallback,
+        label = "continueCardBackground",
+    )
+    val onCard = Color.White
+    val onCardMuted = Color.White.copy(alpha = 0.72f)
+    val description = remember(detail.description) {
+        detail.description
+            ?.let { HtmlCompat.fromHtml(it, HtmlCompat.FROM_HTML_MODE_COMPACT).toString() }
+            ?.replace(Regex("\\s+"), " ")
+            ?.trim()
+            ?.takeIf { it.isNotBlank() }
     }
+    val chapterLine = currentChapter?.let { (index, chapter) -> continueChapterLabel(index, chapter.title) }
+    val remainingLine = remainingSeconds?.let { continueRemainingLabel(it) }
+    val metaLine = listOfNotNull(book.author?.takeIf(String::isNotBlank), chapterLine)
+        .joinToString(" • ")
+        .takeIf { it.isNotBlank() }
 
     Column(modifier = Modifier.fillMaxWidth()) {
         if (showTitle) {
@@ -1104,11 +1119,6 @@ private fun LastPlayedAudiobookSection(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(SoundnavRadii.Md))
                 .background(cardBackground)
-                .border(
-                    width = 1.dp,
-                    color = cardBorderColor,
-                    shape = RoundedCornerShape(SoundnavRadii.Md),
-                )
                 .then(
                     if (enabled) {
                         Modifier.clickable(onClick = onDetails)
@@ -1117,7 +1127,7 @@ private fun LastPlayedAudiobookSection(
                     },
                 )
                 .padding(SoundnavSpacing.Md),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Row(
                 verticalAlignment = Alignment.Top,
@@ -1127,152 +1137,129 @@ private fun LastPlayedAudiobookSection(
                     coverUrl = book.coverUrl,
                     title = book.title,
                     progress = displayProgress,
-                    showProgress = showProgress,
+                    showProgress = false,
                     isFinished = book.isFinished,
                     isCurrent = isCurrent,
                     isPlaying = isPlaying,
                 )
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        ContinueSessionBadge(
-                            isCurrent = isCurrent,
-                            isPlaying = isPlaying,
-                        )
-                        Spacer(modifier = Modifier.weight(1f))
-                        ContinuePlayButton(
-                            isPlaying = isCurrent && isPlaying,
-                            enabled = enabled,
-                            onClick = onPlay,
-                        )
-                    }
                     Text(
                         text = book.title,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
-                        color = if (isCurrent) SoundnavPurpleLight else Color.Unspecified,
+                        color = onCard,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    book.author?.takeIf(String::isNotBlank)?.let { author ->
+                    metaLine?.let { line ->
                         Text(
-                            text = author,
+                            text = line,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = if (isCurrent) {
-                                SoundnavPurpleLight.copy(alpha = 0.85f)
-                            } else {
-                                MaterialTheme.colorScheme.onSurface
-                            },
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    secondaryInfo?.let { info ->
-                        Text(
-                            text = info,
-                            style = MaterialTheme.typography.bodySmall,
-                            fontStyle = FontStyle.Italic,
-                            color = TextSecondary,
+                            color = onCardMuted,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
+                    remainingLine?.let { line ->
+                        Text(
+                            text = line.lowercase().replaceFirstChar { it.titlecase() },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = onCardMuted,
+                            maxLines = 1,
+                        )
+                    }
                 }
             }
 
-            if (currentChapter != null || remainingSeconds != null) {
-                Row(
+            (description ?: secondaryInfo)?.let { text ->
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = onCardMuted,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+
+            displayProgress?.let { progress ->
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(SoundnavRadii.Sm))
-                        .background(
-                            if (isDarkTheme) {
-                                Color.White.copy(alpha = 0.045f)
-                            } else {
-                                Color.Black.copy(alpha = 0.035f)
-                            },
-                        )
-                        .padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(SoundnavSpacing.Sm),
+                        .height(4.dp)
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(Color.White.copy(alpha = 0.22f)),
                 ) {
-                    currentChapter?.let { (index, chapter) ->
-                        Row(
-                            modifier = Modifier.weight(1f),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(SoundnavSpacing.Sm),
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.List,
-                                contentDescription = null,
-                                tint = TextSecondary,
-                                modifier = Modifier.size(16.dp),
-                            )
-                            Text(
-                                text = continueChapterLabel(index, chapter.title),
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    } ?: Spacer(modifier = Modifier.weight(1f))
-                    remainingSeconds?.let { remaining ->
-                        Text(
-                            text = continueRemainingLabel(remaining),
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = SoundnavPurpleLight,
-                            maxLines = 1,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(SoundnavRadii.Sm))
-                                .background(SoundnavPurple.copy(alpha = 0.12f))
-                                .padding(horizontal = 8.dp, vertical = 4.dp),
-                        )
-                    }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .fillMaxWidth(progress)
+                            .background(Color.White),
+                    )
                 }
             }
 
-            if (displayProgress != null) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = stringResource(
-                                R.string.home_continue_percent_completed,
-                                (displayProgress * 100).roundToInt(),
-                            ),
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = TextSecondary,
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(Color.Black.copy(alpha = 0.28f))
+                        .then(
+                            if (enabled) Modifier.clickable(onClick = onDetails) else Modifier,
                         )
-                        Spacer(modifier = Modifier.weight(1f))
-                        if (enabled) {
-                            Text(
-                                text = stringResource(R.string.home_continue_details) + " ›",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = SoundnavPurpleLight,
-                                modifier = Modifier.clickable(onClick = onDetails),
-                            )
-                        } else {
-                            Text(
-                                text = stringResource(R.string.home_continue_details) + " ›",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = SoundnavPurpleLight.copy(alpha = 0.6f),
-                            )
-                        }
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    if (isCurrent) {
+                        NowPlayingIndicator(isPlaying = isPlaying, color = onCard)
+                    } else {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.List,
+                            contentDescription = null,
+                            tint = onCard,
+                            modifier = Modifier.size(18.dp),
+                        )
                     }
-                    ContinueProgressBar(progress = displayProgress)
+                    Text(
+                        text = displayProgress?.let {
+                            stringResource(
+                                R.string.home_continue_percent_completed,
+                                (it * 100).roundToInt(),
+                            )
+                        } ?: stringResource(R.string.home_continue_details),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = onCard,
+                        maxLines = 1,
+                    )
+                }
+                Spacer(modifier = Modifier.weight(1f))
+                Box(
+                    modifier = Modifier
+                        .size(52.dp)
+                        .clip(CircleShape)
+                        .background(Color.White)
+                        .then(
+                            if (enabled) Modifier.clickable(onClick = onPlay) else Modifier,
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val playing = isCurrent && isPlaying
+                    Icon(
+                        imageVector = if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
+                        contentDescription = if (playing) {
+                            stringResource(R.string.common_pause)
+                        } else {
+                            stringResource(R.string.common_play)
+                        },
+                        tint = Color.Black,
+                        modifier = Modifier.size(30.dp),
+                    )
                 }
             }
         }
@@ -1280,27 +1267,7 @@ private fun LastPlayedAudiobookSection(
     }
 }
 
-@Composable
-private fun ContinueSessionBadge(
-    isCurrent: Boolean,
-    isPlaying: Boolean,
-) {
-    val label = if (isCurrent && isPlaying) {
-        stringResource(R.string.home_continue_badge_session)
-    } else {
-        stringResource(R.string.home_continue_badge_listening)
-    }
-    Text(
-        text = label.uppercase(),
-        style = MaterialTheme.typography.labelSmall,
-        fontWeight = FontWeight.Bold,
-        color = SoundnavPurpleLight,
-        modifier = Modifier
-            .clip(RoundedCornerShape(SoundnavRadii.Sm))
-            .background(SoundnavPurple.copy(alpha = 0.14f))
-            .padding(horizontal = SoundnavSpacing.Sm, vertical = SoundnavSpacing.Xs),
-    )
-}
+private val ContinueCardFallback = Color(0xFF4A3F3C)
 
 @Composable
 private fun ContinueBookCover(
@@ -1363,83 +1330,6 @@ private fun ContinueBookCover(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(6.dp),
-            )
-        }
-    }
-}
-
-@Composable
-private fun ContinuePlayButton(
-    isPlaying: Boolean,
-    enabled: Boolean,
-    onClick: () -> Unit,
-) {
-    Box(
-        modifier = Modifier
-            .size(48.dp)
-            .clip(CircleShape)
-            .background(SoundnavPurple.copy(alpha = 0.14f)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(SoundnavPurple)
-                .then(
-                    if (enabled) {
-                        Modifier.clickable(onClick = onClick)
-                    } else {
-                        Modifier
-                    },
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                contentDescription = if (isPlaying) {
-                    stringResource(R.string.common_pause)
-                } else {
-                    stringResource(R.string.common_play)
-                },
-                tint = OnSoundnavPurple,
-                modifier = Modifier.size(25.dp),
-            )
-        }
-    }
-}
-
-@Composable
-private fun ContinueProgressBar(progress: Float) {
-    val trackColor = if (LocalSoundnavColors.current.isDark) {
-        Color(0xFF2A262C)
-    } else {
-        Color(0xFFE8E6EE)
-    }
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(5.dp)
-            .clip(RoundedCornerShape(SoundnavRadii.Sm))
-            .background(trackColor),
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxHeight()
-                .fillMaxWidth(progress.coerceIn(0f, 1f))
-                .background(SoundnavPurple),
-        )
-        Box(
-            modifier = Modifier
-                .align(Alignment.CenterStart)
-                .fillMaxWidth(progress.coerceIn(0f, 1f)),
-            contentAlignment = Alignment.CenterEnd,
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(9.dp)
-                    .clip(CircleShape)
-                    .background(Color.White),
             )
         }
     }
