@@ -1034,6 +1034,8 @@
     <string name="update_up_to_date">Soundnav is up to date</string>
     <string name="update_check_failed">Could not check for updates</string>
     <string name="update_open_failed">Could not open the download link</string>
+    <string name="changelog_v1420_title">Version 1.4.2</string>
+    <string name="changelog_v1420_body">- Mini player style, genre layout and stats chart colours are chosen from a menu with one live preview, instead of a list of previews.\n- New live previews for audiobook progress, library covers (density, corners and artwork effect) and the now-playing indicator.</string>
     <string name="changelog_v1410_title">Version 1.4.1</string>
     <string name="changelog_v1410_body">- Redesigned Servers page: each server shows its address, user and connection status, with actions to change or remove it. The Audiobookshelf library choice now sits inside the Audiobookshelf card.</string>
     <string name="changelog_v1400_title">Version 1.4.0</string>

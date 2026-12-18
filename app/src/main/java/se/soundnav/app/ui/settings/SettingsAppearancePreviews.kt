@@ -73,33 +73,36 @@ fun MiniPlayerStylePicker(
     onSelected: (MiniPlayerStyle) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val previewColors = currentThemePreviewColors()
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        MiniPlayerStyle.entries.forEach { style ->
-            val label = when (style) {
-                MiniPlayerStyle.FLOATING -> stringResource(R.string.settings_mini_player_floating)
-                MiniPlayerStyle.ATTACHED -> stringResource(R.string.settings_mini_player_attached)
-                MiniPlayerStyle.PILL -> stringResource(R.string.settings_mini_player_pill)
-            }
-            val hint = when (style) {
-                MiniPlayerStyle.FLOATING -> stringResource(R.string.settings_mini_player_floating_hint)
-                MiniPlayerStyle.ATTACHED -> stringResource(R.string.settings_mini_player_attached_hint)
-                MiniPlayerStyle.PILL -> stringResource(R.string.settings_mini_player_pill_hint)
-            }
-            SelectableAppearanceOption(
-                title = label,
-                subtitle = hint,
-                selected = selected == style,
-                onClick = { onSelected(style) },
-            ) {
-                ThemePreviewFrame(colors = previewColors) {
-                    MiniPlayerPreviewBar(style = style)
-                }
-            }
+    // One live preview of the chosen style plus a menu, instead of a preview per option.
+    val options = MiniPlayerStyle.entries.map { style ->
+        style to when (style) {
+            MiniPlayerStyle.FLOATING -> stringResource(R.string.settings_mini_player_floating)
+            MiniPlayerStyle.ATTACHED -> stringResource(R.string.settings_mini_player_attached)
+            MiniPlayerStyle.PILL -> stringResource(R.string.settings_mini_player_pill)
         }
+    }
+    val hint = when (selected) {
+        MiniPlayerStyle.FLOATING -> stringResource(R.string.settings_mini_player_floating_hint)
+        MiniPlayerStyle.ATTACHED -> stringResource(R.string.settings_mini_player_attached_hint)
+        MiniPlayerStyle.PILL -> stringResource(R.string.settings_mini_player_pill_hint)
+    }
+    Column(
+        modifier = modifier.fillMaxWidth().padding(top = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        ThemePreviewFrame(colors = currentThemePreviewColors()) {
+            MiniPlayerPreviewBar(style = selected)
+        }
+        Text(
+            text = hint,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        SettingsDropdown(
+            selectedLabel = options.first { it.first == selected }.second,
+            options = options.map { (style, label) -> style.name to label },
+            onOptionSelected = { value -> onSelected(MiniPlayerStyle.valueOf(value)) },
+        )
     }
 }
 
@@ -110,31 +113,31 @@ fun GenreLayoutPicker(
     modifier: Modifier = Modifier,
     showCovers: Boolean = false,
 ) {
-    val previewColors = currentThemePreviewColors()
+    val cardsLabel = stringResource(R.string.settings_genre_layout_cards)
+    val gridLabel = stringResource(R.string.settings_compact_genre_grid)
     Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = modifier.fillMaxWidth().padding(top = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        SelectableAppearanceOption(
-            title = stringResource(R.string.settings_genre_layout_cards),
-            subtitle = stringResource(R.string.settings_genre_layout_cards_hint),
-            selected = !compactGridEnabled,
-            onClick = { onSelected(false) },
-        ) {
-            ThemePreviewFrame(colors = previewColors) {
-                GenreLayoutPreviewContent(compactGridEnabled = false, showCovers = showCovers)
-            }
+        ThemePreviewFrame(colors = currentThemePreviewColors()) {
+            GenreLayoutPreviewContent(compactGridEnabled = compactGridEnabled, showCovers = showCovers)
         }
-        SelectableAppearanceOption(
-            title = stringResource(R.string.settings_compact_genre_grid),
-            subtitle = stringResource(R.string.settings_compact_genre_grid_hint),
-            selected = compactGridEnabled,
-            onClick = { onSelected(true) },
-        ) {
-            ThemePreviewFrame(colors = previewColors) {
-                GenreLayoutPreviewContent(compactGridEnabled = true, showCovers = showCovers)
-            }
-        }
+        Text(
+            text = stringResource(
+                if (compactGridEnabled) {
+                    R.string.settings_compact_genre_grid_hint
+                } else {
+                    R.string.settings_genre_layout_cards_hint
+                },
+            ),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        SettingsDropdown(
+            selectedLabel = if (compactGridEnabled) gridLabel else cardsLabel,
+            options = listOf("cards" to cardsLabel, "grid" to gridLabel),
+            onOptionSelected = { value -> onSelected(value == "grid") },
+        )
     }
 }
 
@@ -144,35 +147,37 @@ fun StatsChartThemePicker(
     onSelected: (StatsChartTheme) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val previewColors = currentThemePreviewColors()
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        StatsChartTheme.entries.forEach { theme ->
-            val title = when (theme) {
-                StatsChartTheme.ACCENT -> stringResource(R.string.settings_stats_chart_theme_accent)
-                StatsChartTheme.MONO -> stringResource(R.string.settings_stats_chart_theme_mono)
-                StatsChartTheme.SUNSET -> stringResource(R.string.settings_stats_chart_theme_sunset)
-                StatsChartTheme.OCEAN -> stringResource(R.string.settings_stats_chart_theme_ocean)
-            }
-            val subtitle = when (theme) {
-                StatsChartTheme.ACCENT -> stringResource(R.string.settings_stats_chart_theme_accent_hint)
-                StatsChartTheme.MONO -> stringResource(R.string.settings_stats_chart_theme_mono_hint)
-                StatsChartTheme.SUNSET -> stringResource(R.string.settings_stats_chart_theme_sunset_hint)
-                StatsChartTheme.OCEAN -> stringResource(R.string.settings_stats_chart_theme_ocean_hint)
-            }
-            SelectableAppearanceOption(
-                title = title,
-                subtitle = subtitle,
-                selected = selected == theme,
-                onClick = { onSelected(theme) },
-            ) {
-                ThemePreviewFrame(colors = previewColors) {
-                    StatsChartThemePreviewContent(theme = theme)
-                }
-            }
+    val options = StatsChartTheme.entries.map { theme ->
+        theme to when (theme) {
+            StatsChartTheme.ACCENT -> stringResource(R.string.settings_stats_chart_theme_accent)
+            StatsChartTheme.MONO -> stringResource(R.string.settings_stats_chart_theme_mono)
+            StatsChartTheme.SUNSET -> stringResource(R.string.settings_stats_chart_theme_sunset)
+            StatsChartTheme.OCEAN -> stringResource(R.string.settings_stats_chart_theme_ocean)
         }
+    }
+    val hint = when (selected) {
+        StatsChartTheme.ACCENT -> stringResource(R.string.settings_stats_chart_theme_accent_hint)
+        StatsChartTheme.MONO -> stringResource(R.string.settings_stats_chart_theme_mono_hint)
+        StatsChartTheme.SUNSET -> stringResource(R.string.settings_stats_chart_theme_sunset_hint)
+        StatsChartTheme.OCEAN -> stringResource(R.string.settings_stats_chart_theme_ocean_hint)
+    }
+    Column(
+        modifier = modifier.fillMaxWidth().padding(top = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        ThemePreviewFrame(colors = currentThemePreviewColors()) {
+            StatsChartThemePreviewContent(theme = selected)
+        }
+        Text(
+            text = hint,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        SettingsDropdown(
+            selectedLabel = options.first { it.first == selected }.second,
+            options = options.map { (theme, label) -> theme.name to label },
+            onOptionSelected = { value -> onSelected(StatsChartTheme.valueOf(value)) },
+        )
     }
 }
 

@@ -1027,7 +1027,6 @@ fun SettingsScreen(
                 }
 
                 SettingsCategory.Players -> {
-                    MiniPlayerStylePreview(style = miniPlayerStyle)
                     SettingsHubSection(title = stringResource(R.string.settings_section_players)) {
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_mini_player),
@@ -1170,6 +1169,7 @@ fun SettingsScreen(
                             subtitle = stringResource(R.string.settings_now_playing_indicator_style_hint),
                             icon = Icons.Default.GraphicEq,
                         ) {
+                            NowPlayingIndicatorPreview()
                             NowPlayingIndicatorStylePicker(
                                 selected = nowPlayingIndicatorStyle,
                                 onSelected = { style ->
@@ -1357,6 +1357,10 @@ fun SettingsScreen(
                         onLayoutChanged = onHomeLayoutChanged,
                     )
                     SettingsHubSection(title = stringResource(R.string.settings_section_library_look)) {
+                        // Shared preview for density, cover corners and artwork treatment below.
+                        SettingsGroupContent(showDivider = true) {
+                            LibraryLookPreview(density = libraryDensityLevel)
+                        }
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_library_density),
                             subtitle = stringResource(R.string.settings_library_density_hint),
@@ -2073,6 +2077,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v1420_title to R.string.changelog_v1420_body,
                             R.string.changelog_v1410_title to R.string.changelog_v1410_body,
                             R.string.changelog_v1400_title to R.string.changelog_v1400_body,
                             R.string.changelog_v1390_title to R.string.changelog_v1390_body,

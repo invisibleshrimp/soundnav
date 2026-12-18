@@ -147,6 +147,8 @@ internal fun AudiobookProgressSettings(
         subtitle = stringResource(R.string.settings_audiobook_progress_style_hint),
         showDivider = true,
     ) {
+        // One preview for both style and colour, shown with the style menu.
+        AudiobookProgressPreview()
         AppearanceDropdown(
             selected = appearance.audiobookProgressStyle,
             options = listOf(
@@ -172,14 +174,6 @@ internal fun AudiobookProgressSettings(
                     AudiobookProgressColor.GREEN to stringResource(R.string.progress_color_green),
                 ),
                 onSelected = { onChange(appearance.copy(audiobookProgressColor = it)) },
-            )
-        }
-        // Live preview: a book at 42 % with 3 h 12 m left.
-        SettingsGroupContent(showDivider = true) {
-            se.soundnav.app.ui.audiobooks.AudiobookProgress(
-                progress = 0.42f,
-                isFinished = false,
-                remainingTimeSeconds = 3 * 3600.0 + 12 * 60.0,
             )
         }
     }
