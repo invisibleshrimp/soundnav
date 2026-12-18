@@ -49,6 +49,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -125,6 +126,25 @@ import kotlin.math.roundToInt
 
 private const val CompletedProgressThreshold = 0.995f
 
+/** Content filter shown as pills at the top of the home screen. */
+private enum class HomeContentFilter { All, Music, Audiobooks }
+
+private val HomeSectionId.isAudiobookSection: Boolean
+    get() = when (this) {
+        HomeSectionId.ContinueListening,
+        HomeSectionId.RecentlyAddedAudiobooks,
+        HomeSectionId.RecentlyAddedSeries,
+        HomeSectionId.NewestAuthors,
+        -> true
+        else -> false
+    }
+
+private fun HomeContentFilter.includes(id: HomeSectionId): Boolean = when (this) {
+    HomeContentFilter.All -> true
+    HomeContentFilter.Music -> !id.isAudiobookSection
+    HomeContentFilter.Audiobooks -> id.isAudiobookSection
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
@@ -156,6 +176,10 @@ fun HomeScreen(
         mutableStateOf(container.homeSectionConfigStore.getConfig())
     }
     var pendingSections by remember { mutableStateOf(sectionConfig) }
+    var contentFilter by rememberSaveable { mutableStateOf(HomeContentFilter.All) }
+    // Pills only make sense when both music and audiobooks are connected.
+    val showContentFilter = container.credentialsStore.hasCredentials() &&
+        container.audiobookshelfRepository.hasConfiguredBackend()
     var draggingSectionId by remember { mutableStateOf<String?>(null) }
     var dragOffsetY by remember { mutableFloatStateOf(0f) }
     var sectionHeightsPx by remember { mutableStateOf<Map<String, Float>>(emptyMap()) }
@@ -309,10 +333,11 @@ fun HomeScreen(
                 }
                 else -> {
                     val miniPlayerOverlap = LocalMiniPlayerOverlap.current
+                    val activeFilter = if (showContentFilter) contentFilter else HomeContentFilter.All
                     val displaySections = if (isEditMode) {
                         pendingSections
                     } else {
-                        sectionConfig.filter { it.visible }
+                        sectionConfig.filter { it.visible && activeFilter.includes(it.id) }
                     }
                     val editCallbacks = if (isEditMode) {
                         HomeSectionEditCallbacks(
@@ -349,6 +374,14 @@ fun HomeScreen(
                             bottom = 24.dp + miniPlayerOverlap,
                         ),
                     ) {
+                        if (showContentFilter && !isEditMode) {
+                            item(key = "home-content-filter") {
+                                HomeContentFilterPills(
+                                    selected = contentFilter,
+                                    onSelected = { contentFilter = it },
+                                )
+                            }
+                        }
                         if (showingSaved && !feed.isEmpty) {
                             item(key = "saved-home") {
                                 Text(stringResource(R.string.home_saved_content),
@@ -384,6 +417,32 @@ fun HomeScreen(
 }
 
 private val HomeSectionEditHeaderHeight = 48.dp
+
+@Composable
+private fun HomeContentFilterPills(
+    selected: HomeContentFilter,
+    onSelected: (HomeContentFilter) -> Unit,
+) {
+    val options = listOf(
+        HomeContentFilter.All to stringResource(R.string.library_source_all),
+        HomeContentFilter.Music to stringResource(R.string.settings_title_music),
+        HomeContentFilter.Audiobooks to stringResource(R.string.settings_title_audiobooks),
+    )
+    LazyRow(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        items(options.size) { index ->
+            val (filter, label) = options[index]
+            se.soundnav.app.ui.common.FilterSelectionPill(
+                label = label,
+                selected = filter == selected,
+                onClick = { onSelected(filter) },
+            )
+        }
+    }
+}
 
 private data class HomeSectionEditCallbacks(
     val draggingSectionId: String?,
