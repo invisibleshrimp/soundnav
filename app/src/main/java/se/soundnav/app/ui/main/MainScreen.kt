@@ -68,6 +68,11 @@ import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Storage
+import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.Dashboard
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.Policy
+import androidx.compose.material.icons.filled.SmartDisplay
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.DropdownMenu
@@ -238,6 +243,9 @@ import se.soundnav.app.ui.settings.SettingsHubGroup
 import se.soundnav.app.ui.settings.SettingsHubRow
 import se.soundnav.app.ui.settings.SettingsHubSection
 import se.soundnav.app.ui.settings.SettingsScreen
+import se.soundnav.app.ui.settings.SettingsSearchField
+import se.soundnav.app.ui.settings.SettingsSearchResults
+import se.soundnav.app.ui.settings.parent
 import se.soundnav.app.ui.theme.DownloadedGreen
 import se.soundnav.app.ui.theme.PitchBlack
 import se.soundnav.app.ui.theme.OnSoundnavPurple
@@ -341,6 +349,7 @@ fun MainScreen(
 
     var showFullScreenPlayer by remember { mutableStateOf(false) }
     var versionTapCount by remember { mutableIntStateOf(0) }
+    var settingsSearchQuery by remember { mutableStateOf("") }
     var miniPlayerGestureHintShown by remember {
         mutableStateOf(container.appPreferenceStore.isMiniPlayerGestureHintShown())
     }
@@ -2692,48 +2701,47 @@ fun MainScreen(
                                                 .padding(horizontal = 16.dp, vertical = 12.dp),
                                             verticalArrangement = Arrangement.spacedBy(20.dp),
                                         ) {
+                                            val openExternalPage: (Int, Int) -> Unit = { urlRes, failedRes ->
+                                                val url = context.getString(urlRes)
+                                                val opened = runCatching {
+                                                    context.startActivity(
+                                                        android.content.Intent(
+                                                            android.content.Intent.ACTION_VIEW,
+                                                            android.net.Uri.parse(url),
+                                                        ),
+                                                    )
+                                                }.isSuccess
+                                                if (!opened) {
+                                                    scope.launch {
+                                                        toastHostState.showWarning(context.getString(failedRes))
+                                                    }
+                                                }
+                                            }
+                                            SettingsSearchField(
+                                                query = settingsSearchQuery,
+                                                onQueryChange = { settingsSearchQuery = it },
+                                            )
+                                            if (settingsSearchQuery.isNotBlank()) {
+                                                SettingsSearchResults(
+                                                    query = settingsSearchQuery,
+                                                    onOpenCategory = { drawerSettingsCategory = it },
+                                                )
+                                            } else {
                                             SettingsHubSection(
-                                                title = stringResource(R.string.settings_hub_section_general),
+                                                title = stringResource(R.string.settings_hub_section_accounts),
                                             ) {
                                                 SettingsHubRow(
-                                                    icon = Icons.Default.Settings,
-                                                    title = stringResource(R.string.settings_hub_title_app),
-                                                    subtitle = stringResource(R.string.settings_hub_app_subtitle),
+                                                    icon = Icons.Default.Dns,
+                                                    title = stringResource(R.string.settings_title_servers),
+                                                    subtitle = stringResource(R.string.settings_hub_servers_subtitle),
                                                     onClick = {
-                                                        drawerSettingsCategory = SettingsCategory.App
-                                                    },
-                                                    showDivider = true,
-                                                )
-                                                SettingsHubRow(
-                                                    icon = Icons.Default.Palette,
-                                                    title = stringResource(R.string.settings_section_appearance),
-                                                    subtitle = stringResource(R.string.settings_hub_appearance_subtitle),
-                                                    onClick = {
-                                                        drawerSettingsCategory = SettingsCategory.Appearance
-                                                    },
-                                                    showDivider = true,
-                                                )
-                                                SettingsHubRow(
-                                                    icon = Icons.Default.Storage,
-                                                    title = stringResource(R.string.settings_hub_title_data),
-                                                    subtitle = stringResource(R.string.settings_hub_data_subtitle),
-                                                    onClick = {
-                                                        drawerSettingsCategory = SettingsCategory.Data
+                                                        drawerSettingsCategory = SettingsCategory.Servers
                                                     },
                                                 )
                                             }
                                             SettingsHubSection(
-                                                title = stringResource(R.string.settings_hub_section_library),
+                                                title = stringResource(R.string.settings_hub_section_listening),
                                             ) {
-                                                SettingsHubRow(
-                                                    icon = Icons.Default.DownloadDone,
-                                                    title = stringResource(R.string.settings_title_downloaded),
-                                                    subtitle = stringResource(R.string.settings_hub_downloaded_subtitle),
-                                                    onClick = {
-                                                        drawerSettingsCategory = SettingsCategory.Downloaded
-                                                    },
-                                                    showDivider = true,
-                                                )
                                                 SettingsHubRow(
                                                     icon = Icons.Default.LibraryMusic,
                                                     title = stringResource(R.string.settings_title_music),
@@ -2753,11 +2761,62 @@ fun MainScreen(
                                                     showDivider = true,
                                                 )
                                                 SettingsHubRow(
-                                                    icon = Icons.Filled.Insights,
-                                                    title = stringResource(R.string.settings_title_stats),
-                                                    subtitle = stringResource(R.string.settings_hub_stats_subtitle),
+                                                    icon = Icons.Default.Bedtime,
+                                                    title = stringResource(R.string.settings_section_sleep),
+                                                    subtitle = stringResource(R.string.settings_hub_sleep_subtitle),
                                                     onClick = {
-                                                        drawerSettingsCategory = SettingsCategory.Stats
+                                                        drawerSettingsCategory = SettingsCategory.SleepTimer
+                                                    },
+                                                    showDivider = true,
+                                                )
+                                                SettingsHubRow(
+                                                    icon = Icons.Default.DownloadDone,
+                                                    title = stringResource(R.string.settings_section_downloads),
+                                                    subtitle = stringResource(R.string.settings_hub_downloaded_subtitle),
+                                                    onClick = {
+                                                        drawerSettingsCategory = SettingsCategory.Downloaded
+                                                    },
+                                                )
+                                            }
+                                            SettingsHubSection(
+                                                title = stringResource(R.string.settings_section_customization),
+                                            ) {
+                                                SettingsHubRow(
+                                                    icon = Icons.Default.Palette,
+                                                    title = stringResource(R.string.settings_title_theme_colors),
+                                                    subtitle = stringResource(R.string.settings_hub_theme_subtitle),
+                                                    onClick = {
+                                                        drawerSettingsCategory = SettingsCategory.Appearance
+                                                    },
+                                                    showDivider = true,
+                                                )
+                                                SettingsHubRow(
+                                                    icon = Icons.Default.SmartDisplay,
+                                                    title = stringResource(R.string.settings_section_players),
+                                                    subtitle = stringResource(R.string.settings_hub_players_subtitle),
+                                                    onClick = {
+                                                        drawerSettingsCategory = SettingsCategory.Players
+                                                    },
+                                                    showDivider = true,
+                                                )
+                                                SettingsHubRow(
+                                                    icon = Icons.Default.Dashboard,
+                                                    title = stringResource(R.string.settings_title_layout),
+                                                    subtitle = stringResource(R.string.settings_hub_layout_subtitle),
+                                                    onClick = {
+                                                        drawerSettingsCategory = SettingsCategory.Layout
+                                                    },
+                                                )
+                                            }
+                                            SettingsHubSection(
+                                                title = stringResource(R.string.settings_hub_section_general),
+                                            ) {
+                                                SettingsHubRow(
+                                                    icon = Icons.Default.Settings,
+                                                    title = stringResource(R.string.settings_hub_title_app),
+                                                    subtitle = stringResource(R.string.settings_hub_app_details_subtitle),
+                                                    onClick = {
+                                                        drawerSettingsCategory = SettingsCategory.App
                                                     },
                                                     showDivider = true,
                                                 )
@@ -2768,9 +2827,29 @@ fun MainScreen(
                                                     onClick = {
                                                         drawerSettingsCategory = SettingsCategory.Notifications
                                                     },
+                                                    showDivider = true,
+                                                )
+                                                SettingsHubRow(
+                                                    icon = Icons.Filled.Insights,
+                                                    title = stringResource(R.string.settings_title_stats),
+                                                    subtitle = stringResource(R.string.settings_hub_stats_sources_subtitle),
+                                                    onClick = {
+                                                        drawerSettingsCategory = SettingsCategory.Stats
+                                                    },
+                                                    showDivider = true,
+                                                )
+                                                SettingsHubRow(
+                                                    icon = Icons.Default.Storage,
+                                                    title = stringResource(R.string.settings_title_data_backup),
+                                                    subtitle = stringResource(R.string.settings_hub_data_backup_subtitle),
+                                                    onClick = {
+                                                        drawerSettingsCategory = SettingsCategory.Data
+                                                    },
                                                 )
                                             }
-                                            SettingsHubGroup {
+                                            SettingsHubSection(
+                                                title = stringResource(R.string.settings_section_about),
+                                            ) {
                                                 SettingsHubFooterRow(
                                                     icon = Icons.Default.NewReleases,
                                                     title = stringResource(R.string.settings_title_changelog),
@@ -2780,29 +2859,27 @@ fun MainScreen(
                                                     showDivider = true,
                                                 )
                                                 SettingsHubFooterRow(
+                                                    icon = Icons.Default.Policy,
+                                                    title = stringResource(R.string.settings_privacy_policy),
+                                                    onClick = {
+                                                        openExternalPage(
+                                                            R.string.privacy_policy_url,
+                                                            R.string.settings_privacy_policy_open_failed,
+                                                        )
+                                                    },
+                                                    showDivider = true,
+                                                )
+                                                SettingsHubFooterRow(
                                                     icon = Icons.Default.PrivacyTip,
                                                     title = stringResource(R.string.settings_data_safety),
                                                     onClick = {
-                                                        val url = context.getString(R.string.data_safety_url)
-                                                        val opened = runCatching {
-                                                            context.startActivity(
-                                                                android.content.Intent(
-                                                                    android.content.Intent.ACTION_VIEW,
-                                                                    android.net.Uri.parse(url),
-                                                                ),
-                                                            )
-                                                        }.isSuccess
-                                                        if (!opened) {
-                                                            scope.launch {
-                                                                toastHostState.showWarning(
-                                                                    context.getString(
-                                                                        R.string.settings_data_safety_open_failed,
-                                                                    ),
-                                                                )
-                                                            }
-                                                        }
+                                                        openExternalPage(
+                                                            R.string.data_safety_url,
+                                                            R.string.settings_data_safety_open_failed,
+                                                        )
                                                     },
                                                 )
+                                            }
                                             }
                                             Text(
                                                 text = stringResource(
@@ -2837,7 +2914,8 @@ fun MainScreen(
                                     SettingsScreen(
                                         container = container,
                                         category = category,
-                                        onBack = { drawerSettingsCategory = null },
+                                        onBack = { drawerSettingsCategory = category.parent },
+                                        onOpenCategory = { drawerSettingsCategory = it },
                                         onRegisterDrawerBackIntercept = { settingsDrawerBackInterceptor = it },
                                         onServerChanged = { libraryViewModel.refresh(); searchViewModel.connectionChanged() },
                                         onMusicChanged = {
@@ -3600,7 +3678,7 @@ fun MainScreen(
                                             AudiobooksScreen(
                                                 container = container,
                                                 onOpenSettings = {
-                                                    drawerSettingsCategory = SettingsCategory.Audiobooks
+                                                    drawerSettingsCategory = SettingsCategory.Servers
                                                     scope.launch { drawerState.open() }
                                                 },
                                                 onBookSelected = { book ->
@@ -4239,8 +4317,11 @@ fun MainScreen(
                 drawerState.targetValue == DrawerValue.Open
             BackHandler(enabled = drawerOpen && !showFullScreenPlayer) {
                 if (settingsDrawerBackInterceptor?.invoke() == true) return@BackHandler
-                if (drawerSettingsCategory != null) {
-                    drawerSettingsCategory = null
+                val openCategory = drawerSettingsCategory
+                if (openCategory != null) {
+                    drawerSettingsCategory = openCategory.parent
+                } else if (settingsSearchQuery.isNotEmpty()) {
+                    settingsSearchQuery = ""
                 } else {
                     scope.launch { drawerState.close() }
                 }

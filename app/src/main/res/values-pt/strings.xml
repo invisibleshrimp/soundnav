@@ -1044,4 +1044,25 @@
     <string name="appearance_profile_delete">Eliminar perfil</string>
     <string name="appearance_profile_save">Guardar novo perfil</string>
     <string name="appearance_profile_name">Nome de perfil único</string>
+    <string name="settings_title_servers">Servidores</string>
+    <string name="settings_title_theme_colors">Tema e cores</string>
+    <string name="settings_title_layout">Layout e navegação</string>
+    <string name="settings_title_data_backup">Dados e cópia de segurança</string>
+    <string name="settings_section_tabs">Separadores do menu inferior</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Contas</string>
+    <string name="settings_hub_section_listening">Ouvir</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf e Cast</string>
+    <string name="settings_hub_sleep_subtitle">Temporizador, desvanecimento e horário automático</string>
+    <string name="settings_hub_theme_subtitle">Tema, cor de destaque, legibilidade e perfis</string>
+    <string name="settings_hub_players_subtitle">Minileitor, leitor em ecrã inteiro e indicador</string>
+    <string name="settings_hub_layout_subtitle">Separadores, menu inferior, ecrã inicial e biblioteca</string>
+    <string name="settings_hub_app_details_subtitle">Idioma, vibração, rotação e atualizações</string>
+    <string name="settings_hub_stats_sources_subtitle">Fontes das estatísticas de audição</string>
+    <string name="settings_hub_data_backup_subtitle">Cópia de segurança, importação e limpeza de dados locais</string>
+    <string name="settings_download_manage">Gerir transferências</string>
+    <string name="settings_notifications_history_count">%1$d guardadas</string>
+    <string name="settings_search_hint">Pesquisar definições</string>
+    <string name="settings_search_clear">Limpar pesquisa</string>
+    <string name="settings_search_empty">Nenhuma definição corresponde à pesquisa</string>
 </resources>

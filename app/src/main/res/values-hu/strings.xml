@@ -1044,4 +1044,25 @@
     <string name="appearance_profile_delete">Profil törlése</string>
     <string name="appearance_profile_save">Új profil mentése</string>
     <string name="appearance_profile_name">Egyedi profilnév</string>
+    <string name="settings_title_servers">Szerverek</string>
+    <string name="settings_title_theme_colors">Téma és színek</string>
+    <string name="settings_title_layout">Elrendezés és navigáció</string>
+    <string name="settings_title_data_backup">Adatok és biztonsági mentés</string>
+    <string name="settings_section_tabs">Lapok az alsó menüben</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Fiókok</string>
+    <string name="settings_hub_section_listening">Hallgatás</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf és Cast</string>
+    <string name="settings_hub_sleep_subtitle">Időzítő, halkítás és automatikus ütemezés</string>
+    <string name="settings_hub_theme_subtitle">Téma, kiemelőszín, olvashatóság és profilok</string>
+    <string name="settings_hub_players_subtitle">Minilejátszó, teljes képernyős lejátszó és jelző</string>
+    <string name="settings_hub_layout_subtitle">Lapok, alsó menü, kezdőképernyő és könyvtár</string>
+    <string name="settings_hub_app_details_subtitle">Nyelv, rezgés, forgatás és frissítések</string>
+    <string name="settings_hub_stats_sources_subtitle">A hallgatási statisztikák forrásai</string>
+    <string name="settings_hub_data_backup_subtitle">Biztonsági mentés, importálás és a helyi adatok törlése</string>
+    <string name="settings_download_manage">Letöltések kezelése</string>
+    <string name="settings_notifications_history_count">%1$d mentve</string>
+    <string name="settings_search_hint">Keresés a beállításokban</string>
+    <string name="settings_search_clear">Keresés törlése</string>
+    <string name="settings_search_empty">Nincs a keresésnek megfelelő beállítás</string>
 </resources>

@@ -1060,4 +1060,25 @@
     <string name="appearance_profile_delete">Eliminar perfil</string>
     <string name="appearance_profile_save">Guardar perfil nuevo</string>
     <string name="appearance_profile_name">Nombre de perfil único</string>
+    <string name="settings_title_servers">Servidores</string>
+    <string name="settings_title_theme_colors">Tema y colores</string>
+    <string name="settings_title_layout">Diseño y navegación</string>
+    <string name="settings_title_data_backup">Datos y copia de seguridad</string>
+    <string name="settings_section_tabs">Pestañas del menú inferior</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Cuentas</string>
+    <string name="settings_hub_section_listening">Escucha</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf y Cast</string>
+    <string name="settings_hub_sleep_subtitle">Temporizador, fundido y horario automático</string>
+    <string name="settings_hub_theme_subtitle">Tema, color de acento, legibilidad y perfiles</string>
+    <string name="settings_hub_players_subtitle">Minirreproductor, reproductor a pantalla completa e indicador</string>
+    <string name="settings_hub_layout_subtitle">Pestañas, menú inferior, pantalla de inicio y biblioteca</string>
+    <string name="settings_hub_app_details_subtitle">Idioma, vibración, rotación y actualizaciones</string>
+    <string name="settings_hub_stats_sources_subtitle">Fuentes de estadísticas de escucha</string>
+    <string name="settings_hub_data_backup_subtitle">Copia de seguridad, importación y borrado de datos locales</string>
+    <string name="settings_download_manage">Gestionar descargas</string>
+    <string name="settings_notifications_history_count">%1$d guardadas</string>
+    <string name="settings_search_hint">Buscar en ajustes</string>
+    <string name="settings_search_clear">Borrar búsqueda</string>
+    <string name="settings_search_empty">Ningún ajuste coincide con la búsqueda</string>
 </resources>

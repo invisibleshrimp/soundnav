@@ -1045,4 +1045,25 @@
     <string name="appearance_profile_delete">Изтриване на профила</string>
     <string name="appearance_profile_save">Запазване на нов профил</string>
     <string name="appearance_profile_name">Уникално име на профила</string>
+    <string name="settings_title_servers">Сървъри</string>
+    <string name="settings_title_theme_colors">Тема и цветове</string>
+    <string name="settings_title_layout">Оформление и навигация</string>
+    <string name="settings_title_data_backup">Данни и резервно копие</string>
+    <string name="settings_section_tabs">Раздели в долното меню</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Акаунти</string>
+    <string name="settings_hub_section_listening">Слушане</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf и Cast</string>
+    <string name="settings_hub_sleep_subtitle">Таймер, затихване и автоматичен график</string>
+    <string name="settings_hub_theme_subtitle">Тема, акцентен цвят, четливост и профили</string>
+    <string name="settings_hub_players_subtitle">Мини плейър, плейър на цял екран и индикатор</string>
+    <string name="settings_hub_layout_subtitle">Раздели, долно меню, начален екран и библиотека</string>
+    <string name="settings_hub_app_details_subtitle">Език, вибрация, завъртане и актуализации</string>
+    <string name="settings_hub_stats_sources_subtitle">Източници на статистика за слушане</string>
+    <string name="settings_hub_data_backup_subtitle">Резервно копие, импортиране и изчистване на локални данни</string>
+    <string name="settings_download_manage">Управление на изтеглянията</string>
+    <string name="settings_notifications_history_count">Запазени: %1$d</string>
+    <string name="settings_search_hint">Търсене в настройките</string>
+    <string name="settings_search_clear">Изчистване на търсенето</string>
+    <string name="settings_search_empty">Няма настройки, които съвпадат с търсенето</string>
 </resources>

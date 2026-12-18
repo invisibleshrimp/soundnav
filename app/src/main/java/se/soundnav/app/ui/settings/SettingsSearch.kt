@@ -1,0 +1,189 @@
+package se.soundnav.app.ui.settings
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import se.soundnav.app.R
+
+/** A single searchable setting and the page it lives on. */
+data class SettingsSearchEntry(
+    @StringRes val titleRes: Int,
+    val category: SettingsCategory,
+)
+
+/** Every setting that can be found from the search field in the settings hub. */
+val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
+    // Servers
+    SettingsSearchEntry(R.string.settings_server_navidrome_title, SettingsCategory.Servers),
+    SettingsSearchEntry(R.string.settings_server_abs_title, SettingsCategory.Servers),
+    SettingsSearchEntry(R.string.settings_abs_library, SettingsCategory.Servers),
+    SettingsSearchEntry(R.string.settings_cast_server_url, SettingsCategory.Servers),
+    // Music
+    SettingsSearchEntry(R.string.settings_stream_bitrate, SettingsCategory.Music),
+    SettingsSearchEntry(R.string.settings_crossfade, SettingsCategory.Music),
+    SettingsSearchEntry(R.string.settings_cover_fallback_toggle, SettingsCategory.Music),
+    SettingsSearchEntry(R.string.settings_music_lyrics, SettingsCategory.Music),
+    SettingsSearchEntry(R.string.settings_music_lyrics_source, SettingsCategory.Music),
+    SettingsSearchEntry(R.string.settings_music_default_view, SettingsCategory.Music),
+    SettingsSearchEntry(R.string.settings_music_hidden_genres, SettingsCategory.Music),
+    // Audiobooks
+    SettingsSearchEntry(R.string.settings_audiobooks_hide_library_pills, SettingsCategory.Audiobooks),
+    SettingsSearchEntry(R.string.settings_audiobooks_show_missing_series_books, SettingsCategory.Audiobooks),
+    SettingsSearchEntry(R.string.settings_audiobooks_default_view, SettingsCategory.Audiobooks),
+    SettingsSearchEntry(R.string.settings_audiobooks_default_not_completed, SettingsCategory.Audiobooks),
+    SettingsSearchEntry(R.string.settings_audiobook_speed, SettingsCategory.Audiobooks),
+    SettingsSearchEntry(R.string.settings_audiobooks_skip_interval, SettingsCategory.Audiobooks),
+    SettingsSearchEntry(R.string.settings_audiobooks_ask_progress_conflict, SettingsCategory.Audiobooks),
+    // Sleep timer
+    SettingsSearchEntry(R.string.settings_sleep_timer, SettingsCategory.SleepTimer),
+    SettingsSearchEntry(R.string.settings_sleep_timer_mode, SettingsCategory.SleepTimer),
+    SettingsSearchEntry(R.string.settings_sleep_fadeout, SettingsCategory.SleepTimer),
+    SettingsSearchEntry(R.string.settings_auto_sleep_timer, SettingsCategory.SleepTimer),
+    SettingsSearchEntry(R.string.settings_sleep_rewind, SettingsCategory.SleepTimer),
+    // Downloads
+    SettingsSearchEntry(R.string.settings_wifi_only_downloads, SettingsCategory.Downloaded),
+    SettingsSearchEntry(R.string.settings_require_charging_downloads, SettingsCategory.Downloaded),
+    SettingsSearchEntry(R.string.settings_download_auto_next_audiobook, SettingsCategory.Downloaded),
+    SettingsSearchEntry(R.string.settings_download_concurrency, SettingsCategory.Downloaded),
+    SettingsSearchEntry(R.string.settings_download_storage_limit, SettingsCategory.Downloaded),
+    SettingsSearchEntry(R.string.settings_download_cleanup, SettingsCategory.Downloaded),
+    SettingsSearchEntry(R.string.settings_download_series_automation_title, SettingsCategory.Downloaded),
+    SettingsSearchEntry(R.string.settings_download_queue, SettingsCategory.DownloadManager),
+    SettingsSearchEntry(R.string.settings_downloaded_clear_all, SettingsCategory.DownloadManager),
+    // Theme and colours
+    SettingsSearchEntry(R.string.settings_theme, SettingsCategory.Appearance),
+    SettingsSearchEntry(R.string.settings_accent_color, SettingsCategory.Appearance),
+    SettingsSearchEntry(R.string.settings_on_accent_color, SettingsCategory.Appearance),
+    SettingsSearchEntry(R.string.appearance_text_size, SettingsCategory.Appearance),
+    SettingsSearchEntry(R.string.appearance_high_contrast, SettingsCategory.Appearance),
+    SettingsSearchEntry(R.string.settings_motion_intensity, SettingsCategory.Appearance),
+    SettingsSearchEntry(R.string.appearance_profiles, SettingsCategory.Appearance),
+    SettingsSearchEntry(R.string.settings_appearance_reset_defaults, SettingsCategory.Appearance),
+    // Players
+    SettingsSearchEntry(R.string.settings_mini_player, SettingsCategory.Players),
+    SettingsSearchEntry(R.string.settings_mini_player_play_button, SettingsCategory.Players),
+    SettingsSearchEntry(R.string.settings_mini_player_color, SettingsCategory.Players),
+    SettingsSearchEntry(R.string.settings_full_player_look, SettingsCategory.Players),
+    SettingsSearchEntry(R.string.settings_full_player_color, SettingsCategory.Players),
+    SettingsSearchEntry(R.string.appearance_player_backdrop, SettingsCategory.Players),
+    SettingsSearchEntry(R.string.appearance_music_player_layout, SettingsCategory.Players),
+    SettingsSearchEntry(R.string.appearance_audiobook_player_layout, SettingsCategory.Players),
+    SettingsSearchEntry(R.string.settings_now_playing_indicator_style, SettingsCategory.Players),
+    // Layout and navigation
+    SettingsSearchEntry(R.string.settings_music_show, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_audiobooks_show, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_stats_show, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_bottom_nav_icons, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_bottom_nav_labels, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_bottom_nav_opacity, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_bottom_nav_selection_style, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_section_home, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_library_density, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.appearance_music_density, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.appearance_audiobook_density, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_cover_corner_style, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_genre_layout, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_artwork_treatment, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_stats_chart_theme, SettingsCategory.Layout),
+    // App
+    SettingsSearchEntry(R.string.settings_language, SettingsCategory.App),
+    SettingsSearchEntry(R.string.settings_orientation_lock, SettingsCategory.App),
+    SettingsSearchEntry(R.string.settings_haptics, SettingsCategory.App),
+    SettingsSearchEntry(R.string.settings_update_auto_check, SettingsCategory.App),
+    SettingsSearchEntry(R.string.settings_update_check_now, SettingsCategory.App),
+    // Notifications
+    SettingsSearchEntry(R.string.settings_followed_artist_notifications, SettingsCategory.Notifications),
+    SettingsSearchEntry(R.string.settings_followed_author_notifications, SettingsCategory.Notifications),
+    SettingsSearchEntry(R.string.settings_notifications_history, SettingsCategory.NotificationHistory),
+    // Stats
+    SettingsSearchEntry(R.string.settings_stats_soundnav, SettingsCategory.Stats),
+    SettingsSearchEntry(R.string.settings_stats_audiobooks, SettingsCategory.Stats),
+    SettingsSearchEntry(R.string.settings_stats_music, SettingsCategory.Stats),
+    SettingsSearchEntry(R.string.settings_stats_recent_sessions, SettingsCategory.Stats),
+    // Data
+    SettingsSearchEntry(R.string.settings_section_clear_data, SettingsCategory.Data),
+    SettingsSearchEntry(R.string.settings_data_clear_cache, SettingsCategory.Data),
+    SettingsSearchEntry(R.string.settings_section_backup, SettingsCategory.Data),
+    SettingsSearchEntry(R.string.settings_section_import, SettingsCategory.Data),
+    // About
+    SettingsSearchEntry(R.string.settings_title_changelog, SettingsCategory.Changelog),
+)
+
+@Composable
+fun SettingsSearchField(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    OutlinedTextField(
+        value = query,
+        onValueChange = onQueryChange,
+        modifier = modifier.fillMaxWidth(),
+        singleLine = true,
+        placeholder = { Text(stringResource(R.string.settings_search_hint)) },
+        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+        trailingIcon = if (query.isNotEmpty()) {
+            {
+                IconButton(onClick = { onQueryChange("") }) {
+                    Icon(
+                        Icons.Default.Close,
+                        contentDescription = stringResource(R.string.settings_search_clear),
+                    )
+                }
+            }
+        } else {
+            null
+        },
+    )
+}
+
+/**
+ * Lists settings whose title, or whose page title, contains [query].
+ * Each result opens the page the setting lives on.
+ */
+@Composable
+fun SettingsSearchResults(
+    query: String,
+    onOpenCategory: (SettingsCategory) -> Unit,
+) {
+    val needle = query.trim()
+    val results = settingsSearchEntries.mapNotNull { entry ->
+        val title = stringResource(entry.titleRes)
+        val pageTitle = stringResource(entry.category.titleRes)
+        if (title.contains(needle, ignoreCase = true) || pageTitle.contains(needle, ignoreCase = true)) {
+            Triple(entry, title, pageTitle)
+        } else {
+            null
+        }
+    }
+    SettingsHubGroup {
+        if (results.isEmpty()) {
+            SettingsGroupContent {
+                Text(
+                    text = stringResource(R.string.settings_search_empty),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        } else {
+            results.forEachIndexed { index, (entry, title, pageTitle) ->
+                SettingsClickRow(
+                    title = title,
+                    subtitle = pageTitle,
+                    onClick = { onOpenCategory(entry.category) },
+                    showDivider = index != results.lastIndex,
+                )
+            }
+        }
+    }
+}

@@ -1044,4 +1044,25 @@
     <string name="appearance_profile_delete">Διαγραφή προφίλ</string>
     <string name="appearance_profile_save">Αποθήκευση νέου προφίλ</string>
     <string name="appearance_profile_name">Μοναδικό όνομα προφίλ</string>
+    <string name="settings_title_servers">Διακομιστές</string>
+    <string name="settings_title_theme_colors">Θέμα και χρώματα</string>
+    <string name="settings_title_layout">Διάταξη και πλοήγηση</string>
+    <string name="settings_title_data_backup">Δεδομένα και αντίγραφο ασφαλείας</string>
+    <string name="settings_section_tabs">Καρτέλες στο κάτω μενού</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Λογαριασμοί</string>
+    <string name="settings_hub_section_listening">Ακρόαση</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf και Cast</string>
+    <string name="settings_hub_sleep_subtitle">Χρονοδιακόπτης, σταδιακή εξασθένιση και αυτόματο πρόγραμμα</string>
+    <string name="settings_hub_theme_subtitle">Θέμα, χρώμα έμφασης, αναγνωσιμότητα και προφίλ</string>
+    <string name="settings_hub_players_subtitle">Μίνι πρόγραμμα αναπαραγωγής, πλήρης οθόνη και ένδειξη</string>
+    <string name="settings_hub_layout_subtitle">Καρτέλες, κάτω μενού, αρχική οθόνη και βιβλιοθήκη</string>
+    <string name="settings_hub_app_details_subtitle">Γλώσσα, απτική απόκριση, περιστροφή και ενημερώσεις</string>
+    <string name="settings_hub_stats_sources_subtitle">Πηγές στατιστικών ακρόασης</string>
+    <string name="settings_hub_data_backup_subtitle">Αντίγραφο ασφαλείας, εισαγωγή και διαγραφή τοπικών δεδομένων</string>
+    <string name="settings_download_manage">Διαχείριση λήψεων</string>
+    <string name="settings_notifications_history_count">Αποθηκευμένες: %1$d</string>
+    <string name="settings_search_hint">Αναζήτηση στις ρυθμίσεις</string>
+    <string name="settings_search_clear">Εκκαθάριση αναζήτησης</string>
+    <string name="settings_search_empty">Καμία ρύθμιση δεν ταιριάζει με την αναζήτηση</string>
 </resources>

@@ -1044,4 +1044,25 @@
     <string name="appearance_profile_delete">Profiel verwijderen</string>
     <string name="appearance_profile_save">Nieuw profiel opslaan</string>
     <string name="appearance_profile_name">Unieke profielnaam</string>
+    <string name="settings_title_servers">Servers</string>
+    <string name="settings_title_theme_colors">Thema en kleuren</string>
+    <string name="settings_title_layout">Indeling en navigatie</string>
+    <string name="settings_title_data_backup">Gegevens en back-up</string>
+    <string name="settings_section_tabs">Tabbladen in het onderste menu</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Accounts</string>
+    <string name="settings_hub_section_listening">Luisteren</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf en Cast</string>
+    <string name="settings_hub_sleep_subtitle">Timer, uitfaden en automatisch schema</string>
+    <string name="settings_hub_theme_subtitle">Thema, accentkleur, leesbaarheid en profielen</string>
+    <string name="settings_hub_players_subtitle">Minispeler, schermvullende speler en indicator</string>
+    <string name="settings_hub_layout_subtitle">Tabbladen, onderste menu, startscherm en bibliotheek</string>
+    <string name="settings_hub_app_details_subtitle">Taal, haptiek, rotatie en updates</string>
+    <string name="settings_hub_stats_sources_subtitle">Bronnen voor luisterstatistieken</string>
+    <string name="settings_hub_data_backup_subtitle">Back-up, import en lokale gegevens wissen</string>
+    <string name="settings_download_manage">Downloads beheren</string>
+    <string name="settings_notifications_history_count">%1$d opgeslagen</string>
+    <string name="settings_search_hint">Instellingen zoeken</string>
+    <string name="settings_search_clear">Zoekopdracht wissen</string>
+    <string name="settings_search_empty">Geen instellingen gevonden</string>
 </resources>

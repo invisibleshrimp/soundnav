@@ -53,7 +53,7 @@ Get the latest signed APK from [Releases](https://github.com/invisibleshrimp/sou
 
 ### Appearance
 
-Soundnav is built to be shaped to your taste, far beyond what the screenshots show. All options are free and live under Settings → Appearance:
+Soundnav is built to be shaped to your taste, far beyond what the screenshots show. All options are free and live under Settings → Customization (Theme & colors, Players, Layout & navigation). Use the search field at the top of Settings to jump straight to any option:
 
 - **Theme and accent:** light, dark and AMOLED themes; 16 accent colors with selectable contrast color for text and icons on accent backgrounds. The accent can come from the Soundnav palette, current cover, Android system colors (Android 12 or later), or a custom RGB hex color.
 - **Mini player:** floating card, attached full-width bar or accent pill, with its own color mode, solid color and play button style. Swipe it aside to minimize it into a play button.
@@ -67,7 +67,7 @@ Soundnav is built to be shaped to your taste, far beyond what the screenshots sh
 
 1. Install the APK.
 2. Add your Navidrome/Subsonic server (URL, username, password) on first launch.
-3. Optionally add Audiobookshelf under Settings to enable the Audiobooks tab.
+3. Optionally add Audiobookshelf under Settings → Servers to enable the Audiobooks tab.
 
 Cleartext HTTP is allowed so LAN servers such as `http://192.168.1.10:4533` work. Prefer HTTPS for anything reachable from the internet.
 

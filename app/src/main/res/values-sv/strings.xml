@@ -1067,4 +1067,25 @@
     <string name="appearance_profile_delete">Radera profil</string>
     <string name="appearance_profile_save">Spara ny profil</string>
     <string name="appearance_profile_name">Unikt profilnamn</string>
+    <string name="settings_title_servers">Servrar</string>
+    <string name="settings_title_theme_colors">Tema och färger</string>
+    <string name="settings_title_layout">Layout och navigering</string>
+    <string name="settings_title_data_backup">Data och säkerhetskopia</string>
+    <string name="settings_section_tabs">Flikar i bottenmenyn</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Konton</string>
+    <string name="settings_hub_section_listening">Lyssna</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf och Cast</string>
+    <string name="settings_hub_sleep_subtitle">Timer, nedtoning och automatiskt schema</string>
+    <string name="settings_hub_theme_subtitle">Tema, accentfärg, läsbarhet och profiler</string>
+    <string name="settings_hub_players_subtitle">Miniplayer, helskärmsspelare och indikator</string>
+    <string name="settings_hub_layout_subtitle">Flikar, bottenmeny, hemskärm och bibliotek</string>
+    <string name="settings_hub_app_details_subtitle">Språk, haptik, rotation och uppdateringar</string>
+    <string name="settings_hub_stats_sources_subtitle">Källor för lyssningsstatistik</string>
+    <string name="settings_hub_data_backup_subtitle">Säkerhetskopia, import och rensning av lokal data</string>
+    <string name="settings_download_manage">Hantera nedladdningar</string>
+    <string name="settings_notifications_history_count">%1$d sparade</string>
+    <string name="settings_search_hint">Sök i inställningar</string>
+    <string name="settings_search_clear">Rensa sökning</string>
+    <string name="settings_search_empty">Inga inställningar matchar sökningen</string>
 </resources>

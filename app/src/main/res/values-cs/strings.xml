@@ -1045,4 +1045,25 @@
     <string name="appearance_profile_delete">Smazat profil</string>
     <string name="appearance_profile_save">Uložit nový profil</string>
     <string name="appearance_profile_name">Jedinečný název profilu</string>
+    <string name="settings_title_servers">Servery</string>
+    <string name="settings_title_theme_colors">Motiv a barvy</string>
+    <string name="settings_title_layout">Rozložení a navigace</string>
+    <string name="settings_title_data_backup">Data a záloha</string>
+    <string name="settings_section_tabs">Karty ve spodní nabídce</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Účty</string>
+    <string name="settings_hub_section_listening">Poslech</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf a Cast</string>
+    <string name="settings_hub_sleep_subtitle">Časovač, zeslabení a automatický plán</string>
+    <string name="settings_hub_theme_subtitle">Motiv, barva zvýraznění, čitelnost a profily</string>
+    <string name="settings_hub_players_subtitle">Minipřehrávač, přehrávač na celou obrazovku a indikátor</string>
+    <string name="settings_hub_layout_subtitle">Karty, spodní nabídka, domovská obrazovka a knihovna</string>
+    <string name="settings_hub_app_details_subtitle">Jazyk, haptika, otáčení a aktualizace</string>
+    <string name="settings_hub_stats_sources_subtitle">Zdroje statistik poslechu</string>
+    <string name="settings_hub_data_backup_subtitle">Záloha, import a mazání místních dat</string>
+    <string name="settings_download_manage">Spravovat stažené</string>
+    <string name="settings_notifications_history_count">Uloženo: %1$d</string>
+    <string name="settings_search_hint">Hledat v nastavení</string>
+    <string name="settings_search_clear">Vymazat hledání</string>
+    <string name="settings_search_empty">Hledání neodpovídá žádné nastavení</string>
 </resources>

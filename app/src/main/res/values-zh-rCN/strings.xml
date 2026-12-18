@@ -1060,4 +1060,25 @@
     <string name="appearance_profile_delete">删除配置</string>
     <string name="appearance_profile_save">保存新配置</string>
     <string name="appearance_profile_name">唯一配置名称</string>
+    <string name="settings_title_servers">服务器</string>
+    <string name="settings_title_theme_colors">主题与颜色</string>
+    <string name="settings_title_layout">布局与导航</string>
+    <string name="settings_title_data_backup">数据与备份</string>
+    <string name="settings_section_tabs">底部菜单标签</string>
+    <string name="settings_section_cast">投屏</string>
+    <string name="settings_hub_section_accounts">账户</string>
+    <string name="settings_hub_section_listening">收听</string>
+    <string name="settings_hub_servers_subtitle">Navidrome、Audiobookshelf 和投屏</string>
+    <string name="settings_hub_sleep_subtitle">定时器、淡出和自动计划</string>
+    <string name="settings_hub_theme_subtitle">主题、强调色、可读性和配置</string>
+    <string name="settings_hub_players_subtitle">迷你播放器、全屏播放器和指示器</string>
+    <string name="settings_hub_layout_subtitle">标签、底部菜单、主屏幕和资料库</string>
+    <string name="settings_hub_app_details_subtitle">语言、触感反馈、旋转和更新</string>
+    <string name="settings_hub_stats_sources_subtitle">收听统计来源</string>
+    <string name="settings_hub_data_backup_subtitle">备份、导入和清除本地数据</string>
+    <string name="settings_download_manage">管理下载</string>
+    <string name="settings_notifications_history_count">已保存 %1$d 条</string>
+    <string name="settings_search_hint">搜索设置</string>
+    <string name="settings_search_clear">清除搜索</string>
+    <string name="settings_search_empty">没有匹配的设置</string>
 </resources>

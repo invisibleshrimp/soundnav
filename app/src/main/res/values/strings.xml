@@ -1071,4 +1071,27 @@
     <string name="appearance_profile_delete">Delete profile</string>
     <string name="appearance_profile_save">Save new profile</string>
     <string name="appearance_profile_name">Unique profile name</string>
+    <string name="settings_server_navidrome_title" translatable="false">Navidrome / Subsonic</string>
+    <string name="settings_server_abs_title" translatable="false">Audiobookshelf</string>
+    <string name="settings_title_servers">Servers</string>
+    <string name="settings_title_theme_colors">Theme &amp; colors</string>
+    <string name="settings_title_layout">Layout &amp; navigation</string>
+    <string name="settings_title_data_backup">Data &amp; backup</string>
+    <string name="settings_section_tabs">Tabs in the bottom menu</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Accounts</string>
+    <string name="settings_hub_section_listening">Listening</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf and Cast</string>
+    <string name="settings_hub_sleep_subtitle">Timer, fade-out and automatic schedule</string>
+    <string name="settings_hub_theme_subtitle">Theme, accent color, readability and profiles</string>
+    <string name="settings_hub_players_subtitle">Mini player, full-screen player and indicator</string>
+    <string name="settings_hub_layout_subtitle">Tabs, bottom menu, home screen and library</string>
+    <string name="settings_hub_app_details_subtitle">Language, haptics, rotation and updates</string>
+    <string name="settings_hub_stats_sources_subtitle">Sources for listening statistics</string>
+    <string name="settings_hub_data_backup_subtitle">Backup, import and clearing local data</string>
+    <string name="settings_download_manage">Manage downloads</string>
+    <string name="settings_notifications_history_count">%1$d saved</string>
+    <string name="settings_search_hint">Search settings</string>
+    <string name="settings_search_clear">Clear search</string>
+    <string name="settings_search_empty">No settings match your search</string>
 </resources>

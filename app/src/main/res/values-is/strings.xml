@@ -1044,4 +1044,25 @@
     <string name="appearance_profile_delete">Eyða sniði</string>
     <string name="appearance_profile_save">Vista nýtt snið</string>
     <string name="appearance_profile_name">Einkvæmt heiti sniðs</string>
+    <string name="settings_title_servers">Netþjónar</string>
+    <string name="settings_title_theme_colors">Þema og litir</string>
+    <string name="settings_title_layout">Útlit og leiðsögn</string>
+    <string name="settings_title_data_backup">Gögn og öryggisafrit</string>
+    <string name="settings_section_tabs">Flipar í neðri valmynd</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Aðgangar</string>
+    <string name="settings_hub_section_listening">Hlustun</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf og Cast</string>
+    <string name="settings_hub_sleep_subtitle">Tímastillir, deyfing og sjálfvirk áætlun</string>
+    <string name="settings_hub_theme_subtitle">Þema, áherslulitur, læsileiki og snið</string>
+    <string name="settings_hub_players_subtitle">Smáspilari, heilskjáspilari og vísir</string>
+    <string name="settings_hub_layout_subtitle">Flipar, neðri valmynd, heimaskjár og safn</string>
+    <string name="settings_hub_app_details_subtitle">Tungumál, titringur, snúningur og uppfærslur</string>
+    <string name="settings_hub_stats_sources_subtitle">Heimildir hlustunartölfræði</string>
+    <string name="settings_hub_data_backup_subtitle">Öryggisafrit, innflutningur og hreinsun staðbundinna gagna</string>
+    <string name="settings_download_manage">Stjórna niðurhali</string>
+    <string name="settings_notifications_history_count">%1$d vistað</string>
+    <string name="settings_search_hint">Leita í stillingum</string>
+    <string name="settings_search_clear">Hreinsa leit</string>
+    <string name="settings_search_empty">Engar stillingar passa við leitina</string>
 </resources>

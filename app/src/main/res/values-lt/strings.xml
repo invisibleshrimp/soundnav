@@ -1044,4 +1044,25 @@
     <string name="appearance_profile_delete">Ištrinti profilį</string>
     <string name="appearance_profile_save">Išsaugoti naują profilį</string>
     <string name="appearance_profile_name">Unikalus profilio pavadinimas</string>
+    <string name="settings_title_servers">Serveriai</string>
+    <string name="settings_title_theme_colors">Tema ir spalvos</string>
+    <string name="settings_title_layout">Išdėstymas ir naršymas</string>
+    <string name="settings_title_data_backup">Duomenys ir atsarginė kopija</string>
+    <string name="settings_section_tabs">Apatinio meniu skirtukai</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Paskyros</string>
+    <string name="settings_hub_section_listening">Klausymas</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf ir Cast</string>
+    <string name="settings_hub_sleep_subtitle">Laikmatis, nutildymas ir automatinis grafikas</string>
+    <string name="settings_hub_theme_subtitle">Tema, akcento spalva, skaitomumas ir profiliai</string>
+    <string name="settings_hub_players_subtitle">Mini grotuvas, viso ekrano grotuvas ir indikatorius</string>
+    <string name="settings_hub_layout_subtitle">Skirtukai, apatinis meniu, pradžios ekranas ir biblioteka</string>
+    <string name="settings_hub_app_details_subtitle">Kalba, vibracija, pasukimas ir naujiniai</string>
+    <string name="settings_hub_stats_sources_subtitle">Klausymo statistikos šaltiniai</string>
+    <string name="settings_hub_data_backup_subtitle">Atsarginė kopija, importas ir vietinių duomenų valymas</string>
+    <string name="settings_download_manage">Tvarkyti atsisiuntimus</string>
+    <string name="settings_notifications_history_count">Išsaugota: %1$d</string>
+    <string name="settings_search_hint">Ieškoti nustatymuose</string>
+    <string name="settings_search_clear">Išvalyti paiešką</string>
+    <string name="settings_search_empty">Jokie nustatymai neatitinka paieškos</string>
 </resources>

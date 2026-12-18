@@ -78,9 +78,14 @@ Progress PATCH alone will not update the Stats day chart.
 
 `LocalListeningStatsStore` records device-owned listening (music + audiobooks; ready for future local files). Stats settings can enable Soundnav, ABS, and/or Navidrome independently.
 
-### Settings tab toggles
+### Settings structure
 
-On Music / Audiobooks / Stats settings subpages, the “show tab” toggle stays at the **top** of the page.
+The settings hub (in `MainScreen`) groups pages as **Accounts** (Servers), **Listening** (Music, Audiobooks, Sleep timer, Downloads), **Customization** (Theme & colors, Players, Layout & navigation), **General** (App, Notifications, Stats, Data & backup) and **About** (changelog, privacy policy, data safety). A search field at the top filters `settingsSearchEntries` in `ui/settings/SettingsSearch.kt`; add new settings there so they can be found.
+
+- Server connections (Navidrome, Audiobookshelf, ABS library, Cast URL) live only on the Servers page.
+- The “show tab” toggles for Music / Audiobooks / Stats live together at the **top** of Layout & navigation.
+- Settings pages hold settings. Content such as the download queue/downloaded items (`DownloadManager`) and saved alerts (`NotificationHistory`) are sub-pages opened from a row; `SettingsCategory.parent` controls where back goes.
+- Each setting appears on exactly one page — do not duplicate controls across pages.
 
 ## Localization
 

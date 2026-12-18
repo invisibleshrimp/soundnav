@@ -1044,4 +1044,25 @@
     <string name="appearance_profile_delete">Șterge profilul</string>
     <string name="appearance_profile_save">Salvează un profil nou</string>
     <string name="appearance_profile_name">Nume unic de profil</string>
+    <string name="settings_title_servers">Servere</string>
+    <string name="settings_title_theme_colors">Temă și culori</string>
+    <string name="settings_title_layout">Aspect și navigare</string>
+    <string name="settings_title_data_backup">Date și backup</string>
+    <string name="settings_section_tabs">File în meniul de jos</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Conturi</string>
+    <string name="settings_hub_section_listening">Ascultare</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf și Cast</string>
+    <string name="settings_hub_sleep_subtitle">Temporizator, estompare și program automat</string>
+    <string name="settings_hub_theme_subtitle">Temă, culoare de accent, lizibilitate și profiluri</string>
+    <string name="settings_hub_players_subtitle">Mini player, player pe ecran complet și indicator</string>
+    <string name="settings_hub_layout_subtitle">File, meniul de jos, ecranul principal și biblioteca</string>
+    <string name="settings_hub_app_details_subtitle">Limbă, vibrații, rotire și actualizări</string>
+    <string name="settings_hub_stats_sources_subtitle">Surse pentru statisticile de ascultare</string>
+    <string name="settings_hub_data_backup_subtitle">Backup, import și ștergerea datelor locale</string>
+    <string name="settings_download_manage">Gestionează descărcările</string>
+    <string name="settings_notifications_history_count">%1$d salvate</string>
+    <string name="settings_search_hint">Caută în setări</string>
+    <string name="settings_search_clear">Șterge căutarea</string>
+    <string name="settings_search_empty">Nicio setare nu corespunde căutării</string>
 </resources>

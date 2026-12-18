@@ -1044,4 +1044,25 @@
     <string name="appearance_profile_delete">Izbriši profil</string>
     <string name="appearance_profile_save">Shrani nov profil</string>
     <string name="appearance_profile_name">Enolično ime profila</string>
+    <string name="settings_title_servers">Strežniki</string>
+    <string name="settings_title_theme_colors">Tema in barve</string>
+    <string name="settings_title_layout">Postavitev in navigacija</string>
+    <string name="settings_title_data_backup">Podatki in varnostna kopija</string>
+    <string name="settings_section_tabs">Zavihki v spodnjem meniju</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Računi</string>
+    <string name="settings_hub_section_listening">Poslušanje</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf in Cast</string>
+    <string name="settings_hub_sleep_subtitle">Časovnik, pojemanje in samodejni urnik</string>
+    <string name="settings_hub_theme_subtitle">Tema, poudarna barva, berljivost in profili</string>
+    <string name="settings_hub_players_subtitle">Mini predvajalnik, celozaslonski predvajalnik in indikator</string>
+    <string name="settings_hub_layout_subtitle">Zavihki, spodnji meni, začetni zaslon in knjižnica</string>
+    <string name="settings_hub_app_details_subtitle">Jezik, haptika, vrtenje in posodobitve</string>
+    <string name="settings_hub_stats_sources_subtitle">Viri statistike poslušanja</string>
+    <string name="settings_hub_data_backup_subtitle">Varnostna kopija, uvoz in brisanje lokalnih podatkov</string>
+    <string name="settings_download_manage">Upravljaj prenose</string>
+    <string name="settings_notifications_history_count">Shranjeno: %1$d</string>
+    <string name="settings_search_hint">Iskanje v nastavitvah</string>
+    <string name="settings_search_clear">Počisti iskanje</string>
+    <string name="settings_search_empty">Nobena nastavitev se ne ujema z iskanjem</string>
 </resources>

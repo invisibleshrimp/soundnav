@@ -1060,4 +1060,25 @@
     <string name="appearance_profile_delete">प्रोफ़ाइल मिटाएं</string>
     <string name="appearance_profile_save">नई प्रोफ़ाइल सेव करें</string>
     <string name="appearance_profile_name">अलग प्रोफ़ाइल नाम</string>
+    <string name="settings_title_servers">सर्वर</string>
+    <string name="settings_title_theme_colors">थीम और रंग</string>
+    <string name="settings_title_layout">लेआउट और नेविगेशन</string>
+    <string name="settings_title_data_backup">डेटा और बैकअप</string>
+    <string name="settings_section_tabs">नीचे के मेनू में टैब</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">खाते</string>
+    <string name="settings_hub_section_listening">सुनना</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf और Cast</string>
+    <string name="settings_hub_sleep_subtitle">टाइमर, फ़ेड-आउट और स्वचालित शेड्यूल</string>
+    <string name="settings_hub_theme_subtitle">थीम, एक्सेंट रंग, पठनीयता और प्रोफ़ाइल</string>
+    <string name="settings_hub_players_subtitle">मिनी प्लेयर, फ़ुल-स्क्रीन प्लेयर और संकेतक</string>
+    <string name="settings_hub_layout_subtitle">टैब, नीचे का मेनू, होम स्क्रीन और लाइब्रेरी</string>
+    <string name="settings_hub_app_details_subtitle">भाषा, हैप्टिक्स, रोटेशन और अपडेट</string>
+    <string name="settings_hub_stats_sources_subtitle">सुनने के आँकड़ों के स्रोत</string>
+    <string name="settings_hub_data_backup_subtitle">बैकअप, इम्पोर्ट और लोकल डेटा साफ़ करना</string>
+    <string name="settings_download_manage">डाउनलोड प्रबंधित करें</string>
+    <string name="settings_notifications_history_count">%1$d सहेजे गए</string>
+    <string name="settings_search_hint">सेटिंग्स खोजें</string>
+    <string name="settings_search_clear">खोज साफ़ करें</string>
+    <string name="settings_search_empty">कोई सेटिंग खोज से मेल नहीं खाती</string>
 </resources>

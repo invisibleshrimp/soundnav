@@ -1044,4 +1044,25 @@
     <string name="appearance_profile_delete">Supprimer le profil</string>
     <string name="appearance_profile_save">Enregistrer un nouveau profil</string>
     <string name="appearance_profile_name">Nom de profil unique</string>
+    <string name="settings_title_servers">Serveurs</string>
+    <string name="settings_title_theme_colors">Thème et couleurs</string>
+    <string name="settings_title_layout">Disposition et navigation</string>
+    <string name="settings_title_data_backup">Données et sauvegarde</string>
+    <string name="settings_section_tabs">Onglets du menu inférieur</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Comptes</string>
+    <string name="settings_hub_section_listening">Écoute</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf et Cast</string>
+    <string name="settings_hub_sleep_subtitle">Minuteur, fondu et programmation automatique</string>
+    <string name="settings_hub_theme_subtitle">Thème, couleur d\'accent, lisibilité et profils</string>
+    <string name="settings_hub_players_subtitle">Mini-lecteur, lecteur plein écran et indicateur</string>
+    <string name="settings_hub_layout_subtitle">Onglets, menu inférieur, écran d\'accueil et bibliothèque</string>
+    <string name="settings_hub_app_details_subtitle">Langue, retour haptique, rotation et mises à jour</string>
+    <string name="settings_hub_stats_sources_subtitle">Sources des statistiques d\'écoute</string>
+    <string name="settings_hub_data_backup_subtitle">Sauvegarde, importation et effacement des données locales</string>
+    <string name="settings_download_manage">Gérer les téléchargements</string>
+    <string name="settings_notifications_history_count">%1$d enregistrées</string>
+    <string name="settings_search_hint">Rechercher dans les paramètres</string>
+    <string name="settings_search_clear">Effacer la recherche</string>
+    <string name="settings_search_empty">Aucun paramètre ne correspond</string>
 </resources>

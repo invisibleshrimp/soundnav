@@ -1044,4 +1044,25 @@
     <string name="appearance_profile_delete">Kustuta profiil</string>
     <string name="appearance_profile_save">Salvesta uus profiil</string>
     <string name="appearance_profile_name">Kordumatu profiilinimi</string>
+    <string name="settings_title_servers">Serverid</string>
+    <string name="settings_title_theme_colors">Teema ja värvid</string>
+    <string name="settings_title_layout">Paigutus ja navigeerimine</string>
+    <string name="settings_title_data_backup">Andmed ja varukoopia</string>
+    <string name="settings_section_tabs">Alumenüü vahekaardid</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Kontod</string>
+    <string name="settings_hub_section_listening">Kuulamine</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf ja Cast</string>
+    <string name="settings_hub_sleep_subtitle">Taimer, hääbumine ja automaatne ajakava</string>
+    <string name="settings_hub_theme_subtitle">Teema, rõhuvärv, loetavus ja profiilid</string>
+    <string name="settings_hub_players_subtitle">Minimängija, täisekraanmängija ja indikaator</string>
+    <string name="settings_hub_layout_subtitle">Vahekaardid, alumenüü, avaekraan ja teek</string>
+    <string name="settings_hub_app_details_subtitle">Keel, haptika, pööramine ja uuendused</string>
+    <string name="settings_hub_stats_sources_subtitle">Kuulamisstatistika allikad</string>
+    <string name="settings_hub_data_backup_subtitle">Varukoopia, import ja kohalike andmete kustutamine</string>
+    <string name="settings_download_manage">Halda allalaadimisi</string>
+    <string name="settings_notifications_history_count">Salvestatud: %1$d</string>
+    <string name="settings_search_hint">Otsi seadetest</string>
+    <string name="settings_search_clear">Tühjenda otsing</string>
+    <string name="settings_search_empty">Ükski seade ei vasta otsingule</string>
 </resources>

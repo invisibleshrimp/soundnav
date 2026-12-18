@@ -120,16 +120,50 @@ import se.soundnav.app.ui.theme.SoundnavPurpleLight
 import kotlin.math.roundToInt
 
 enum class SettingsCategory {
-    App,
-    Appearance,
-    Data,
+    Servers,
     Music,
     Audiobooks,
-    Stats,
+    SleepTimer,
     Downloaded,
+    DownloadManager,
+    Appearance,
+    Players,
+    Layout,
+    App,
     Notifications,
+    NotificationHistory,
+    Stats,
+    Data,
     Changelog,
 }
+
+/** Title shown in the top bar of a settings page and in search results. */
+val SettingsCategory.titleRes: Int
+    get() = when (this) {
+        SettingsCategory.Servers -> R.string.settings_title_servers
+        SettingsCategory.Music -> R.string.settings_title_music
+        SettingsCategory.Audiobooks -> R.string.settings_title_audiobooks
+        SettingsCategory.SleepTimer -> R.string.settings_section_sleep
+        SettingsCategory.Downloaded -> R.string.settings_section_downloads
+        SettingsCategory.DownloadManager -> R.string.settings_title_downloaded
+        SettingsCategory.Appearance -> R.string.settings_title_theme_colors
+        SettingsCategory.Players -> R.string.settings_section_players
+        SettingsCategory.Layout -> R.string.settings_title_layout
+        SettingsCategory.App -> R.string.settings_title_app
+        SettingsCategory.Notifications -> R.string.settings_title_notifications
+        SettingsCategory.NotificationHistory -> R.string.settings_notifications_history
+        SettingsCategory.Stats -> R.string.settings_title_stats
+        SettingsCategory.Data -> R.string.settings_title_data_backup
+        SettingsCategory.Changelog -> R.string.settings_title_changelog
+    }
+
+/** Page that back navigation returns to; null means the settings hub. */
+val SettingsCategory.parent: SettingsCategory?
+    get() = when (this) {
+        SettingsCategory.DownloadManager -> SettingsCategory.Downloaded
+        SettingsCategory.NotificationHistory -> SettingsCategory.Notifications
+        else -> null
+    }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -137,6 +171,7 @@ fun SettingsScreen(
     container: AppContainer,
     category: SettingsCategory,
     onBack: () -> Unit,
+    onOpenCategory: (SettingsCategory) -> Unit = {},
     onServerChanged: () -> Unit = {},
     onMusicChanged: () -> Unit = {},
     onAudiobooksChanged: () -> Unit = {},
@@ -397,7 +432,24 @@ fun SettingsScreen(
 
     LaunchedEffect(category) {
         when (category) {
-            SettingsCategory.App -> {
+            SettingsCategory.Servers -> {
+                credentials = credentialsStore.getCredentials()
+                absCredentials = absCredentialsStore.getCredentials()
+                castServerUrlPreference = appPrefs.getCastServerUrlPreference()
+                selectedLibraryId = absRepository.currentLibraryId()
+                if (absCredentialsStore.hasCredentials()) {
+                    isLoadingLibraries = true
+                    absLibraries = runCatching {
+                        withContext(Dispatchers.IO) {
+                            absRepository.getLibraries(bookOnly = true)
+                        }
+                    }.getOrDefault(emptyList())
+                    isLoadingLibraries = false
+                } else {
+                    absLibraries = emptyList()
+                }
+            }
+            SettingsCategory.SleepTimer -> {
                 sleepTimerMinutes = sleepTimerPrefs.activeDurationMinutes()
                 sleepTimerMode = sleepTimerPrefs.getMode()
                 sleepRewindMinutes = sleepTimerPrefs.getAudiobookSleepRewindMinutes()
@@ -407,11 +459,22 @@ fun SettingsScreen(
                 autoSleepStartMinutes = sleepTimerPrefs.getAutoSleepTimerStartMinutes()
                 autoSleepEndMinutes = sleepTimerPrefs.getAutoSleepTimerEndMinutes()
                 autoSleepDurationMinutes = sleepTimerPrefs.getAutoSleepTimerDurationMinutes()
+            }
+            SettingsCategory.App -> {
                 orientationLock = appPrefs.getScreenOrientationLock()
                 hapticLevel = appPrefs.getHapticFeedbackLevel()
-                themeMode = appPrefs.getThemeMode()
             }
-            SettingsCategory.Appearance -> readAppearancePreferences()
+            SettingsCategory.Appearance,
+            SettingsCategory.Players,
+            -> readAppearancePreferences()
+            SettingsCategory.Layout -> {
+                readAppearancePreferences()
+                credentials = credentialsStore.getCredentials()
+                absCredentials = absCredentialsStore.getCredentials()
+                musicTabEnabled = musicPrefs.isTabEnabled()
+                audiobooksTabEnabled = audiobooksPrefs.isTabEnabled()
+                statsTabEnabled = statsPrefs.isTabEnabled()
+            }
             SettingsCategory.Data -> {
                 credentials = credentialsStore.getCredentials()
                 dataActionMessage = null
@@ -423,7 +486,6 @@ fun SettingsScreen(
                 lyricsSource = musicPrefs.getLyricsSource()
                 crossfadeSeconds = musicPrefs.getCrossfadeDurationSeconds()
                 defaultMusicFilter = musicPrefs.getDefaultLibraryFilter()
-                castServerUrlPreference = appPrefs.getCastServerUrlPreference()
                 hiddenGenres = musicPrefs.getHiddenGenres()
                 if (credentialsStore.hasCredentials()) {
                     isLoadingGenres = true
@@ -454,20 +516,10 @@ fun SettingsScreen(
                     audiobooksPrefs.isMissingSeriesSourceEnabled(SeriesLookupSource.OpenLibrary)
                 missingSeriesSourceGoogleBooks =
                     audiobooksPrefs.isMissingSeriesSourceEnabled(SeriesLookupSource.GoogleBooks)
-                selectedLibraryId = absRepository.currentLibraryId()
-                if (absCredentialsStore.hasCredentials()) {
-                    isLoadingLibraries = true
-                    absLibraries = runCatching {
-                        withContext(Dispatchers.IO) {
-                            absRepository.getLibraries(bookOnly = true)
-                        }
-                    }.getOrDefault(emptyList())
-                    isLoadingLibraries = false
-                } else {
-                    absLibraries = emptyList()
-                }
             }
-            SettingsCategory.Downloaded -> {
+            SettingsCategory.Downloaded,
+            SettingsCategory.DownloadManager,
+            -> {
                 downloadStorageLimitBytes = downloadPrefs.getStorageLimitBytes()
                 concurrentDownloads = downloadPrefs.getConcurrentDownloads()
                 autoDownloadNextAudiobook = downloadPrefs.isAutoDownloadNextAudiobookEnabled()
@@ -475,7 +527,6 @@ fun SettingsScreen(
                 requireChargingDownloads = downloadPrefs.isRequireCharging()
             }
             SettingsCategory.Stats -> {
-                statsTabEnabled = statsPrefs.isTabEnabled()
                 statsAudiobookEnabled = statsPrefs.isAudiobookStatsEnabled()
                 statsMusicEnabled = statsPrefs.isMusicStatsEnabled()
                 statsSoundnavEnabled = statsPrefs.isSoundnavStatsEnabled()
@@ -487,27 +538,24 @@ fun SettingsScreen(
                     audiobooksPrefs.isFollowedAuthorNotificationsEnabled()
                 savedNotifications = container.savedNotificationsStore.all()
             }
+            SettingsCategory.NotificationHistory -> {
+                savedNotifications = container.savedNotificationsStore.all()
+            }
             SettingsCategory.Changelog -> Unit
         }
     }
 
-    val titleRes = when (category) {
-        SettingsCategory.App -> R.string.settings_title_app
-        SettingsCategory.Appearance -> R.string.settings_section_appearance
-        SettingsCategory.Data -> R.string.settings_title_data
-        SettingsCategory.Music -> R.string.settings_title_music
-        SettingsCategory.Audiobooks -> R.string.settings_title_audiobooks
-        SettingsCategory.Stats -> R.string.settings_title_stats
-        SettingsCategory.Downloaded -> R.string.settings_title_downloaded
-        SettingsCategory.Notifications -> R.string.settings_title_notifications
-        SettingsCategory.Changelog -> R.string.settings_title_changelog
-    }
+    val titleRes = category.titleRes
 
     val hasSettingsOverlay = showSleepTimerDialog || showServerEditor || showAbsEditor ||
         showRemoveConfirm || showAbsRemoveConfirm || pendingDeleteNotification != null ||
         showClearNotificationsConfirm
     SideEffect {
-        if (category == SettingsCategory.Downloaded) return@SideEffect
+        if (category == SettingsCategory.Downloaded ||
+            category == SettingsCategory.DownloadManager
+        ) {
+            return@SideEffect
+        }
         onRegisterDrawerBackIntercept(
             if (hasSettingsOverlay) {
                 {
@@ -575,10 +623,12 @@ fun SettingsScreen(
             )
         },
     ) { padding ->
-        if (category == SettingsCategory.Downloaded) {
+        if (category == SettingsCategory.Downloaded || category == SettingsCategory.DownloadManager) {
             DownloadedSettingsContent(
                 container = container,
                 contentPadding = padding,
+                manageContent = category == SettingsCategory.DownloadManager,
+                onOpenManager = { onOpenCategory(SettingsCategory.DownloadManager) },
                 downloadStorageLimitBytes = downloadStorageLimitBytes,
                 onDownloadStorageLimitChanged = { bytes ->
                     downloadStorageLimitBytes = bytes
@@ -620,7 +670,7 @@ fun SettingsScreen(
         ) {
             when (category) {
                 SettingsCategory.App -> {
-                    SettingsHubSection(title = stringResource(R.string.settings_section_appearance)) {
+                    SettingsHubSection(title = stringResource(R.string.settings_hub_section_general)) {
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_language),
                             subtitle = stringResource(R.string.settings_language_hint),
@@ -632,21 +682,6 @@ fun SettingsScreen(
                                 onLanguageSelected = { language ->
                                     selected = language
                                     localeStore.setLanguage(language)
-                                },
-                            )
-                        }
-                        SettingsFieldBlock(
-                            title = stringResource(R.string.settings_theme),
-                            subtitle = stringResource(R.string.settings_theme_hint),
-                            icon = Icons.Default.DarkMode,
-                            showDivider = true,
-                        ) {
-                            ThemeModeDropdown(
-                                selected = themeMode,
-                                onSelected = { mode ->
-                                    themeMode = mode
-                                    appPrefs.setThemeMode(mode)
-                                    onThemeModeChanged(mode)
                                 },
                             )
                         }
@@ -669,7 +704,6 @@ fun SettingsScreen(
                             title = stringResource(R.string.settings_haptics),
                             subtitle = stringResource(R.string.settings_haptics_hint),
                             icon = Icons.Default.Vibration,
-                            showDivider = true,
                         ) {
                             HapticLevelDropdown(
                                 selected = hapticLevel,
@@ -680,21 +714,32 @@ fun SettingsScreen(
                                 },
                             )
                         }
-                        SettingsFieldBlock(
-                            title = stringResource(R.string.settings_motion_intensity),
-                            subtitle = stringResource(R.string.settings_motion_intensity_hint),
-                            icon = Icons.Default.Speed,
-                        ) {
-                            MotionIntensityDropdown(
-                                selected = motionIntensityLevel,
-                                onSelected = { level ->
-                                    motionIntensityLevel = level
-                                    appPrefs.setMotionIntensityLevel(level)
-                                    onMotionIntensityChanged(level)
-                                },
-                            )
-                        }
                     }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_updates)) {
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_update_auto_check),
+                            subtitle = stringResource(R.string.settings_update_auto_check_hint),
+                            checked = autoUpdateCheckEnabled,
+                            onCheckedChange = { enabled ->
+                                autoUpdateCheckEnabled = enabled
+                                container.updatePreferenceStore.setAutoCheckEnabled(enabled)
+                            },
+                            icon = Icons.Default.NotificationsActive,
+                            showDivider = true,
+                        )
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_update_check_now),
+                            subtitle = stringResource(
+                                R.string.settings_update_installed_version,
+                                se.soundnav.app.BuildConfig.VERSION_NAME,
+                            ),
+                            icon = Icons.Default.Schedule,
+                            onClick = onCheckForUpdates,
+                        )
+                    }
+                }
+
+                SettingsCategory.SleepTimer -> {
                     SettingsHubSection(title = stringResource(R.string.settings_section_sleep)) {
                         SettingsClickRow(
                             title = stringResource(R.string.settings_sleep_timer),
@@ -821,61 +866,25 @@ fun SettingsScreen(
                             }
                         }
                     }
-                    HomeLayoutSettingsCard(
-                        homeSectionConfigStore = container.homeSectionConfigStore,
-                        onLayoutChanged = onHomeLayoutChanged,
-                    )
-                    SettingsHubSection(title = stringResource(R.string.settings_section_updates)) {
-                        SettingsToggleRow(
-                            title = stringResource(R.string.settings_update_auto_check),
-                            subtitle = stringResource(R.string.settings_update_auto_check_hint),
-                            checked = autoUpdateCheckEnabled,
-                            onCheckedChange = { enabled ->
-                                autoUpdateCheckEnabled = enabled
-                                container.updatePreferenceStore.setAutoCheckEnabled(enabled)
-                            },
-                            icon = Icons.Default.NotificationsActive,
-                            showDivider = true,
-                        )
-                        SettingsClickRow(
-                            title = stringResource(R.string.settings_update_check_now),
-                            subtitle = stringResource(
-                                R.string.settings_update_installed_version,
-                                se.soundnav.app.BuildConfig.VERSION_NAME,
-                            ),
-                            icon = Icons.Default.Schedule,
-                            onClick = onCheckForUpdates,
-                        )
-                    }
-                    SettingsHubSection(title = stringResource(R.string.settings_section_about)) {
-                        SettingsClickRow(
-                            title = stringResource(R.string.settings_privacy_policy),
-                            subtitle = stringResource(R.string.settings_privacy_policy_hint),
-                            icon = Icons.Default.Link,
-                            onClick = {
-                                val url = context.getString(R.string.privacy_policy_url)
-                                val opened = runCatching {
-                                    context.startActivity(
-                                        android.content.Intent(
-                                            android.content.Intent.ACTION_VIEW,
-                                            android.net.Uri.parse(url),
-                                        ),
-                                    )
-                                }.isSuccess
-                                if (!opened) {
-                                    toastScope.launch {
-                                        toastHostState.showWarning(
-                                            context.getString(R.string.settings_privacy_policy_open_failed),
-                                        )
-                                    }
-                                }
-                            },
-                        )
-                    }
                 }
 
                 SettingsCategory.Appearance -> {
                     SettingsHubSection(title = stringResource(R.string.settings_section_theme_accent)) {
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_theme),
+                            subtitle = stringResource(R.string.settings_theme_hint),
+                            icon = Icons.Default.DarkMode,
+                            showDivider = true,
+                        ) {
+                            ThemeModeDropdown(
+                                selected = themeMode,
+                                onSelected = { mode ->
+                                    themeMode = mode
+                                    appPrefs.setThemeMode(mode)
+                                    onThemeModeChanged(mode)
+                                },
+                            )
+                        }
                         AccentSourceSettings(
                             appearance = appearance,
                             matchCover = matchAccentToCover,
@@ -944,6 +953,35 @@ fun SettingsScreen(
                             }
                         }
                     }
+                    SettingsHubSection(title = stringResource(R.string.appearance_profiles)) {
+                        AppearanceProfilesSettings(appPrefs, ::applyAppearancePreferences)
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_appearance_reset)) {
+                        SettingsGroupContent {
+                            Text(
+                                text = stringResource(R.string.settings_appearance_reset_defaults_hint),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
+                            SettingsOutlineButton(
+                                onClick = {
+                                    AppearanceDefaults.reset(appPrefs)
+                                    applyAppearancePreferences()
+                                    toastScope.launch {
+                                        toastHostState.showSuccess(
+                                            context.getString(R.string.settings_appearance_reset_defaults_done),
+                                        )
+                                    }
+                                },
+                            ) {
+                                Text(stringResource(R.string.settings_appearance_reset_defaults))
+                            }
+                        }
+                    }
+                }
+
+                SettingsCategory.Players -> {
                     SettingsHubSection(title = stringResource(R.string.settings_section_players)) {
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_mini_player),
@@ -1084,6 +1122,63 @@ fun SettingsScreen(
                             )
                         }
                     }
+                }
+
+                SettingsCategory.Layout -> {
+                    val musicTabVisible = musicTabEnabled && credentials != null
+                    val audiobooksTabVisible = audiobooksTabEnabled && absCredentials != null
+                    val canDisableMusicTab = !musicTabVisible || audiobooksTabVisible
+                    val canDisableAudiobooksTab = !audiobooksTabVisible || musicTabVisible
+                    SettingsHubSection(title = stringResource(R.string.settings_section_tabs)) {
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_music_show),
+                            subtitle = stringResource(
+                                if (canDisableMusicTab || credentials == null) {
+                                    R.string.settings_music_show_hint
+                                } else {
+                                    R.string.settings_library_tab_required
+                                },
+                            ),
+                            checked = musicTabVisible,
+                            enabled = credentials != null && canDisableMusicTab,
+                            onCheckedChange = { enabled ->
+                                if (!enabled && !audiobooksTabVisible) return@SettingsToggleRow
+                                musicTabEnabled = enabled
+                                musicPrefs.setTabEnabled(enabled)
+                                onMusicChanged()
+                            },
+                            showDivider = true,
+                        )
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_audiobooks_show),
+                            subtitle = stringResource(
+                                if (canDisableAudiobooksTab || absCredentials == null) {
+                                    R.string.settings_audiobooks_show_hint
+                                } else {
+                                    R.string.settings_library_tab_required
+                                },
+                            ),
+                            checked = audiobooksTabVisible,
+                            enabled = absCredentials != null && canDisableAudiobooksTab,
+                            onCheckedChange = { enabled ->
+                                if (!enabled && !musicTabVisible) return@SettingsToggleRow
+                                audiobooksTabEnabled = enabled
+                                audiobooksPrefs.setTabEnabled(enabled)
+                                onAudiobooksChanged()
+                            },
+                            showDivider = true,
+                        )
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_stats_show),
+                            subtitle = stringResource(R.string.settings_stats_show_hint),
+                            checked = statsTabEnabled,
+                            onCheckedChange = { enabled ->
+                                statsTabEnabled = enabled
+                                statsPrefs.setTabEnabled(enabled)
+                                onStatsChanged()
+                            },
+                        )
+                    }
                     SettingsHubSection(title = stringResource(R.string.settings_section_navigation)) {
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_bottom_nav_icons),
@@ -1178,6 +1273,10 @@ fun SettingsScreen(
                             )
                         }
                     }
+                    HomeLayoutSettingsCard(
+                        homeSectionConfigStore = container.homeSectionConfigStore,
+                        onLayoutChanged = onHomeLayoutChanged,
+                    )
                     SettingsHubSection(title = stringResource(R.string.settings_section_library_look)) {
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_library_density),
@@ -1265,32 +1364,6 @@ fun SettingsScreen(
                             )
                         }
                     }
-                    SettingsHubSection(title = stringResource(R.string.appearance_profiles)) {
-                        AppearanceProfilesSettings(appPrefs, ::applyAppearancePreferences)
-                    }
-                    SettingsHubSection(title = stringResource(R.string.settings_section_appearance_reset)) {
-                        SettingsGroupContent {
-                            Text(
-                                text = stringResource(R.string.settings_appearance_reset_defaults_hint),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Spacer(modifier = Modifier.height(16.dp))
-                            SettingsOutlineButton(
-                                onClick = {
-                                    AppearanceDefaults.reset(appPrefs)
-                                    applyAppearancePreferences()
-                                    toastScope.launch {
-                                        toastHostState.showSuccess(
-                                            context.getString(R.string.settings_appearance_reset_defaults_done),
-                                        )
-                                    }
-                                },
-                            ) {
-                                Text(stringResource(R.string.settings_appearance_reset_defaults))
-                            }
-                        }
-                    }
                 }
 
                 SettingsCategory.Data -> {
@@ -1371,31 +1444,9 @@ fun SettingsScreen(
                     }
                 }
 
-                SettingsCategory.Music -> {
-                    val musicTabVisible = musicTabEnabled && credentials != null
-                    val audiobooksTabVisible = audiobooksTabEnabled && absCredentials != null
-                    val canDisableMusicTab = !musicTabVisible || audiobooksTabVisible
-                    SettingsHubSection(title = stringResource(R.string.settings_section_tab)) {
-                        SettingsToggleRow(
-                            title = stringResource(R.string.settings_music_show),
-                            subtitle = stringResource(
-                                if (canDisableMusicTab || credentials == null) {
-                                    R.string.settings_music_show_hint
-                                } else {
-                                    R.string.settings_library_tab_required
-                                },
-                            ),
-                            checked = musicTabVisible,
-                            enabled = credentials != null && canDisableMusicTab,
-                            onCheckedChange = { enabled ->
-                                if (!enabled && !audiobooksTabVisible) return@SettingsToggleRow
-                                musicTabEnabled = enabled
-                                musicPrefs.setTabEnabled(enabled)
-                                onMusicChanged()
-                            },
-                        )
-                    }
+                SettingsCategory.Servers -> {
                     ServerSettingsCard(
+                        title = stringResource(R.string.settings_server_navidrome_title),
                         hint = stringResource(R.string.settings_server_hint),
                         serverUrl = credentials?.displayLabel(),
                         signedInAs = credentials?.username,
@@ -1413,12 +1464,71 @@ fun SettingsScreen(
                         removeLabel = stringResource(R.string.settings_server_remove),
                         statusMessage = statusMessage,
                     )
-                    SettingsHubSection(title = stringResource(R.string.settings_section_playback)) {
+                    ServerSettingsCard(
+                        title = stringResource(R.string.settings_server_abs_title),
+                        hint = stringResource(R.string.settings_audiobooks_hint),
+                        serverUrl = absCredentials?.displayLabel(),
+                        signedInAs = absCredentials?.username,
+                        emptyMessage = stringResource(R.string.settings_abs_none),
+                        primaryAction = {
+                            absError = null
+                            absStatusMessage = null
+                            showAbsEditor = true
+                        },
+                        primaryLabel = stringResource(
+                            if (absCredentials != null) R.string.settings_abs_change
+                            else R.string.settings_abs_add,
+                        ),
+                        removeAction = if (absCredentials != null) ({ showAbsRemoveConfirm = true }) else null,
+                        removeLabel = stringResource(R.string.settings_abs_remove),
+                        statusMessage = absStatusMessage,
+                    )
+                    if (absCredentials != null) {
+                        SettingsHubSection(title = stringResource(R.string.settings_abs_library)) {
+                            SettingsFieldBlock(
+                                title = stringResource(R.string.settings_abs_library),
+                                subtitle = stringResource(R.string.settings_abs_library_hint),
+                                icon = Icons.Default.ViewModule,
+                            ) {
+                                if (isLoadingLibraries) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                                        color = SoundnavPurpleLight,
+                                    )
+                                } else if (absLibraries.isEmpty()) {
+                                    Text(
+                                        text = stringResource(R.string.settings_abs_library_empty),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                } else {
+                                    AbsLibraryDropdown(
+                                        libraries = absLibraries,
+                                        selectedLibraryId = selectedLibraryId,
+                                        onSelected = { libraryId ->
+                                            if (libraryId == selectedLibraryId) return@AbsLibraryDropdown
+                                            scope.launch {
+                                                try {
+                                                    withContext(Dispatchers.IO) {
+                                                        absRepository.setLibraryId(libraryId)
+                                                    }
+                                                    selectedLibraryId = libraryId
+                                                    onAudiobooksLibraryChanged()
+                                                } catch (_: Exception) {
+                                                    toastScope.launch { toastHostState.showWarning(context.getString(R.string.error_switch_library)) }
+                                                    absStatusMessage = null
+                                                }
+                                            }
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_cast)) {
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_cast_server_url),
                             subtitle = stringResource(R.string.settings_cast_server_url_hint),
                             icon = Icons.Default.Link,
-                            showDivider = true,
                         ) {
                             CastServerUrlPreferenceDropdown(
                                 selected = castServerUrlPreference,
@@ -1428,6 +1538,21 @@ fun SettingsScreen(
                                 },
                             )
                         }
+                    }
+                }
+
+                SettingsCategory.Music -> {
+                    if (credentials == null) {
+                        SettingsHubGroup {
+                            SettingsClickRow(
+                                title = stringResource(R.string.settings_server_add),
+                                subtitle = stringResource(R.string.settings_server_none),
+                                icon = Icons.Default.Link,
+                                onClick = { onOpenCategory(SettingsCategory.Servers) },
+                            )
+                        }
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_playback)) {
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_stream_bitrate),
                             subtitle = stringResource(R.string.settings_stream_bitrate_hint),
@@ -1524,87 +1649,18 @@ fun SettingsScreen(
                 }
 
                 SettingsCategory.Audiobooks -> {
-                    val musicTabVisible = musicTabEnabled && credentials != null
-                    val audiobooksTabVisible = audiobooksTabEnabled && absCredentials != null
-                    val canDisableAudiobooksTab = !audiobooksTabVisible || musicTabVisible
-                    SettingsHubSection(title = stringResource(R.string.settings_section_tab)) {
-                        SettingsToggleRow(
-                            title = stringResource(R.string.settings_audiobooks_show),
-                            subtitle = stringResource(
-                                if (canDisableAudiobooksTab || absCredentials == null) {
-                                    R.string.settings_audiobooks_show_hint
-                                } else {
-                                    R.string.settings_library_tab_required
-                                },
-                            ),
-                            checked = audiobooksTabVisible,
-                            enabled = absCredentials != null && canDisableAudiobooksTab,
-                            onCheckedChange = { enabled ->
-                                if (!enabled && !musicTabVisible) return@SettingsToggleRow
-                                audiobooksTabEnabled = enabled
-                                audiobooksPrefs.setTabEnabled(enabled)
-                                onAudiobooksChanged()
-                            },
-                        )
+                    if (absCredentials == null) {
+                        SettingsHubGroup {
+                            SettingsClickRow(
+                                title = stringResource(R.string.settings_abs_add),
+                                subtitle = stringResource(R.string.settings_abs_none),
+                                icon = Icons.Default.Link,
+                                onClick = { onOpenCategory(SettingsCategory.Servers) },
+                            )
+                        }
                     }
-                    ServerSettingsCard(
-                        hint = stringResource(R.string.settings_audiobooks_hint),
-                        serverUrl = absCredentials?.displayLabel(),
-                        signedInAs = absCredentials?.username,
-                        emptyMessage = stringResource(R.string.settings_abs_none),
-                        primaryAction = {
-                            absError = null
-                            absStatusMessage = null
-                            showAbsEditor = true
-                        },
-                        primaryLabel = stringResource(
-                            if (absCredentials != null) R.string.settings_abs_change
-                            else R.string.settings_abs_add,
-                        ),
-                        removeAction = if (absCredentials != null) ({ showAbsRemoveConfirm = true }) else null,
-                        removeLabel = stringResource(R.string.settings_abs_remove),
-                        statusMessage = absStatusMessage,
-                    )
                     if (absCredentials != null) {
                         SettingsHubSection(title = stringResource(R.string.settings_section_library)) {
-                            SettingsFieldBlock(
-                                title = stringResource(R.string.settings_abs_library),
-                                subtitle = stringResource(R.string.settings_abs_library_hint),
-                                icon = Icons.Default.ViewModule,
-                                showDivider = true,
-                            ) {
-                                if (isLoadingLibraries) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.align(Alignment.CenterHorizontally),
-                                        color = SoundnavPurpleLight,
-                                    )
-                                } else if (absLibraries.isEmpty()) {
-                                    Text(
-                                        text = stringResource(R.string.settings_abs_library_empty),
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                } else {
-                                    AbsLibraryDropdown(
-                                        libraries = absLibraries,
-                                        selectedLibraryId = selectedLibraryId,
-                                        onSelected = { libraryId ->
-                                            if (libraryId == selectedLibraryId) return@AbsLibraryDropdown
-                                            scope.launch {
-                                                try {
-                                                    withContext(Dispatchers.IO) {
-                                                        absRepository.setLibraryId(libraryId)
-                                                    }
-                                                    selectedLibraryId = libraryId
-                                                    onAudiobooksLibraryChanged()
-                                                } catch (_: Exception) {
-                                                    toastScope.launch { toastHostState.showWarning(context.getString(R.string.error_switch_library)) }
-                                                    absStatusMessage = null
-                                                }
-                                            }
-                                        },
-                                    )
-                                }
-                            }
                             SettingsToggleRow(
                                 title = stringResource(R.string.settings_audiobooks_hide_library_pills),
                                 subtitle = stringResource(R.string.settings_audiobooks_hide_library_pills_hint),
@@ -1762,18 +1818,6 @@ fun SettingsScreen(
                     }
                 }
                 SettingsCategory.Stats -> {
-                    SettingsHubSection(title = stringResource(R.string.settings_section_tab)) {
-                        SettingsToggleRow(
-                            title = stringResource(R.string.settings_stats_show),
-                            subtitle = stringResource(R.string.settings_stats_show_hint),
-                            checked = statsTabEnabled,
-                            onCheckedChange = { enabled ->
-                                statsTabEnabled = enabled
-                                statsPrefs.setTabEnabled(enabled)
-                                onStatsChanged()
-                            },
-                        )
-                    }
                     SettingsHubSection(title = stringResource(R.string.settings_section_stats_sources)) {
                         SettingsToggleRow(
                             title = stringResource(R.string.settings_stats_soundnav),
@@ -1821,7 +1865,9 @@ fun SettingsScreen(
                         )
                     }
                 }
-                SettingsCategory.Downloaded -> Unit
+                SettingsCategory.Downloaded,
+                SettingsCategory.DownloadManager,
+                -> Unit
                 SettingsCategory.Notifications -> {
                     SettingsHubSection(title = stringResource(R.string.settings_section_notifications)) {
                         SettingsToggleRow(
@@ -1850,6 +1896,19 @@ fun SettingsScreen(
                             },
                         )
                     }
+                    SettingsHubGroup {
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_notifications_history),
+                            subtitle = stringResource(
+                                R.string.settings_notifications_history_count,
+                                savedNotifications.size,
+                            ),
+                            icon = Icons.Default.NotificationsActive,
+                            onClick = { onOpenCategory(SettingsCategory.NotificationHistory) },
+                        )
+                    }
+                }
+                SettingsCategory.NotificationHistory -> {
                     SettingsHubSection(title = stringResource(R.string.settings_notifications_history)) {
                         if (savedNotifications.isEmpty()) {
                             SettingsGroupContent {
@@ -2232,6 +2291,7 @@ fun SettingsScreen(
 
 @Composable
 private fun ServerSettingsCard(
+    title: String,
     hint: String,
     serverUrl: String?,
     signedInAs: String?,
@@ -2242,7 +2302,7 @@ private fun ServerSettingsCard(
     removeLabel: String,
     statusMessage: String?,
 ) {
-    SettingsHubSection(title = stringResource(R.string.settings_section_server)) {
+    SettingsHubSection(title = title) {
         SettingsGroupContent {
             Text(
                 text = hint,

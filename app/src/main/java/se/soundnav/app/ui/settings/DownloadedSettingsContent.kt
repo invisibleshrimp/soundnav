@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.Headset
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Power
@@ -62,6 +63,8 @@ import java.util.Locale
 fun DownloadedSettingsContent(
     container: AppContainer,
     contentPadding: PaddingValues,
+    manageContent: Boolean,
+    onOpenManager: () -> Unit,
     downloadStorageLimitBytes: Long,
     onDownloadStorageLimitChanged: (Long) -> Unit,
     concurrentDownloads: Int,
@@ -133,6 +136,21 @@ fun DownloadedSettingsContent(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
+        if (!manageContent) {
+        item {
+            SettingsHubGroup {
+                SettingsClickRow(
+                    title = stringResource(R.string.settings_download_manage),
+                    subtitle = if (queuedDownloads.isNotEmpty()) {
+                        stringResource(R.string.settings_download_queue_active, queuedDownloads.size)
+                    } else {
+                        stringResource(R.string.settings_downloaded_total, formatBytes(totalBytes))
+                    },
+                    icon = Icons.Default.DownloadDone,
+                    onClick = onOpenManager,
+                )
+            }
+        }
         item {
             SettingsHubSection(title = stringResource(R.string.settings_section_downloads)) {
                 SettingsToggleRow(
@@ -190,6 +208,43 @@ fun DownloadedSettingsContent(
                 }
             }
         }
+        item {
+            SettingsHubSection(title = stringResource(R.string.settings_download_automation)) {
+                SettingsFieldBlock(
+                    title = stringResource(R.string.settings_download_cleanup),
+                    subtitle = stringResource(R.string.settings_download_cleanup_hint),
+                ) {
+                    val choices = listOf(0, 30, 90)
+                    SettingsDropdown(
+                        selectedLabel = if (cleanupDays == 0) stringResource(R.string.settings_download_cleanup_off)
+                            else stringResource(R.string.settings_download_cleanup_days, cleanupDays),
+                        options = choices.map { days ->
+                            days.toString() to if (days == 0) stringResource(R.string.settings_download_cleanup_off)
+                                else stringResource(R.string.settings_download_cleanup_days, days)
+                        },
+                        onOptionSelected = { value ->
+                            cleanupDays = value.toInt()
+                            downloadPrefs.setAutoCleanupDays(cleanupDays)
+                            OfflineMaintenanceWorker.runSoon(container.applicationContext)
+                        },
+                    )
+                }
+                if (container.audiobookshelfRepository.hasConfiguredBackend()) {
+                    SettingsClickRow(
+                        title = stringResource(R.string.settings_download_series_automation_title),
+                        subtitle = stringResource(R.string.settings_download_series_automation_hint),
+                        icon = Icons.Default.Headset,
+                        trailingText = stringResource(
+                            R.string.settings_download_series_selected_count,
+                            offlineSeriesIds.size,
+                        ),
+                        onClick = { showSeriesPicker = true },
+                    )
+                }
+            }
+        }
+        }
+        if (manageContent) {
         if (offlineState.songProgress.isNotEmpty() || offlineState.retryStatus.isNotEmpty()) {
             item {
                 SettingsHubSection(title = stringResource(R.string.settings_download_status)) {
@@ -383,41 +438,6 @@ fun DownloadedSettingsContent(
                 }
             }
         }
-        item {
-            SettingsHubSection(title = stringResource(R.string.settings_download_automation)) {
-                SettingsFieldBlock(
-                    title = stringResource(R.string.settings_download_cleanup),
-                    subtitle = stringResource(R.string.settings_download_cleanup_hint),
-                ) {
-                    val choices = listOf(0, 30, 90)
-                    SettingsDropdown(
-                        selectedLabel = if (cleanupDays == 0) stringResource(R.string.settings_download_cleanup_off)
-                            else stringResource(R.string.settings_download_cleanup_days, cleanupDays),
-                        options = choices.map { days ->
-                            days.toString() to if (days == 0) stringResource(R.string.settings_download_cleanup_off)
-                                else stringResource(R.string.settings_download_cleanup_days, days)
-                        },
-                        onOptionSelected = { value ->
-                            cleanupDays = value.toInt()
-                            downloadPrefs.setAutoCleanupDays(cleanupDays)
-                            OfflineMaintenanceWorker.runSoon(container.applicationContext)
-                        },
-                    )
-                }
-                if (container.audiobookshelfRepository.hasConfiguredBackend()) {
-                    SettingsClickRow(
-                        title = stringResource(R.string.settings_download_series_automation_title),
-                        subtitle = stringResource(R.string.settings_download_series_automation_hint),
-                        icon = Icons.Default.Headset,
-                        trailingText = stringResource(
-                            R.string.settings_download_series_selected_count,
-                            offlineSeriesIds.size,
-                        ),
-                        onClick = { showSeriesPicker = true },
-                    )
-                }
-            }
-        }
 
         if (items.isEmpty()) {
             item {
@@ -453,6 +473,7 @@ fun DownloadedSettingsContent(
                     )
                 }
             }
+        }
         }
     }
 

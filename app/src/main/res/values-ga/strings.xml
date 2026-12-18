@@ -1044,4 +1044,25 @@
     <string name="appearance_profile_delete">Scrios an phróifíl</string>
     <string name="appearance_profile_save">Sábháil próifíl nua</string>
     <string name="appearance_profile_name">Ainm uathúil próifíle</string>
+    <string name="settings_title_servers">Freastalaithe</string>
+    <string name="settings_title_theme_colors">Téama agus dathanna</string>
+    <string name="settings_title_layout">Leagan amach agus nascleanúint</string>
+    <string name="settings_title_data_backup">Sonraí agus cúltaca</string>
+    <string name="settings_section_tabs">Cluaisíní sa roghchlár bun</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Cuntais</string>
+    <string name="settings_hub_section_listening">Éisteacht</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf agus Cast</string>
+    <string name="settings_hub_sleep_subtitle">Amadóir, céimniú amach agus sceideal uathoibríoch</string>
+    <string name="settings_hub_theme_subtitle">Téama, dath aibhsithe, inléiteacht agus próifílí</string>
+    <string name="settings_hub_players_subtitle">Mionseinnteoir, seinnteoir lánscáileáin agus táscaire</string>
+    <string name="settings_hub_layout_subtitle">Cluaisíní, roghchlár bun, scáileán baile agus leabharlann</string>
+    <string name="settings_hub_app_details_subtitle">Teanga, haptaic, rothlú agus nuashonruithe</string>
+    <string name="settings_hub_stats_sources_subtitle">Foinsí staitisticí éisteachta</string>
+    <string name="settings_hub_data_backup_subtitle">Cúltaca, iompórtáil agus glanadh sonraí áitiúla</string>
+    <string name="settings_download_manage">Bainistigh íoslódálacha</string>
+    <string name="settings_notifications_history_count">Sábháilte: %1$d</string>
+    <string name="settings_search_hint">Cuardaigh socruithe</string>
+    <string name="settings_search_clear">Glan an cuardach</string>
+    <string name="settings_search_empty">Níl aon socrú ag teacht leis an gcuardach</string>
 </resources>

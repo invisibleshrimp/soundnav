@@ -1044,4 +1044,25 @@
     <string name="appearance_profile_delete">Slett profil</string>
     <string name="appearance_profile_save">Lagre ny profil</string>
     <string name="appearance_profile_name">Unikt profilnavn</string>
+    <string name="settings_title_servers">Servere</string>
+    <string name="settings_title_theme_colors">Tema og farger</string>
+    <string name="settings_title_layout">Oppsett og navigasjon</string>
+    <string name="settings_title_data_backup">Data og sikkerhetskopi</string>
+    <string name="settings_section_tabs">Faner i bunnmenyen</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_hub_section_accounts">Kontoer</string>
+    <string name="settings_hub_section_listening">Lytting</string>
+    <string name="settings_hub_servers_subtitle">Navidrome, Audiobookshelf og Cast</string>
+    <string name="settings_hub_sleep_subtitle">Timer, uttoning og automatisk tidsplan</string>
+    <string name="settings_hub_theme_subtitle">Tema, aksentfarge, lesbarhet og profiler</string>
+    <string name="settings_hub_players_subtitle">Minispiller, fullskjermspiller og indikator</string>
+    <string name="settings_hub_layout_subtitle">Faner, bunnmeny, startskjerm og bibliotek</string>
+    <string name="settings_hub_app_details_subtitle">Språk, haptikk, rotasjon og oppdateringer</string>
+    <string name="settings_hub_stats_sources_subtitle">Kilder for lyttestatistikk</string>
+    <string name="settings_hub_data_backup_subtitle">Sikkerhetskopi, import og tømming av lokale data</string>
+    <string name="settings_download_manage">Administrer nedlastinger</string>
+    <string name="settings_notifications_history_count">%1$d lagret</string>
+    <string name="settings_search_hint">Søk i innstillinger</string>
+    <string name="settings_search_clear">Tøm søk</string>
+    <string name="settings_search_empty">Ingen innstillinger samsvarer med søket</string>
 </resources>
