@@ -1,0 +1,298 @@
+package se.soundnav.app.ui.settings
+
+import android.os.Build
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import se.soundnav.app.R
+import se.soundnav.app.data.local.AccentSource
+import se.soundnav.app.data.local.AppPreferenceStore
+import se.soundnav.app.data.local.AppearanceOptions
+import se.soundnav.app.data.local.LibraryDensityLevel
+import se.soundnav.app.data.local.PlayerBackdrop
+import se.soundnav.app.data.local.PlayerLayout
+import java.text.NumberFormat
+
+@Composable
+internal fun AccentSourceSettings(
+    appearance: AppearanceOptions,
+    matchCover: Boolean,
+    onSourceSelected: (AccentSource, Boolean) -> Unit,
+    onCustomColorSaved: (String) -> Unit,
+) {
+    var showCustomColor by rememberSaveable { mutableStateOf(false) }
+    val supportsSystemColors = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val options = buildList {
+        add(AccentSource.PALETTE.name to stringResource(R.string.appearance_accent_palette))
+        add("cover" to stringResource(R.string.appearance_accent_cover))
+        if (supportsSystemColors) add(AccentSource.ANDROID.name to stringResource(R.string.appearance_accent_android))
+        add(AccentSource.CUSTOM.name to stringResource(R.string.appearance_accent_custom))
+    }
+    val selected = when {
+        matchCover -> "cover"
+        appearance.accentSource == AccentSource.ANDROID && !supportsSystemColors -> AccentSource.PALETTE.name
+        else -> appearance.accentSource.name
+    }
+    SettingsFieldBlock(
+        title = stringResource(R.string.appearance_accent_source),
+        showDivider = true,
+    ) {
+        SettingsDropdown(options.first { it.first == selected }.second, options, { value ->
+            if (value == AccentSource.CUSTOM.name) {
+                showCustomColor = true
+            } else {
+                val source = if (value == "cover") AccentSource.PALETTE else AccentSource.valueOf(value)
+                onSourceSelected(source, value == "cover")
+            }
+        })
+        if (selected == AccentSource.CUSTOM.name) {
+            TextButton(onClick = { showCustomColor = true }) {
+                Text(stringResource(R.string.appearance_edit_accent, appearance.customAccent))
+            }
+        }
+    }
+    if (showCustomColor) {
+        AppearanceTextDialog(
+            title = stringResource(R.string.appearance_accent_custom),
+            label = stringResource(R.string.appearance_hex_color),
+            initialValue = appearance.customAccent,
+            canSave = { AppearanceOptions.normalizeAccentHex(it) != null },
+            onDismiss = { showCustomColor = false },
+            onSave = { color ->
+                AppearanceOptions.normalizeAccentHex(color)?.let(onCustomColorSaved)
+                showCustomColor = false
+            },
+        )
+    }
+}
+
+@Composable
+internal fun ReadingAppearanceSettings(
+    appearance: AppearanceOptions,
+    onChange: (AppearanceOptions) -> Unit,
+) {
+    SettingsFieldBlock(
+        title = stringResource(R.string.appearance_text_size),
+        showDivider = true,
+    ) {
+        val percent = NumberFormat.getPercentInstance()
+        AppearanceDropdown(
+            selected = appearance.textSizePercent,
+            options = AppearanceOptions.textSizes.map { it to percent.format(it / 100.0) },
+            onSelected = { onChange(appearance.copy(textSizePercent = it)) },
+        )
+    }
+    SettingsToggleRow(
+        title = stringResource(R.string.appearance_high_contrast),
+        checked = appearance.highContrast,
+        onCheckedChange = { onChange(appearance.copy(highContrast = it)) },
+    )
+}
+
+@Composable
+internal fun FullPlayerAppearanceSettings(
+    appearance: AppearanceOptions,
+    onChange: (AppearanceOptions) -> Unit,
+) {
+    SettingsFieldBlock(
+        title = stringResource(R.string.appearance_player_backdrop),
+        subtitle = stringResource(R.string.appearance_player_backdrop_hint),
+        showDivider = true,
+    ) {
+        AppearanceDropdown(
+            selected = appearance.backdrop,
+            options = listOf(
+                PlayerBackdrop.PRESET to stringResource(R.string.appearance_backdrop_preset),
+                PlayerBackdrop.SOLID to stringResource(R.string.appearance_backdrop_solid),
+                PlayerBackdrop.COVER_TINT to stringResource(R.string.appearance_backdrop_tint),
+                PlayerBackdrop.BLURRED_COVER to stringResource(R.string.appearance_backdrop_blurred),
+            ),
+            onSelected = { onChange(appearance.copy(backdrop = it)) },
+        )
+    }
+    PlayerLayoutSetting(
+        title = stringResource(R.string.appearance_music_player_layout),
+        selected = appearance.musicPlayerLayout,
+        alternative = PlayerLayout.LARGE_ARTWORK,
+        alternativeLabel = stringResource(R.string.appearance_layout_artwork),
+        onSelected = { onChange(appearance.copy(musicPlayerLayout = it)) },
+    )
+    PlayerLayoutSetting(
+        title = stringResource(R.string.appearance_audiobook_player_layout),
+        selected = appearance.audiobookPlayerLayout,
+        alternative = PlayerLayout.CHAPTER_FOCUS,
+        alternativeLabel = stringResource(R.string.appearance_layout_chapters),
+        onSelected = { onChange(appearance.copy(audiobookPlayerLayout = it)) },
+    )
+}
+
+@Composable
+private fun PlayerLayoutSetting(
+    title: String,
+    selected: PlayerLayout,
+    alternative: PlayerLayout,
+    alternativeLabel: String,
+    onSelected: (PlayerLayout) -> Unit,
+) {
+    SettingsFieldBlock(title = title, showDivider = true) {
+        AppearanceDropdown(
+            selected = if (selected == alternative) alternative else PlayerLayout.STANDARD,
+            options = listOf(
+                PlayerLayout.STANDARD to stringResource(R.string.appearance_layout_standard),
+                alternative to alternativeLabel,
+            ),
+            onSelected = onSelected,
+        )
+    }
+}
+
+@Composable
+internal fun CoverDensitySetting(
+    title: String,
+    selected: LibraryDensityLevel?,
+    onSelected: (LibraryDensityLevel?) -> Unit,
+) {
+    SettingsFieldBlock(title = title, showDivider = true) {
+        AppearanceDropdown(
+            selected = selected,
+            options = listOf(
+                null to stringResource(R.string.appearance_density_inherit),
+                LibraryDensityLevel.COMFORTABLE to stringResource(R.string.settings_library_density_comfortable),
+                LibraryDensityLevel.DEFAULT to stringResource(R.string.settings_library_density_default),
+                LibraryDensityLevel.COMPACT to stringResource(R.string.settings_library_density_compact),
+            ),
+            onSelected = onSelected,
+        )
+    }
+}
+
+@Composable
+private fun <T> AppearanceDropdown(
+    selected: T,
+    options: List<Pair<T, String>>,
+    onSelected: (T) -> Unit,
+) {
+    SettingsDropdown(
+        selectedLabel = options.first { it.first == selected }.second,
+        options = options.mapIndexed { index, (_, label) -> index.toString() to label },
+        onOptionSelected = { onSelected(options[it.toInt()].first) },
+    )
+}
+
+@Composable
+internal fun AppearanceProfilesSettings(
+    preferences: AppPreferenceStore,
+    onApplied: () -> Unit,
+) {
+    var refresh by rememberSaveable { mutableStateOf(0) }
+    val names = remember(preferences, refresh) { preferences.appearanceProfileNames() }
+    var selected by rememberSaveable { mutableStateOf<String?>(null) }
+    var showSave by rememberSaveable { mutableStateOf(false) }
+    var deleteName by rememberSaveable { mutableStateOf<String?>(null) }
+    val selectedName = selected?.takeIf { it in names }
+    SettingsGroupContent {
+        Text(
+            text = stringResource(R.string.appearance_profiles_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (names.isNotEmpty()) {
+            SettingsDropdown(
+                selectedLabel = selectedName ?: stringResource(R.string.appearance_profile_select),
+                options = names.map { it to it },
+                onOptionSelected = { selected = it },
+            )
+            if (selectedName != null) {
+                TextButton(onClick = { if (preferences.applyAppearanceProfile(selectedName)) onApplied() }) {
+                    Text(stringResource(R.string.appearance_profile_apply))
+                }
+                TextButton(onClick = { deleteName = selectedName }) {
+                    Text(stringResource(R.string.appearance_profile_delete))
+                }
+            }
+        }
+        SettingsOutlineButton(onClick = { showSave = true }) {
+            Text(stringResource(R.string.appearance_profile_save))
+        }
+    }
+    if (showSave) {
+        AppearanceTextDialog(
+            title = stringResource(R.string.appearance_profile_save),
+            label = stringResource(R.string.appearance_profile_name),
+            initialValue = "",
+            canSave = { value -> value.trim().length in 1..60 && names.none { it.equals(value.trim(), true) } },
+            onDismiss = { showSave = false },
+            onSave = { value ->
+                val name = value.trim()
+                preferences.saveAppearanceProfile(name)
+                refresh++
+                selected = name
+                showSave = false
+            },
+        )
+    }
+    deleteName?.let { name ->
+        AlertDialog(
+            onDismissRequest = { deleteName = null },
+            title = { Text(stringResource(R.string.appearance_profile_delete)) },
+            text = { Text(name) },
+            confirmButton = {
+                TextButton(onClick = {
+                    preferences.deleteAppearanceProfile(name)
+                    refresh++
+                    selected = null
+                    deleteName = null
+                }) {
+                    Text(stringResource(R.string.appearance_profile_delete))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { deleteName = null }) { Text(stringResource(R.string.common_cancel)) }
+            },
+        )
+    }
+}
+
+@Composable
+private fun AppearanceTextDialog(
+    title: String,
+    label: String,
+    initialValue: String,
+    canSave: (String) -> Boolean,
+    onDismiss: () -> Unit,
+    onSave: (String) -> Unit,
+) {
+    var input by rememberSaveable { mutableStateOf(initialValue) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            OutlinedTextField(
+                value = input,
+                onValueChange = { input = it },
+                label = { Text(label) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        },
+        confirmButton = {
+            TextButton(enabled = canSave(input), onClick = { onSave(input) }) {
+                Text(stringResource(R.string.common_save))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
+        },
+    )
+}

@@ -152,6 +152,8 @@ enum class MotionIntensityLevel(
     /** Whether playful overshoot / bounce is allowed. */
     val allowBounce: Boolean,
 ) {
+    OFF("off", durationScale = 0f, allowBounce = false),
+    SYSTEM("system", durationScale = 1f, allowBounce = false),
     REDUCED("reduced", durationScale = 0.55f, allowBounce = false),
     NORMAL("normal", durationScale = 1f, allowBounce = true),
     PLAYFUL("playful", durationScale = 1.2f, allowBounce = true),

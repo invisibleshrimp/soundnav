@@ -26,6 +26,8 @@ import kotlin.math.roundToInt
 
 val LocalLibraryDensity = staticCompositionLocalOf { LibraryDensityLevel.DEFAULT }
 
+val LocalAnimationsEnabled = staticCompositionLocalOf { true }
+
 val LocalMotionIntensity = staticCompositionLocalOf { MotionIntensityLevel.NORMAL }
 
 val LocalCoverCornerStyle = staticCompositionLocalOf { CoverCornerStyle.SOFT }
@@ -131,7 +133,7 @@ fun motionSpring(
     val effectiveStiffness = when (intensity) {
         MotionIntensityLevel.REDUCED -> stiffness.coerceAtLeast(Spring.StiffnessMedium)
         MotionIntensityLevel.PLAYFUL -> stiffness * 0.85f
-        MotionIntensityLevel.NORMAL -> stiffness
+        MotionIntensityLevel.NORMAL, MotionIntensityLevel.SYSTEM, MotionIntensityLevel.OFF -> stiffness
     }
     return spring(dampingRatio = effectiveDamping, stiffness = effectiveStiffness)
 }
@@ -139,4 +141,4 @@ fun motionSpring(
 /** Bottom-nav tap bounce: skipped when motion is reduced. */
 @Composable
 @ReadOnlyComposable
-fun motionAllowsBounce(): Boolean = LocalMotionIntensity.current.allowBounce
+fun motionAllowsBounce(): Boolean = LocalAnimationsEnabled.current && LocalMotionIntensity.current.allowBounce

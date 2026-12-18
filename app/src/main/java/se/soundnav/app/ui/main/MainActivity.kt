@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -24,6 +26,7 @@ import se.soundnav.app.R
 import se.soundnav.app.SoundnavApplication
 import se.soundnav.app.ui.onboarding.OnboardingScreen
 import se.soundnav.app.playback.PlaybackCommands
+import se.soundnav.app.data.local.MotionIntensityLevel
 import se.soundnav.app.data.local.ScreenOrientationLock
 import se.soundnav.app.ui.common.ProvideSoundnavHaptics
 import se.soundnav.app.ui.theme.SoundnavTheme
@@ -70,7 +73,11 @@ class MainActivity : AppCompatActivity() {
         // Activity-scoped Cast warmup as recommended by the Cast SDK.
         se.soundnav.app.playback.SoundnavCast.warmUp(this)
 
-        setContent {
+        val motionScale = SoundnavMotionScale().apply {
+            intensity = container.appPreferenceStore.getMotionIntensityLevel()
+        }
+        setSoundnavContent(motionScale) {
+            val appearance by container.appPreferenceStore.appearanceOptions.collectAsState()
             var accentColor by remember {
                 mutableStateOf(container.appPreferenceStore.getAccentColor())
             }
@@ -130,7 +137,12 @@ class MainActivity : AppCompatActivity() {
             }
             var coverAccentOverride by remember { mutableStateOf<Color?>(null) }
             val effectiveCoverAccent = if (matchAccentToCover) coverAccentOverride else null
+            val animationsEnabled = motionIntensityLevel != MotionIntensityLevel.OFF &&
+                motionScale.systemScale.floatValue > 0f
+            SideEffect { motionScale.intensity = motionIntensityLevel }
             SoundnavTheme(
+                appearance = appearance,
+                animationsEnabled = animationsEnabled,
                 accentColor = accentColor,
                 onAccentColor = onAccentColor,
                 themeMode = themeMode,

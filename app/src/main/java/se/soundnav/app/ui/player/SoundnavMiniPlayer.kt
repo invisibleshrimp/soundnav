@@ -96,6 +96,7 @@ import se.soundnav.app.data.audiobookshelf.AbsChapter
 import se.soundnav.app.data.local.MiniPlayerPlayButtonStyle
 import se.soundnav.app.data.local.MiniPlayerStyle
 import se.soundnav.app.data.local.PlayerColorMode
+import se.soundnav.app.ui.theme.LocalAnimationsEnabled
 import se.soundnav.app.ui.theme.LocalMiniPlayerColorMode
 import se.soundnav.app.ui.theme.LocalMiniPlayerPlayButtonStyle
 import se.soundnav.app.ui.theme.LocalMiniPlayerSolidColor
@@ -720,7 +721,7 @@ private fun DockedMiniPlayerFab(
                 },
             contentAlignment = Alignment.Center,
         ) {
-            if (isPlaying) {
+            if (isPlaying && LocalAnimationsEnabled.current) {
                 PlayingCurvedWaveBackground(
                     color = OnSoundnavPurple.copy(alpha = 0.35f),
                     modifier = Modifier.fillMaxSize(),

@@ -24,12 +24,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.unit.dp
+import se.soundnav.app.ui.theme.LocalAnimationsEnabled
 import se.soundnav.app.ui.theme.SoundnavRadii
 import se.soundnav.app.ui.theme.SoundnavSpacing
 
 @Composable
 private fun shimmerBrush(): Brush {
+    if (!LocalAnimationsEnabled.current) return SolidColor(Color.Gray.copy(alpha = 0.2f))
+
     val transition = rememberInfiniteTransition(label = "skeleton")
     val x by transition.animateFloat(
         initialValue = -200f,

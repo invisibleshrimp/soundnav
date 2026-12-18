@@ -20,6 +20,7 @@ object AppearanceDefaults {
     fun reset(appPreferenceStore: AppPreferenceStore) {
         val icons = bottomNavIconPreferences()
         with(appPreferenceStore) {
+            setAppearanceOptions(AppearanceOptions())
             setAccentColor(ACCENT_COLOR)
             setOnAccentColor(SoundnavOnAccentColor.AUTO)
             setMiniPlayerStyle(MINI_PLAYER_STYLE)

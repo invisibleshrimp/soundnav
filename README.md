@@ -55,12 +55,13 @@ Get the latest signed APK from [Releases](https://github.com/invisibleshrimp/sou
 
 Soundnav is built to be shaped to your taste, far beyond what the screenshots show. All options are free and live under Settings → Appearance:
 
-- **Theme and accent:** light, dark and AMOLED themes; 16 accent colors with selectable contrast color (auto, black, white or grey) for text and icons on accent backgrounds; optionally tint the whole app from the cover art of what's playing.
+- **Theme and accent:** light, dark and AMOLED themes; 16 accent colors with selectable contrast color for text and icons on accent backgrounds. The accent can come from the Soundnav palette, current cover, Android system colors (Android 12 or later), or a custom RGB hex color.
 - **Mini player:** floating card, attached full-width bar or accent pill, with its own color mode, solid color and play button style. Swipe it aside to minimize it into a play button.
-- **Full player:** look presets, color mode (from cover art or a solid color) and now-playing indicator style.
+- **Full player:** independently choose the cover style and background. Music can use a large-cover layout, and audiobooks can emphasize chapters, remaining time and seek buttons.
 - **Bottom navigation:** pick an icon for each tab, drag tabs into any order, show icons with labels or icons only, choose how the selected tab is highlighted, and set how see-through the bar is in light and dark themes. Music, Audiobooks and Stats tabs can be hidden.
-- **Library and covers:** list density, compact genre grid, cover corner style and artwork treatment.
-- **Motion and charts:** animation intensity and themes for the stats charts.
+- **Library and covers:** choose separate cover sizes for music and audiobook grids, with a shared library density as the fallback. The genre grid, cover corners and artwork treatment can also be adjusted.
+- **Readability, motion and charts:** increase the app text size, switch to high contrast, follow Android’s animation setting or turn app animations off, and choose a stats chart theme and now-playing indicator.
+- **Appearance profiles:** save the current appearance under a name and switch profiles without restarting. The existing JSON backup includes saved profiles.
 
 ## Getting started
 

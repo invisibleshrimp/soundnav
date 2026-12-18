@@ -1,17 +1,27 @@
 package se.soundnav.app.ui.theme
 
 import android.app.Activity
+import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import se.soundnav.app.data.local.AccentSource
+import se.soundnav.app.data.local.AppearanceOptions
 import se.soundnav.app.data.local.ArtworkTreatment
 import se.soundnav.app.data.local.BottomNavSelectionStyle
 import se.soundnav.app.data.local.CoverCornerStyle
@@ -25,6 +35,8 @@ import se.soundnav.app.data.local.SoundnavAccentColor
 import se.soundnav.app.data.local.SoundnavOnAccentColor
 import se.soundnav.app.data.local.SoundnavThemeMode
 import se.soundnav.app.data.local.StatsChartTheme
+
+val LocalAppearanceOptions = staticCompositionLocalOf { AppearanceOptions() }
 
 @Composable
 fun SoundnavTheme(
@@ -47,10 +59,11 @@ fun SoundnavTheme(
     fullPlayerSolidColor: SoundnavAccentColor = SoundnavAccentColor.BLUE,
     /** When set (match accent to cover), replaces the preference accent palette. */
     coverAccentOverride: Color? = null,
+    appearance: AppearanceOptions = AppearanceOptions(),
+    animationsEnabled: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val preferencePalette = accentColor.palette(onAccentColor)
-    val palette = coverAccentOverride?.let { AccentPalette.fromCoverAccent(it) } ?: preferencePalette
     val useDarkTheme = when (themeMode) {
         SoundnavThemeMode.DARK,
         SoundnavThemeMode.AMOLED,
@@ -58,13 +71,47 @@ fun SoundnavTheme(
         SoundnavThemeMode.LIGHT -> false
         SoundnavThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
-    val colors = when (themeMode) {
+    val context = LocalContext.current
+    val accentOverride = coverAccentOverride ?: when (appearance.accentSource) {
+        AccentSource.PALETTE -> null
+        AccentSource.CUSTOM -> AppearanceOptions.normalizeAccentHex(appearance.customAccent)
+            ?.let { Color(0xFF000000L or it.toLong(16)) }
+        AccentSource.ANDROID -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if (useDarkTheme) dynamicDarkColorScheme(context).primary
+            else dynamicLightColorScheme(context).primary
+        } else {
+            null
+        }
+    }
+    val palette = when {
+        accentOverride == null && !appearance.highContrast -> preferencePalette
+        else -> {
+            val accent = accentOverride ?: preferencePalette.accent
+            val automatic = if (accent.luminance() >= 0.179f) Color.Black else Color.White
+            val onAccent = if (appearance.highContrast) automatic else when (onAccentColor) {
+                SoundnavOnAccentColor.AUTO -> automatic
+                else -> preferencePalette.onAccent
+            }
+            AccentPalette(accent, onAccent)
+        }
+    }
+    val baseColors = when (themeMode) {
         SoundnavThemeMode.AMOLED -> AmoledSoundnavColors
         SoundnavThemeMode.LIGHT -> LightSoundnavColors
         SoundnavThemeMode.SYSTEM -> if (isSystemInDarkTheme()) DarkSoundnavColors else LightSoundnavColors
         SoundnavThemeMode.DARK -> DarkSoundnavColors
     }
-    val colorScheme = if (useDarkTheme) {
+    val colors = if (appearance.highContrast) baseColors.copy(
+        onSurfaceVariant = baseColors.onSurface,
+        sheetBorder = baseColors.onSurface.copy(alpha = 0.65f),
+        sheetDivider = baseColors.onSurface.copy(alpha = 0.55f),
+    ) else baseColors
+    val baseDensity = LocalDensity.current
+    val density = if (appearance.textSizePercent == 100) baseDensity else Density(
+        density = baseDensity.density,
+        fontScale = baseDensity.fontScale * appearance.textSizePercent / 100f,
+    )
+    val baseColorScheme = if (useDarkTheme) {
         darkColorScheme(
             primary = palette.accent,
             onPrimary = palette.onAccent,
@@ -88,6 +135,9 @@ fun SoundnavTheme(
         )
     }
 
+    val colorScheme = if (appearance.highContrast) baseColorScheme.copy(outline = colors.onSurface)
+    else baseColorScheme
+
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
@@ -106,6 +156,9 @@ fun SoundnavTheme(
     }
 
     CompositionLocalProvider(
+        LocalAppearanceOptions provides appearance,
+        LocalDensity provides density,
+        LocalAnimationsEnabled provides animationsEnabled,
         LocalAccentPalette provides palette,
         LocalSoundnavColors provides colors,
         LocalLibraryDensity provides libraryDensity,
@@ -113,7 +166,8 @@ fun SoundnavTheme(
         LocalCoverCornerStyle provides coverCornerStyle,
         LocalBottomNavSelectionStyle provides bottomNavSelectionStyle,
         LocalArtworkTreatment provides artworkTreatment,
-        LocalNowPlayingIndicatorStyle provides nowPlayingIndicatorStyle,
+        LocalNowPlayingIndicatorStyle provides
+            if (animationsEnabled) nowPlayingIndicatorStyle else NowPlayingIndicatorStyle.STATIC_DOT,
         LocalFullPlayerLook provides fullPlayerLook,
         LocalStatsChartTheme provides statsChartTheme,
         LocalMiniPlayerColorMode provides miniPlayerColorMode,

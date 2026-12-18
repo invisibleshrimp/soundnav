@@ -2,6 +2,12 @@ package se.soundnav.app.data.local
 
 import android.content.Context
 import android.content.SharedPreferences
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
 import se.soundnav.app.data.network.CastServerUrlPreference
 
 enum class SoundnavAccentColor(val storageValue: String) {
@@ -102,10 +108,67 @@ enum class SoundnavThemeMode(val storageValue: String) {
     }
 }
 
-class AppPreferenceStore(context: Context) {
+class AppPreferenceStore internal constructor(private val prefs: SharedPreferences) {
+    constructor(context: Context) : this(
+        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE),
+    )
 
-    private val prefs: SharedPreferences =
-        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private val mutableAppearanceOptions =
+        MutableStateFlow(AppearanceOptions.decode(prefs.getString(KEY_APPEARANCE_OPTIONS, null)))
+    val appearanceOptions = mutableAppearanceOptions.asStateFlow()
+
+    fun setAppearanceOptions(options: AppearanceOptions) {
+        prefs.edit().putString(KEY_APPEARANCE_OPTIONS, options.encode()).apply()
+        mutableAppearanceOptions.value = options
+    }
+
+    private fun readAppearanceProfiles(): Map<String, Map<String, JsonPrimitive>> {
+        val stored = prefs.getString(KEY_APPEARANCE_PROFILES, null) ?: return emptyMap()
+        return runCatching { Json.decodeFromString<Map<String, Map<String, JsonPrimitive>>>(stored) }
+            .getOrDefault(emptyMap())
+    }
+
+    fun appearanceProfileNames(): List<String> = readAppearanceProfiles().keys.sorted()
+
+    fun saveAppearanceProfile(name: String) {
+        val snapshot = buildMap {
+            val current = prefs.all
+            for (key in appearanceKeys) {
+                when (val value = current[key]) {
+                    is String -> put(key, JsonPrimitive(value))
+                    is Boolean -> put(key, JsonPrimitive(value))
+                    else -> Unit
+                }
+            }
+        }
+        writeAppearanceProfiles(readAppearanceProfiles() + (name to snapshot))
+    }
+
+    fun applyAppearanceProfile(name: String): Boolean {
+        val snapshot = readAppearanceProfiles()[name] ?: return false
+        // Recreate the saved appearance in one transaction. Missing keys use normal app defaults.
+        val editor = prefs.edit()
+        for (key in appearanceKeys) {
+            val value = snapshot[key]
+            if (key in appearanceBooleanKeys) {
+                val boolean = value?.takeUnless { it.isString }?.booleanOrNull
+                if (boolean != null) editor.putBoolean(key, boolean) else editor.remove(key)
+            } else {
+                if (value?.isString == true) editor.putString(key, value.content) else editor.remove(key)
+            }
+        }
+        editor.apply()
+        mutableAppearanceOptions.value = AppearanceOptions.decode(prefs.getString(KEY_APPEARANCE_OPTIONS, null))
+        return true
+    }
+
+    fun deleteAppearanceProfile(name: String) {
+        writeAppearanceProfiles(readAppearanceProfiles() - name)
+    }
+
+    private fun writeAppearanceProfiles(profiles: Map<String, Map<String, JsonPrimitive>>) {
+        prefs.edit().putString(KEY_APPEARANCE_PROFILES, Json.encodeToString(profiles)).apply()
+    }
 
     fun getAccentColor(): SoundnavAccentColor {
         return SoundnavAccentColor.fromStorage(prefs.getString(KEY_ACCENT_COLOR, null))
@@ -434,6 +497,24 @@ class AppPreferenceStore(context: Context) {
         const val KEY_COVER_CORNER_STYLE = "cover_corner_style"
         const val KEY_BOTTOM_NAV_LABEL_MODE = "bottom_nav_label_mode"
         const val KEY_STATS_CHART_THEME = "stats_chart_theme"
+        const val KEY_APPEARANCE_OPTIONS = "appearance_options"
+        const val KEY_APPEARANCE_PROFILES = "appearance_profiles"
         const val KEY_NOTIFICATIONS_PERMISSION_PROMPTED = "notifications_permission_prompted"
+
+        val appearanceBooleanKeys = setOf(
+            KEY_COMPACT_GENRE_GRID, KEY_TRANSPARENT_BOTTOM_NAV, KEY_MATCH_ACCENT_TO_COVER,
+        )
+        val appearanceKeys = appearanceBooleanKeys + setOf(
+            KEY_ACCENT_COLOR, KEY_ON_ACCENT_COLOR, KEY_THEME_MODE,
+            KEY_MINI_PLAYER_STYLE, KEY_MINI_PLAYER_PLAY_BUTTON_STYLE,
+            KEY_MINI_PLAYER_COLOR_MODE, KEY_MINI_PLAYER_SOLID_COLOR,
+            KEY_FULL_PLAYER_COLOR_MODE, KEY_FULL_PLAYER_SOLID_COLOR, KEY_FULL_PLAYER_LOOK,
+            KEY_NAV_ICON_HOME, KEY_NAV_ICON_SEARCH, KEY_NAV_ICON_MUSIC, KEY_NAV_ICON_AUDIOBOOKS,
+            KEY_NAV_ICON_STATS, KEY_NAV_TAB_ORDER, KEY_BOTTOM_NAV_OPACITY,
+            KEY_BOTTOM_NAV_SELECTION_STYLE, KEY_BOTTOM_NAV_LABEL_MODE,
+            KEY_ARTWORK_TREATMENT, KEY_NOW_PLAYING_INDICATOR_STYLE, KEY_COVER_CORNER_STYLE,
+            KEY_LIBRARY_DENSITY, KEY_MOTION_INTENSITY, KEY_STATS_CHART_THEME,
+            KEY_APPEARANCE_OPTIONS,
+        )
     }
 }

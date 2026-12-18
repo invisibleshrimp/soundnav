@@ -54,6 +54,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -90,6 +91,7 @@ import se.soundnav.app.data.local.MiniPlayerStyle
 import se.soundnav.app.data.local.MotionIntensityLevel
 import se.soundnav.app.data.local.NowPlayingIndicatorStyle
 import se.soundnav.app.data.local.PlayerColorMode
+import se.soundnav.app.data.local.AccentSource
 import se.soundnav.app.data.local.AppearanceDefaults
 import se.soundnav.app.data.local.ScreenOrientationLock
 import se.soundnav.app.data.local.AppLanguage
@@ -181,6 +183,7 @@ fun SettingsScreen(
     val toastScope = rememberCoroutineScope()
     val localeStore = container.localePreferenceStore
     val appPrefs = container.appPreferenceStore
+    val appearance by appPrefs.appearanceOptions.collectAsState()
     val credentialsStore = container.credentialsStore
     val absCredentialsStore = container.audiobookshelfCredentialsStore
     val audiobooksPrefs = container.audiobooksPreferenceStore
@@ -339,6 +342,59 @@ fun SettingsScreen(
     var isLoadingGenres by remember { mutableStateOf(false) }
     var hiddenGenres by remember { mutableStateOf(musicPrefs.getHiddenGenres()) }
 
+    fun readAppearancePreferences() {
+        themeMode = appPrefs.getThemeMode()
+        accentColor = appPrefs.getAccentColor()
+        onAccentColor = appPrefs.getOnAccentColor()
+        miniPlayerStyle = appPrefs.getMiniPlayerStyle()
+        miniPlayerPlayButtonStyle = appPrefs.getMiniPlayerPlayButtonStyle()
+        miniPlayerColorMode = appPrefs.getMiniPlayerColorMode()
+        miniPlayerSolidColor = appPrefs.getMiniPlayerSolidColor()
+        fullPlayerColorMode = appPrefs.getFullPlayerColorMode()
+        fullPlayerSolidColor = appPrefs.getFullPlayerSolidColor()
+        bottomNavIcons = appPrefs.getBottomNavIconPreferences()
+        bottomNavTabOrder = appPrefs.getBottomNavTabOrder()
+        compactGenreGridEnabled = appPrefs.isCompactGenreGridEnabled()
+        bottomNavOpacityLevel = appPrefs.getBottomNavOpacityLevel()
+        bottomNavSelectionStyle = appPrefs.getBottomNavSelectionStyle()
+        artworkTreatment = appPrefs.getArtworkTreatment()
+        nowPlayingIndicatorStyle = appPrefs.getNowPlayingIndicatorStyle()
+        libraryDensityLevel = appPrefs.getLibraryDensityLevel()
+        motionIntensityLevel = appPrefs.getMotionIntensityLevel()
+        matchAccentToCover = appPrefs.isMatchAccentToCoverEnabled()
+        fullPlayerLook = appPrefs.getFullPlayerLookPreset()
+        coverCornerStyle = appPrefs.getCoverCornerStyle()
+        bottomNavLabelMode = appPrefs.getBottomNavLabelMode()
+        statsChartTheme = appPrefs.getStatsChartTheme()
+    }
+
+    fun applyAppearancePreferences() {
+        readAppearancePreferences()
+        onThemeModeChanged(themeMode)
+        onAccentColorChanged(accentColor)
+        onOnAccentColorChanged(onAccentColor)
+        onMiniPlayerStyleChanged(miniPlayerStyle)
+        onMiniPlayerPlayButtonStyleChanged(miniPlayerPlayButtonStyle)
+        onMiniPlayerColorModeChanged(miniPlayerColorMode)
+        onMiniPlayerSolidColorChanged(miniPlayerSolidColor)
+        onFullPlayerColorModeChanged(fullPlayerColorMode)
+        onFullPlayerSolidColorChanged(fullPlayerSolidColor)
+        onBottomNavIconsChanged(bottomNavIcons)
+        onBottomNavTabOrderChanged(bottomNavTabOrder)
+        onCompactGenreGridChanged(compactGenreGridEnabled)
+        onBottomNavOpacityChanged(bottomNavOpacityLevel)
+        onBottomNavSelectionStyleChanged(bottomNavSelectionStyle)
+        onArtworkTreatmentChanged(artworkTreatment)
+        onNowPlayingIndicatorStyleChanged(nowPlayingIndicatorStyle)
+        onLibraryDensityChanged(libraryDensityLevel)
+        onMotionIntensityChanged(motionIntensityLevel)
+        onMatchAccentToCoverChanged(matchAccentToCover)
+        onFullPlayerLookChanged(fullPlayerLook)
+        onCoverCornerStyleChanged(coverCornerStyle)
+        onBottomNavLabelModeChanged(bottomNavLabelMode)
+        onStatsChartThemeChanged(statsChartTheme)
+    }
+
     LaunchedEffect(category) {
         when (category) {
             SettingsCategory.App -> {
@@ -355,30 +411,7 @@ fun SettingsScreen(
                 hapticLevel = appPrefs.getHapticFeedbackLevel()
                 themeMode = appPrefs.getThemeMode()
             }
-            SettingsCategory.Appearance -> {
-                accentColor = appPrefs.getAccentColor()
-                onAccentColor = appPrefs.getOnAccentColor()
-                miniPlayerStyle = appPrefs.getMiniPlayerStyle()
-                miniPlayerPlayButtonStyle = appPrefs.getMiniPlayerPlayButtonStyle()
-                miniPlayerColorMode = appPrefs.getMiniPlayerColorMode()
-                miniPlayerSolidColor = appPrefs.getMiniPlayerSolidColor()
-                fullPlayerColorMode = appPrefs.getFullPlayerColorMode()
-                fullPlayerSolidColor = appPrefs.getFullPlayerSolidColor()
-                bottomNavIcons = appPrefs.getBottomNavIconPreferences()
-                bottomNavTabOrder = appPrefs.getBottomNavTabOrder()
-                compactGenreGridEnabled = appPrefs.isCompactGenreGridEnabled()
-                bottomNavOpacityLevel = appPrefs.getBottomNavOpacityLevel()
-                bottomNavSelectionStyle = appPrefs.getBottomNavSelectionStyle()
-                artworkTreatment = appPrefs.getArtworkTreatment()
-                nowPlayingIndicatorStyle = appPrefs.getNowPlayingIndicatorStyle()
-                libraryDensityLevel = appPrefs.getLibraryDensityLevel()
-                motionIntensityLevel = appPrefs.getMotionIntensityLevel()
-                matchAccentToCover = appPrefs.isMatchAccentToCoverEnabled()
-                fullPlayerLook = appPrefs.getFullPlayerLookPreset()
-                coverCornerStyle = appPrefs.getCoverCornerStyle()
-                bottomNavLabelMode = appPrefs.getBottomNavLabelMode()
-                statsChartTheme = appPrefs.getStatsChartTheme()
-            }
+            SettingsCategory.Appearance -> readAppearancePreferences()
             SettingsCategory.Data -> {
                 credentials = credentialsStore.getCredentials()
                 dataActionMessage = null
@@ -652,7 +685,7 @@ fun SettingsScreen(
                             subtitle = stringResource(R.string.settings_motion_intensity_hint),
                             icon = Icons.Default.Speed,
                         ) {
-                            MotionIntensitySlider(
+                            MotionIntensityDropdown(
                                 selected = motionIntensityLevel,
                                 onSelected = { level ->
                                     motionIntensityLevel = level
@@ -843,33 +876,45 @@ fun SettingsScreen(
 
                 SettingsCategory.Appearance -> {
                     SettingsHubSection(title = stringResource(R.string.settings_section_theme_accent)) {
-                        SettingsToggleRow(
-                            title = stringResource(R.string.settings_match_accent_to_cover),
-                            subtitle = stringResource(R.string.settings_match_accent_to_cover_hint),
-                            checked = matchAccentToCover,
-                            onCheckedChange = { enabled ->
-                                matchAccentToCover = enabled
-                                appPrefs.setMatchAccentToCoverEnabled(enabled)
-                                onMatchAccentToCoverChanged(enabled)
+                        AccentSourceSettings(
+                            appearance = appearance,
+                            matchCover = matchAccentToCover,
+                            onSourceSelected = { source, matchCover ->
+                                appPrefs.setAppearanceOptions(appearance.copy(accentSource = source))
+                                matchAccentToCover = matchCover
+                                appPrefs.setMatchAccentToCoverEnabled(matchCover)
+                                onMatchAccentToCoverChanged(matchCover)
                             },
-                            icon = Icons.Default.Palette,
-                            showDivider = true,
+                            onCustomColorSaved = { color ->
+                                appPrefs.setAppearanceOptions(appearance.copy(
+                                    accentSource = AccentSource.CUSTOM,
+                                    customAccent = color,
+                                ))
+                                matchAccentToCover = false
+                                appPrefs.setMatchAccentToCoverEnabled(false)
+                                onMatchAccentToCoverChanged(false)
+                            },
                         )
-                        SettingsFieldBlock(
-                            title = stringResource(R.string.settings_accent_color),
-                            subtitle = stringResource(R.string.settings_accent_color_hint),
-                            icon = Icons.Default.Palette,
-                            showDivider = true,
+                        if (!matchAccentToCover && (appearance.accentSource == AccentSource.PALETTE ||
+                                appearance.accentSource == AccentSource.ANDROID &&
+                                android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S)
                         ) {
-                            AccentColorPicker(
-                                selectedAccent = accentColor,
-                                onAccentOverride = onAccentColor,
-                                onSelected = { color ->
-                                    accentColor = color
-                                    appPrefs.setAccentColor(color)
-                                    onAccentColorChanged(color)
-                                },
-                            )
+                            SettingsFieldBlock(
+                                title = stringResource(R.string.settings_accent_color),
+                                subtitle = stringResource(R.string.settings_accent_color_hint),
+                                icon = Icons.Default.Palette,
+                                showDivider = true,
+                            ) {
+                                AccentColorPicker(
+                                    selectedAccent = accentColor,
+                                    onAccentOverride = onAccentColor,
+                                    onSelected = { color ->
+                                        accentColor = color
+                                        appPrefs.setAccentColor(color)
+                                        onAccentColorChanged(color)
+                                    },
+                                )
+                            }
                         }
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_on_accent_color),
@@ -884,6 +929,19 @@ fun SettingsScreen(
                                     onOnAccentColorChanged(color)
                                 },
                             )
+                        }
+                    }
+                    SettingsHubSection(title = stringResource(R.string.appearance_readability)) {
+                        ReadingAppearanceSettings(appearance, appPrefs::setAppearanceOptions)
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_motion_intensity),
+                            subtitle = stringResource(R.string.settings_motion_intensity_hint),
+                        ) {
+                            MotionIntensityDropdown(motionIntensityLevel) { level ->
+                                motionIntensityLevel = level
+                                appPrefs.setMotionIntensityLevel(level)
+                                onMotionIntensityChanged(level)
+                            }
                         }
                     }
                     SettingsHubSection(title = stringResource(R.string.settings_section_players)) {
@@ -977,6 +1035,7 @@ fun SettingsScreen(
                                 },
                             )
                         }
+                        FullPlayerAppearanceSettings(appearance, appPrefs::setAppearanceOptions)
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_full_player_color),
                             subtitle = stringResource(R.string.settings_player_color_hint),
@@ -1135,6 +1194,16 @@ fun SettingsScreen(
                                 },
                             )
                         }
+                        CoverDensitySetting(
+                            title = stringResource(R.string.appearance_music_density),
+                            selected = appearance.musicDensity,
+                            onSelected = { appPrefs.setAppearanceOptions(appearance.copy(musicDensity = it)) },
+                        )
+                        CoverDensitySetting(
+                            title = stringResource(R.string.appearance_audiobook_density),
+                            selected = appearance.audiobookDensity,
+                            onSelected = { appPrefs.setAppearanceOptions(appearance.copy(audiobookDensity = it)) },
+                        )
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_cover_corner_style),
                             subtitle = stringResource(R.string.settings_cover_corner_style_hint),
@@ -1196,6 +1265,9 @@ fun SettingsScreen(
                             )
                         }
                     }
+                    SettingsHubSection(title = stringResource(R.string.appearance_profiles)) {
+                        AppearanceProfilesSettings(appPrefs, ::applyAppearancePreferences)
+                    }
                     SettingsHubSection(title = stringResource(R.string.settings_section_appearance_reset)) {
                         SettingsGroupContent {
                             Text(
@@ -1207,51 +1279,7 @@ fun SettingsScreen(
                             SettingsOutlineButton(
                                 onClick = {
                                     AppearanceDefaults.reset(appPrefs)
-                                    accentColor = appPrefs.getAccentColor()
-                                    onAccentColor = appPrefs.getOnAccentColor()
-                                    miniPlayerStyle = appPrefs.getMiniPlayerStyle()
-                                    miniPlayerPlayButtonStyle = appPrefs.getMiniPlayerPlayButtonStyle()
-                                    miniPlayerColorMode = appPrefs.getMiniPlayerColorMode()
-                                    miniPlayerSolidColor = appPrefs.getMiniPlayerSolidColor()
-                                    fullPlayerColorMode = appPrefs.getFullPlayerColorMode()
-                                    fullPlayerSolidColor = appPrefs.getFullPlayerSolidColor()
-                                    bottomNavIcons = appPrefs.getBottomNavIconPreferences()
-                                    bottomNavTabOrder = appPrefs.getBottomNavTabOrder()
-                                    compactGenreGridEnabled = appPrefs.isCompactGenreGridEnabled()
-                                    bottomNavOpacityLevel = appPrefs.getBottomNavOpacityLevel()
-                                    bottomNavSelectionStyle = appPrefs.getBottomNavSelectionStyle()
-                                    artworkTreatment = appPrefs.getArtworkTreatment()
-                                    nowPlayingIndicatorStyle =
-                                        appPrefs.getNowPlayingIndicatorStyle()
-                                    libraryDensityLevel = appPrefs.getLibraryDensityLevel()
-                                    motionIntensityLevel = appPrefs.getMotionIntensityLevel()
-                                    matchAccentToCover = appPrefs.isMatchAccentToCoverEnabled()
-                                    fullPlayerLook = appPrefs.getFullPlayerLookPreset()
-                                    coverCornerStyle = appPrefs.getCoverCornerStyle()
-                                    bottomNavLabelMode = appPrefs.getBottomNavLabelMode()
-                                    statsChartTheme = appPrefs.getStatsChartTheme()
-                                    onAccentColorChanged(accentColor)
-                                    onOnAccentColorChanged(onAccentColor)
-                                    onMiniPlayerStyleChanged(miniPlayerStyle)
-                                    onMiniPlayerPlayButtonStyleChanged(miniPlayerPlayButtonStyle)
-                                    onMiniPlayerColorModeChanged(miniPlayerColorMode)
-                                    onMiniPlayerSolidColorChanged(miniPlayerSolidColor)
-                                    onFullPlayerColorModeChanged(fullPlayerColorMode)
-                                    onFullPlayerSolidColorChanged(fullPlayerSolidColor)
-                                    onBottomNavIconsChanged(bottomNavIcons)
-                                    onBottomNavTabOrderChanged(bottomNavTabOrder)
-                                    onCompactGenreGridChanged(compactGenreGridEnabled)
-                                    onBottomNavOpacityChanged(bottomNavOpacityLevel)
-                                    onBottomNavSelectionStyleChanged(bottomNavSelectionStyle)
-                                    onArtworkTreatmentChanged(artworkTreatment)
-                                    onNowPlayingIndicatorStyleChanged(nowPlayingIndicatorStyle)
-                                    onLibraryDensityChanged(libraryDensityLevel)
-                                    onMotionIntensityChanged(motionIntensityLevel)
-                                    onMatchAccentToCoverChanged(matchAccentToCover)
-                                    onFullPlayerLookChanged(fullPlayerLook)
-                                    onCoverCornerStyleChanged(coverCornerStyle)
-                                    onBottomNavLabelModeChanged(bottomNavLabelMode)
-                                    onStatsChartThemeChanged(statsChartTheme)
+                                    applyAppearancePreferences()
                                     toastScope.launch {
                                         toastHostState.showSuccess(
                                             context.getString(R.string.settings_appearance_reset_defaults_done),
@@ -2842,21 +2870,21 @@ private fun LibraryDensitySlider(
 }
 
 @Composable
-private fun MotionIntensitySlider(
+private fun MotionIntensityDropdown(
     selected: MotionIntensityLevel,
     onSelected: (MotionIntensityLevel) -> Unit,
 ) {
-    val levels = MotionIntensityLevel.entries
     val labels = mapOf(
+        MotionIntensityLevel.OFF to stringResource(R.string.appearance_motion_off),
+        MotionIntensityLevel.SYSTEM to stringResource(R.string.appearance_motion_system),
         MotionIntensityLevel.REDUCED to stringResource(R.string.settings_motion_intensity_reduced),
         MotionIntensityLevel.NORMAL to stringResource(R.string.settings_motion_intensity_normal),
         MotionIntensityLevel.PLAYFUL to stringResource(R.string.settings_motion_intensity_playful),
     )
-    DiscreteSettingsSlider(
-        levels = levels,
-        selected = selected,
-        labels = labels,
-        onSelected = onSelected,
+    SettingsDropdown(
+        selectedLabel = labels.getValue(selected),
+        options = labels.map { (level, label) -> level.storageValue to label },
+        onOptionSelected = { onSelected(MotionIntensityLevel.fromStorage(it)) },
     )
 }
 

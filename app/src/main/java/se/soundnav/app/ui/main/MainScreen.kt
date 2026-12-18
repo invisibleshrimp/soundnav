@@ -145,6 +145,8 @@ import se.soundnav.app.data.local.MotionIntensityLevel
 import se.soundnav.app.data.local.NowPlayingIndicatorStyle
 import se.soundnav.app.data.local.PlayerColorMode
 import se.soundnav.app.data.local.StatsChartTheme
+import se.soundnav.app.ui.theme.LocalAppearanceOptions
+import se.soundnav.app.ui.theme.LocalLibraryDensity
 import se.soundnav.app.ui.theme.extractCoverAccentColor
 import se.soundnav.app.data.audiobookshelf.AbsBook
 import se.soundnav.app.data.audiobookshelf.AbsBookmark
@@ -3559,72 +3561,80 @@ fun MainScreen(
                                         )
                                     }
                                     composable(SoundnavDestination.Music.route) {
-                                        LibraryScreen(
-                                            container = container,
-                                            onPlaylistSelected = onPlaylistSelected,
-                                            onSongSelected = { songs, index, playingFrom ->
-                                                startPlayback(songs, index, playingFrom)
-                                            },
-                                            onAlbumSelected = { album ->
-                                                navController.navigate(
-                                                    SoundnavDestination.albumDetail(
-                                                        album.id,
-                                                        album.displayTitle,
-                                                    ),
-                                                )
-                                            },
-                                            onArtistSelected = { artist ->
-                                                navController.navigate(
-                                                    SoundnavDestination.artistDetail(
-                                                        artist.id,
-                                                        artist.name,
-                                                    ),
-                                                )
-                                            },
-                                            onOverflow = { overflowTarget = it },
-                                            currentTrackId = playbackState.currentTrackId,
-                                            isPlaying = playbackState.isPlaying,
-                                            viewModel = libraryViewModel,
-                                        )
+                                        val density = LocalAppearanceOptions.current.musicDensity
+                                            ?: LocalLibraryDensity.current
+                                        CompositionLocalProvider(LocalLibraryDensity provides density) {
+                                            LibraryScreen(
+                                                container = container,
+                                                onPlaylistSelected = onPlaylistSelected,
+                                                onSongSelected = { songs, index, playingFrom ->
+                                                    startPlayback(songs, index, playingFrom)
+                                                },
+                                                onAlbumSelected = { album ->
+                                                    navController.navigate(
+                                                        SoundnavDestination.albumDetail(
+                                                            album.id,
+                                                            album.displayTitle,
+                                                        ),
+                                                    )
+                                                },
+                                                onArtistSelected = { artist ->
+                                                    navController.navigate(
+                                                        SoundnavDestination.artistDetail(
+                                                            artist.id,
+                                                            artist.name,
+                                                        ),
+                                                    )
+                                                },
+                                                onOverflow = { overflowTarget = it },
+                                                currentTrackId = playbackState.currentTrackId,
+                                                isPlaying = playbackState.isPlaying,
+                                                viewModel = libraryViewModel,
+                                            )
+                                        }
                                     }
                                     composable(SoundnavDestination.Audiobooks.route) {
-                                        AudiobooksScreen(
-                                            container = container,
-                                            onOpenSettings = {
-                                                drawerSettingsCategory = SettingsCategory.Audiobooks
-                                                scope.launch { drawerState.open() }
-                                            },
-                                            onBookSelected = { book ->
-                                                navController.navigate(
-                                                    SoundnavDestination.audiobookDetail(book.id, book.title),
-                                                )
-                                            },
-                                            onSeriesSelected = { series ->
-                                                navController.navigate(
-                                                    SoundnavDestination.seriesDetail(
-                                                        series.id,
-                                                        series.name,
-                                                    ),
-                                                )
-                                            },
-                                            onCollectionSelected = { collection ->
-                                                navController.navigate(
-                                                    SoundnavDestination.collectionDetail(
-                                                        collection.id,
-                                                        collection.name,
-                                                    ),
-                                                )
-                                            },
-                                            onAuthorSelected = { author ->
-                                                navController.navigate(
-                                                    SoundnavDestination.authorDetail(author.id, author.name),
-                                                )
-                                            },
-                                            viewModel = audiobooksViewModel,
-                                            onOverflow = { overflowTarget = it },
-                                            currentTrackId = playbackState.currentTrackId,
-                                            isPlaying = playbackState.isPlaying,
-                                        )
+                                        val density = LocalAppearanceOptions.current.audiobookDensity
+                                            ?: LocalLibraryDensity.current
+                                        CompositionLocalProvider(LocalLibraryDensity provides density) {
+                                            AudiobooksScreen(
+                                                container = container,
+                                                onOpenSettings = {
+                                                    drawerSettingsCategory = SettingsCategory.Audiobooks
+                                                    scope.launch { drawerState.open() }
+                                                },
+                                                onBookSelected = { book ->
+                                                    navController.navigate(
+                                                        SoundnavDestination.audiobookDetail(book.id, book.title),
+                                                    )
+                                                },
+                                                onSeriesSelected = { series ->
+                                                    navController.navigate(
+                                                        SoundnavDestination.seriesDetail(
+                                                            series.id,
+                                                            series.name,
+                                                        ),
+                                                    )
+                                                },
+                                                onCollectionSelected = { collection ->
+                                                    navController.navigate(
+                                                        SoundnavDestination.collectionDetail(
+                                                            collection.id,
+                                                            collection.name,
+                                                        ),
+                                                    )
+                                                },
+                                                onAuthorSelected = { author ->
+                                                    navController.navigate(
+                                                        SoundnavDestination.authorDetail(author.id, author.name),
+                                                    )
+                                                },
+                                                viewModel = audiobooksViewModel,
+                                                onOverflow = { overflowTarget = it },
+                                                currentTrackId = playbackState.currentTrackId,
+                                                isPlaying = playbackState.isPlaying,
+                                            )
+                                        }
                                     }
                                     composable(SoundnavDestination.Stats.route) {
                                         StatsScreen(

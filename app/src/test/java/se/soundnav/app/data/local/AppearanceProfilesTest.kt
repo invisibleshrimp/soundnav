@@ -1,0 +1,61 @@
+package se.soundnav.app.data.local
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import se.soundnav.app.testing.MemoryPreferences
+
+class AppearanceProfilesTest {
+    @Test
+    fun profilesRestoreAppearanceAtomicallyAcrossStoreRecreation() {
+        val prefs = MemoryPreferences()
+        val firstStore = AppPreferenceStore(prefs)
+        firstStore.saveAppearanceProfile("Defaults")
+        val night = AppearanceOptions(
+            textSizePercent = 130,
+            highContrast = true,
+            accentSource = AccentSource.CUSTOM,
+            customAccent = "FF8844",
+            backdrop = PlayerBackdrop.COVER_TINT,
+            musicPlayerLayout = PlayerLayout.LARGE_ARTWORK,
+            audiobookPlayerLayout = PlayerLayout.CHAPTER_FOCUS,
+            musicDensity = LibraryDensityLevel.COMPACT,
+            audiobookDensity = LibraryDensityLevel.COMFORTABLE,
+        )
+        firstStore.setAppearanceOptions(night)
+        firstStore.setThemeMode(SoundnavThemeMode.AMOLED)
+        firstStore.setMatchAccentToCoverEnabled(true)
+        firstStore.setMotionIntensityLevel(MotionIntensityLevel.OFF)
+        firstStore.saveAppearanceProfile("Night")
+
+        val restored = AppPreferenceStore(prefs)
+        restored.setScreenOrientationLock(ScreenOrientationLock.LANDSCAPE)
+        val beforeApply = prefs.commits
+        assertTrue(restored.applyAppearanceProfile("Defaults"))
+        assertEquals(beforeApply + 1, prefs.commits)
+        assertEquals(AppearanceOptions(), restored.appearanceOptions.value)
+        assertEquals(MotionIntensityLevel.NORMAL, restored.getMotionIntensityLevel())
+        assertFalse(restored.isMatchAccentToCoverEnabled())
+        assertTrue(restored.applyAppearanceProfile("Night"))
+        assertEquals(night, restored.appearanceOptions.value)
+        assertEquals(SoundnavThemeMode.AMOLED, restored.getThemeMode())
+        assertTrue(restored.isMatchAccentToCoverEnabled())
+        assertEquals(MotionIntensityLevel.OFF, restored.getMotionIntensityLevel())
+        assertEquals(ScreenOrientationLock.LANDSCAPE, restored.getScreenOrientationLock())
+        restored.deleteAppearanceProfile("Night")
+        assertFalse(restored.applyAppearanceProfile("Night"))
+        assertEquals(listOf("Defaults"), restored.appearanceProfileNames())
+        assertEquals(night, restored.appearanceOptions.value)
+    }
+
+    @Test
+    fun olderAndUnsupportedValuesKeepSafeDefaults() {
+        assertEquals(AppearanceOptions(), AppearanceOptions.decode(null))
+        val decoded = AppearanceOptions.decode(
+            """{"textSizePercent":999,"customAccent":"red","backdrop":"FUTURE","highContrast":true,"futureKey":true}""",
+        )
+        assertEquals(AppearanceOptions(highContrast = true), decoded)
+        assertEquals("AA22BB", AppearanceOptions.normalizeAccentHex(" #aa22bb "))
+    }
+}

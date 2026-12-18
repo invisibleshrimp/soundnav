@@ -32,14 +32,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Close
@@ -104,13 +105,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.Player
 import androidx.palette.graphics.Palette
@@ -125,9 +129,13 @@ import kotlinx.coroutines.withContext
 import se.soundnav.app.R
 import se.soundnav.app.data.audiobookshelf.AbsBookmark
 import se.soundnav.app.data.audiobookshelf.AbsChapter
+import se.soundnav.app.data.local.PlayerBackdrop
 import se.soundnav.app.data.local.PlayerColorMode
+import se.soundnav.app.data.local.PlayerLayout
 import se.soundnav.app.ui.audiobooks.currentChapterAt
 import se.soundnav.app.ui.common.LocalSoundnavHaptics
+import se.soundnav.app.ui.theme.LocalAnimationsEnabled
+import se.soundnav.app.ui.theme.LocalAppearanceOptions
 import se.soundnav.app.ui.theme.DownloadedGreen
 import se.soundnav.app.ui.theme.LocalFullPlayerColorMode
 import se.soundnav.app.ui.theme.LocalFullPlayerLook
@@ -219,6 +227,14 @@ fun SoundnavFullScreenPlayer(
     var showClearAllConfirm by remember { mutableStateOf(false) }
     val queueListState = rememberLazyListState()
     val isAudiobook = uiState.currentTrackId?.startsWith("abs:") == true
+    val appearance = LocalAppearanceOptions.current
+    val animationsEnabled = LocalAnimationsEnabled.current
+    val layout = if (isAudiobook) appearance.audiobookPlayerLayout else appearance.musicPlayerLayout
+    val chapterFocus = isAudiobook && layout == PlayerLayout.CHAPTER_FOCUS
+    val screenHeight = LocalConfiguration.current.screenHeightDp
+    val scrollPlayer = LocalDensity.current.fontScale > 1.15f ||
+        screenHeight < 680 || queueExpanded || layout == PlayerLayout.LARGE_ARTWORK
+    val coverMaxWidth = (screenHeight * 0.6f).dp
     val chaptersAvailable = isAudiobook && chapters.isNotEmpty()
     val lyricsAvailable = lyricsEnabled &&
         !isAudiobook &&
@@ -233,16 +249,18 @@ fun SoundnavFullScreenPlayer(
         uiState.artist.isNotBlank() &&
         onArtistClick != null
 
-    LaunchedEffect(queueExpanded, uiState.currentQueueIndex) {
+    LaunchedEffect(queueExpanded, uiState.currentQueueIndex, animationsEnabled) {
         if (queueExpanded && uiState.currentQueueIndex >= 0) {
-            queueListState.animateScrollToItem(uiState.currentQueueIndex.coerceAtLeast(0))
+            if (animationsEnabled) queueListState.animateScrollToItem(uiState.currentQueueIndex)
+            else queueListState.scrollToItem(uiState.currentQueueIndex)
         }
     }
 
     val fallbackAccent = SoundnavPurple.copy(alpha = 0.35f)
     val colorMode = LocalFullPlayerColorMode.current
     val solidPalette = LocalFullPlayerSolidColor.current.palette()
-    val needsCoverAccent = colorMode == PlayerColorMode.FROM_COVER
+    val needsCoverAccent = colorMode == PlayerColorMode.FROM_COVER ||
+        appearance.backdrop == PlayerBackdrop.COVER_TINT
     var coverAccent by remember(uiState.artworkUri) { mutableStateOf(fallbackAccent) }
     LaunchedEffect(uiState.artworkUri, fallbackAccent, needsCoverAccent) {
         if (!needsCoverAccent) {
@@ -281,21 +299,33 @@ fun SoundnavFullScreenPlayer(
         lookPreset.isCircleCover -> CircleShape
         else -> RoundedCornerShape(lookPreset.coverCornerRadiusDp.dp)
     }
-    val accentLuma = tintColor.luminance()
+    val backdrop = when (appearance.backdrop) {
+        PlayerBackdrop.PRESET -> if (colorMode == PlayerColorMode.SOLID) {
+            PlayerBackdrop.SOLID
+        } else {
+            PlayerBackdrop.BLURRED_COVER
+        }
+        else -> appearance.backdrop
+    }
+    val backdropTint = if (backdrop == PlayerBackdrop.COVER_TINT) coverAccent else tintColor
+    val accentLuma = backdropTint.luminance()
     val extraScrimAlpha = when {
         accentLuma > 0.75f -> 0.2f
         accentLuma > 0.55f -> 0.12f
         else -> 0f
     }
-    val useSolidBackdrop = colorMode == PlayerColorMode.SOLID
-    val solidOnColor = solidPalette.onAccent
-    val primaryText = if (useSolidBackdrop) {
+    val useSolidBackdrop = backdrop == PlayerBackdrop.SOLID
+    val useSolidColor = useSolidBackdrop && colorMode == PlayerColorMode.SOLID
+    val solidOnColor = if (appearance.highContrast) {
+        if (tintColor.luminance() >= 0.179f) Color.Black else Color.White
+    } else solidPalette.onAccent
+    val primaryText = if (useSolidColor) {
         solidOnColor
     } else {
         MaterialTheme.colorScheme.onSurface
     }
-    val secondaryText = if (useSolidBackdrop) {
-        solidOnColor.copy(alpha = 0.78f)
+    val secondaryText = if (useSolidColor) {
+        if (appearance.highContrast) solidOnColor else solidOnColor.copy(alpha = 0.78f)
     } else {
         MaterialTheme.colorScheme.onSurfaceVariant
     }
@@ -310,9 +340,9 @@ fun SoundnavFullScreenPlayer(
     val accentWash = if (useSolidBackdrop) {
         Color.Transparent
     } else {
-        tintColor.copy(
+        backdropTint.copy(
             alpha = (soundnavColors.fullPlayerAccentScrim * lookPreset.accentScrimMultiplier)
-                .coerceIn(0.04f, 0.55f),
+                .coerceIn(0.04f, if (appearance.highContrast) 0.12f else 0.55f),
         )
     }
 
@@ -324,9 +354,9 @@ fun SoundnavFullScreenPlayer(
                 indication = null,
                 onClick = {},
             )
-            .background(if (useSolidBackdrop) tintColor else PitchBlack),
+            .background(if (useSolidColor) tintColor else PitchBlack),
     ) {
-        if (!useSolidBackdrop) {
+        if (backdrop == PlayerBackdrop.BLURRED_COVER) {
             AsyncImage(
                 model = uiState.artworkUri,
                 contentDescription = null,
@@ -340,6 +370,8 @@ fun SoundnavFullScreenPlayer(
                     .fillMaxSize()
                     .background(surfaceTintOverlay),
             )
+        }
+        if (!useSolidBackdrop) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -351,6 +383,7 @@ fun SoundnavFullScreenPlayer(
             modifier = Modifier
                 .fillMaxSize()
                 .windowInsetsPadding(WindowInsets.statusBars)
+                .then(if (scrollPlayer) Modifier.verticalScroll(rememberScrollState()) else Modifier)
                 .padding(horizontal = 24.dp)
                 .padding(top = 8.dp, bottom = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -375,7 +408,14 @@ fun SoundnavFullScreenPlayer(
             Spacer(modifier = Modifier.height(20.dp))
 
             Box(
-                modifier = Modifier.fillMaxWidth(if (queueExpanded) 0.62f else 0.88f),
+                modifier = Modifier.widthIn(max = coverMaxWidth).fillMaxWidth(
+                    when {
+                        chapterFocus -> 0.46f
+                        queueExpanded -> 0.62f
+                        layout == PlayerLayout.LARGE_ARTWORK -> 1f
+                        else -> 0.88f
+                    },
+                ),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(
@@ -417,10 +457,23 @@ fun SoundnavFullScreenPlayer(
                 artist = uiState.artist,
                 isAudiobook = isAudiobook,
                 artistClickable = artistClickable,
+                subtitleColor = secondaryText,
                 onArtistClick = onArtistClick,
             )
 
             Spacer(modifier = Modifier.height(20.dp))
+
+            if (chapterFocus && chaptersAvailable) {
+                val chapter = chapters.getOrNull(currentChapterIndex)
+                val chapterTitle = chapter?.title?.takeIf { it.isNotBlank() } ?: if (chapter != null) {
+                    stringResource(R.string.player_chapter_untitled, currentChapterIndex + 1)
+                } else {
+                    stringResource(R.string.player_chapters)
+                }
+                TextButton(onClick = { showChaptersSheet = true }) {
+                    Text(chapterTitle, style = MaterialTheme.typography.titleMedium, color = primaryText)
+                }
+            }
 
             key(uiState.currentTrackId) {
                 PlayerSeekBar(
@@ -428,6 +481,8 @@ fun SoundnavFullScreenPlayer(
                     positionMs = uiState.positionMs,
                     durationMs = uiState.durationMs,
                     isAudiobook = isAudiobook,
+                    emphasizeTime = chapterFocus,
+                    textColor = secondaryText,
                     onSeek = onSeek,
                 )
             }
@@ -550,7 +605,7 @@ fun SoundnavFullScreenPlayer(
                 }
             }
 
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = if (scrollPlayer) Modifier.height(12.dp) else Modifier.weight(1f))
 
             PlayerTransportRow(
                 isPlaying = uiState.isPlaying,
@@ -560,6 +615,7 @@ fun SoundnavFullScreenPlayer(
                 canSkipNextChapter = canSkipNextChapter,
                 repeatMode = uiState.repeatMode,
                 showRepeat = !isAudiobook,
+                emphasizeSkip = chapterFocus,
                 onSeekRelative = onSeekRelative,
                 onSkipPrevious = onSkipPrevious,
                 onSkipNext = onSkipNext,
@@ -572,7 +628,7 @@ fun SoundnavFullScreenPlayer(
                 onCycleRepeat = onCycleRepeat,
             )
 
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = if (scrollPlayer) Modifier.height(12.dp) else Modifier.weight(1f))
 
             PlayerUtilityRow(
                 playbackSpeed = uiState.playbackSpeed,
@@ -886,6 +942,7 @@ private fun PlayerArtistSubtitle(
     artist: String,
     isAudiobook: Boolean,
     artistClickable: Boolean,
+    subtitleColor: Color,
     onArtistClick: (() -> Unit)?,
 ) {
     val mediaType = stringResource(
@@ -896,7 +953,6 @@ private fun PlayerArtistSubtitle(
         },
     )
     val subtitleStyle = MaterialTheme.typography.bodyMedium
-    val subtitleColor = MaterialTheme.colorScheme.onSurfaceVariant
     val openArtistDescription = stringResource(R.string.player_open_artist)
 
     if (artist.isBlank()) {
@@ -1087,6 +1143,7 @@ private fun PlayerTransportRow(
     canSkipNextChapter: Boolean,
     repeatMode: Int,
     showRepeat: Boolean,
+    emphasizeSkip: Boolean,
     onSeekRelative: (Long) -> Unit,
     onSkipPrevious: () -> Unit,
     onSkipNext: () -> Unit,
@@ -1103,17 +1160,19 @@ private fun PlayerTransportRow(
     } else {
         Color.White
     }
+    val skipButtonSize = if (emphasizeSkip) 56.dp else 48.dp
+    val skipIconSize = if (emphasizeSkip) 38.dp else 30.dp
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButtonLite(onClick = { onSeekRelative(-skipIntervalMs) }) {
+        IconButtonLite(onClick = { onSeekRelative(-skipIntervalMs) }, size = skipButtonSize) {
             Icon(
                 imageVector = skipBackIcon(skipIntervalSeconds),
                 contentDescription = skipBackDescription,
                 tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(30.dp),
+                modifier = Modifier.size(skipIconSize),
             )
         }
 
@@ -1177,12 +1236,12 @@ private fun PlayerTransportRow(
             )
         }
 
-        IconButtonLite(onClick = { onSeekRelative(skipIntervalMs) }) {
+        IconButtonLite(onClick = { onSeekRelative(skipIntervalMs) }, size = skipButtonSize) {
             Icon(
                 imageVector = skipForwardIcon(skipIntervalSeconds),
                 contentDescription = skipForwardDescription,
                 tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(30.dp),
+                modifier = Modifier.size(skipIconSize),
             )
         }
 
@@ -1216,11 +1275,12 @@ private fun PlayerTransportRow(
 private fun IconButtonLite(
     onClick: () -> Unit,
     enabled: Boolean = true,
+    size: Dp = 48.dp,
     content: @Composable () -> Unit,
 ) {
     Box(
         modifier = Modifier
-            .size(48.dp)
+            .size(size)
             .clip(CircleShape)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
@@ -1253,6 +1313,8 @@ private fun PlayerSeekBar(
     positionMs: Long,
     durationMs: Long,
     isAudiobook: Boolean,
+    emphasizeTime: Boolean,
+    textColor: Color,
     onSeek: (String, Long) -> Unit,
 ) {
     var preview by remember { mutableStateOf<TimelineSeekPreview?>(null) }
@@ -1292,7 +1354,7 @@ private fun PlayerSeekBar(
         )
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(formatPlaybackTime(displayedPositionMs), style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                color = textColor)
             if (isAudiobook) {
                 // Reuse the time-label row: no extra height or movement underneath the finger.
                 Text(stringResource(R.string.player_seek_preview),
@@ -1300,11 +1362,12 @@ private fun PlayerSeekBar(
                         .alpha(if (preview != null) 1f else 0f)
                         .then(if (preview == null) Modifier.clearAndSetSemantics { } else Modifier),
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = textColor,
                     textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Text(formatRemainingTime(displayedPositionMs, durationMs), style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(formatRemainingTime(displayedPositionMs, durationMs),
+                style = if (emphasizeTime) MaterialTheme.typography.titleMedium else MaterialTheme.typography.labelMedium,
+                color = textColor)
         }
     }
 }
