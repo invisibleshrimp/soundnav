@@ -1065,4 +1065,9 @@
     <string name="settings_search_hint">Leita í stillingum</string>
     <string name="settings_search_clear">Hreinsa leit</string>
     <string name="settings_search_empty">Engar stillingar passa við leitina</string>
+    <string name="settings_status_connected">Tengt</string>
+    <string name="settings_status_not_connected">Ekki tengt</string>
+    <string name="settings_badge_queue">%1$d í biðröð</string>
+    <string name="settings_badge_update">Ný útgáfa</string>
+    <string name="settings_hub_notifications_short_subtitle">Flytjendur, höfundar og saga</string>
 </resources>

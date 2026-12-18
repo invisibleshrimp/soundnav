@@ -1065,4 +1065,9 @@
     <string name="settings_search_hint">Αναζήτηση στις ρυθμίσεις</string>
     <string name="settings_search_clear">Εκκαθάριση αναζήτησης</string>
     <string name="settings_search_empty">Καμία ρύθμιση δεν ταιριάζει με την αναζήτηση</string>
+    <string name="settings_status_connected">Συνδεδεμένο</string>
+    <string name="settings_status_not_connected">Μη συνδεδεμένο</string>
+    <string name="settings_badge_queue">Στην ουρά: %1$d</string>
+    <string name="settings_badge_update">Νέα έκδοση</string>
+    <string name="settings_hub_notifications_short_subtitle">Καλλιτέχνες, συγγραφείς και ιστορικό</string>
 </resources>

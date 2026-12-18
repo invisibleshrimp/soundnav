@@ -1065,4 +1065,9 @@
     <string name="settings_search_hint">Fittex fl-issettjar</string>
     <string name="settings_search_clear">Ħassar it-tfittxija</string>
     <string name="settings_search_empty">L-ebda issettjar ma jaqbel mat-tfittxija</string>
+    <string name="settings_status_connected">Konness</string>
+    <string name="settings_status_not_connected">Mhux konness</string>
+    <string name="settings_badge_queue">%1$d fil-kju</string>
+    <string name="settings_badge_update">Verżjoni ġdida</string>
+    <string name="settings_hub_notifications_short_subtitle">Artisti, awturi u storja</string>
 </resources>

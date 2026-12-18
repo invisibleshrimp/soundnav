@@ -37,6 +37,18 @@ import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material.icons.filled.Vibration
 import androidx.compose.material.icons.filled.ViewModule
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Cached
+import androidx.compose.material.icons.filled.QueryStats
+import androidx.compose.material.icons.filled.FileDownload
+import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.NotificationsOff
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
+import androidx.compose.material.icons.automirrored.filled.LibraryBooks
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -113,6 +125,7 @@ import se.soundnav.app.data.metadata.SeriesLookupSource
 import android.text.format.DateUtils
 import se.soundnav.app.ui.common.LocalSoundnavToastHostState
 import se.soundnav.app.ui.theme.PitchBlack
+import se.soundnav.app.ui.theme.SoundnavSpacing
 import se.soundnav.app.ui.audiobooks.AudiobooksFilter
 import se.soundnav.app.ui.library.LibraryFilter
 import se.soundnav.app.ui.theme.SoundnavPurple
@@ -349,6 +362,8 @@ fun SettingsScreen(
     var showAbsRemoveConfirm by remember { mutableStateOf(false) }
     var pendingDeleteNotification by remember { mutableStateOf<SavedNotification?>(null) }
     var showClearNotificationsConfirm by remember { mutableStateOf(false) }
+    var showAppearanceResetConfirm by remember { mutableStateOf(false) }
+    var pendingDataClear by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
     var isSaving by remember { mutableStateOf(false) }
     var isAbsSaving by remember { mutableStateOf(false) }
     var serverError by remember { mutableStateOf<String?>(null) }
@@ -602,11 +617,19 @@ fun SettingsScreen(
         onDispose { onRegisterDrawerBackIntercept(null) }
     }
 
+    val topBarScrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
+        modifier = Modifier.nestedScroll(topBarScrollBehavior.nestedScrollConnection),
         containerColor = PitchBlack,
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(titleRes)) },
+            LargeTopAppBar(
+                title = {
+                    Text(
+                        text = stringResource(titleRes),
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
@@ -615,11 +638,11 @@ fun SettingsScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
+                colors = TopAppBarDefaults.largeTopAppBarColors(
                     containerColor = PitchBlack,
                     scrolledContainerColor = PitchBlack,
                 ),
-                expandedHeight = 48.dp,
+                scrollBehavior = topBarScrollBehavior,
             )
         },
     ) { padding ->
@@ -666,7 +689,7 @@ fun SettingsScreen(
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+            verticalArrangement = Arrangement.spacedBy(SoundnavSpacing.Lg),
         ) {
             when (category) {
                 SettingsCategory.App -> {
@@ -869,6 +892,7 @@ fun SettingsScreen(
                 }
 
                 SettingsCategory.Appearance -> {
+                    SettingsThemePreviewCard()
                     SettingsHubSection(title = stringResource(R.string.settings_section_theme_accent)) {
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_theme),
@@ -957,31 +981,19 @@ fun SettingsScreen(
                         AppearanceProfilesSettings(appPrefs, ::applyAppearancePreferences)
                     }
                     SettingsHubSection(title = stringResource(R.string.settings_section_appearance_reset)) {
-                        SettingsGroupContent {
-                            Text(
-                                text = stringResource(R.string.settings_appearance_reset_defaults_hint),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Spacer(modifier = Modifier.height(16.dp))
-                            SettingsOutlineButton(
-                                onClick = {
-                                    AppearanceDefaults.reset(appPrefs)
-                                    applyAppearancePreferences()
-                                    toastScope.launch {
-                                        toastHostState.showSuccess(
-                                            context.getString(R.string.settings_appearance_reset_defaults_done),
-                                        )
-                                    }
-                                },
-                            ) {
-                                Text(stringResource(R.string.settings_appearance_reset_defaults))
-                            }
-                        }
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_appearance_reset_defaults),
+                            subtitle = stringResource(R.string.settings_appearance_reset_defaults_hint),
+                            icon = Icons.Default.RestartAlt,
+                            showChevron = false,
+                            destructive = true,
+                            onClick = { showAppearanceResetConfirm = true },
+                        )
                     }
                 }
 
                 SettingsCategory.Players -> {
+                    MiniPlayerStylePreview(style = miniPlayerStyle)
                     SettingsHubSection(title = stringResource(R.string.settings_section_players)) {
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_mini_player),
@@ -1367,77 +1379,86 @@ fun SettingsScreen(
                 }
 
                 SettingsCategory.Data -> {
+                    BackupSettingsSection(backupService = container.backupService)
+                    SettingsHubSection(title = stringResource(R.string.settings_section_import)) {
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_import_playlist),
+                            subtitle = stringResource(R.string.settings_import_hint),
+                            icon = Icons.AutoMirrored.Filled.PlaylistAdd,
+                            onClick = onImportPlaylist,
+                            showDivider = true,
+                        )
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_import_series),
+                            icon = Icons.AutoMirrored.Filled.LibraryBooks,
+                            onClick = onImportSeries,
+                        )
+                    }
                     SettingsHubSection(title = stringResource(R.string.settings_section_clear_data)) {
-                        SettingsGroupContent {
-                            Text(
-                                text = stringResource(R.string.settings_data_clear_hint),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Spacer(modifier = Modifier.height(16.dp))
-                            SettingsOutlineButton(
-                                onClick = {
+                        val clearSearchLabel = stringResource(R.string.settings_data_clear_search)
+                        val clearRecentLabel = stringResource(R.string.settings_data_clear_recent_songs)
+                        val clearStatsLabel = stringResource(R.string.settings_data_clear_listening_stats)
+                        val clearCacheLabel = stringResource(R.string.settings_data_clear_cache)
+                        SettingsClickRow(
+                            title = clearSearchLabel,
+                            icon = Icons.Default.History,
+                            showChevron = false,
+                            destructive = true,
+                            showDivider = true,
+                            onClick = {
+                                pendingDataClear = Pair<String, () -> Unit>(clearSearchLabel) {
                                     container.searchHistoryStore.clear()
                                     toastScope.launch { toastHostState.showSuccess(context.getString(R.string.settings_data_search_cleared)) }
                                     dataActionMessage = null
-                                },
-                            ) {
-                                Text(stringResource(R.string.settings_data_clear_search))
-                            }
-                            Spacer(modifier = Modifier.height(8.dp))
-                            SettingsOutlineButton(
-                                onClick = {
+                                }
+                            },
+                        )
+                        SettingsClickRow(
+                            title = clearRecentLabel,
+                            icon = Icons.Default.MusicNote,
+                            showChevron = false,
+                            destructive = true,
+                            showDivider = true,
+                            onClick = {
+                                pendingDataClear = Pair<String, () -> Unit>(clearRecentLabel) {
                                     container.lastPlayedSongsStore.clear()
                                     toastScope.launch { toastHostState.showSuccess(context.getString(R.string.settings_data_recent_songs_cleared)) }
                                     dataActionMessage = null
-                                },
-                            ) {
-                                Text(stringResource(R.string.settings_data_clear_recent_songs))
-                            }
-                            Spacer(modifier = Modifier.height(8.dp))
-                            SettingsOutlineButton(
-                                onClick = {
+                                }
+                            },
+                        )
+                        SettingsClickRow(
+                            title = clearStatsLabel,
+                            icon = Icons.Default.QueryStats,
+                            showChevron = false,
+                            destructive = true,
+                            showDivider = true,
+                            onClick = {
+                                pendingDataClear = Pair<String, () -> Unit>(clearStatsLabel) {
                                     container.localListeningStatsStore.clear()
                                     onStatsChanged()
                                     toastScope.launch { toastHostState.showSuccess(context.getString(R.string.settings_data_listening_stats_cleared)) }
                                     dataActionMessage = null
-                                },
-                            ) {
-                                Text(stringResource(R.string.settings_data_clear_listening_stats))
-                            }
-                            Spacer(modifier = Modifier.height(8.dp))
-                            SettingsOutlineButton(
-                                onClick = {
+                                }
+                            },
+                        )
+                        SettingsClickRow(
+                            title = clearCacheLabel,
+                            icon = Icons.Default.Cached,
+                            showChevron = false,
+                            destructive = true,
+                            enabled = credentials != null || absCredentials != null,
+                            onClick = {
+                                pendingDataClear = Pair<String, () -> Unit>(clearCacheLabel) {
                                     repository.invalidateCache()
                                     container.homeFeedCacheStore.clear()
                                     container.audiobookSearchIndex.clear()
                                     onLibraryCacheCleared()
                                     toastScope.launch { toastHostState.showSuccess(context.getString(R.string.settings_data_cache_cleared)) }
                                     dataActionMessage = null
-                                },
-                                enabled = credentials != null || absCredentials != null,
-                            ) {
-                                Text(stringResource(R.string.settings_data_clear_cache))
-                            }
-                        }
-                    }
-                    BackupSettingsSection(backupService = container.backupService)
-                    SettingsHubSection(title = stringResource(R.string.settings_section_import)) {
-                        SettingsGroupContent {
-                            Text(
-                                text = stringResource(R.string.settings_import_hint),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Spacer(modifier = Modifier.height(16.dp))
-                            SettingsOutlineButton(onClick = onImportPlaylist) {
-                                Text(stringResource(R.string.settings_import_playlist))
-                            }
-                            Spacer(modifier = Modifier.height(8.dp))
-                            SettingsOutlineButton(onClick = onImportSeries) {
-                                Text(stringResource(R.string.settings_import_series))
-                            }
-                        }
+                                }
+                            },
+                        )
                     }
                     dataActionMessage?.let { message ->
                         Text(text = message, color = SoundnavPurpleLight)
@@ -1543,14 +1564,13 @@ fun SettingsScreen(
 
                 SettingsCategory.Music -> {
                     if (credentials == null) {
-                        SettingsHubGroup {
-                            SettingsClickRow(
-                                title = stringResource(R.string.settings_server_add),
-                                subtitle = stringResource(R.string.settings_server_none),
-                                icon = Icons.Default.Link,
-                                onClick = { onOpenCategory(SettingsCategory.Servers) },
-                            )
-                        }
+                        SettingsEmptyState(
+                            icon = Icons.Default.Dns,
+                            title = stringResource(R.string.settings_server_none),
+                            message = stringResource(R.string.settings_server_hint),
+                            actionLabel = stringResource(R.string.settings_server_add),
+                            onAction = { onOpenCategory(SettingsCategory.Servers) },
+                        )
                     }
                     SettingsHubSection(title = stringResource(R.string.settings_section_playback)) {
                         SettingsFieldBlock(
@@ -1650,14 +1670,13 @@ fun SettingsScreen(
 
                 SettingsCategory.Audiobooks -> {
                     if (absCredentials == null) {
-                        SettingsHubGroup {
-                            SettingsClickRow(
-                                title = stringResource(R.string.settings_abs_add),
-                                subtitle = stringResource(R.string.settings_abs_none),
-                                icon = Icons.Default.Link,
-                                onClick = { onOpenCategory(SettingsCategory.Servers) },
-                            )
-                        }
+                        SettingsEmptyState(
+                            icon = Icons.AutoMirrored.Filled.MenuBook,
+                            title = stringResource(R.string.settings_abs_none),
+                            message = stringResource(R.string.settings_audiobooks_hint),
+                            actionLabel = stringResource(R.string.settings_abs_add),
+                            onAction = { onOpenCategory(SettingsCategory.Servers) },
+                        )
                     }
                     if (absCredentials != null) {
                         SettingsHubSection(title = stringResource(R.string.settings_section_library)) {
@@ -1909,21 +1928,20 @@ fun SettingsScreen(
                     }
                 }
                 SettingsCategory.NotificationHistory -> {
-                    SettingsHubSection(title = stringResource(R.string.settings_notifications_history)) {
-                        if (savedNotifications.isEmpty()) {
-                            SettingsGroupContent {
-                                Text(
-                                    text = stringResource(R.string.settings_notifications_empty),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        } else {
+                    if (savedNotifications.isEmpty()) {
+                        SettingsEmptyState(
+                            icon = Icons.Default.NotificationsOff,
+                            title = stringResource(R.string.settings_notifications_history),
+                            message = stringResource(R.string.settings_notifications_empty),
+                        )
+                    } else SettingsHubSection(title = stringResource(R.string.settings_notifications_history)) {
+                        run {
                             SettingsClickRow(
                                 title = stringResource(R.string.settings_notifications_clear),
                                 subtitle = stringResource(R.string.settings_notifications_clear_hint),
                                 icon = Icons.Default.DeleteForever,
                                 showChevron = false,
+                                destructive = true,
                                 onClick = { showClearNotificationsConfirm = true },
                                 showDivider = true,
                             )
@@ -1968,6 +1986,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v1330_title to R.string.changelog_v1330_body,
                             R.string.changelog_v1320_title to R.string.changelog_v1320_body,
                             R.string.changelog_v1310_title to R.string.changelog_v1310_body,
                             R.string.changelog_v1300_title to R.string.changelog_v1300_body,
@@ -1985,6 +2004,61 @@ fun SettingsScreen(
                 }
             }
         }
+    }
+
+    pendingDataClear?.let { (label, action) ->
+        AlertDialog(
+            onDismissRequest = { pendingDataClear = null },
+            title = { Text(label) },
+            text = { Text(stringResource(R.string.settings_data_clear_hint)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        pendingDataClear = null
+                        action()
+                    },
+                ) {
+                    Text(text = label, color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDataClear = null }) {
+                    Text(stringResource(R.string.common_cancel))
+                }
+            },
+        )
+    }
+
+    if (showAppearanceResetConfirm) {
+        AlertDialog(
+            onDismissRequest = { showAppearanceResetConfirm = false },
+            title = { Text(stringResource(R.string.settings_appearance_reset_defaults)) },
+            text = { Text(stringResource(R.string.settings_appearance_reset_defaults_hint)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showAppearanceResetConfirm = false
+                        AppearanceDefaults.reset(appPrefs)
+                        applyAppearancePreferences()
+                        toastScope.launch {
+                            toastHostState.showSuccess(
+                                context.getString(R.string.settings_appearance_reset_defaults_done),
+                            )
+                        }
+                    },
+                ) {
+                    Text(
+                        text = stringResource(R.string.settings_appearance_reset_defaults),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showAppearanceResetConfirm = false }) {
+                    Text(stringResource(R.string.common_cancel))
+                }
+            },
+        )
     }
 
     if (showSleepTimerDialog) {

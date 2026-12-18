@@ -1065,4 +1065,9 @@
     <string name="settings_search_hint">Iskanje v nastavitvah</string>
     <string name="settings_search_clear">Počisti iskanje</string>
     <string name="settings_search_empty">Nobena nastavitev se ne ujema z iskanjem</string>
+    <string name="settings_status_connected">Povezano</string>
+    <string name="settings_status_not_connected">Ni povezano</string>
+    <string name="settings_badge_queue">V vrsti: %1$d</string>
+    <string name="settings_badge_update">Nova različica</string>
+    <string name="settings_hub_notifications_short_subtitle">Izvajalci, avtorji in zgodovina</string>
 </resources>

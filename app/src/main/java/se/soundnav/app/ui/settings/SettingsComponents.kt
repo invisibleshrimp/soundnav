@@ -3,8 +3,11 @@ package se.soundnav.app.ui.settings
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -37,6 +40,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,7 +55,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import se.soundnav.app.ui.common.LocalSoundnavHaptics
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -123,22 +132,29 @@ fun SettingsHubRow(
     modifier: Modifier = Modifier,
     showDivider: Boolean = false,
     standalone: Boolean = false,
+    tileColor: Color? = null,
+    badge: String? = null,
 ) {
     val rowContent: @Composable () -> Unit = {
         Column(modifier = modifier.fillMaxWidth()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .heightIn(min = SettingsRowMinHeight)
                     .clickable(onClick = onClick)
-                    .padding(horizontal = SoundnavSpacing.Md, vertical = 14.dp),
+                    .padding(horizontal = SoundnavSpacing.Md, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.size(SoundnavIconSize.Md),
-                )
+                if (tileColor != null) {
+                    SettingsIconTile(icon = icon, color = tileColor)
+                } else {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.size(SoundnavIconSize.Md),
+                    )
+                }
                 Spacer(modifier = Modifier.size(SoundnavSpacing.Md))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
@@ -154,10 +170,14 @@ fun SettingsHubRow(
                             text = subtitle,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 2,
+                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
+                }
+                if (badge != null) {
+                    SettingsBadge(text = badge)
+                    Spacer(modifier = Modifier.size(SoundnavSpacing.Sm))
                 }
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
@@ -168,7 +188,9 @@ fun SettingsHubRow(
             }
             if (showDivider) {
                 HorizontalDivider(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = if (tileColor != null) SettingsTileDividerInset else 0.dp),
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
                 )
             }
@@ -288,41 +310,32 @@ fun SettingsToggleRow(
     icon: ImageVector? = null,
     showDivider: Boolean = false,
 ) {
+    // [icon] is accepted for source compatibility but not drawn: icons are reserved
+    // for the settings hub so sub-pages read as clean, aligned text rows.
+    val haptics = LocalSoundnavHaptics.current
+    val toggle: (Boolean) -> Unit = { value ->
+        haptics.perform(HapticFeedbackType.LongPress)
+        onCheckedChange(value)
+    }
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = SoundnavSpacing.Md, vertical = 14.dp),
+                .heightIn(min = SettingsRowMinHeight)
+                .clickable(enabled = enabled) { toggle(!checked) }
+                .padding(horizontal = SoundnavSpacing.Md, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (icon != null) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = SoundnavPurpleLight,
-                    modifier = Modifier.size(SoundnavIconSize.Md),
-                )
-                Spacer(modifier = Modifier.size(SoundnavSpacing.Md))
-            }
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                if (!subtitle.isNullOrBlank()) {
-                    Spacer(modifier = Modifier.height(SoundnavSpacing.Xs))
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
+            SettingsRowText(
+                title = title,
+                subtitle = subtitle,
+                enabled = enabled,
+                modifier = Modifier.weight(1f),
+            )
             Spacer(modifier = Modifier.size(SoundnavSpacing.Sm))
             Switch(
                 checked = checked,
-                onCheckedChange = onCheckedChange,
+                onCheckedChange = toggle,
                 enabled = enabled,
             )
         }
@@ -343,43 +356,38 @@ fun SettingsClickRow(
     enabled: Boolean = true,
     showChevron: Boolean = true,
     showDivider: Boolean = false,
+    destructive: Boolean = false,
 ) {
+    val accentColor = if (destructive) {
+        MaterialTheme.colorScheme.error
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(min = SettingsRowMinHeight)
                 .clickable(enabled = enabled, onClick = onClick)
-                .padding(horizontal = SoundnavSpacing.Md, vertical = 14.dp),
+                .padding(horizontal = SoundnavSpacing.Md, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (icon != null) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = SoundnavPurpleLight,
+                    tint = if (enabled) accentColor else accentColor.copy(alpha = 0.45f),
                     modifier = Modifier.size(SoundnavIconSize.Md),
                 )
                 Spacer(modifier = Modifier.size(SoundnavSpacing.Md))
             }
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = if (enabled) {
-                        MaterialTheme.colorScheme.onSurface
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                )
-                if (!subtitle.isNullOrBlank()) {
-                    Spacer(modifier = Modifier.height(SoundnavSpacing.Xs))
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
+            SettingsRowText(
+                title = title,
+                subtitle = subtitle,
+                enabled = enabled,
+                titleColor = if (destructive) MaterialTheme.colorScheme.error else null,
+                modifier = Modifier.weight(1f),
+            )
             if (trailingText != null) {
                 Text(
                     text = trailingText,
@@ -451,7 +459,11 @@ fun SettingsRadioRow(
 }
 
 /**
- * Title + optional subtitle with trailing/custom content below (dropdowns, pickers).
+ * Title + optional subtitle with custom content below (pickers, previews).
+ *
+ * When the content is a single [SettingsDropdown], the block turns into a compact
+ * row that shows the selected value on the right and opens a bottom sheet with the
+ * options. Other content keeps rendering below the title.
  */
 @Composable
 fun SettingsFieldBlock(
@@ -462,45 +474,107 @@ fun SettingsFieldBlock(
     showDivider: Boolean = false,
     content: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
+    // [icon] is accepted for source compatibility but not drawn on sub-pages.
+    val host = remember { SettingsInlineSelectHost() }
+    val spec = host.spec
+    var showSheet by remember { mutableStateOf(false) }
     Column(modifier = modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = SoundnavSpacing.Md, vertical = 14.dp),
+                .then(
+                    if (spec != null) {
+                        Modifier.clickable(enabled = spec.enabled) { showSheet = true }
+                    } else {
+                        Modifier
+                    },
+                )
+                .heightIn(min = SettingsRowMinHeight)
+                .padding(horizontal = SoundnavSpacing.Md, vertical = 12.dp),
+            verticalArrangement = Arrangement.Center,
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (icon != null) {
+                SettingsRowText(
+                    title = title,
+                    subtitle = subtitle,
+                    enabled = spec?.enabled ?: true,
+                    modifier = Modifier.weight(1f),
+                )
+                if (spec != null) {
+                    Spacer(modifier = Modifier.size(SoundnavSpacing.Sm))
+                    Text(
+                        text = spec.selectedLabel,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (spec.enabled) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.widthIn(max = 150.dp),
+                    )
                     Icon(
-                        imageVector = icon,
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = null,
-                        tint = SoundnavPurpleLight,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(SoundnavIconSize.Md),
                     )
-                    Spacer(modifier = Modifier.size(SoundnavSpacing.Md))
-                }
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    if (!subtitle.isNullOrBlank()) {
-                        Spacer(modifier = Modifier.height(SoundnavSpacing.Xs))
-                        Text(
-                            text = subtitle,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
                 }
             }
             if (content != null) {
-                Spacer(modifier = Modifier.height(SoundnavSpacing.Md))
-                content()
+                CompositionLocalProvider(LocalSettingsInlineSelectHost provides host) {
+                    if (spec == null) {
+                        Spacer(modifier = Modifier.height(SoundnavSpacing.Md))
+                    }
+                    content()
+                }
             }
         }
         if (showDivider) {
             SettingsItemDivider()
+        }
+    }
+    if (showSheet && spec != null) {
+        SettingsSelectSheet(
+            title = title,
+            spec = spec,
+            onSelected = { value ->
+                showSheet = false
+                host.onSelected(value)
+            },
+            onDismiss = { showSheet = false },
+        )
+    }
+}
+
+/** Shared title/subtitle column used by every settings row. */
+@Composable
+internal fun SettingsRowText(
+    title: String,
+    subtitle: String?,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    titleColor: Color? = null,
+) {
+    Column(modifier = modifier) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            color = titleColor ?: if (enabled) {
+                MaterialTheme.colorScheme.onSurface
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+        )
+        if (!subtitle.isNullOrBlank()) {
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
@@ -653,6 +727,31 @@ fun SettingsDropdown(
     onOptionSelected: (String) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+) {
+    val inlineHost = LocalSettingsInlineSelectHost.current
+    if (inlineHost != null) {
+        // Inside a SettingsFieldBlock: the block shows the value and the bottom sheet.
+        val spec = SettingsSelectSpec(selectedLabel, options, enabled)
+        SideEffect {
+            inlineHost.spec = spec
+            inlineHost.onSelected = onOptionSelected
+        }
+        DisposableEffect(inlineHost) {
+            onDispose { inlineHost.spec = null }
+        }
+    } else {
+        SettingsDropdownField(selectedLabel, options, onOptionSelected, modifier, enabled)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SettingsDropdownField(
+    selectedLabel: String,
+    options: List<Pair<String, String>>,
+    onOptionSelected: (String) -> Unit,
+    modifier: Modifier,
+    enabled: Boolean,
 ) {
     var expanded by remember { mutableStateOf(false) }
     var menuWidth by remember { mutableStateOf(0.dp) }

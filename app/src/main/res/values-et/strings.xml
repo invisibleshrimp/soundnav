@@ -1065,4 +1065,9 @@
     <string name="settings_search_hint">Otsi seadetest</string>
     <string name="settings_search_clear">Tühjenda otsing</string>
     <string name="settings_search_empty">Ükski seade ei vasta otsingule</string>
+    <string name="settings_status_connected">Ühendatud</string>
+    <string name="settings_status_not_connected">Pole ühendatud</string>
+    <string name="settings_badge_queue">Järjekorras: %1$d</string>
+    <string name="settings_badge_update">Uus versioon</string>
+    <string name="settings_hub_notifications_short_subtitle">Esitajad, autorid ja ajalugu</string>
 </resources>

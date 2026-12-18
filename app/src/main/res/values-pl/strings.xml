@@ -1065,4 +1065,9 @@
     <string name="settings_search_hint">Szukaj w ustawieniach</string>
     <string name="settings_search_clear">Wyczyść wyszukiwanie</string>
     <string name="settings_search_empty">Brak pasujących ustawień</string>
+    <string name="settings_status_connected">Połączono</string>
+    <string name="settings_status_not_connected">Nie połączono</string>
+    <string name="settings_badge_queue">W kolejce: %1$d</string>
+    <string name="settings_badge_update">Nowa wersja</string>
+    <string name="settings_hub_notifications_short_subtitle">Wykonawcy, autorzy i historia</string>
 </resources>

@@ -1066,4 +1066,9 @@
     <string name="settings_search_hint">Einstellungen durchsuchen</string>
     <string name="settings_search_clear">Suche löschen</string>
     <string name="settings_search_empty">Keine passenden Einstellungen</string>
+    <string name="settings_status_connected">Verbunden</string>
+    <string name="settings_status_not_connected">Nicht verbunden</string>
+    <string name="settings_badge_queue">%1$d in Warteschlange</string>
+    <string name="settings_badge_update">Neue Version</string>
+    <string name="settings_hub_notifications_short_subtitle">Künstler, Autoren und Verlauf</string>
 </resources>

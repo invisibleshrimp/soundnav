@@ -134,7 +134,7 @@ fun DownloadedSettingsContent(
             .fillMaxSize()
             .padding(contentPadding),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp),
+        verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
         if (!manageContent) {
         item {
@@ -427,28 +427,25 @@ fun DownloadedSettingsContent(
                     )
                 }
                 if (items.isNotEmpty()) {
-                    SettingsGroupContent {
-                        SettingsOutlineButton(
-                            onClick = { showClearAll = true },
-                            enabled = !isBusy,
-                        ) {
-                            Text(stringResource(R.string.settings_downloaded_clear_all))
-                        }
-                    }
+                    SettingsClickRow(
+                        title = stringResource(R.string.settings_downloaded_clear_all),
+                        icon = Icons.Default.Delete,
+                        showChevron = false,
+                        destructive = true,
+                        enabled = !isBusy,
+                        onClick = { showClearAll = true },
+                    )
                 }
             }
         }
 
         if (items.isEmpty()) {
             item {
-                SettingsHubGroup {
-                    SettingsGroupContent {
-                        Text(
-                            text = stringResource(R.string.settings_downloaded_empty),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
+                SettingsEmptyState(
+                    icon = Icons.Default.DownloadDone,
+                    title = stringResource(R.string.settings_title_downloaded),
+                    message = stringResource(R.string.settings_downloaded_empty),
+                )
             }
         } else {
             if (songs.isNotEmpty()) {

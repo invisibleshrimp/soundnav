@@ -245,6 +245,9 @@ import se.soundnav.app.ui.settings.SettingsHubSection
 import se.soundnav.app.ui.settings.SettingsScreen
 import se.soundnav.app.ui.settings.SettingsSearchField
 import se.soundnav.app.ui.settings.SettingsSearchResults
+import se.soundnav.app.ui.settings.SettingsStatusCard
+import se.soundnav.app.ui.settings.SettingsStatusItem
+import se.soundnav.app.ui.settings.SettingsTileColors
 import se.soundnav.app.ui.settings.parent
 import se.soundnav.app.ui.theme.DownloadedGreen
 import se.soundnav.app.ui.theme.PitchBlack
@@ -350,6 +353,7 @@ fun MainScreen(
     var showFullScreenPlayer by remember { mutableStateOf(false) }
     var versionTapCount by remember { mutableIntStateOf(0) }
     var settingsSearchQuery by remember { mutableStateOf("") }
+    val settingsQueuedDownloads by container.downloadQueueStore.queue.collectAsStateWithLifecycle()
     var miniPlayerGestureHintShown by remember {
         mutableStateOf(container.appPreferenceStore.isMiniPlayerGestureHintShown())
     }
@@ -2727,11 +2731,31 @@ fun MainScreen(
                                                     onOpenCategory = { drawerSettingsCategory = it },
                                                 )
                                             } else {
+                                            val connectedLabel = stringResource(R.string.settings_status_connected)
+                                            val notConnectedLabel = stringResource(R.string.settings_status_not_connected)
+                                            val musicConnected = container.credentialsStore.hasCredentials()
+                                            val audiobooksConnected = container.audiobookshelfCredentialsStore.hasCredentials()
+                                            SettingsStatusCard(
+                                                items = listOf(
+                                                    SettingsStatusItem(
+                                                        title = stringResource(R.string.settings_server_navidrome_title),
+                                                        status = if (musicConnected) connectedLabel else notConnectedLabel,
+                                                        ok = musicConnected,
+                                                    ),
+                                                    SettingsStatusItem(
+                                                        title = stringResource(R.string.settings_server_abs_title),
+                                                        status = if (audiobooksConnected) connectedLabel else notConnectedLabel,
+                                                        ok = audiobooksConnected,
+                                                    ),
+                                                ),
+                                                onClick = { drawerSettingsCategory = SettingsCategory.Servers },
+                                            )
                                             SettingsHubSection(
                                                 title = stringResource(R.string.settings_hub_section_accounts),
                                             ) {
                                                 SettingsHubRow(
                                                     icon = Icons.Default.Dns,
+                                                    tileColor = SettingsTileColors.Blue,
                                                     title = stringResource(R.string.settings_title_servers),
                                                     subtitle = stringResource(R.string.settings_hub_servers_subtitle),
                                                     onClick = {
@@ -2744,6 +2768,7 @@ fun MainScreen(
                                             ) {
                                                 SettingsHubRow(
                                                     icon = Icons.Default.LibraryMusic,
+                                                    tileColor = SettingsTileColors.Pink,
                                                     title = stringResource(R.string.settings_title_music),
                                                     subtitle = stringResource(R.string.settings_hub_music_subtitle),
                                                     onClick = {
@@ -2753,6 +2778,7 @@ fun MainScreen(
                                                 )
                                                 SettingsHubRow(
                                                     icon = Icons.AutoMirrored.Filled.MenuBook,
+                                                    tileColor = SettingsTileColors.Orange,
                                                     title = stringResource(R.string.settings_title_audiobooks),
                                                     subtitle = stringResource(R.string.settings_hub_audiobooks_subtitle),
                                                     onClick = {
@@ -2762,6 +2788,7 @@ fun MainScreen(
                                                 )
                                                 SettingsHubRow(
                                                     icon = Icons.Default.Bedtime,
+                                                    tileColor = SettingsTileColors.Indigo,
                                                     title = stringResource(R.string.settings_section_sleep),
                                                     subtitle = stringResource(R.string.settings_hub_sleep_subtitle),
                                                     onClick = {
@@ -2771,6 +2798,10 @@ fun MainScreen(
                                                 )
                                                 SettingsHubRow(
                                                     icon = Icons.Default.DownloadDone,
+                                                    tileColor = SettingsTileColors.Teal,
+                                                    badge = settingsQueuedDownloads.size
+                                                        .takeIf { it > 0 }
+                                                        ?.let { stringResource(R.string.settings_badge_queue, it) },
                                                     title = stringResource(R.string.settings_section_downloads),
                                                     subtitle = stringResource(R.string.settings_hub_downloaded_subtitle),
                                                     onClick = {
@@ -2783,6 +2814,7 @@ fun MainScreen(
                                             ) {
                                                 SettingsHubRow(
                                                     icon = Icons.Default.Palette,
+                                                    tileColor = SettingsTileColors.Purple,
                                                     title = stringResource(R.string.settings_title_theme_colors),
                                                     subtitle = stringResource(R.string.settings_hub_theme_subtitle),
                                                     onClick = {
@@ -2792,6 +2824,7 @@ fun MainScreen(
                                                 )
                                                 SettingsHubRow(
                                                     icon = Icons.Default.SmartDisplay,
+                                                    tileColor = SettingsTileColors.Pink,
                                                     title = stringResource(R.string.settings_section_players),
                                                     subtitle = stringResource(R.string.settings_hub_players_subtitle),
                                                     onClick = {
@@ -2801,6 +2834,7 @@ fun MainScreen(
                                                 )
                                                 SettingsHubRow(
                                                     icon = Icons.Default.Dashboard,
+                                                    tileColor = SettingsTileColors.Amber,
                                                     title = stringResource(R.string.settings_title_layout),
                                                     subtitle = stringResource(R.string.settings_hub_layout_subtitle),
                                                     onClick = {
@@ -2813,6 +2847,12 @@ fun MainScreen(
                                             ) {
                                                 SettingsHubRow(
                                                     icon = Icons.Default.Settings,
+                                                    tileColor = SettingsTileColors.Slate,
+                                                    badge = if (availableUpdate != null) {
+                                                        stringResource(R.string.settings_badge_update)
+                                                    } else {
+                                                        null
+                                                    },
                                                     title = stringResource(R.string.settings_hub_title_app),
                                                     subtitle = stringResource(R.string.settings_hub_app_details_subtitle),
                                                     onClick = {
@@ -2822,8 +2862,9 @@ fun MainScreen(
                                                 )
                                                 SettingsHubRow(
                                                     icon = Icons.Default.Notifications,
+                                                    tileColor = SettingsTileColors.Red,
                                                     title = stringResource(R.string.settings_title_notifications),
-                                                    subtitle = stringResource(R.string.settings_hub_notifications_subtitle),
+                                                    subtitle = stringResource(R.string.settings_hub_notifications_short_subtitle),
                                                     onClick = {
                                                         drawerSettingsCategory = SettingsCategory.Notifications
                                                     },
@@ -2831,6 +2872,7 @@ fun MainScreen(
                                                 )
                                                 SettingsHubRow(
                                                     icon = Icons.Filled.Insights,
+                                                    tileColor = SettingsTileColors.Green,
                                                     title = stringResource(R.string.settings_title_stats),
                                                     subtitle = stringResource(R.string.settings_hub_stats_sources_subtitle),
                                                     onClick = {
@@ -2840,6 +2882,7 @@ fun MainScreen(
                                                 )
                                                 SettingsHubRow(
                                                     icon = Icons.Default.Storage,
+                                                    tileColor = SettingsTileColors.Blue,
                                                     title = stringResource(R.string.settings_title_data_backup),
                                                     subtitle = stringResource(R.string.settings_hub_data_backup_subtitle),
                                                     onClick = {

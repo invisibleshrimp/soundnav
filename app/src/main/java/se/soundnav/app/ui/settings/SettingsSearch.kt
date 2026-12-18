@@ -130,6 +130,7 @@ fun SettingsSearchField(
         onValueChange = onQueryChange,
         modifier = modifier.fillMaxWidth(),
         singleLine = true,
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(50),
         placeholder = { Text(stringResource(R.string.settings_search_hint)) },
         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
         trailingIcon = if (query.isNotEmpty()) {

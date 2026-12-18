@@ -1066,4 +1066,9 @@
     <string name="settings_search_hint">Søg i indstillinger</string>
     <string name="settings_search_clear">Ryd søgning</string>
     <string name="settings_search_empty">Ingen indstillinger matcher søgningen</string>
+    <string name="settings_status_connected">Forbundet</string>
+    <string name="settings_status_not_connected">Ikke forbundet</string>
+    <string name="settings_badge_queue">%1$d i kø</string>
+    <string name="settings_badge_update">Ny version</string>
+    <string name="settings_hub_notifications_short_subtitle">Kunstnere, forfattere og historik</string>
 </resources>

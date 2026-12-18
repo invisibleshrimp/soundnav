@@ -1065,4 +1065,9 @@
     <string name="settings_search_hint">Hľadať v nastaveniach</string>
     <string name="settings_search_clear">Vymazať hľadanie</string>
     <string name="settings_search_empty">Hľadaniu nezodpovedá žiadne nastavenie</string>
+    <string name="settings_status_connected">Pripojené</string>
+    <string name="settings_status_not_connected">Nepripojené</string>
+    <string name="settings_badge_queue">V poradí: %1$d</string>
+    <string name="settings_badge_update">Nová verzia</string>
+    <string name="settings_hub_notifications_short_subtitle">Interpreti, autori a história</string>
 </resources>

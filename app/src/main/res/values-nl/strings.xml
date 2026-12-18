@@ -1065,4 +1065,9 @@
     <string name="settings_search_hint">Instellingen zoeken</string>
     <string name="settings_search_clear">Zoekopdracht wissen</string>
     <string name="settings_search_empty">Geen instellingen gevonden</string>
+    <string name="settings_status_connected">Verbonden</string>
+    <string name="settings_status_not_connected">Niet verbonden</string>
+    <string name="settings_badge_queue">%1$d in wachtrij</string>
+    <string name="settings_badge_update">Nieuwe versie</string>
+    <string name="settings_hub_notifications_short_subtitle">Artiesten, auteurs en geschiedenis</string>
 </resources>

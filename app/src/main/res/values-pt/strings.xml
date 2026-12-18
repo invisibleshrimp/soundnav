@@ -1065,4 +1065,9 @@
     <string name="settings_search_hint">Pesquisar definições</string>
     <string name="settings_search_clear">Limpar pesquisa</string>
     <string name="settings_search_empty">Nenhuma definição corresponde à pesquisa</string>
+    <string name="settings_status_connected">Ligado</string>
+    <string name="settings_status_not_connected">Não ligado</string>
+    <string name="settings_badge_queue">%1$d na fila</string>
+    <string name="settings_badge_update">Nova versão</string>
+    <string name="settings_hub_notifications_short_subtitle">Artistas, autores e histórico</string>
 </resources>

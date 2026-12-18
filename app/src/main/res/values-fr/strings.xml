@@ -1065,4 +1065,9 @@
     <string name="settings_search_hint">Rechercher dans les paramètres</string>
     <string name="settings_search_clear">Effacer la recherche</string>
     <string name="settings_search_empty">Aucun paramètre ne correspond</string>
+    <string name="settings_status_connected">Connecté</string>
+    <string name="settings_status_not_connected">Non connecté</string>
+    <string name="settings_badge_queue">%1$d en file</string>
+    <string name="settings_badge_update">Nouvelle version</string>
+    <string name="settings_hub_notifications_short_subtitle">Artistes, auteurs et historique</string>
 </resources>

@@ -1065,4 +1065,9 @@
     <string name="settings_search_hint">Cuardaigh socruithe</string>
     <string name="settings_search_clear">Glan an cuardach</string>
     <string name="settings_search_empty">Níl aon socrú ag teacht leis an gcuardach</string>
+    <string name="settings_status_connected">Ceangailte</string>
+    <string name="settings_status_not_connected">Gan cheangal</string>
+    <string name="settings_badge_queue">%1$d sa scuaine</string>
+    <string name="settings_badge_update">Leagan nua</string>
+    <string name="settings_hub_notifications_short_subtitle">Ealaíontóirí, údair agus stair</string>
 </resources>

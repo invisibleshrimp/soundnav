@@ -1065,4 +1065,9 @@
     <string name="settings_search_hint">Keresés a beállításokban</string>
     <string name="settings_search_clear">Keresés törlése</string>
     <string name="settings_search_empty">Nincs a keresésnek megfelelő beállítás</string>
+    <string name="settings_status_connected">Csatlakozva</string>
+    <string name="settings_status_not_connected">Nincs csatlakozva</string>
+    <string name="settings_badge_queue">%1$d sorban</string>
+    <string name="settings_badge_update">Új verzió</string>
+    <string name="settings_hub_notifications_short_subtitle">Előadók, szerzők és előzmények</string>
 </resources>

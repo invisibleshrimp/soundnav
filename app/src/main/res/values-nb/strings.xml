@@ -1065,4 +1065,9 @@
     <string name="settings_search_hint">Søk i innstillinger</string>
     <string name="settings_search_clear">Tøm søk</string>
     <string name="settings_search_empty">Ingen innstillinger samsvarer med søket</string>
+    <string name="settings_status_connected">Tilkoblet</string>
+    <string name="settings_status_not_connected">Ikke tilkoblet</string>
+    <string name="settings_badge_queue">%1$d i kø</string>
+    <string name="settings_badge_update">Ny versjon</string>
+    <string name="settings_hub_notifications_short_subtitle">Artister, forfattere og historikk</string>
 </resources>

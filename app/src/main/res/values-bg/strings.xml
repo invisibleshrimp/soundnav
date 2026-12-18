@@ -1066,4 +1066,9 @@
     <string name="settings_search_hint">Търсене в настройките</string>
     <string name="settings_search_clear">Изчистване на търсенето</string>
     <string name="settings_search_empty">Няма настройки, които съвпадат с търсенето</string>
+    <string name="settings_status_connected">Свързано</string>
+    <string name="settings_status_not_connected">Не е свързано</string>
+    <string name="settings_badge_queue">В опашка: %1$d</string>
+    <string name="settings_badge_update">Нова версия</string>
+    <string name="settings_hub_notifications_short_subtitle">Изпълнители, автори и история</string>
 </resources>

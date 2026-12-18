@@ -7,6 +7,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -67,25 +70,18 @@ fun BackupSettingsSection(backupService: BackupService) {
     }
 
     SettingsHubSection(title = stringResource(R.string.settings_section_backup)) {
-        SettingsGroupContent {
-            Text(
-                text = stringResource(R.string.settings_backup_hint),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            SettingsOutlineButton(
-                onClick = { exportLauncher.launch("soundnav-backup-${LocalDate.now()}.json") },
-            ) {
-                Text(stringResource(R.string.settings_backup_export))
-            }
-            Spacer(modifier = Modifier.height(8.dp))
-            SettingsOutlineButton(
-                onClick = { restoreLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) },
-            ) {
-                Text(stringResource(R.string.settings_backup_import))
-            }
-        }
+        SettingsClickRow(
+            title = stringResource(R.string.settings_backup_export),
+            subtitle = stringResource(R.string.settings_backup_hint),
+            icon = Icons.Default.Upload,
+            onClick = { exportLauncher.launch("soundnav-backup-${LocalDate.now()}.json") },
+            showDivider = true,
+        )
+        SettingsClickRow(
+            title = stringResource(R.string.settings_backup_import),
+            icon = Icons.Default.Download,
+            onClick = { restoreLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) },
+        )
     }
 
     pendingRestoreUri?.let { uri ->

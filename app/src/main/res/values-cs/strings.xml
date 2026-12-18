@@ -1066,4 +1066,9 @@
     <string name="settings_search_hint">Hledat v nastavení</string>
     <string name="settings_search_clear">Vymazat hledání</string>
     <string name="settings_search_empty">Hledání neodpovídá žádné nastavení</string>
+    <string name="settings_status_connected">Připojeno</string>
+    <string name="settings_status_not_connected">Nepřipojeno</string>
+    <string name="settings_badge_queue">Ve frontě: %1$d</string>
+    <string name="settings_badge_update">Nová verze</string>
+    <string name="settings_hub_notifications_short_subtitle">Interpreti, autoři a historie</string>
 </resources>

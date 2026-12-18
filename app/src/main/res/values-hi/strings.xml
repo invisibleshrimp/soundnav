@@ -1081,4 +1081,9 @@
     <string name="settings_search_hint">सेटिंग्स खोजें</string>
     <string name="settings_search_clear">खोज साफ़ करें</string>
     <string name="settings_search_empty">कोई सेटिंग खोज से मेल नहीं खाती</string>
+    <string name="settings_status_connected">कनेक्टेड</string>
+    <string name="settings_status_not_connected">कनेक्ट नहीं</string>
+    <string name="settings_badge_queue">कतार में %1$d</string>
+    <string name="settings_badge_update">नया संस्करण</string>
+    <string name="settings_hub_notifications_short_subtitle">कलाकार, लेखक और इतिहास</string>
 </resources>
