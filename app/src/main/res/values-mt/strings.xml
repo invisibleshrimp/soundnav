@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Xejn</string>
     <string name="search_field_shadow_soft">Artab</string>
     <string name="search_field_shadow_strong">Qawwi</string>
+    <string name="settings_section_filter_pills">Buttuni tal-filtru</string>
+    <string name="settings_filter_pill_shape">Forma</string>
+    <string name="settings_filter_pill_fill">Stil</string>
+    <string name="filter_pill_shape_soft">Rettangolu mtonda</string>
+    <string name="filter_pill_shape_round">Kapsula</string>
+    <string name="filter_pill_fill_outlined">Kontorn</string>
+    <string name="filter_pill_fill_filled">Mimli</string>
 </resources>

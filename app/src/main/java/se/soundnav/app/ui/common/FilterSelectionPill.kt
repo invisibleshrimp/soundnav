@@ -20,6 +20,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Shape
+import se.soundnav.app.data.local.FilterPillStyle
+import se.soundnav.app.data.local.PillFillStyle
+import se.soundnav.app.data.local.PillShapeStyle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,9 +44,20 @@ import se.soundnav.app.ui.theme.SoundnavPurple
 import se.soundnav.app.ui.theme.SoundnavPurpleLight
 import se.soundnav.app.ui.theme.SoundnavRadii
 
-private val FilterPillShape = RoundedCornerShape(SoundnavRadii.Sm)
+private val FilterPillSoftShape = RoundedCornerShape(SoundnavRadii.Sm)
+private val FilterPillRoundShape = RoundedCornerShape(percent = 50)
 private val FilterPillMinHeight = 32.dp
 private val FilterPillHorizontalPadding = 10.dp
+
+/** User-chosen pill look (Settings → Layout & navigation → Filter buttons). */
+val LocalFilterPillStyle = staticCompositionLocalOf { FilterPillStyle() }
+
+@Composable
+@ReadOnlyComposable
+private fun filterPillShape(): Shape = when (LocalFilterPillStyle.current.shape) {
+    PillShapeStyle.SOFT -> FilterPillSoftShape
+    PillShapeStyle.ROUND -> FilterPillRoundShape
+}
 
 @Immutable
 private data class FilterPillColors(
@@ -54,6 +70,21 @@ private data class FilterPillColors(
 @ReadOnlyComposable
 private fun filterPillColors(selected: Boolean): FilterPillColors {
     val isDark = LocalSoundnavColors.current.isDark
+    if (LocalFilterPillStyle.current.fill == PillFillStyle.FILLED) {
+        return if (selected) {
+            FilterPillColors(
+                background = SoundnavPurple,
+                content = OnSoundnavPurple,
+                border = Color.Transparent,
+            )
+        } else {
+            FilterPillColors(
+                background = LocalSoundnavColors.current.controlContainer,
+                content = MaterialTheme.colorScheme.onSurface,
+                border = Color.Transparent,
+            )
+        }
+    }
     return if (selected) {
         FilterPillColors(
             background = if (isDark) {
@@ -87,13 +118,16 @@ fun FilterSelectionPill(
     showDropdownIndicator: Boolean = false,
 ) {
     val colors = filterPillColors(selected)
+    val shape = filterPillShape()
+    val roundPadding = if (LocalFilterPillStyle.current.shape == PillShapeStyle.ROUND) 4.dp else 0.dp
     Box(
         modifier = modifier
             .heightIn(min = FilterPillMinHeight)
-            .clip(FilterPillShape)
+            .clip(shape)
             .background(colors.background)
-            .border(width = 1.dp, color = colors.border, shape = FilterPillShape)
+            .border(width = 1.dp, color = colors.border, shape = shape)
             .clickable(onClick = onClick)
+            .padding(horizontal = roundPadding)
             .semantics {
                 role = Role.RadioButton
                 this.selected = selected
@@ -140,12 +174,14 @@ fun FilterClearPill(
     modifier: Modifier = Modifier,
 ) {
     val colors = filterPillColors(selected = false)
+    val shape = filterPillShape()
     val clearFilterLabel = stringResource(R.string.library_clear_filter)
     Box(
         modifier = modifier
             .heightIn(min = FilterPillMinHeight)
-            .clip(FilterPillShape)
-            .border(width = 1.dp, color = colors.border, shape = FilterPillShape)
+            .clip(shape)
+            .background(colors.background)
+            .border(width = 1.dp, color = colors.border, shape = shape)
             .clickable(onClick = onClick)
             .semantics {
                 role = Role.Button
@@ -173,7 +209,7 @@ fun FilterSelectionPillSurface(
     Box(
         modifier = modifier
             .heightIn(min = FilterPillMinHeight)
-            .clip(FilterPillShape)
+            .clip(filterPillShape())
             .background(colors.background)
             .padding(horizontal = FilterPillHorizontalPadding),
         contentAlignment = Alignment.Center,

@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Geen</string>
     <string name="search_field_shadow_soft">Zacht</string>
     <string name="search_field_shadow_strong">Sterk</string>
+    <string name="settings_section_filter_pills">Filterknoppen</string>
+    <string name="settings_filter_pill_shape">Vorm</string>
+    <string name="settings_filter_pill_fill">Stijl</string>
+    <string name="filter_pill_shape_soft">Afgeronde rechthoek</string>
+    <string name="filter_pill_shape_round">Capsule</string>
+    <string name="filter_pill_fill_outlined">Omlijnd</string>
+    <string name="filter_pill_fill_filled">Gevuld</string>
 </resources>

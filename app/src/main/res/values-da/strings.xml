@@ -1089,4 +1089,11 @@
     <string name="search_field_shadow_none">Ingen</string>
     <string name="search_field_shadow_soft">Blød</string>
     <string name="search_field_shadow_strong">Kraftig</string>
+    <string name="settings_section_filter_pills">Filterknapper</string>
+    <string name="settings_filter_pill_shape">Form</string>
+    <string name="settings_filter_pill_fill">Stil</string>
+    <string name="filter_pill_shape_soft">Afrundet rektangel</string>
+    <string name="filter_pill_shape_round">Kapsel</string>
+    <string name="filter_pill_fill_outlined">Omrids</string>
+    <string name="filter_pill_fill_filled">Udfyldt</string>
 </resources>

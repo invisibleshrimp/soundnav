@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Nessuna</string>
     <string name="search_field_shadow_soft">Morbida</string>
     <string name="search_field_shadow_strong">Intensa</string>
+    <string name="settings_section_filter_pills">Pulsanti filtro</string>
+    <string name="settings_filter_pill_shape">Forma</string>
+    <string name="settings_filter_pill_fill">Stile</string>
+    <string name="filter_pill_shape_soft">Rettangolo arrotondato</string>
+    <string name="filter_pill_shape_round">Capsula</string>
+    <string name="filter_pill_fill_outlined">Contorno</string>
+    <string name="filter_pill_fill_filled">Pieno</string>
 </resources>

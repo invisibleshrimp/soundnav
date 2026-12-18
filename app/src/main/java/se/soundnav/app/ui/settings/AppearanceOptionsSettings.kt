@@ -10,6 +10,15 @@ import se.soundnav.app.data.local.SearchFieldShadow
 import se.soundnav.app.data.local.SearchFieldShape
 import se.soundnav.app.data.local.SearchFieldStyle
 import se.soundnav.app.ui.common.SoundnavSearchField
+import se.soundnav.app.ui.common.FilterSelectionPill
+import se.soundnav.app.ui.common.LocalFilterPillStyle
+import se.soundnav.app.data.local.FilterPillStyle
+import se.soundnav.app.data.local.PillFillStyle
+import se.soundnav.app.data.local.PillShapeStyle
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -181,6 +190,56 @@ internal fun CoverDensitySetting(
                 LibraryDensityLevel.COMPACT to stringResource(R.string.settings_library_density_compact),
             ),
             onSelected = onSelected,
+        )
+    }
+}
+
+/** Settings → Layout & navigation → Filter buttons: shape and fill, with a live preview. */
+@Composable
+internal fun FilterPillStyleSettings(
+    style: FilterPillStyle,
+    onChange: (FilterPillStyle) -> Unit,
+) {
+    SettingsGroupContent(showDivider = true) {
+        // Preview with the pending style, independent of the style the app currently provides.
+        CompositionLocalProvider(LocalFilterPillStyle provides style) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterSelectionPill(
+                    label = stringResource(R.string.library_source_all),
+                    selected = true,
+                    onClick = {},
+                )
+                FilterSelectionPill(
+                    label = stringResource(R.string.settings_title_music),
+                    selected = false,
+                    onClick = {},
+                )
+                FilterSelectionPill(
+                    label = stringResource(R.string.settings_title_audiobooks),
+                    selected = false,
+                    onClick = {},
+                )
+            }
+        }
+    }
+    SettingsFieldBlock(title = stringResource(R.string.settings_filter_pill_shape), showDivider = true) {
+        AppearanceDropdown(
+            selected = style.shape,
+            options = listOf(
+                PillShapeStyle.SOFT to stringResource(R.string.filter_pill_shape_soft),
+                PillShapeStyle.ROUND to stringResource(R.string.filter_pill_shape_round),
+            ),
+            onSelected = { onChange(style.copy(shape = it)) },
+        )
+    }
+    SettingsFieldBlock(title = stringResource(R.string.settings_filter_pill_fill)) {
+        AppearanceDropdown(
+            selected = style.fill,
+            options = listOf(
+                PillFillStyle.OUTLINED to stringResource(R.string.filter_pill_fill_outlined),
+                PillFillStyle.FILLED to stringResource(R.string.filter_pill_fill_filled),
+            ),
+            onSelected = { onChange(style.copy(fill = it)) },
         )
     }
 }

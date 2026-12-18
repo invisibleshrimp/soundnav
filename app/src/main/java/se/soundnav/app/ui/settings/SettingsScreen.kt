@@ -218,6 +218,7 @@ fun SettingsScreen(
     onCompactGenreGridChanged: (Boolean) -> Unit = {},
     onGenreCoversChanged: (Boolean) -> Unit = {},
     onSearchFieldStyleChanged: (se.soundnav.app.data.local.SearchFieldStyle) -> Unit = {},
+    onFilterPillStyleChanged: (se.soundnav.app.data.local.FilterPillStyle) -> Unit = {},
     onBottomNavOpacityChanged: (BottomNavOpacityLevel) -> Unit = {},
     onBottomNavSelectionStyleChanged: (BottomNavSelectionStyle) -> Unit = {},
     onArtworkTreatmentChanged: (ArtworkTreatment) -> Unit = {},
@@ -269,6 +270,7 @@ fun SettingsScreen(
     var compactGenreGridEnabled by remember { mutableStateOf(appPrefs.isCompactGenreGridEnabled()) }
     var genreCoversEnabled by remember { mutableStateOf(appPrefs.isGenreCoversEnabled()) }
     var searchFieldStyle by remember { mutableStateOf(appPrefs.getSearchFieldStyle()) }
+    var filterPillStyle by remember { mutableStateOf(appPrefs.getFilterPillStyle()) }
     var bottomNavOpacityLevel by remember {
         mutableStateOf(appPrefs.getBottomNavOpacityLevel())
     }
@@ -419,6 +421,7 @@ fun SettingsScreen(
         compactGenreGridEnabled = appPrefs.isCompactGenreGridEnabled()
         genreCoversEnabled = appPrefs.isGenreCoversEnabled()
         searchFieldStyle = appPrefs.getSearchFieldStyle()
+        filterPillStyle = appPrefs.getFilterPillStyle()
         bottomNavOpacityLevel = appPrefs.getBottomNavOpacityLevel()
         bottomNavSelectionStyle = appPrefs.getBottomNavSelectionStyle()
         artworkTreatment = appPrefs.getArtworkTreatment()
@@ -449,6 +452,7 @@ fun SettingsScreen(
         onCompactGenreGridChanged(compactGenreGridEnabled)
         onGenreCoversChanged(genreCoversEnabled)
         onSearchFieldStyleChanged(searchFieldStyle)
+        onFilterPillStyleChanged(filterPillStyle)
         onBottomNavOpacityChanged(bottomNavOpacityLevel)
         onBottomNavSelectionStyleChanged(bottomNavSelectionStyle)
         onArtworkTreatmentChanged(artworkTreatment)
@@ -1322,6 +1326,16 @@ fun SettingsScreen(
                             )
                         }
                     }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_filter_pills)) {
+                        FilterPillStyleSettings(
+                            style = filterPillStyle,
+                            onChange = { style ->
+                                filterPillStyle = style
+                                appPrefs.setFilterPillStyle(style)
+                                onFilterPillStyleChanged(style)
+                            },
+                        )
+                    }
                     SettingsHubSection(title = stringResource(R.string.settings_section_search_field)) {
                         SearchFieldStyleSettings(
                             style = searchFieldStyle,
@@ -1385,6 +1399,7 @@ fun SettingsScreen(
                         ) {
                             GenreLayoutPicker(
                                 compactGridEnabled = compactGenreGridEnabled,
+                                showCovers = genreCoversEnabled,
                                 onSelected = { enabled ->
                                     compactGenreGridEnabled = enabled
                                     appPrefs.setCompactGenreGridEnabled(enabled)
@@ -2044,6 +2059,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v1370_title to R.string.changelog_v1370_body,
                             R.string.changelog_v1360_title to R.string.changelog_v1360_body,
                             R.string.changelog_v1350_title to R.string.changelog_v1350_body,
                             R.string.changelog_v1340_title to R.string.changelog_v1340_body,

@@ -27,6 +27,7 @@ object AppearanceDefaults {
             setMiniPlayerCompact(false)
             setGenreCoversEnabled(false)
             setSearchFieldStyle(SearchFieldStyle())
+            setFilterPillStyle(FilterPillStyle())
             setMiniPlayerPlayButtonStyle(MINI_PLAYER_PLAY_BUTTON_STYLE)
             setHomeBottomNavIcon(icons.home)
             setSearchBottomNavIcon(icons.search)

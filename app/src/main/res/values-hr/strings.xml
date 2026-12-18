@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Bez</string>
     <string name="search_field_shadow_soft">Blaga</string>
     <string name="search_field_shadow_strong">Jaka</string>
+    <string name="settings_section_filter_pills">Gumbi filtara</string>
+    <string name="settings_filter_pill_shape">Oblik</string>
+    <string name="settings_filter_pill_fill">Stil</string>
+    <string name="filter_pill_shape_soft">Zaobljeni pravokutnik</string>
+    <string name="filter_pill_shape_round">Kapsula</string>
+    <string name="filter_pill_fill_outlined">Obrub</string>
+    <string name="filter_pill_fill_filled">Ispunjeno</string>
 </resources>

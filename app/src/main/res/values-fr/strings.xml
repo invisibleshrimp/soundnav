@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Aucune</string>
     <string name="search_field_shadow_soft">Douce</string>
     <string name="search_field_shadow_strong">Forte</string>
+    <string name="settings_section_filter_pills">Boutons de filtre</string>
+    <string name="settings_filter_pill_shape">Forme</string>
+    <string name="settings_filter_pill_fill">Style</string>
+    <string name="filter_pill_shape_soft">Rectangle arrondi</string>
+    <string name="filter_pill_shape_round">Capsule</string>
+    <string name="filter_pill_fill_outlined">Contour</string>
+    <string name="filter_pill_fill_filled">Rempli</string>
 </resources>

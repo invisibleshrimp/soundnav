@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Nav</string>
     <string name="search_field_shadow_soft">Maiga</string>
     <string name="search_field_shadow_strong">Spēcīga</string>
+    <string name="settings_section_filter_pills">Filtru pogas</string>
+    <string name="settings_filter_pill_shape">Forma</string>
+    <string name="settings_filter_pill_fill">Stils</string>
+    <string name="filter_pill_shape_soft">Noapaļots taisnstūris</string>
+    <string name="filter_pill_shape_round">Kapsula</string>
+    <string name="filter_pill_fill_outlined">Kontūra</string>
+    <string name="filter_pill_fill_filled">Aizpildīts</string>
 </resources>

@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Dada</string>
     <string name="search_field_shadow_soft">Bog</string>
     <string name="search_field_shadow_strong">Láidir</string>
+    <string name="settings_section_filter_pills">Cnaipí scagaire</string>
+    <string name="settings_filter_pill_shape">Cruth</string>
+    <string name="settings_filter_pill_fill">Stíl</string>
+    <string name="filter_pill_shape_soft">Dronuilleog chruinn</string>
+    <string name="filter_pill_shape_round">Piollaire</string>
+    <string name="filter_pill_fill_outlined">Imlíne</string>
+    <string name="filter_pill_fill_filled">Líonta</string>
 </resources>

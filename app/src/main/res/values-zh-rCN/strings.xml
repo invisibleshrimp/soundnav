@@ -1104,4 +1104,11 @@
     <string name="search_field_shadow_none">无</string>
     <string name="search_field_shadow_soft">柔和</string>
     <string name="search_field_shadow_strong">强烈</string>
+    <string name="settings_section_filter_pills">筛选按钮</string>
+    <string name="settings_filter_pill_shape">形状</string>
+    <string name="settings_filter_pill_fill">样式</string>
+    <string name="filter_pill_shape_soft">圆角矩形</string>
+    <string name="filter_pill_shape_round">胶囊</string>
+    <string name="filter_pill_fill_outlined">描边</string>
+    <string name="filter_pill_fill_filled">填充</string>
 </resources>

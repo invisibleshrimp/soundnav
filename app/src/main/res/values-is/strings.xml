@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Enginn</string>
     <string name="search_field_shadow_soft">Mjúkur</string>
     <string name="search_field_shadow_strong">Sterkur</string>
+    <string name="settings_section_filter_pills">Síuhnappar</string>
+    <string name="settings_filter_pill_shape">Lögun</string>
+    <string name="settings_filter_pill_fill">Stíll</string>
+    <string name="filter_pill_shape_soft">Rúnnaður rétthyrningur</string>
+    <string name="filter_pill_shape_round">Hylki</string>
+    <string name="filter_pill_fill_outlined">Útlína</string>
+    <string name="filter_pill_fill_filled">Fyllt</string>
 </resources>

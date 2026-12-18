@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Žiadny</string>
     <string name="search_field_shadow_soft">Jemný</string>
     <string name="search_field_shadow_strong">Výrazný</string>
+    <string name="settings_section_filter_pills">Tlačidlá filtrov</string>
+    <string name="settings_filter_pill_shape">Tvar</string>
+    <string name="settings_filter_pill_fill">Štýl</string>
+    <string name="filter_pill_shape_soft">Zaoblený obdĺžnik</string>
+    <string name="filter_pill_shape_round">Kapsula</string>
+    <string name="filter_pill_fill_outlined">Obrys</string>
+    <string name="filter_pill_fill_filled">Vyplnené</string>
 </resources>

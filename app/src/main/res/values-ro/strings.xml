@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Fără</string>
     <string name="search_field_shadow_soft">Ușoară</string>
     <string name="search_field_shadow_strong">Puternică</string>
+    <string name="settings_section_filter_pills">Butoane de filtrare</string>
+    <string name="settings_filter_pill_shape">Formă</string>
+    <string name="settings_filter_pill_fill">Stil</string>
+    <string name="filter_pill_shape_soft">Dreptunghi rotunjit</string>
+    <string name="filter_pill_shape_round">Capsulă</string>
+    <string name="filter_pill_fill_outlined">Contur</string>
+    <string name="filter_pill_fill_filled">Plin</string>
 </resources>

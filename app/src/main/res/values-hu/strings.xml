@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Nincs</string>
     <string name="search_field_shadow_soft">Lágy</string>
     <string name="search_field_shadow_strong">Erős</string>
+    <string name="settings_section_filter_pills">Szűrőgombok</string>
+    <string name="settings_filter_pill_shape">Forma</string>
+    <string name="settings_filter_pill_fill">Stílus</string>
+    <string name="filter_pill_shape_soft">Lekerekített téglalap</string>
+    <string name="filter_pill_shape_round">Kapszula</string>
+    <string name="filter_pill_fill_outlined">Körvonalas</string>
+    <string name="filter_pill_fill_filled">Kitöltött</string>
 </resources>

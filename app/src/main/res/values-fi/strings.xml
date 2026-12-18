@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Ei varjoa</string>
     <string name="search_field_shadow_soft">Pehmeä</string>
     <string name="search_field_shadow_strong">Voimakas</string>
+    <string name="settings_section_filter_pills">Suodatinpainikkeet</string>
+    <string name="settings_filter_pill_shape">Muoto</string>
+    <string name="settings_filter_pill_fill">Tyyli</string>
+    <string name="filter_pill_shape_soft">Pyöristetty suorakulmio</string>
+    <string name="filter_pill_shape_round">Kapseli</string>
+    <string name="filter_pill_fill_outlined">Ääriviiva</string>
+    <string name="filter_pill_fill_filled">Täytetty</string>
 </resources>

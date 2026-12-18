@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -89,6 +91,35 @@ fun SettingsIconTile(
             contentDescription = null,
             tint = color,
             modifier = Modifier.size(20.dp),
+        )
+    }
+}
+
+/** Width of the coloured strip at the left edge of hub rows. */
+internal val SettingsColorStripWidth = 60.dp
+
+/**
+ * Full-height coloured strip with a white icon, placed at the left edge of a hub row.
+ * The surrounding card's rounded clip shapes the strip on the first and last rows.
+ */
+@Composable
+fun SettingsColorStrip(
+    icon: ImageVector,
+    color: Color,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .width(SettingsColorStripWidth)
+            .fillMaxHeight()
+            .background(color),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = Color.White,
+            modifier = Modifier.size(24.dp),
         )
     }
 }

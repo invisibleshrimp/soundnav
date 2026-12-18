@@ -1030,6 +1030,8 @@
     <string name="update_up_to_date">Soundnav är uppdaterad</string>
     <string name="update_check_failed">Kunde inte söka efter uppdateringar</string>
     <string name="update_open_failed">Kunde inte öppna nedladdningslänken</string>
+    <string name="changelog_v1370_title">Version 1.3.7</string>
+    <string name="changelog_v1370_body">- Välj form (rundad rektangel eller kapsel) och stil (kontur eller fylld) för filterknapparna.\n- Förhandsvisningen av genrelayout visar albumomslag när det valet är på.\n- Ett stramare Fortsätt lyssna-kort: mindre titel, författare och tid kvar på en rad, fyrkantigt omslag och ingen förloppsindikator under 1 %.\n- Raderna i inställningsmenyn börjar med ett färgat fält och en vit ikon.</string>
     <string name="changelog_v1360_title">Version 1.3.6</string>
     <string name="changelog_v1360_body">- Nytt val för kompakt miniplayer: en lägre list med titel och artist på samma rad.\n- Genrerutorna på Sök kan visa lutade omslag från album i genren.\n- Välj sökfältets färg, rundning och skugga.\n- Lugnare inställningar: rundade kort utan ramar, tonade konturikoner, mjukare rubriker och ingen avklippt text. Ljust tema har en varmare bakgrund.</string>
     <string name="changelog_v1350_title">Version 1.3.5</string>
@@ -1121,4 +1123,11 @@
     <string name="search_field_shadow_none">Ingen</string>
     <string name="search_field_shadow_soft">Mjuk</string>
     <string name="search_field_shadow_strong">Kraftig</string>
+    <string name="settings_section_filter_pills">Filterknappar</string>
+    <string name="settings_filter_pill_shape">Form</string>
+    <string name="settings_filter_pill_fill">Stil</string>
+    <string name="filter_pill_shape_soft">Rundad rektangel</string>
+    <string name="filter_pill_shape_round">Kapsel</string>
+    <string name="filter_pill_fill_outlined">Kontur</string>
+    <string name="filter_pill_fill_filled">Fylld</string>
 </resources>

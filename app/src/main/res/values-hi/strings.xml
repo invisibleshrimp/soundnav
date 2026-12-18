@@ -1104,4 +1104,11 @@
     <string name="search_field_shadow_none">कोई नहीं</string>
     <string name="search_field_shadow_soft">हल्की</string>
     <string name="search_field_shadow_strong">गहरी</string>
+    <string name="settings_section_filter_pills">फ़िल्टर बटन</string>
+    <string name="settings_filter_pill_shape">आकार</string>
+    <string name="settings_filter_pill_fill">शैली</string>
+    <string name="filter_pill_shape_soft">गोल कोनों वाला आयत</string>
+    <string name="filter_pill_shape_round">कैप्सूल</string>
+    <string name="filter_pill_fill_outlined">आउटलाइन</string>
+    <string name="filter_pill_fill_filled">भरा हुआ</string>
 </resources>

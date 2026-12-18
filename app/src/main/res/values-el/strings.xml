@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Καμία</string>
     <string name="search_field_shadow_soft">Απαλή</string>
     <string name="search_field_shadow_strong">Έντονη</string>
+    <string name="settings_section_filter_pills">Κουμπιά φίλτρων</string>
+    <string name="settings_filter_pill_shape">Σχήμα</string>
+    <string name="settings_filter_pill_fill">Στυλ</string>
+    <string name="filter_pill_shape_soft">Στρογγυλεμένο ορθογώνιο</string>
+    <string name="filter_pill_shape_round">Κάψουλα</string>
+    <string name="filter_pill_fill_outlined">Περίγραμμα</string>
+    <string name="filter_pill_fill_filled">Γεμάτο</string>
 </resources>

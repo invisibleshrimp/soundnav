@@ -1089,4 +1089,11 @@
     <string name="search_field_shadow_none">Keiner</string>
     <string name="search_field_shadow_soft">Weich</string>
     <string name="search_field_shadow_strong">Stark</string>
+    <string name="settings_section_filter_pills">Filterschaltflächen</string>
+    <string name="settings_filter_pill_shape">Form</string>
+    <string name="settings_filter_pill_fill">Stil</string>
+    <string name="filter_pill_shape_soft">Abgerundetes Rechteck</string>
+    <string name="filter_pill_shape_round">Kapsel</string>
+    <string name="filter_pill_fill_outlined">Umriss</string>
+    <string name="filter_pill_fill_filled">Gefüllt</string>
 </resources>

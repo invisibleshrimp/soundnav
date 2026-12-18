@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Nėra</string>
     <string name="search_field_shadow_soft">Švelnus</string>
     <string name="search_field_shadow_strong">Stiprus</string>
+    <string name="settings_section_filter_pills">Filtrų mygtukai</string>
+    <string name="settings_filter_pill_shape">Forma</string>
+    <string name="settings_filter_pill_fill">Stilius</string>
+    <string name="filter_pill_shape_soft">Suapvalintas stačiakampis</string>
+    <string name="filter_pill_shape_round">Kapsulė</string>
+    <string name="filter_pill_fill_outlined">Kontūras</string>
+    <string name="filter_pill_fill_filled">Užpildytas</string>
 </resources>

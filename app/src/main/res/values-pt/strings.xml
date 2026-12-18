@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Nenhuma</string>
     <string name="search_field_shadow_soft">Suave</string>
     <string name="search_field_shadow_strong">Forte</string>
+    <string name="settings_section_filter_pills">Botões de filtro</string>
+    <string name="settings_filter_pill_shape">Forma</string>
+    <string name="settings_filter_pill_fill">Estilo</string>
+    <string name="filter_pill_shape_soft">Retângulo arredondado</string>
+    <string name="filter_pill_shape_round">Cápsula</string>
+    <string name="filter_pill_fill_outlined">Contorno</string>
+    <string name="filter_pill_fill_filled">Preenchido</string>
 </resources>

@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Brak</string>
     <string name="search_field_shadow_soft">Delikatny</string>
     <string name="search_field_shadow_strong">Mocny</string>
+    <string name="settings_section_filter_pills">Przyciski filtrów</string>
+    <string name="settings_filter_pill_shape">Kształt</string>
+    <string name="settings_filter_pill_fill">Styl</string>
+    <string name="filter_pill_shape_soft">Zaokrąglony prostokąt</string>
+    <string name="filter_pill_shape_round">Kapsuła</string>
+    <string name="filter_pill_fill_outlined">Obrys</string>
+    <string name="filter_pill_fill_filled">Wypełniony</string>
 </resources>

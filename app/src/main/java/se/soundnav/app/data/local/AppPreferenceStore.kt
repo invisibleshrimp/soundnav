@@ -216,6 +216,18 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
             .apply()
     }
 
+    fun getFilterPillStyle(): FilterPillStyle = FilterPillStyle(
+        shape = PillShapeStyle.fromStorage(prefs.getString(KEY_FILTER_PILL_SHAPE, null)),
+        fill = PillFillStyle.fromStorage(prefs.getString(KEY_FILTER_PILL_FILL, null)),
+    )
+
+    fun setFilterPillStyle(style: FilterPillStyle) {
+        prefs.edit()
+            .putString(KEY_FILTER_PILL_SHAPE, style.shape.storageValue)
+            .putString(KEY_FILTER_PILL_FILL, style.fill.storageValue)
+            .apply()
+    }
+
     fun isGenreCoversEnabled(): Boolean = prefs.getBoolean(KEY_GENRE_COVERS, false)
 
     fun setGenreCoversEnabled(enabled: Boolean) {
@@ -498,6 +510,8 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
         const val KEY_SEARCH_FIELD_COLOR = "search_field_color"
         const val KEY_SEARCH_FIELD_SHAPE = "search_field_shape"
         const val KEY_SEARCH_FIELD_SHADOW = "search_field_shadow"
+        const val KEY_FILTER_PILL_SHAPE = "filter_pill_shape"
+        const val KEY_FILTER_PILL_FILL = "filter_pill_fill"
         const val KEY_MINI_PLAYER_PLAY_BUTTON_STYLE = "mini_player_play_button_style"
         const val KEY_MINI_PLAYER_COLOR_MODE = "mini_player_color_mode"
         const val KEY_MINI_PLAYER_SOLID_COLOR = "mini_player_solid_color"
@@ -548,6 +562,7 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
             KEY_LIBRARY_DENSITY, KEY_MOTION_INTENSITY, KEY_STATS_CHART_THEME,
             KEY_APPEARANCE_OPTIONS,
             KEY_SEARCH_FIELD_COLOR, KEY_SEARCH_FIELD_SHAPE, KEY_SEARCH_FIELD_SHADOW,
+            KEY_FILTER_PILL_SHAPE, KEY_FILTER_PILL_FILL,
         )
     }
 }

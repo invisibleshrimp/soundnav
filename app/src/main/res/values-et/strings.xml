@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Puudub</string>
     <string name="search_field_shadow_soft">Pehme</string>
     <string name="search_field_shadow_strong">Tugev</string>
+    <string name="settings_section_filter_pills">Filtrinupud</string>
+    <string name="settings_filter_pill_shape">Kuju</string>
+    <string name="settings_filter_pill_fill">Stiil</string>
+    <string name="filter_pill_shape_soft">Ümarate nurkadega ristkülik</string>
+    <string name="filter_pill_shape_round">Kapsel</string>
+    <string name="filter_pill_fill_outlined">Kontuur</string>
+    <string name="filter_pill_fill_filled">Täidetud</string>
 </resources>

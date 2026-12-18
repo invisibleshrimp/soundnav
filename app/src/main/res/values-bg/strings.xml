@@ -1089,4 +1089,11 @@
     <string name="search_field_shadow_none">Без</string>
     <string name="search_field_shadow_soft">Мека</string>
     <string name="search_field_shadow_strong">Силна</string>
+    <string name="settings_section_filter_pills">Бутони за филтри</string>
+    <string name="settings_filter_pill_shape">Форма</string>
+    <string name="settings_filter_pill_fill">Стил</string>
+    <string name="filter_pill_shape_soft">Заоблен правоъгълник</string>
+    <string name="filter_pill_shape_round">Капсула</string>
+    <string name="filter_pill_fill_outlined">Контур</string>
+    <string name="filter_pill_fill_filled">Запълнен</string>
 </resources>

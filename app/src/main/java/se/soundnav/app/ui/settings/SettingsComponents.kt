@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -139,22 +140,32 @@ fun SettingsHubRow(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    // Intrinsic height lets the colour strip fill the whole row.
+                    .height(IntrinsicSize.Min)
                     .heightIn(min = SettingsRowMinHeight)
-                    .clickable(onClick = onClick)
-                    .padding(horizontal = SoundnavSpacing.Md, vertical = 12.dp),
+                    .clickable(onClick = onClick),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (tileColor != null) {
-                    SettingsIconTile(icon = icon, color = tileColor)
-                } else {
+                    // Coloured strip flush with the card's left edge; the card's clip
+                    // rounds it on the first and last rows.
+                    SettingsColorStrip(icon = icon, color = tileColor)
+                }
+                Row(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(horizontal = SoundnavSpacing.Md, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                if (tileColor == null) {
                     Icon(
                         imageVector = icon,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.size(SoundnavIconSize.Md),
                     )
+                    Spacer(modifier = Modifier.size(SoundnavSpacing.Md))
                 }
-                Spacer(modifier = Modifier.size(SoundnavSpacing.Md))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = title,
@@ -185,12 +196,14 @@ fun SettingsHubRow(
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(SoundnavIconSize.Md),
                 )
+                }
             }
             if (showDivider) {
                 HorizontalDivider(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = if (tileColor != null) SettingsTileDividerInset else 0.dp),
+                        // Start after the strip so the colour column stays unbroken.
+                        .padding(start = if (tileColor != null) SettingsColorStripWidth else 0.dp),
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = SettingsDividerAlpha),
                 )
             }

@@ -90,6 +90,7 @@ val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.settings_bottom_nav_selection_style, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.settings_section_home, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.settings_section_search_field, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_section_filter_pills, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.settings_library_density, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.appearance_music_density, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.appearance_audiobook_density, SettingsCategory.Layout),

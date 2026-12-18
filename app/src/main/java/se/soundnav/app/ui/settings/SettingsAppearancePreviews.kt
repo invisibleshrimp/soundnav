@@ -28,6 +28,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -105,6 +108,7 @@ fun GenreLayoutPicker(
     compactGridEnabled: Boolean,
     onSelected: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    showCovers: Boolean = false,
 ) {
     val previewColors = currentThemePreviewColors()
     Column(
@@ -118,7 +122,7 @@ fun GenreLayoutPicker(
             onClick = { onSelected(false) },
         ) {
             ThemePreviewFrame(colors = previewColors) {
-                GenreLayoutPreviewContent(compactGridEnabled = false)
+                GenreLayoutPreviewContent(compactGridEnabled = false, showCovers = showCovers)
             }
         }
         SelectableAppearanceOption(
@@ -128,7 +132,7 @@ fun GenreLayoutPicker(
             onClick = { onSelected(true) },
         ) {
             ThemePreviewFrame(colors = previewColors) {
-                GenreLayoutPreviewContent(compactGridEnabled = true)
+                GenreLayoutPreviewContent(compactGridEnabled = true, showCovers = showCovers)
             }
         }
     }
@@ -410,16 +414,44 @@ private fun MiniPlayerPreviewBar(
 @Composable
 private fun GenreLayoutPreviewContent(
     compactGridEnabled: Boolean,
+    showCovers: Boolean = false,
 ) {
     if (compactGridEnabled) {
-        CompactGenrePreviewGrid()
+        CompactGenrePreviewGrid(showCovers)
     } else {
-        GenreCardsPreviewRow()
+        GenreCardsPreviewRow(showCovers)
     }
 }
 
+/** Stand-in album art for previews: a two-tone square with a note, tilted like real covers. */
 @Composable
-private fun CompactGenrePreviewGrid() {
+private fun PreviewCoverArt(
+    seed: String,
+    rotation: Float,
+    modifier: Modifier = Modifier,
+) {
+    val (start, end) = genreGradient(seed)
+    Box(
+        modifier = modifier
+            .graphicsLayer { rotationZ = rotation }
+            .shadow(4.dp, RoundedCornerShape(4.dp))
+            .clip(RoundedCornerShape(4.dp))
+            .background(Brush.linearGradient(listOf(end, start))),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = Icons.Default.MusicNote,
+            contentDescription = null,
+            tint = Color.White.copy(alpha = 0.85f),
+            modifier = Modifier.fillMaxSize(0.45f),
+        )
+    }
+}
+
+private val PreviewCoverSeeds = listOf("Jazz", "Electronic", "Hip-Hop", "Metal", "Pop", "Folk")
+
+@Composable
+private fun CompactGenrePreviewGrid(showCovers: Boolean = false) {
     val dividerColor = LocalSoundnavColors.current.background
     val cardBackground = DarkGray
     val rows = PreviewGenreNames.chunked(2)
@@ -442,6 +474,7 @@ private fun CompactGenrePreviewGrid() {
                     }
                     CompactGenrePreviewCell(
                         name = name,
+                        showCover = showCovers,
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -462,6 +495,7 @@ private fun CompactGenrePreviewGrid() {
 private fun CompactGenrePreviewCell(
     name: String,
     modifier: Modifier = Modifier,
+    showCover: Boolean = false,
 ) {
     val (genreColor, _) = genreGradient(name)
     Row(
@@ -479,22 +513,30 @@ private fun CompactGenrePreviewCell(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        Icon(
-            imageVector = genreIcon(name),
-            contentDescription = null,
-            tint = genreColor,
-            modifier = Modifier.size(22.dp),
-        )
+        if (showCover) {
+            PreviewCoverArt(
+                seed = PreviewCoverSeeds[(name.hashCode() and 0x7fffffff) % PreviewCoverSeeds.size],
+                rotation = 12f,
+                modifier = Modifier.size(26.dp),
+            )
+        } else {
+            Icon(
+                imageVector = genreIcon(name),
+                contentDescription = null,
+                tint = genreColor,
+                modifier = Modifier.size(22.dp),
+            )
+        }
     }
 }
 
 @Composable
-private fun GenreCardsPreviewRow() {
+private fun GenreCardsPreviewRow(showCovers: Boolean = false) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(SoundnavSpacing.Sm),
     ) {
-        PreviewGenreNames.take(2).forEach { name ->
+        PreviewGenreNames.take(2).forEachIndexed { cardIndex, name ->
             val (start, end) = genreGradient(name)
             Box(
                 modifier = Modifier
@@ -504,6 +546,26 @@ private fun GenreCardsPreviewRow() {
                     .background(Brush.linearGradient(listOf(start, end)))
                     .padding(SoundnavSpacing.Sm),
             ) {
+                if (showCovers) {
+                    // Same arrangement as the real genre card: two covers peeking out of the corner.
+                    PreviewCoverArt(
+                        seed = PreviewCoverSeeds[(cardIndex * 2 + 1) % PreviewCoverSeeds.size],
+                        rotation = 12f,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .offset(x = (-2).dp, y = 6.dp)
+                            .size(40.dp)
+                            .graphicsLayer { alpha = 0.7f },
+                    )
+                    PreviewCoverArt(
+                        seed = PreviewCoverSeeds[(cardIndex * 2) % PreviewCoverSeeds.size],
+                        rotation = 25f,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .offset(x = 16.dp, y = 14.dp)
+                            .size(40.dp),
+                    )
+                }
                 Text(
                     text = name,
                     style = MaterialTheme.typography.titleSmall,
@@ -513,14 +575,16 @@ private fun GenreCardsPreviewRow() {
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.align(Alignment.TopStart),
                 )
-                Icon(
-                    imageVector = genreIcon(name),
-                    contentDescription = null,
-                    tint = Color.White.copy(alpha = 0.28f),
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .size(36.dp),
-                )
+                if (!showCovers) {
+                    Icon(
+                        imageVector = genreIcon(name),
+                        contentDescription = null,
+                        tint = Color.White.copy(alpha = 0.28f),
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .size(36.dp),
+                    )
+                }
             }
         }
     }

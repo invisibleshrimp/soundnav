@@ -1088,4 +1088,11 @@
     <string name="search_field_shadow_none">Brez</string>
     <string name="search_field_shadow_soft">Mehka</string>
     <string name="search_field_shadow_strong">Močna</string>
+    <string name="settings_section_filter_pills">Gumbi za filtre</string>
+    <string name="settings_filter_pill_shape">Oblika</string>
+    <string name="settings_filter_pill_fill">Slog</string>
+    <string name="filter_pill_shape_soft">Zaobljen pravokotnik</string>
+    <string name="filter_pill_shape_round">Kapsula</string>
+    <string name="filter_pill_fill_outlined">Obroba</string>
+    <string name="filter_pill_fill_filled">Zapolnjeno</string>
 </resources>

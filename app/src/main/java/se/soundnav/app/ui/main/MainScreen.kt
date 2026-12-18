@@ -396,6 +396,9 @@ fun MainScreen(
     var searchFieldStyle by remember {
         mutableStateOf(container.appPreferenceStore.getSearchFieldStyle())
     }
+    var filterPillStyle by remember {
+        mutableStateOf(container.appPreferenceStore.getFilterPillStyle())
+    }
     var bottomNavOpacityLevel by remember {
         mutableStateOf(container.appPreferenceStore.getBottomNavOpacityLevel())
     }
@@ -2667,6 +2670,7 @@ fun MainScreen(
             LocalLayoutDirection provides LayoutDirection.Rtl,
             LocalSoundnavToastHostState provides toastHostState,
             LocalMiniPlayerHeight provides miniBarHeight,
+            se.soundnav.app.ui.common.LocalFilterPillStyle provides filterPillStyle,
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 val screenWidth = LocalConfiguration.current.screenWidthDp.dp
@@ -3064,6 +3068,9 @@ fun MainScreen(
                                         },
                                         onSearchFieldStyleChanged = { style ->
                                             searchFieldStyle = style
+                                        },
+                                        onFilterPillStyleChanged = { style ->
+                                            filterPillStyle = style
                                         },
                                         onBottomNavOpacityChanged = { level ->
                                             bottomNavOpacityLevel = level

@@ -52,6 +52,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.draw.shadow
 import androidx.core.text.HtmlCompat
 import se.soundnav.app.ui.theme.extractCoverAccentColor
 import androidx.compose.ui.Alignment
@@ -1081,17 +1082,17 @@ private fun LastPlayedAudiobookSection(
         series = detail.series,
     )
     val context = LocalContext.current
-    // Card is tinted from the cover, like a featured episode card; falls back to a warm grey.
+    // A neutral grey card with only a hint of the cover colour, so it stands out from the page.
     var coverTint by remember(book.coverUrl) { mutableStateOf<Color?>(null) }
     LaunchedEffect(book.coverUrl) {
         coverTint = extractCoverAccentColor(context, book.coverUrl)
     }
     val cardBackground by animateColorAsState(
-        targetValue = coverTint?.let { lerp(it, Color.Black, 0.62f) } ?: ContinueCardFallback,
+        targetValue = coverTint?.let { lerp(it, ContinueCardFallback, 0.8f) } ?: ContinueCardFallback,
         label = "continueCardBackground",
     )
     val onCard = Color.White
-    val onCardMuted = Color.White.copy(alpha = 0.72f)
+    val onCardMuted = Color.White.copy(alpha = 0.68f)
     val description = remember(detail.description) {
         detail.description
             ?.let { HtmlCompat.fromHtml(it, HtmlCompat.FROM_HTML_MODE_COMPACT).toString() }
@@ -1100,10 +1101,17 @@ private fun LastPlayedAudiobookSection(
             ?.takeIf { it.isNotBlank() }
     }
     val chapterLine = currentChapter?.let { (index, chapter) -> continueChapterLabel(index, chapter.title) }
-    val remainingLine = remainingSeconds?.let { continueRemainingLabel(it) }
-    val metaLine = listOfNotNull(book.author?.takeIf(String::isNotBlank), chapterLine)
+    val remainingLine = remainingSeconds?.let { continueRemainingLabel(it).lowercase() }
+    // One muted line under the title: "Author • 47 min left".
+    val metaLine = listOfNotNull(book.author?.takeIf(String::isNotBlank), remainingLine)
         .joinToString(" • ")
         .takeIf { it.isNotBlank() }
+    // Under the cover: the description, else series and chapter; nothing when neither exists.
+    val bodyLine = description ?: listOfNotNull(detail.series?.takeIf(String::isNotBlank), chapterLine)
+        .joinToString(" • ")
+        .takeIf { it.isNotBlank() }
+    // Below 1 % the bar and percentage add nothing, so the card shows "Details" instead.
+    val visibleProgress = displayProgress?.takeIf { it >= 0.01f }
 
     Column(modifier = Modifier.fillMaxWidth()) {
         if (showTitle) {
@@ -1127,11 +1135,11 @@ private fun LastPlayedAudiobookSection(
                     },
                 )
                 .padding(SoundnavSpacing.Md),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(
                 verticalAlignment = Alignment.Top,
-                horizontalArrangement = Arrangement.spacedBy(SoundnavSpacing.Md),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 ContinueBookCover(
                     coverUrl = book.coverUrl,
@@ -1144,11 +1152,11 @@ private fun LastPlayedAudiobookSection(
                 )
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
                     Text(
                         text = book.title,
-                        style = MaterialTheme.typography.titleLarge,
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = onCard,
                         maxLines = 2,
@@ -1159,22 +1167,14 @@ private fun LastPlayedAudiobookSection(
                             text = line,
                             style = MaterialTheme.typography.bodyMedium,
                             color = onCardMuted,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    remainingLine?.let { line ->
-                        Text(
-                            text = line.lowercase().replaceFirstChar { it.titlecase() },
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = onCardMuted,
                             maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
             }
 
-            (description ?: secondaryInfo)?.let { text ->
+            (bodyLine ?: secondaryInfo)?.let { text ->
                 Text(
                     text = text,
                     style = MaterialTheme.typography.bodyMedium,
@@ -1184,11 +1184,11 @@ private fun LastPlayedAudiobookSection(
                 )
             }
 
-            displayProgress?.let { progress ->
+            visibleProgress?.let { progress ->
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(4.dp)
+                        .height(3.dp)
                         .clip(RoundedCornerShape(2.dp))
                         .background(Color.White.copy(alpha = 0.22f)),
                 ) {
@@ -1208,13 +1208,13 @@ private fun LastPlayedAudiobookSection(
                 Row(
                     modifier = Modifier
                         .clip(RoundedCornerShape(50))
-                        .background(Color.Black.copy(alpha = 0.28f))
+                        .background(Color.Black.copy(alpha = 0.32f))
                         .then(
                             if (enabled) Modifier.clickable(onClick = onDetails) else Modifier,
                         )
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     if (isCurrent) {
                         NowPlayingIndicator(isPlaying = isPlaying, color = onCard)
@@ -1222,26 +1222,26 @@ private fun LastPlayedAudiobookSection(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.List,
                             contentDescription = null,
-                            tint = onCard,
-                            modifier = Modifier.size(18.dp),
+                            tint = onCardMuted,
+                            modifier = Modifier.size(16.dp),
                         )
                     }
                     Text(
-                        text = displayProgress?.let {
+                        text = visibleProgress?.let {
                             stringResource(
                                 R.string.home_continue_percent_completed,
                                 (it * 100).roundToInt(),
                             )
                         } ?: stringResource(R.string.home_continue_details),
                         style = MaterialTheme.typography.labelLarge,
-                        color = onCard,
+                        color = onCardMuted,
                         maxLines = 1,
                     )
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 Box(
                     modifier = Modifier
-                        .size(52.dp)
+                        .size(44.dp)
                         .clip(CircleShape)
                         .background(Color.White)
                         .then(
@@ -1258,7 +1258,7 @@ private fun LastPlayedAudiobookSection(
                             stringResource(R.string.common_play)
                         },
                         tint = Color.Black,
-                        modifier = Modifier.size(30.dp),
+                        modifier = Modifier.size(26.dp),
                     )
                 }
             }
@@ -1267,7 +1267,8 @@ private fun LastPlayedAudiobookSection(
     }
 }
 
-private val ContinueCardFallback = Color(0xFF4A3F3C)
+private val ContinueCardFallback = Color(0xFF2C2A28)
+private val ContinueCoverSize = 88.dp
 
 @Composable
 private fun ContinueBookCover(
@@ -1279,11 +1280,13 @@ private fun ContinueBookCover(
     isCurrent: Boolean,
     isPlaying: Boolean,
 ) {
-    val density = LocalLibraryDensity.current
-    val coverShape = RoundedCornerShape(resolvedCoverCornerRadius)
+    // Square cover with a small fixed radius and soft shadow, so it reads as real artwork
+    // regardless of the library corner-style setting.
+    val coverShape = RoundedCornerShape(6.dp)
     Box(
         modifier = Modifier
-            .size(width = density.continueCoverWidth, height = density.continueCoverHeight)
+            .size(ContinueCoverSize)
+            .shadow(6.dp, coverShape)
             .nowPlayingCoverBorder(
                 isCurrent = isCurrent,
                 isPlaying = isPlaying,
