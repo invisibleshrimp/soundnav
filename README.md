@@ -14,6 +14,7 @@ Soundnav is an open source Android client for self-hosted music and audiobooks. 
 
 <p align="center">
   <img src="docs/screenshots/01-home-music.png" alt="Home with liked songs and recently added music" width="200">
+  <img src="docs/screenshots/10-player.png" alt="Now playing: full-screen player with artwork, seek bar, skip, speed, sleep timer, shuffle, queue and cast" width="200">
   <img src="docs/screenshots/02-home-audiobooks.png" alt="Home with continue listening for audiobooks" width="200">
   <img src="docs/screenshots/03-search.png" alt="Search with library and genre exploration" width="200">
 </p>
