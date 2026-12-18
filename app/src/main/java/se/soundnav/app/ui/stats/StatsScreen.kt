@@ -26,7 +26,10 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -69,6 +72,21 @@ fun StatsScreen(
     val miniPlayerOverlap = LocalMiniPlayerOverlap.current
     val bottomContentPadding = 24.dp + miniPlayerOverlap
     ReportScrollToTop(listState = listState)
+    // Source filter pills: all enabled sources, or just one of them.
+    var sourceFilter by rememberSaveable { mutableStateOf(StatsSourceFilter.ALL) }
+    val enabledSources = buildList {
+        if (uiState.showSoundnavStats) add(StatsSourceFilter.SOUNDNAV)
+        if (uiState.showAudiobookStats) add(StatsSourceFilter.AUDIOBOOKS)
+        if (uiState.showMusicStats) add(StatsSourceFilter.MUSIC)
+    }
+    val activeFilter = sourceFilter.takeIf { it == StatsSourceFilter.ALL || it in enabledSources }
+        ?: StatsSourceFilter.ALL
+    val showSoundnavSection = uiState.showSoundnavStats &&
+        (activeFilter == StatsSourceFilter.ALL || activeFilter == StatsSourceFilter.SOUNDNAV)
+    val showAudiobookSection = uiState.showAudiobookStats &&
+        (activeFilter == StatsSourceFilter.ALL || activeFilter == StatsSourceFilter.AUDIOBOOKS)
+    val showMusicSection = uiState.showMusicStats &&
+        (activeFilter == StatsSourceFilter.ALL || activeFilter == StatsSourceFilter.MUSIC)
 
     PullToRefreshBox(
         isRefreshing = uiState.isRefreshing,
@@ -121,7 +139,17 @@ fun StatsScreen(
                         )
                     }
 
-                    if (uiState.showSoundnavStats) {
+                    if (enabledSources.size > 1) {
+                        item(key = "stats-source-filter") {
+                            StatsSourcePills(
+                                sources = enabledSources,
+                                selected = activeFilter,
+                                onSelected = { sourceFilter = it },
+                            )
+                        }
+                    }
+
+                    if (showSoundnavSection) {
                         item {
                             StatsSectionHeader(stringResource(R.string.stats_section_soundnav))
                         }
@@ -207,7 +235,7 @@ fun StatsScreen(
                         }
                     }
 
-                    if (uiState.showAudiobookStats) {
+                    if (showAudiobookSection) {
                         item {
                             StatsSectionHeader(stringResource(R.string.stats_section_audiobooks))
                         }
@@ -279,7 +307,7 @@ fun StatsScreen(
                         }
                     }
 
-                    if (uiState.showMusicStats) {
+                    if (showMusicSection) {
                         item {
                             StatsSectionHeader(stringResource(R.string.stats_section_music))
                         }
@@ -350,6 +378,38 @@ fun StatsScreen(
 
                 }
             }
+        }
+    }
+}
+
+/** Which statistics source(s) the Stats page shows. */
+private enum class StatsSourceFilter { ALL, SOUNDNAV, AUDIOBOOKS, MUSIC }
+
+@Composable
+private fun StatsSourcePills(
+    sources: List<StatsSourceFilter>,
+    selected: StatsSourceFilter,
+    onSelected: (StatsSourceFilter) -> Unit,
+) {
+    val options = listOf(StatsSourceFilter.ALL) + sources
+    androidx.compose.foundation.lazy.LazyRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        items(options.size) { index ->
+            val option = options[index]
+            se.soundnav.app.ui.common.FilterSelectionPill(
+                label = stringResource(
+                    when (option) {
+                        StatsSourceFilter.ALL -> R.string.library_source_all
+                        StatsSourceFilter.SOUNDNAV -> R.string.stats_section_soundnav
+                        StatsSourceFilter.AUDIOBOOKS -> R.string.settings_title_audiobooks
+                        StatsSourceFilter.MUSIC -> R.string.settings_title_music
+                    },
+                ),
+                selected = option == selected,
+                onClick = { onSelected(option) },
+            )
         }
     }
 }

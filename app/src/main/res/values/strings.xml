@@ -1034,6 +1034,8 @@
     <string name="update_up_to_date">Soundnav is up to date</string>
     <string name="update_check_failed">Could not check for updates</string>
     <string name="update_open_failed">Could not open the download link</string>
+    <string name="changelog_v1430_title">Version 1.4.3</string>
+    <string name="changelog_v1430_body">- Filter pills at the top of Stats show all sources or only Soundnav, audiobooks or music. Only enabled sources are listed.</string>
     <string name="changelog_v1420_title">Version 1.4.2</string>
     <string name="changelog_v1420_body">- Mini player style, genre layout and stats chart colours are chosen from a menu with one live preview, instead of a list of previews.\n- New live previews for audiobook progress, library covers (density, corners and artwork effect) and the now-playing indicator.</string>
     <string name="changelog_v1410_title">Version 1.4.1</string>

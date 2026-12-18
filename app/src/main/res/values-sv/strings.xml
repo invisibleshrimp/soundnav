@@ -1030,6 +1030,8 @@
     <string name="update_up_to_date">Soundnav är uppdaterad</string>
     <string name="update_check_failed">Kunde inte söka efter uppdateringar</string>
     <string name="update_open_failed">Kunde inte öppna nedladdningslänken</string>
+    <string name="changelog_v1430_title">Version 1.4.3</string>
+    <string name="changelog_v1430_body">- Filterpills överst på Statistik visar alla källor eller bara Soundnav, ljudböcker eller musik. Endast aktiverade källor visas.</string>
     <string name="changelog_v1420_title">Version 1.4.2</string>
     <string name="changelog_v1420_body">- Miniplayerns stil, genrelayout och färger för statistikdiagram väljs i en meny med en förhandsvisning som uppdateras direkt, i stället för en lista med förhandsvisningar.\n- Nya förhandsvisningar för ljudboksförlopp, biblioteksomslag (täthet, hörn och omslagseffekt) och nu spelas-indikatorn.</string>
     <string name="changelog_v1410_title">Version 1.4.1</string>
