@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">%1$d jonossa</string>
     <string name="settings_badge_update">Uusi versio</string>
     <string name="settings_hub_notifications_short_subtitle">Artistit, kirjailijat ja historia</string>
+    <string name="settings_mini_player_compact">Kompakti minisoitin</string>
+    <string name="settings_mini_player_compact_hint">Matalampi palkki, jossa nimi ja artisti samalla rivillä</string>
+    <string name="settings_genre_covers">Albumikannet genreruuduissa</string>
+    <string name="settings_genre_covers_hint">Näytä haussa genren albumien kannet kuvakkeiden sijaan</string>
+    <string name="settings_section_search_field">Hakukenttä</string>
+    <string name="settings_search_field_color">Väri</string>
+    <string name="settings_search_field_shape">Pyöristys</string>
+    <string name="settings_search_field_shadow">Varjo</string>
+    <string name="search_field_color_surface">Vakio</string>
+    <string name="search_field_color_accent">Korostusväri</string>
+    <string name="search_field_color_contrast">Kontrasti</string>
+    <string name="search_field_color_outline">Ääriviiva</string>
+    <string name="search_field_shape_square">Kulmikas</string>
+    <string name="search_field_shape_rounded">Pyöristetty</string>
+    <string name="search_field_shape_pill">Kapseli</string>
+    <string name="search_field_shadow_none">Ei varjoa</string>
+    <string name="search_field_shadow_soft">Pehmeä</string>
+    <string name="search_field_shadow_strong">Voimakas</string>
 </resources>

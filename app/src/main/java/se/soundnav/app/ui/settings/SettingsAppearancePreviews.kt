@@ -317,7 +317,7 @@ private fun MiniPlayerPreviewBar(
     } else {
         Color.White
     }
-    val height = if (isPill) MiniPlayerDockedFabSize else MiniPlayerHeight
+    val height = if (isPill) MiniPlayerDockedFabSize else se.soundnav.app.ui.player.LocalMiniPlayerHeight.current
     val elevation = when {
         isPill -> 4.dp
         isFloating -> 8.dp

@@ -1071,4 +1071,22 @@
     <string name="settings_badge_queue">%1$d i kø</string>
     <string name="settings_badge_update">Ny version</string>
     <string name="settings_hub_notifications_short_subtitle">Kunstnere, forfattere og historik</string>
+    <string name="settings_mini_player_compact">Kompakt miniafspiller</string>
+    <string name="settings_mini_player_compact_hint">Lavere bjælke med titel og kunstner på én linje</string>
+    <string name="settings_genre_covers">Albumcovers på genrefelter</string>
+    <string name="settings_genre_covers_hint">Vis covers fra album i hver genre i stedet for ikoner under Søg</string>
+    <string name="settings_section_search_field">Søgefelt</string>
+    <string name="settings_search_field_color">Farve</string>
+    <string name="settings_search_field_shape">Afrunding</string>
+    <string name="settings_search_field_shadow">Skygge</string>
+    <string name="search_field_color_surface">Standard</string>
+    <string name="search_field_color_accent">Accentfarve</string>
+    <string name="search_field_color_contrast">Kontrast</string>
+    <string name="search_field_color_outline">Omrids</string>
+    <string name="search_field_shape_square">Kantet</string>
+    <string name="search_field_shape_rounded">Afrundet</string>
+    <string name="search_field_shape_pill">Kapsel</string>
+    <string name="search_field_shadow_none">Ingen</string>
+    <string name="search_field_shadow_soft">Blød</string>
+    <string name="search_field_shadow_strong">Kraftig</string>
 </resources>

@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">V vrsti: %1$d</string>
     <string name="settings_badge_update">Nova različica</string>
     <string name="settings_hub_notifications_short_subtitle">Izvajalci, avtorji in zgodovina</string>
+    <string name="settings_mini_player_compact">Kompaktni mini predvajalnik</string>
+    <string name="settings_mini_player_compact_hint">Nižja vrstica z naslovom in izvajalcem v eni vrstici</string>
+    <string name="settings_genre_covers">Naslovnice na ploščicah zvrsti</string>
+    <string name="settings_genre_covers_hint">V iskanju prikaži naslovnice albumov posamezne zvrsti namesto ikon</string>
+    <string name="settings_section_search_field">Iskalno polje</string>
+    <string name="settings_search_field_color">Barva</string>
+    <string name="settings_search_field_shape">Zaobljenost</string>
+    <string name="settings_search_field_shadow">Senca</string>
+    <string name="search_field_color_surface">Standardna</string>
+    <string name="search_field_color_accent">Poudarna barva</string>
+    <string name="search_field_color_contrast">Kontrast</string>
+    <string name="search_field_color_outline">Obroba</string>
+    <string name="search_field_shape_square">Oglato</string>
+    <string name="search_field_shape_rounded">Zaobljeno</string>
+    <string name="search_field_shape_pill">Kapsula</string>
+    <string name="search_field_shadow_none">Brez</string>
+    <string name="search_field_shadow_soft">Mehka</string>
+    <string name="search_field_shadow_strong">Močna</string>
 </resources>

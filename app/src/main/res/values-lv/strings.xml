@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">Rindā: %1$d</string>
     <string name="settings_badge_update">Jauna versija</string>
     <string name="settings_hub_notifications_short_subtitle">Izpildītāji, autori un vēsture</string>
+    <string name="settings_mini_player_compact">Kompakts mini atskaņotājs</string>
+    <string name="settings_mini_player_compact_hint">Zemāka josla ar nosaukumu un izpildītāju vienā rindā</string>
+    <string name="settings_genre_covers">Albumu vāciņi žanru flīzēs</string>
+    <string name="settings_genre_covers_hint">Meklēšanā rādīt katra žanra albumu vāciņus ikonu vietā</string>
+    <string name="settings_section_search_field">Meklēšanas lauks</string>
+    <string name="settings_search_field_color">Krāsa</string>
+    <string name="settings_search_field_shape">Noapaļojums</string>
+    <string name="settings_search_field_shadow">Ēna</string>
+    <string name="search_field_color_surface">Standarta</string>
+    <string name="search_field_color_accent">Akcenta krāsa</string>
+    <string name="search_field_color_contrast">Kontrasts</string>
+    <string name="search_field_color_outline">Kontūra</string>
+    <string name="search_field_shape_square">Stūraina</string>
+    <string name="search_field_shape_rounded">Noapaļota</string>
+    <string name="search_field_shape_pill">Kapsula</string>
+    <string name="search_field_shadow_none">Nav</string>
+    <string name="search_field_shadow_soft">Maiga</string>
+    <string name="search_field_shadow_strong">Spēcīga</string>
 </resources>

@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">%1$d fil-kju</string>
     <string name="settings_badge_update">Verżjoni ġdida</string>
     <string name="settings_hub_notifications_short_subtitle">Artisti, awturi u storja</string>
+    <string name="settings_mini_player_compact">Mini player kompatt</string>
+    <string name="settings_mini_player_compact_hint">Bar aktar baxx bit-titlu u l-artist f\'linja waħda</string>
+    <string name="settings_genre_covers">Qoxriet tal-album fuq il-madum tal-ġeneri</string>
+    <string name="settings_genre_covers_hint">Uri qoxriet ta\' albums minn kull ġeneru minflok ikoni fit-Tfittxija</string>
+    <string name="settings_section_search_field">Qasam tat-tfittxija</string>
+    <string name="settings_search_field_color">Kulur</string>
+    <string name="settings_search_field_shape">Tondjar</string>
+    <string name="settings_search_field_shadow">Dell</string>
+    <string name="search_field_color_surface">Standard</string>
+    <string name="search_field_color_accent">Kulur tal-enfasi</string>
+    <string name="search_field_color_contrast">Kuntrast</string>
+    <string name="search_field_color_outline">Kontorn</string>
+    <string name="search_field_shape_square">Kwadru</string>
+    <string name="search_field_shape_rounded">Imtondja</string>
+    <string name="search_field_shape_pill">Kapsula</string>
+    <string name="search_field_shadow_none">Xejn</string>
+    <string name="search_field_shadow_soft">Artab</string>
+    <string name="search_field_shadow_strong">Qawwi</string>
 </resources>

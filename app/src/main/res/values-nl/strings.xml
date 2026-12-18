@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">%1$d in wachtrij</string>
     <string name="settings_badge_update">Nieuwe versie</string>
     <string name="settings_hub_notifications_short_subtitle">Artiesten, auteurs en geschiedenis</string>
+    <string name="settings_mini_player_compact">Compacte minispeler</string>
+    <string name="settings_mini_player_compact_hint">Lagere balk met titel en artiest op één regel</string>
+    <string name="settings_genre_covers">Albumhoezen op genretegels</string>
+    <string name="settings_genre_covers_hint">Toon bij Zoeken hoezen van albums in elk genre in plaats van pictogrammen</string>
+    <string name="settings_section_search_field">Zoekveld</string>
+    <string name="settings_search_field_color">Kleur</string>
+    <string name="settings_search_field_shape">Afronding</string>
+    <string name="settings_search_field_shadow">Schaduw</string>
+    <string name="search_field_color_surface">Standaard</string>
+    <string name="search_field_color_accent">Accentkleur</string>
+    <string name="search_field_color_contrast">Contrast</string>
+    <string name="search_field_color_outline">Omlijning</string>
+    <string name="search_field_shape_square">Hoekig</string>
+    <string name="search_field_shape_rounded">Afgerond</string>
+    <string name="search_field_shape_pill">Pil</string>
+    <string name="search_field_shadow_none">Geen</string>
+    <string name="search_field_shadow_soft">Zacht</string>
+    <string name="search_field_shadow_strong">Sterk</string>
 </resources>

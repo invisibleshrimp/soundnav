@@ -1086,4 +1086,22 @@
     <string name="settings_badge_queue">कतार में %1$d</string>
     <string name="settings_badge_update">नया संस्करण</string>
     <string name="settings_hub_notifications_short_subtitle">कलाकार, लेखक और इतिहास</string>
+    <string name="settings_mini_player_compact">कॉम्पैक्ट मिनी प्लेयर</string>
+    <string name="settings_mini_player_compact_hint">कम ऊँचाई वाला बार, शीर्षक और कलाकार एक ही पंक्ति में</string>
+    <string name="settings_genre_covers">शैली टाइलों पर एल्बम कवर</string>
+    <string name="settings_genre_covers_hint">खोज में आइकन की जगह हर शैली के एल्बम कवर दिखाएँ</string>
+    <string name="settings_section_search_field">खोज फ़ील्ड</string>
+    <string name="settings_search_field_color">रंग</string>
+    <string name="settings_search_field_shape">गोलाई</string>
+    <string name="settings_search_field_shadow">छाया</string>
+    <string name="search_field_color_surface">मानक</string>
+    <string name="search_field_color_accent">एक्सेंट रंग</string>
+    <string name="search_field_color_contrast">कंट्रास्ट</string>
+    <string name="search_field_color_outline">आउटलाइन</string>
+    <string name="search_field_shape_square">चौकोर</string>
+    <string name="search_field_shape_rounded">गोल</string>
+    <string name="search_field_shape_pill">कैप्सूल</string>
+    <string name="search_field_shadow_none">कोई नहीं</string>
+    <string name="search_field_shadow_soft">हल्की</string>
+    <string name="search_field_shadow_strong">गहरी</string>
 </resources>

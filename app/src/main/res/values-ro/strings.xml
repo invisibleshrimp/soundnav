@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">%1$d în coadă</string>
     <string name="settings_badge_update">Versiune nouă</string>
     <string name="settings_hub_notifications_short_subtitle">Artiști, autori și istoric</string>
+    <string name="settings_mini_player_compact">Mini player compact</string>
+    <string name="settings_mini_player_compact_hint">Bară mai joasă cu titlul și artistul pe un singur rând</string>
+    <string name="settings_genre_covers">Coperți pe plăcile de gen</string>
+    <string name="settings_genre_covers_hint">Afișează în Căutare coperțile albumelor din fiecare gen în loc de pictograme</string>
+    <string name="settings_section_search_field">Câmp de căutare</string>
+    <string name="settings_search_field_color">Culoare</string>
+    <string name="settings_search_field_shape">Rotunjire</string>
+    <string name="settings_search_field_shadow">Umbră</string>
+    <string name="search_field_color_surface">Standard</string>
+    <string name="search_field_color_accent">Culoare de accent</string>
+    <string name="search_field_color_contrast">Contrast</string>
+    <string name="search_field_color_outline">Contur</string>
+    <string name="search_field_shape_square">Pătrat</string>
+    <string name="search_field_shape_rounded">Rotunjit</string>
+    <string name="search_field_shape_pill">Capsulă</string>
+    <string name="search_field_shadow_none">Fără</string>
+    <string name="search_field_shadow_soft">Ușoară</string>
+    <string name="search_field_shadow_strong">Puternică</string>
 </resources>

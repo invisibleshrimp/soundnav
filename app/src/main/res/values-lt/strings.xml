@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">Eilėje: %1$d</string>
     <string name="settings_badge_update">Nauja versija</string>
     <string name="settings_hub_notifications_short_subtitle">Atlikėjai, autoriai ir istorija</string>
+    <string name="settings_mini_player_compact">Kompaktiškas mini grotuvas</string>
+    <string name="settings_mini_player_compact_hint">Žemesnė juosta su pavadinimu ir atlikėju vienoje eilutėje</string>
+    <string name="settings_genre_covers">Albumų viršeliai žanrų plytelėse</string>
+    <string name="settings_genre_covers_hint">Paieškoje rodyti kiekvieno žanro albumų viršelius vietoj piktogramų</string>
+    <string name="settings_section_search_field">Paieškos laukas</string>
+    <string name="settings_search_field_color">Spalva</string>
+    <string name="settings_search_field_shape">Suapvalinimas</string>
+    <string name="settings_search_field_shadow">Šešėlis</string>
+    <string name="search_field_color_surface">Standartinė</string>
+    <string name="search_field_color_accent">Akcento spalva</string>
+    <string name="search_field_color_contrast">Kontrastas</string>
+    <string name="search_field_color_outline">Kontūras</string>
+    <string name="search_field_shape_square">Kampuota</string>
+    <string name="search_field_shape_rounded">Suapvalinta</string>
+    <string name="search_field_shape_pill">Kapsulė</string>
+    <string name="search_field_shadow_none">Nėra</string>
+    <string name="search_field_shadow_soft">Švelnus</string>
+    <string name="search_field_shadow_strong">Stiprus</string>
 </resources>

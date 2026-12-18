@@ -86,7 +86,8 @@ The settings hub (in `MainScreen`) groups pages as **Accounts** (Servers), **Lis
 - The “show tab” toggles for Music / Audiobooks / Stats live together at the **top** of Layout & navigation.
 - Settings pages hold settings. Content such as the download queue/downloaded items (`DownloadManager`) and saved alerts (`NotificationHistory`) are sub-pages opened from a row; `SettingsCategory.parent` controls where back goes.
 - Each setting appears on exactly one page — do not duplicate controls across pages.
-- Design (see `ui/settings/SettingsDesign.kt`): hub rows use coloured `SettingsIconTile`s and optional `SettingsBadge`s; sub-page rows have no icons and a 56 dp minimum height. A `SettingsDropdown` inside a `SettingsFieldBlock` automatically becomes a value-on-the-right row that opens a bottom sheet. Destructive actions are `SettingsClickRow(destructive = true)` with a confirmation dialog. Use `SettingsEmptyState` for empty pages.
+- Look: borderless 24 dp cards on the (warm, in light theme) background, faint inset dividers, sentence-case group labels, outlined icons, subtitles wrap to two lines instead of ellipsizing, external links show an open-in-new icon instead of a chevron.
+- Design (see `ui/settings/SettingsDesign.kt`): hub rows use tonal (tinted, not solid) `SettingsIconTile`s and optional `SettingsBadge`s; sub-page rows have no icons and a 56 dp minimum height. A `SettingsDropdown` inside a `SettingsFieldBlock` automatically becomes a value-on-the-right row that opens a bottom sheet. Destructive actions are `SettingsClickRow(destructive = true)` with a confirmation dialog. Use `SettingsEmptyState` for empty pages.
 
 ## Localization
 

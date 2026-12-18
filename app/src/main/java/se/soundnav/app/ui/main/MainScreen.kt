@@ -69,6 +69,22 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.outlined.Bedtime
+import androidx.compose.material.icons.outlined.Dashboard
+import androidx.compose.material.icons.outlined.Dns
+import androidx.compose.material.icons.outlined.DownloadDone
+import androidx.compose.material.icons.outlined.Insights
+import androidx.compose.material.icons.outlined.LibraryMusic
+import androidx.compose.material.icons.outlined.NewReleases
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Policy
+import androidx.compose.material.icons.outlined.PrivacyTip
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.SmartDisplay
+import androidx.compose.material.icons.outlined.Storage
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Policy
@@ -104,6 +120,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import se.soundnav.app.ui.theme.DarkGray
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.graphics.Color
@@ -217,6 +234,8 @@ import se.soundnav.app.ui.player.LocalMiniPlayerOverlap
 import se.soundnav.app.ui.player.MiniPlayerDockedFabSize
 import se.soundnav.app.ui.player.MiniPlayerFloatingMargin
 import se.soundnav.app.ui.player.MiniPlayerHeight
+import se.soundnav.app.ui.player.MiniPlayerCompactHeight
+import se.soundnav.app.ui.player.LocalMiniPlayerHeight
 import se.soundnav.app.ui.player.SoundnavCastButton
 import se.soundnav.app.ui.player.SoundnavFullScreenPlayer
 import se.soundnav.app.ui.player.SoundnavMiniPlayer
@@ -359,6 +378,8 @@ fun MainScreen(
     }
     var miniPlayerDocked by remember { mutableStateOf(false) }
     var miniPlayerStyle by remember { mutableStateOf(container.appPreferenceStore.getMiniPlayerStyle()) }
+    var miniPlayerCompact by remember { mutableStateOf(container.appPreferenceStore.isMiniPlayerCompact()) }
+    val miniBarHeight = if (miniPlayerCompact) MiniPlayerCompactHeight else MiniPlayerHeight
     val effectiveMiniPlayerStyle = miniPlayerStyle
     var bottomNavIcons by remember {
         mutableStateOf(container.appPreferenceStore.getBottomNavIconPreferences())
@@ -368,6 +389,12 @@ fun MainScreen(
     }
     var compactGenreGridEnabled by remember {
         mutableStateOf(container.appPreferenceStore.isCompactGenreGridEnabled())
+    }
+    var genreCoversEnabled by remember {
+        mutableStateOf(container.appPreferenceStore.isGenreCoversEnabled())
+    }
+    var searchFieldStyle by remember {
+        mutableStateOf(container.appPreferenceStore.getSearchFieldStyle())
     }
     var bottomNavOpacityLevel by remember {
         mutableStateOf(container.appPreferenceStore.getBottomNavOpacityLevel())
@@ -2639,6 +2666,7 @@ fun MainScreen(
         CompositionLocalProvider(
             LocalLayoutDirection provides LayoutDirection.Rtl,
             LocalSoundnavToastHostState provides toastHostState,
+            LocalMiniPlayerHeight provides miniBarHeight,
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 val screenWidth = LocalConfiguration.current.screenWidthDp.dp
@@ -2685,7 +2713,10 @@ fun MainScreen(
                                             )
                                             IconButton(
                                                 onClick = { scope.launch { drawerState.close() } },
-                                                modifier = Modifier.size(48.dp),
+                                                modifier = Modifier
+                                                    .size(44.dp)
+                                                    .clip(CircleShape)
+                                                    .background(DarkGray),
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Default.Close,
@@ -2693,6 +2724,7 @@ fun MainScreen(
                                                         R.string.drawer_close,
                                                     ),
                                                     tint = MaterialTheme.colorScheme.onSurface,
+                                                    modifier = Modifier.size(22.dp),
                                                 )
                                             }
                                         }
@@ -2754,7 +2786,7 @@ fun MainScreen(
                                                 title = stringResource(R.string.settings_hub_section_accounts),
                                             ) {
                                                 SettingsHubRow(
-                                                    icon = Icons.Default.Dns,
+                                                    icon = Icons.Outlined.Dns,
                                                     tileColor = SettingsTileColors.Blue,
                                                     title = stringResource(R.string.settings_title_servers),
                                                     subtitle = stringResource(R.string.settings_hub_servers_subtitle),
@@ -2767,7 +2799,7 @@ fun MainScreen(
                                                 title = stringResource(R.string.settings_hub_section_listening),
                                             ) {
                                                 SettingsHubRow(
-                                                    icon = Icons.Default.LibraryMusic,
+                                                    icon = Icons.Outlined.LibraryMusic,
                                                     tileColor = SettingsTileColors.Pink,
                                                     title = stringResource(R.string.settings_title_music),
                                                     subtitle = stringResource(R.string.settings_hub_music_subtitle),
@@ -2777,7 +2809,7 @@ fun MainScreen(
                                                     showDivider = true,
                                                 )
                                                 SettingsHubRow(
-                                                    icon = Icons.AutoMirrored.Filled.MenuBook,
+                                                    icon = Icons.AutoMirrored.Outlined.MenuBook,
                                                     tileColor = SettingsTileColors.Orange,
                                                     title = stringResource(R.string.settings_title_audiobooks),
                                                     subtitle = stringResource(R.string.settings_hub_audiobooks_subtitle),
@@ -2787,7 +2819,7 @@ fun MainScreen(
                                                     showDivider = true,
                                                 )
                                                 SettingsHubRow(
-                                                    icon = Icons.Default.Bedtime,
+                                                    icon = Icons.Outlined.Bedtime,
                                                     tileColor = SettingsTileColors.Indigo,
                                                     title = stringResource(R.string.settings_section_sleep),
                                                     subtitle = stringResource(R.string.settings_hub_sleep_subtitle),
@@ -2797,7 +2829,7 @@ fun MainScreen(
                                                     showDivider = true,
                                                 )
                                                 SettingsHubRow(
-                                                    icon = Icons.Default.DownloadDone,
+                                                    icon = Icons.Outlined.DownloadDone,
                                                     tileColor = SettingsTileColors.Teal,
                                                     badge = settingsQueuedDownloads.size
                                                         .takeIf { it > 0 }
@@ -2813,7 +2845,7 @@ fun MainScreen(
                                                 title = stringResource(R.string.settings_section_customization),
                                             ) {
                                                 SettingsHubRow(
-                                                    icon = Icons.Default.Palette,
+                                                    icon = Icons.Outlined.Palette,
                                                     tileColor = SettingsTileColors.Purple,
                                                     title = stringResource(R.string.settings_title_theme_colors),
                                                     subtitle = stringResource(R.string.settings_hub_theme_subtitle),
@@ -2823,7 +2855,7 @@ fun MainScreen(
                                                     showDivider = true,
                                                 )
                                                 SettingsHubRow(
-                                                    icon = Icons.Default.SmartDisplay,
+                                                    icon = Icons.Outlined.SmartDisplay,
                                                     tileColor = SettingsTileColors.Pink,
                                                     title = stringResource(R.string.settings_section_players),
                                                     subtitle = stringResource(R.string.settings_hub_players_subtitle),
@@ -2833,7 +2865,7 @@ fun MainScreen(
                                                     showDivider = true,
                                                 )
                                                 SettingsHubRow(
-                                                    icon = Icons.Default.Dashboard,
+                                                    icon = Icons.Outlined.Dashboard,
                                                     tileColor = SettingsTileColors.Amber,
                                                     title = stringResource(R.string.settings_title_layout),
                                                     subtitle = stringResource(R.string.settings_hub_layout_subtitle),
@@ -2846,7 +2878,7 @@ fun MainScreen(
                                                 title = stringResource(R.string.settings_hub_section_general),
                                             ) {
                                                 SettingsHubRow(
-                                                    icon = Icons.Default.Settings,
+                                                    icon = Icons.Outlined.Settings,
                                                     tileColor = SettingsTileColors.Slate,
                                                     badge = if (availableUpdate != null) {
                                                         stringResource(R.string.settings_badge_update)
@@ -2861,7 +2893,7 @@ fun MainScreen(
                                                     showDivider = true,
                                                 )
                                                 SettingsHubRow(
-                                                    icon = Icons.Default.Notifications,
+                                                    icon = Icons.Outlined.Notifications,
                                                     tileColor = SettingsTileColors.Red,
                                                     title = stringResource(R.string.settings_title_notifications),
                                                     subtitle = stringResource(R.string.settings_hub_notifications_short_subtitle),
@@ -2871,7 +2903,7 @@ fun MainScreen(
                                                     showDivider = true,
                                                 )
                                                 SettingsHubRow(
-                                                    icon = Icons.Filled.Insights,
+                                                    icon = Icons.Outlined.Insights,
                                                     tileColor = SettingsTileColors.Green,
                                                     title = stringResource(R.string.settings_title_stats),
                                                     subtitle = stringResource(R.string.settings_hub_stats_sources_subtitle),
@@ -2881,7 +2913,7 @@ fun MainScreen(
                                                     showDivider = true,
                                                 )
                                                 SettingsHubRow(
-                                                    icon = Icons.Default.Storage,
+                                                    icon = Icons.Outlined.Storage,
                                                     tileColor = SettingsTileColors.Blue,
                                                     title = stringResource(R.string.settings_title_data_backup),
                                                     subtitle = stringResource(R.string.settings_hub_data_backup_subtitle),
@@ -2894,7 +2926,7 @@ fun MainScreen(
                                                 title = stringResource(R.string.settings_section_about),
                                             ) {
                                                 SettingsHubFooterRow(
-                                                    icon = Icons.Default.NewReleases,
+                                                    icon = Icons.Outlined.NewReleases,
                                                     title = stringResource(R.string.settings_title_changelog),
                                                     onClick = {
                                                         drawerSettingsCategory = SettingsCategory.Changelog
@@ -2902,7 +2934,8 @@ fun MainScreen(
                                                     showDivider = true,
                                                 )
                                                 SettingsHubFooterRow(
-                                                    icon = Icons.Default.Policy,
+                                                    icon = Icons.Outlined.Policy,
+                                                    trailingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
                                                     title = stringResource(R.string.settings_privacy_policy),
                                                     onClick = {
                                                         openExternalPage(
@@ -2913,7 +2946,8 @@ fun MainScreen(
                                                     showDivider = true,
                                                 )
                                                 SettingsHubFooterRow(
-                                                    icon = Icons.Default.PrivacyTip,
+                                                    icon = Icons.Outlined.PrivacyTip,
+                                                    trailingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
                                                     title = stringResource(R.string.settings_data_safety),
                                                     onClick = {
                                                         openExternalPage(
@@ -3013,6 +3047,9 @@ fun MainScreen(
                                         onMiniPlayerStyleChanged = { style ->
                                             miniPlayerStyle = style
                                         },
+                                        onMiniPlayerCompactChanged = { compact ->
+                                            miniPlayerCompact = compact
+                                        },
                                         onBottomNavIconsChanged = { icons ->
                                             bottomNavIcons = icons
                                         },
@@ -3021,6 +3058,12 @@ fun MainScreen(
                                         },
                                         onCompactGenreGridChanged = { enabled ->
                                             compactGenreGridEnabled = enabled
+                                        },
+                                        onGenreCoversChanged = { enabled ->
+                                            genreCoversEnabled = enabled
+                                        },
+                                        onSearchFieldStyleChanged = { style ->
+                                            searchFieldStyle = style
                                         },
                                         onBottomNavOpacityChanged = { level ->
                                             bottomNavOpacityLevel = level
@@ -3301,6 +3344,7 @@ fun MainScreen(
                                                 searchFocusConsumed = searchFocusToken
                                             },
                                             modifier = Modifier.weight(1f),
+                                            style = searchFieldStyle,
                                         )
                                         IconButton(
                                             onClick = { scope.launch { drawerState.open() } },
@@ -3506,9 +3550,9 @@ fun MainScreen(
                         }
                         val miniOverlap = if (showMiniPlayer && !miniPlayerDocked) {
                             if (floatingMiniPlayer || pillMiniPlayer) {
-                                MiniPlayerHeight + MiniPlayerFloatingMargin
+                                miniBarHeight + MiniPlayerFloatingMargin
                             } else {
-                                MiniPlayerHeight
+                                miniBarHeight
                             }
                         } else {
                             0.dp
@@ -3607,6 +3651,7 @@ fun MainScreen(
                                         SearchScreen(
                                             container = container,
                                             useCompactGenreGrid = effectiveCompactGenreGrid,
+                                            showGenreCovers = genreCoversEnabled,
                                             onSongSelected = { songs, index ->
                                                 startPlayback(
                                                     songs,
@@ -4068,7 +4113,7 @@ fun MainScreen(
                                                 (if (pillMiniPlayer) {
                                                     MiniPlayerDockedFabSize
                                                 } else {
-                                                    MiniPlayerHeight
+                                                    miniBarHeight
                                                 }) +
                                                 12.dp,
                                         )
@@ -4286,8 +4331,8 @@ fun MainScreen(
             val toastMiniOverlap = if (playbackState.hasActiveTrack && !miniPlayerDocked) {
                 when (effectiveMiniPlayerStyle) {
                     MiniPlayerStyle.FLOATING, MiniPlayerStyle.PILL ->
-                        MiniPlayerHeight + MiniPlayerFloatingMargin
-                    MiniPlayerStyle.ATTACHED -> MiniPlayerHeight
+                        miniBarHeight + MiniPlayerFloatingMargin
+                    MiniPlayerStyle.ATTACHED -> miniBarHeight
                 }
             } else {
                 0.dp

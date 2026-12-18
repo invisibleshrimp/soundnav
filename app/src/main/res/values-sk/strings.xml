@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">V poradí: %1$d</string>
     <string name="settings_badge_update">Nová verzia</string>
     <string name="settings_hub_notifications_short_subtitle">Interpreti, autori a história</string>
+    <string name="settings_mini_player_compact">Kompaktný miniprehrávač</string>
+    <string name="settings_mini_player_compact_hint">Nižšia lišta s názvom a interpretom na jednom riadku</string>
+    <string name="settings_genre_covers">Obaly albumov na dlaždiciach žánrov</string>
+    <string name="settings_genre_covers_hint">Vo vyhľadávaní zobraziť obaly albumov z každého žánru namiesto ikon</string>
+    <string name="settings_section_search_field">Vyhľadávacie pole</string>
+    <string name="settings_search_field_color">Farba</string>
+    <string name="settings_search_field_shape">Zaoblenie</string>
+    <string name="settings_search_field_shadow">Tieň</string>
+    <string name="search_field_color_surface">Štandardná</string>
+    <string name="search_field_color_accent">Farba zvýraznenia</string>
+    <string name="search_field_color_contrast">Kontrast</string>
+    <string name="search_field_color_outline">Obrys</string>
+    <string name="search_field_shape_square">Hranaté</string>
+    <string name="search_field_shape_rounded">Zaoblené</string>
+    <string name="search_field_shape_pill">Kapsula</string>
+    <string name="search_field_shadow_none">Žiadny</string>
+    <string name="search_field_shadow_soft">Jemný</string>
+    <string name="search_field_shadow_strong">Výrazný</string>
 </resources>

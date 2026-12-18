@@ -64,7 +64,8 @@ val DarkSoundnavColors = SoundnavColors(
 
 val LightSoundnavColors = SoundnavColors(
     isDark = false,
-    background = Color(0xFFF4F4F6),
+    // Warm off-white: calmer than a cool grey behind white cards.
+    background = Color(0xFFF5F4F0),
     surface = Color(0xFFFFFFFF),
     onBackground = Color(0xFF121212),
     onSurface = Color(0xFF121212),
@@ -73,7 +74,7 @@ val LightSoundnavColors = SoundnavColors(
     sheetContainer = Color(0xFFFFFFFF),
     sheetBorder = Color.Black.copy(alpha = 0.08f),
     sheetDivider = Color.Black.copy(alpha = 0.1f),
-    controlContainer = Color(0xFFE8E8ED),
+    controlContainer = Color(0xFFECEAE4),
     mutedIconContainer = Color.Black.copy(alpha = 0.06f),
     scrim = Color.Black.copy(alpha = 0.45f),
     fullPlayerBaseScrim = Color(0xEAF3F1F6),

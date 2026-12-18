@@ -71,7 +71,10 @@ import se.soundnav.app.ui.theme.SoundnavPurple
 import se.soundnav.app.ui.theme.SoundnavPurpleLight
 
 private val SettingsCardShape = RoundedCornerShape(SoundnavRadii.Lg)
-private val SettingsHubGroupShape = RoundedCornerShape(SoundnavRadii.Md)
+private val SettingsHubGroupShape = RoundedCornerShape(24.dp)
+
+/** Subtle divider colour: rows are mostly separated by whitespace. */
+private val SettingsDividerAlpha = 0.18f
 private val SettingsHubRowShape = RoundedCornerShape(SoundnavRadii.Md)
 private val SettingsInsetShape = RoundedCornerShape(SoundnavRadii.Md)
 private val SettingsDropdownShape = RoundedCornerShape(14.dp)
@@ -85,13 +88,12 @@ fun SettingsHubSection(
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = title.uppercase(),
-            style = MaterialTheme.typography.labelMedium,
+            text = title,
+            style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            letterSpacing = 1.1.sp,
             modifier = Modifier.padding(
-                start = SoundnavSpacing.Xs,
-                end = SoundnavSpacing.Xs,
+                start = SoundnavSpacing.Md,
+                end = SoundnavSpacing.Md,
                 bottom = SoundnavSpacing.Sm,
             ),
         )
@@ -104,14 +106,11 @@ fun SettingsHubGroup(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    // No border: cards are separated by surface tone and spacing only.
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = SettingsHubGroupShape,
         color = DarkGray,
-        border = BorderStroke(
-            width = 1.dp,
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
-        ),
         tonalElevation = 0.dp,
         shadowElevation = 0.dp,
     ) {
@@ -159,7 +158,7 @@ fun SettingsHubRow(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -170,7 +169,8 @@ fun SettingsHubRow(
                             text = subtitle,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
+                            // Two lines rather than an ellipsis: clipped text looks unfinished.
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
@@ -191,7 +191,7 @@ fun SettingsHubRow(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(start = if (tileColor != null) SettingsTileDividerInset else 0.dp),
-                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = SettingsDividerAlpha),
                 )
             }
         }
@@ -239,14 +239,14 @@ fun SettingsHubFooterRow(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurface,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(SoundnavIconSize.Md),
                 )
                 Spacer(modifier = Modifier.size(SoundnavSpacing.Md))
             }
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f),
                 maxLines = 1,
@@ -282,8 +282,16 @@ fun SettingsHubFooterRow(
         }
         if (showDivider) {
             HorizontalDivider(
-                modifier = Modifier.fillMaxWidth(),
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        start = if (icon != null) {
+                            SoundnavSpacing.Md + SoundnavIconSize.Md + SoundnavSpacing.Md
+                        } else {
+                            SoundnavSpacing.Md
+                        },
+                    ),
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = SettingsDividerAlpha),
             )
         }
     }
@@ -293,9 +301,12 @@ fun SettingsHubFooterRow(
 fun SettingsItemDivider(
     modifier: Modifier = Modifier,
 ) {
+    // Inset on both sides so dividers read as gentle separators, not table lines.
     HorizontalDivider(
-        modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = SoundnavSpacing.Md),
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = SettingsDividerAlpha),
     )
 }
 

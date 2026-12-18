@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">Στην ουρά: %1$d</string>
     <string name="settings_badge_update">Νέα έκδοση</string>
     <string name="settings_hub_notifications_short_subtitle">Καλλιτέχνες, συγγραφείς και ιστορικό</string>
+    <string name="settings_mini_player_compact">Συμπαγές μίνι πρόγραμμα αναπαραγωγής</string>
+    <string name="settings_mini_player_compact_hint">Χαμηλότερη μπάρα με τίτλο και καλλιτέχνη σε μία γραμμή</string>
+    <string name="settings_genre_covers">Εξώφυλλα στα πλακίδια ειδών</string>
+    <string name="settings_genre_covers_hint">Εμφάνιση εξωφύλλων άλμπουμ κάθε είδους αντί για εικονίδια στην Αναζήτηση</string>
+    <string name="settings_section_search_field">Πεδίο αναζήτησης</string>
+    <string name="settings_search_field_color">Χρώμα</string>
+    <string name="settings_search_field_shape">Στρογγύλευση</string>
+    <string name="settings_search_field_shadow">Σκιά</string>
+    <string name="search_field_color_surface">Τυπικό</string>
+    <string name="search_field_color_accent">Χρώμα έμφασης</string>
+    <string name="search_field_color_contrast">Αντίθεση</string>
+    <string name="search_field_color_outline">Περίγραμμα</string>
+    <string name="search_field_shape_square">Τετράγωνο</string>
+    <string name="search_field_shape_rounded">Στρογγυλεμένο</string>
+    <string name="search_field_shape_pill">Κάψουλα</string>
+    <string name="search_field_shadow_none">Καμία</string>
+    <string name="search_field_shadow_soft">Απαλή</string>
+    <string name="search_field_shadow_strong">Έντονη</string>
 </resources>

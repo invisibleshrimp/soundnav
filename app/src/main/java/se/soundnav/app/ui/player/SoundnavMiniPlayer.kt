@@ -272,7 +272,7 @@ fun SoundnavMiniPlayer(
                 } else {
                     Modifier
                         .fillMaxWidth()
-                        .height(if (isPillStyle) fabSize else MiniPlayerHeight)
+                        .height(if (isPillStyle) fabSize else LocalMiniPlayerHeight.current)
                 },
             )
             .graphicsLayer {
@@ -512,6 +512,7 @@ private fun ExpandedMiniPlayerContent(
         Color.Black.copy(alpha = 0.12f)
     }
 
+    val compact = !isPillStyle && LocalMiniPlayerHeight.current < MiniPlayerHeight
     Box(modifier = Modifier.fillMaxSize()) {
         if (showCoverBackdrop) {
             AsyncImage(
@@ -544,7 +545,7 @@ private fun ExpandedMiniPlayerContent(
                 model = uiState.artworkUri,
                 contentDescription = uiState.title,
                 modifier = Modifier
-                    .size(44.dp)
+                    .size(if (compact) 40.dp else 44.dp)
                     .clip(if (isPillStyle) CircleShape else RoundedCornerShape(SoundnavRadii.Sm)),
                 contentScale = ContentScale.Crop,
             )
@@ -555,21 +556,32 @@ private fun ExpandedMiniPlayerContent(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(
-                    text = uiState.title,
+                    // Compact bar: title and artist share one line, like a streaming-app mini player.
+                    text = if (compact && uiState.artist.isNotBlank()) {
+                        "${uiState.title} • ${uiState.artist}"
+                    } else {
+                        uiState.title
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .basicMarquee(repeatDelayMillis = 1_500),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = if (compact) {
+                        MaterialTheme.typography.bodyMedium
+                    } else {
+                        MaterialTheme.typography.bodyLarge
+                    },
                     color = primaryContent,
                     maxLines = 1,
                 )
-                Text(
-                    text = uiState.artist,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = secondaryContent,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                if (!compact) {
+                    Text(
+                        text = uiState.artist,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = secondaryContent,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 if (!isPillStyle) {
                     val outputTint = uiState.audioOutputKind.displayTint(
                         lightContent = isDarkTheme,

@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">%1$d sorban</string>
     <string name="settings_badge_update">Új verzió</string>
     <string name="settings_hub_notifications_short_subtitle">Előadók, szerzők és előzmények</string>
+    <string name="settings_mini_player_compact">Kompakt minilejátszó</string>
+    <string name="settings_mini_player_compact_hint">Alacsonyabb sáv, a cím és az előadó egy sorban</string>
+    <string name="settings_genre_covers">Albumborítók a műfajcsempéken</string>
+    <string name="settings_genre_covers_hint">A Keresésben a műfaj albumainak borítói jelennek meg ikonok helyett</string>
+    <string name="settings_section_search_field">Keresőmező</string>
+    <string name="settings_search_field_color">Szín</string>
+    <string name="settings_search_field_shape">Lekerekítés</string>
+    <string name="settings_search_field_shadow">Árnyék</string>
+    <string name="search_field_color_surface">Alapértelmezett</string>
+    <string name="search_field_color_accent">Kiemelőszín</string>
+    <string name="search_field_color_contrast">Kontraszt</string>
+    <string name="search_field_color_outline">Körvonal</string>
+    <string name="search_field_shape_square">Szögletes</string>
+    <string name="search_field_shape_rounded">Lekerekített</string>
+    <string name="search_field_shape_pill">Kapszula</string>
+    <string name="search_field_shadow_none">Nincs</string>
+    <string name="search_field_shadow_soft">Lágy</string>
+    <string name="search_field_shadow_strong">Erős</string>
 </resources>

@@ -1071,4 +1071,22 @@
     <string name="settings_badge_queue">%1$d in Warteschlange</string>
     <string name="settings_badge_update">Neue Version</string>
     <string name="settings_hub_notifications_short_subtitle">Künstler, Autoren und Verlauf</string>
+    <string name="settings_mini_player_compact">Kompakter Miniplayer</string>
+    <string name="settings_mini_player_compact_hint">Niedrigere Leiste mit Titel und Künstler in einer Zeile</string>
+    <string name="settings_genre_covers">Albumcover auf Genrekacheln</string>
+    <string name="settings_genre_covers_hint">In der Suche Cover von Alben des Genres statt Symbolen zeigen</string>
+    <string name="settings_section_search_field">Suchfeld</string>
+    <string name="settings_search_field_color">Farbe</string>
+    <string name="settings_search_field_shape">Rundung</string>
+    <string name="settings_search_field_shadow">Schatten</string>
+    <string name="search_field_color_surface">Standard</string>
+    <string name="search_field_color_accent">Akzentfarbe</string>
+    <string name="search_field_color_contrast">Kontrast</string>
+    <string name="search_field_color_outline">Umriss</string>
+    <string name="search_field_shape_square">Eckig</string>
+    <string name="search_field_shape_rounded">Abgerundet</string>
+    <string name="search_field_shape_pill">Pille</string>
+    <string name="search_field_shadow_none">Keiner</string>
+    <string name="search_field_shadow_soft">Weich</string>
+    <string name="search_field_shadow_strong">Stark</string>
 </resources>

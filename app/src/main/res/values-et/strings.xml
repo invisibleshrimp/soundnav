@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">Järjekorras: %1$d</string>
     <string name="settings_badge_update">Uus versioon</string>
     <string name="settings_hub_notifications_short_subtitle">Esitajad, autorid ja ajalugu</string>
+    <string name="settings_mini_player_compact">Kompaktne minimängija</string>
+    <string name="settings_mini_player_compact_hint">Madalam riba, pealkiri ja esitaja ühel real</string>
+    <string name="settings_genre_covers">Albumikaaned žanriruutudel</string>
+    <string name="settings_genre_covers_hint">Näita otsingus ikoonide asemel iga žanri albumite kaasi</string>
+    <string name="settings_section_search_field">Otsinguväli</string>
+    <string name="settings_search_field_color">Värv</string>
+    <string name="settings_search_field_shape">Ümarus</string>
+    <string name="settings_search_field_shadow">Vari</string>
+    <string name="search_field_color_surface">Tavaline</string>
+    <string name="search_field_color_accent">Rõhuvärv</string>
+    <string name="search_field_color_contrast">Kontrast</string>
+    <string name="search_field_color_outline">Kontuur</string>
+    <string name="search_field_shape_square">Nurgeline</string>
+    <string name="search_field_shape_rounded">Ümar</string>
+    <string name="search_field_shape_pill">Kapsel</string>
+    <string name="search_field_shadow_none">Puudub</string>
+    <string name="search_field_shadow_soft">Pehme</string>
+    <string name="search_field_shadow_strong">Tugev</string>
 </resources>

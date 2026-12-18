@@ -31,7 +31,14 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import se.soundnav.app.R
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import se.soundnav.app.data.local.SearchFieldColor
+import se.soundnav.app.data.local.SearchFieldShape
+import se.soundnav.app.data.local.SearchFieldStyle
 import se.soundnav.app.ui.theme.DarkGray
+import se.soundnav.app.ui.theme.LocalSoundnavColors
 import se.soundnav.app.ui.theme.SoundnavPurpleLight
 
 val SoundnavSearchFieldHeight = 48.dp
@@ -54,15 +61,43 @@ fun SoundnavSearchField(
     focusRequester: FocusRequester = remember { FocusRequester() },
     onFocusChanged: (Boolean) -> Unit = {},
     onClear: (() -> Unit)? = null,
+    style: SearchFieldStyle? = null,
 ) {
     val clearQuery = onClear ?: { onQueryChange("") }
+    val shape = when (style?.shape) {
+        null -> RoundedCornerShape(SoundnavSearchFieldCornerRadius)
+        SearchFieldShape.PILL -> RoundedCornerShape(percent = 50)
+        else -> RoundedCornerShape((style?.shape?.cornerRadiusDp ?: 8).dp)
+    }
+    val colors = LocalSoundnavColors.current
+    val container = when (style?.color) {
+        SearchFieldColor.ACCENT -> MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
+        SearchFieldColor.CONTRAST -> colors.onBackground
+        SearchFieldColor.OUTLINE -> Color.Transparent
+        else -> DarkGray
+    }
+    val textColor = if (style?.color == SearchFieldColor.CONTRAST) colors.background else colors.onSurface
+    val hintColor = if (style?.color == SearchFieldColor.CONTRAST) {
+        colors.background.copy(alpha = 0.7f)
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
+    val elevation = (style?.shadow?.elevationDp ?: 0).dp
 
     Row(
         modifier = modifier
             .height(SoundnavSearchFieldHeight)
             .padding(vertical = SoundnavSearchFieldOuterVerticalPadding)
-            .clip(RoundedCornerShape(SoundnavSearchFieldCornerRadius))
-            .background(DarkGray)
+            .then(if (elevation > 0.dp) Modifier.shadow(elevation, shape, clip = false) else Modifier)
+            .clip(shape)
+            .background(container)
+            .then(
+                if (style?.color == SearchFieldColor.OUTLINE) {
+                    Modifier.border(1.5.dp, colors.onSurfaceVariant.copy(alpha = 0.6f), shape)
+                } else {
+                    Modifier
+                },
+            )
             .padding(horizontal = SoundnavSearchFieldInnerHorizontalPadding),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SoundnavSearchFieldElementSpacing),
@@ -70,14 +105,14 @@ fun SoundnavSearchField(
         Icon(
             imageVector = Icons.Default.Search,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = hintColor,
             modifier = Modifier.size(SoundnavSearchFieldIconSize),
         )
         Box(modifier = Modifier.weight(1f)) {
             if (query.isEmpty()) {
                 Text(
                     text = placeholder,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = hintColor,
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -90,7 +125,7 @@ fun SoundnavSearchField(
                     .onFocusChanged { onFocusChanged(it.isFocused) },
                 singleLine = true,
                 textStyle = TextStyle(
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = textColor,
                     fontSize = SoundnavSearchFieldTextSize,
                 ),
                 cursorBrush = SolidColor(SoundnavPurpleLight),
@@ -104,7 +139,7 @@ fun SoundnavSearchField(
                 Icon(
                     imageVector = Icons.Default.Close,
                     contentDescription = stringResource(R.string.search_clear),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = hintColor,
                     modifier = Modifier.size(SoundnavSearchFieldClearIconSize),
                 )
             }

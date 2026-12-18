@@ -202,6 +202,32 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
         prefs.edit().putString(KEY_MINI_PLAYER_STYLE, style.storageValue).apply()
     }
 
+    fun getSearchFieldStyle(): SearchFieldStyle = SearchFieldStyle(
+        color = SearchFieldColor.fromStorage(prefs.getString(KEY_SEARCH_FIELD_COLOR, null)),
+        shape = SearchFieldShape.fromStorage(prefs.getString(KEY_SEARCH_FIELD_SHAPE, null)),
+        shadow = SearchFieldShadow.fromStorage(prefs.getString(KEY_SEARCH_FIELD_SHADOW, null)),
+    )
+
+    fun setSearchFieldStyle(style: SearchFieldStyle) {
+        prefs.edit()
+            .putString(KEY_SEARCH_FIELD_COLOR, style.color.storageValue)
+            .putString(KEY_SEARCH_FIELD_SHAPE, style.shape.storageValue)
+            .putString(KEY_SEARCH_FIELD_SHADOW, style.shadow.storageValue)
+            .apply()
+    }
+
+    fun isGenreCoversEnabled(): Boolean = prefs.getBoolean(KEY_GENRE_COVERS, false)
+
+    fun setGenreCoversEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_GENRE_COVERS, enabled).apply()
+    }
+
+    fun isMiniPlayerCompact(): Boolean = prefs.getBoolean(KEY_MINI_PLAYER_COMPACT, false)
+
+    fun setMiniPlayerCompact(compact: Boolean) {
+        prefs.edit().putBoolean(KEY_MINI_PLAYER_COMPACT, compact).apply()
+    }
+
     fun getMiniPlayerPlayButtonStyle(): MiniPlayerPlayButtonStyle {
         return MiniPlayerPlayButtonStyle.fromStorage(
             prefs.getString(KEY_MINI_PLAYER_PLAY_BUTTON_STYLE, null),
@@ -467,6 +493,11 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
         const val KEY_ON_ACCENT_COLOR = "on_accent_color"
         const val KEY_THEME_MODE = "theme_mode"
         const val KEY_MINI_PLAYER_STYLE = "mini_player_style"
+        const val KEY_MINI_PLAYER_COMPACT = "mini_player_compact"
+        const val KEY_GENRE_COVERS = "genre_covers_enabled"
+        const val KEY_SEARCH_FIELD_COLOR = "search_field_color"
+        const val KEY_SEARCH_FIELD_SHAPE = "search_field_shape"
+        const val KEY_SEARCH_FIELD_SHADOW = "search_field_shadow"
         const val KEY_MINI_PLAYER_PLAY_BUTTON_STYLE = "mini_player_play_button_style"
         const val KEY_MINI_PLAYER_COLOR_MODE = "mini_player_color_mode"
         const val KEY_MINI_PLAYER_SOLID_COLOR = "mini_player_solid_color"
@@ -503,6 +534,7 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
 
         val appearanceBooleanKeys = setOf(
             KEY_COMPACT_GENRE_GRID, KEY_TRANSPARENT_BOTTOM_NAV, KEY_MATCH_ACCENT_TO_COVER,
+            KEY_MINI_PLAYER_COMPACT, KEY_GENRE_COVERS,
         )
         val appearanceKeys = appearanceBooleanKeys + setOf(
             KEY_ACCENT_COLOR, KEY_ON_ACCENT_COLOR, KEY_THEME_MODE,
@@ -515,6 +547,7 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
             KEY_ARTWORK_TREATMENT, KEY_NOW_PLAYING_INDICATOR_STYLE, KEY_COVER_CORNER_STYLE,
             KEY_LIBRARY_DENSITY, KEY_MOTION_INTENSITY, KEY_STATS_CHART_THEME,
             KEY_APPEARANCE_OPTIONS,
+            KEY_SEARCH_FIELD_COLOR, KEY_SEARCH_FIELD_SHAPE, KEY_SEARCH_FIELD_SHADOW,
         )
     }
 }

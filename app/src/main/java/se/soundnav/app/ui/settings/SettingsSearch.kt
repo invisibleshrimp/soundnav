@@ -71,6 +71,7 @@ val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.settings_appearance_reset_defaults, SettingsCategory.Appearance),
     // Players
     SettingsSearchEntry(R.string.settings_mini_player, SettingsCategory.Players),
+    SettingsSearchEntry(R.string.settings_mini_player_compact, SettingsCategory.Players),
     SettingsSearchEntry(R.string.settings_mini_player_play_button, SettingsCategory.Players),
     SettingsSearchEntry(R.string.settings_mini_player_color, SettingsCategory.Players),
     SettingsSearchEntry(R.string.settings_full_player_look, SettingsCategory.Players),
@@ -88,11 +89,13 @@ val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.settings_bottom_nav_opacity, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.settings_bottom_nav_selection_style, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.settings_section_home, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_section_search_field, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.settings_library_density, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.appearance_music_density, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.appearance_audiobook_density, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.settings_cover_corner_style, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.settings_genre_layout, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_genre_covers, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.settings_artwork_treatment, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.settings_stats_chart_theme, SettingsCategory.Layout),
     // App

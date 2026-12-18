@@ -1071,4 +1071,22 @@
     <string name="settings_badge_queue">Ve frontě: %1$d</string>
     <string name="settings_badge_update">Nová verze</string>
     <string name="settings_hub_notifications_short_subtitle">Interpreti, autoři a historie</string>
+    <string name="settings_mini_player_compact">Kompaktní minipřehrávač</string>
+    <string name="settings_mini_player_compact_hint">Nižší lišta s názvem a interpretem na jednom řádku</string>
+    <string name="settings_genre_covers">Obaly alb na dlaždicích žánrů</string>
+    <string name="settings_genre_covers_hint">Ve vyhledávání zobrazit obaly alb z každého žánru místo ikon</string>
+    <string name="settings_section_search_field">Vyhledávací pole</string>
+    <string name="settings_search_field_color">Barva</string>
+    <string name="settings_search_field_shape">Zaoblení</string>
+    <string name="settings_search_field_shadow">Stín</string>
+    <string name="search_field_color_surface">Standardní</string>
+    <string name="search_field_color_accent">Barva zvýraznění</string>
+    <string name="search_field_color_contrast">Kontrast</string>
+    <string name="search_field_color_outline">Obrys</string>
+    <string name="search_field_shape_square">Hranaté</string>
+    <string name="search_field_shape_rounded">Zaoblené</string>
+    <string name="search_field_shape_pill">Kapsle</string>
+    <string name="search_field_shadow_none">Žádný</string>
+    <string name="search_field_shadow_soft">Jemný</string>
+    <string name="search_field_shadow_strong">Výrazný</string>
 </resources>

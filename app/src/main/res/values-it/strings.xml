@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">%1$d in coda</string>
     <string name="settings_badge_update">Nuova versione</string>
     <string name="settings_hub_notifications_short_subtitle">Artisti, autori e cronologia</string>
+    <string name="settings_mini_player_compact">Mini player compatto</string>
+    <string name="settings_mini_player_compact_hint">Barra più bassa con titolo e artista su una riga</string>
+    <string name="settings_genre_covers">Copertine sui riquadri dei generi</string>
+    <string name="settings_genre_covers_hint">Mostra in Cerca le copertine degli album di ogni genere invece delle icone</string>
+    <string name="settings_section_search_field">Campo di ricerca</string>
+    <string name="settings_search_field_color">Colore</string>
+    <string name="settings_search_field_shape">Arrotondamento</string>
+    <string name="settings_search_field_shadow">Ombra</string>
+    <string name="search_field_color_surface">Standard</string>
+    <string name="search_field_color_accent">Colore di accento</string>
+    <string name="search_field_color_contrast">Contrasto</string>
+    <string name="search_field_color_outline">Contorno</string>
+    <string name="search_field_shape_square">Squadrato</string>
+    <string name="search_field_shape_rounded">Arrotondato</string>
+    <string name="search_field_shape_pill">Pillola</string>
+    <string name="search_field_shadow_none">Nessuna</string>
+    <string name="search_field_shadow_soft">Morbida</string>
+    <string name="search_field_shadow_strong">Intensa</string>
 </resources>

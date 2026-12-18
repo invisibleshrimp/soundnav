@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">%1$d sa scuaine</string>
     <string name="settings_badge_update">Leagan nua</string>
     <string name="settings_hub_notifications_short_subtitle">Ealaíontóirí, údair agus stair</string>
+    <string name="settings_mini_player_compact">Mionseinnteoir dlúth</string>
+    <string name="settings_mini_player_compact_hint">Barra níos ísle le teideal agus ealaíontóir ar líne amháin</string>
+    <string name="settings_genre_covers">Clúdaigh albam ar thíleanna seánra</string>
+    <string name="settings_genre_covers_hint">Taispeáin clúdaigh albam ó gach seánra in ionad deilbhíní sa Chuardach</string>
+    <string name="settings_section_search_field">Réimse cuardaigh</string>
+    <string name="settings_search_field_color">Dath</string>
+    <string name="settings_search_field_shape">Cruinniú na gcúinní</string>
+    <string name="settings_search_field_shadow">Scáth</string>
+    <string name="search_field_color_surface">Caighdeánach</string>
+    <string name="search_field_color_accent">Dath aibhsithe</string>
+    <string name="search_field_color_contrast">Codarsnacht</string>
+    <string name="search_field_color_outline">Imlíne</string>
+    <string name="search_field_shape_square">Cearnach</string>
+    <string name="search_field_shape_rounded">Cruinn</string>
+    <string name="search_field_shape_pill">Piollaire</string>
+    <string name="search_field_shadow_none">Dada</string>
+    <string name="search_field_shadow_soft">Bog</string>
+    <string name="search_field_shadow_strong">Láidir</string>
 </resources>

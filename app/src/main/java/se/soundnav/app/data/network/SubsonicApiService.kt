@@ -91,6 +91,7 @@ interface SubsonicApiService {
         @Query("type") type: String,
         @Query("size") size: Int = 20,
         @Query("offset") offset: Int = 0,
+        @Query("genre") genre: String? = null,
     ): SubsonicResponseWrapper
 
     @GET("getAlbum.view")

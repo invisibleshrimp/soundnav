@@ -55,6 +55,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.shadow
+import androidx.compose.foundation.layout.offset
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import se.soundnav.app.data.network.NavidromeRepository
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -134,6 +140,7 @@ private val CompactGenreDividerThickness = 2.dp
 fun SearchScreen(
     container: AppContainer,
     useCompactGenreGrid: Boolean = false,
+    showGenreCovers: Boolean = false,
     onSongSelected: (List<Song>, Int) -> Unit,
     onSongOverflow: (Song) -> Unit,
     onGenreSelected: (Genre) -> Unit,
@@ -269,16 +276,24 @@ fun SearchScreen(
                         }
                         if (useCompactGenreGrid) {
                             item(key = "explore-genres-compact-grid") {
-                                CompactGenreGrid(
-                                    genres = uiState.genres,
-                                    onGenreSelected = onGenreSelected,
-                                )
+                                androidx.compose.runtime.CompositionLocalProvider(
+                                    LocalGenreCoverSource provides repository.takeIf { showGenreCovers },
+                                ) {
+                                    CompactGenreGrid(
+                                        genres = uiState.genres,
+                                        onGenreSelected = onGenreSelected,
+                                    )
+                                }
                             }
                         } else {
                             items(uiState.genres.chunked(2), key = { genres ->
                                 genres.joinToString(separator = "-") { it.value }
                             }) { genres ->
-                                GenreCardRow(genres = genres, onGenreSelected = onGenreSelected)
+                                androidx.compose.runtime.CompositionLocalProvider(
+                                    LocalGenreCoverSource provides repository.takeIf { showGenreCovers },
+                                ) {
+                                    GenreCardRow(genres = genres, onGenreSelected = onGenreSelected)
+                                }
                             }
                         }
                     }
@@ -549,12 +564,25 @@ private fun CompactGenreCell(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        Icon(
-            imageVector = genreIcon(genre.value),
-            contentDescription = null,
-            tint = genreColor,
-            modifier = Modifier.size(CompactGenreIconSize),
-        )
+        val cover = rememberGenreCovers(genre.value).firstOrNull()
+        if (cover != null) {
+            AsyncImage(
+                model = cover,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(CompactGenreIconSize + 8.dp)
+                    .graphicsLayer { rotationZ = 12f }
+                    .clip(RoundedCornerShape(4.dp)),
+            )
+        } else {
+            Icon(
+                imageVector = genreIcon(genre.value),
+                contentDescription = null,
+                tint = genreColor,
+                modifier = Modifier.size(CompactGenreIconSize),
+            )
+        }
     }
 }
 
@@ -590,6 +618,7 @@ private fun GenreCard(
     modifier: Modifier = Modifier,
 ) {
     val (start, end) = genreGradient(genre.value)
+    val covers = rememberGenreCovers(genre.value)
     Box(
         modifier = modifier
             .height(GenreCardHeight)
@@ -597,6 +626,40 @@ private fun GenreCard(
             .background(Brush.linearGradient(listOf(start, end)))
             .clickable(onClick = onClick),
     ) {
+        if (covers.isNotEmpty()) {
+            // Tilted album covers peeking out of the bottom-right corner.
+            covers.take(2).reversed().forEachIndexed { index, url ->
+                val isFront = index == covers.take(2).lastIndex
+                AsyncImage(
+                    model = url,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .offset(
+                            x = if (isFront) 14.dp else (-6).dp,
+                            y = if (isFront) 12.dp else 4.dp,
+                        )
+                        .size(GenreCardCoverSize)
+                        .graphicsLayer {
+                            rotationZ = if (isFront) 25f else 12f
+                            alpha = if (isFront) 1f else 0.7f
+                        }
+                        .shadow(6.dp, RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(6.dp)),
+                )
+            }
+        } else {
+            Icon(
+                imageVector = genreIcon(genre.value),
+                contentDescription = null,
+                tint = Color.White.copy(alpha = GenreCardIconAlpha),
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = SoundnavSpacing.Sm, bottom = SoundnavSpacing.Xs)
+                    .size(GenreCardIconSize),
+            )
+        }
         Text(
             text = genre.value,
             style = MaterialTheme.typography.titleMedium,
@@ -608,16 +671,37 @@ private fun GenreCard(
                 .align(Alignment.TopStart)
                 .padding(GenreCardLabelPadding),
         )
-        Icon(
-            imageVector = genreIcon(genre.value),
-            contentDescription = null,
-            tint = Color.White.copy(alpha = GenreCardIconAlpha),
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = SoundnavSpacing.Sm, bottom = SoundnavSpacing.Xs)
-                .size(GenreCardIconSize),
-        )
     }
+}
+
+private val GenreCardCoverSize = 72.dp
+
+/** Whether genre tiles show album covers; provided by [SearchScreen]. */
+private val LocalGenreCoverSource = androidx.compose.runtime.staticCompositionLocalOf<NavidromeRepository?> { null }
+
+/** Album cover URLs per genre, kept for the app session so scrolling does not refetch. */
+private object GenreCoverCache {
+    val covers = java.util.concurrent.ConcurrentHashMap<String, List<String>>()
+}
+
+@Composable
+private fun rememberGenreCovers(genre: String): List<String> {
+    val repository = LocalGenreCoverSource.current ?: return emptyList()
+    var covers by remember(genre) { mutableStateOf(GenreCoverCache.covers[genre].orEmpty()) }
+    LaunchedEffect(genre) {
+        if (GenreCoverCache.covers.containsKey(genre)) return@LaunchedEffect
+        val urls = runCatching {
+            withContext(Dispatchers.IO) {
+                repository.getAlbumsByGenre(genre)
+                    .mapNotNull { album -> repository.getCoverArtUrl(album.coverArt ?: album.id) }
+                    .distinct()
+                    .take(2)
+            }
+        }.getOrNull() ?: return@LaunchedEffect
+        GenreCoverCache.covers[genre] = urls
+        covers = urls
+    }
+    return covers
 }
 
 @Composable
@@ -768,6 +852,7 @@ fun SearchTopBarField(
     modifier: Modifier = Modifier,
     autoFocus: Boolean = false,
     onAutoFocusConsumed: () -> Unit = {},
+    style: se.soundnav.app.data.local.SearchFieldStyle? = null,
 ) {
     val focusRequester = remember { FocusRequester() }
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -788,6 +873,7 @@ fun SearchTopBarField(
         placeholder = stringResource(R.string.search_placeholder),
         focusRequester = focusRequester,
         modifier = modifier.fillMaxHeight(),
+        style = style,
     )
 }
 

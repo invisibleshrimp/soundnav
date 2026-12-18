@@ -1086,4 +1086,22 @@
     <string name="settings_badge_queue">队列中 %1$d 项</string>
     <string name="settings_badge_update">新版本</string>
     <string name="settings_hub_notifications_short_subtitle">艺人、作者和历史记录</string>
+    <string name="settings_mini_player_compact">紧凑迷你播放器</string>
+    <string name="settings_mini_player_compact_hint">更矮的播放条，标题和艺人显示在同一行</string>
+    <string name="settings_genre_covers">流派卡片显示专辑封面</string>
+    <string name="settings_genre_covers_hint">在搜索中显示各流派专辑的封面，而不是图标</string>
+    <string name="settings_section_search_field">搜索框</string>
+    <string name="settings_search_field_color">颜色</string>
+    <string name="settings_search_field_shape">圆角程度</string>
+    <string name="settings_search_field_shadow">阴影</string>
+    <string name="search_field_color_surface">标准</string>
+    <string name="search_field_color_accent">强调色</string>
+    <string name="search_field_color_contrast">高对比度</string>
+    <string name="search_field_color_outline">描边</string>
+    <string name="search_field_shape_square">方角</string>
+    <string name="search_field_shape_rounded">圆角</string>
+    <string name="search_field_shape_pill">胶囊</string>
+    <string name="search_field_shadow_none">无</string>
+    <string name="search_field_shadow_soft">柔和</string>
+    <string name="search_field_shadow_strong">强烈</string>
 </resources>

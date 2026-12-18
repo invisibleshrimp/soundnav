@@ -67,7 +67,10 @@ object SettingsTileColors {
     val Red = Color(0xFFC94C47)
 }
 
-/** Rounded coloured square with a white icon, as used in system settings apps. */
+/**
+ * Tonal icon tile: a soft tint of [color] behind an icon drawn in [color].
+ * Calmer than a solid fill while keeping categories easy to tell apart.
+ */
 @Composable
 fun SettingsIconTile(
     icon: ImageVector,
@@ -77,14 +80,14 @@ fun SettingsIconTile(
     Box(
         modifier = modifier
             .size(SettingsTileSize)
-            .clip(RoundedCornerShape(10.dp))
-            .background(color),
+            .clip(RoundedCornerShape(12.dp))
+            .background(color.copy(alpha = 0.16f)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = Color.White,
+            tint = color,
             modifier = Modifier.size(20.dp),
         )
     }

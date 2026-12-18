@@ -1,7 +1,15 @@
 package se.soundnav.app.ui.settings
 
 import android.os.Build
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import se.soundnav.app.data.local.SearchFieldColor
+import se.soundnav.app.data.local.SearchFieldShadow
+import se.soundnav.app.data.local.SearchFieldShape
+import se.soundnav.app.data.local.SearchFieldStyle
+import se.soundnav.app.ui.common.SoundnavSearchField
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -173,6 +181,69 @@ internal fun CoverDensitySetting(
                 LibraryDensityLevel.COMPACT to stringResource(R.string.settings_library_density_compact),
             ),
             onSelected = onSelected,
+        )
+    }
+}
+
+/** Settings → Layout & navigation → Search field: colour, rounding and shadow, with a live preview. */
+@Composable
+internal fun SearchFieldStyleSettings(
+    style: SearchFieldStyle,
+    onChange: (SearchFieldStyle) -> Unit,
+) {
+    SettingsGroupContent(showDivider = true) {
+        Box {
+            SoundnavSearchField(
+                query = "",
+                onQueryChange = {},
+                placeholder = stringResource(R.string.search_placeholder),
+                style = style,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            // Preview only: swallow taps so the field never takes focus.
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {},
+                    ),
+            )
+        }
+    }
+    SettingsFieldBlock(title = stringResource(R.string.settings_search_field_color), showDivider = true) {
+        AppearanceDropdown(
+            selected = style.color,
+            options = listOf(
+                SearchFieldColor.SURFACE to stringResource(R.string.search_field_color_surface),
+                SearchFieldColor.ACCENT to stringResource(R.string.search_field_color_accent),
+                SearchFieldColor.CONTRAST to stringResource(R.string.search_field_color_contrast),
+                SearchFieldColor.OUTLINE to stringResource(R.string.search_field_color_outline),
+            ),
+            onSelected = { onChange(style.copy(color = it)) },
+        )
+    }
+    SettingsFieldBlock(title = stringResource(R.string.settings_search_field_shape), showDivider = true) {
+        AppearanceDropdown(
+            selected = style.shape,
+            options = listOf(
+                SearchFieldShape.SQUARE to stringResource(R.string.search_field_shape_square),
+                SearchFieldShape.ROUNDED to stringResource(R.string.search_field_shape_rounded),
+                SearchFieldShape.PILL to stringResource(R.string.search_field_shape_pill),
+            ),
+            onSelected = { onChange(style.copy(shape = it)) },
+        )
+    }
+    SettingsFieldBlock(title = stringResource(R.string.settings_search_field_shadow)) {
+        AppearanceDropdown(
+            selected = style.shadow,
+            options = listOf(
+                SearchFieldShadow.NONE to stringResource(R.string.search_field_shadow_none),
+                SearchFieldShadow.SOFT to stringResource(R.string.search_field_shadow_soft),
+                SearchFieldShadow.STRONG to stringResource(R.string.search_field_shadow_strong),
+            ),
+            onSelected = { onChange(style.copy(shadow = it)) },
         )
     }
 }

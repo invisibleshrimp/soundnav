@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">%1$d í biðröð</string>
     <string name="settings_badge_update">Ný útgáfa</string>
     <string name="settings_hub_notifications_short_subtitle">Flytjendur, höfundar og saga</string>
+    <string name="settings_mini_player_compact">Þéttur smáspilari</string>
+    <string name="settings_mini_player_compact_hint">Lægri stika með titli og flytjanda á einni línu</string>
+    <string name="settings_genre_covers">Plötuumslög á tegundarreitum</string>
+    <string name="settings_genre_covers_hint">Sýna umslög platna í hverri tegund í stað tákna í leit</string>
+    <string name="settings_section_search_field">Leitarreitur</string>
+    <string name="settings_search_field_color">Litur</string>
+    <string name="settings_search_field_shape">Rúnun</string>
+    <string name="settings_search_field_shadow">Skuggi</string>
+    <string name="search_field_color_surface">Staðlað</string>
+    <string name="search_field_color_accent">Áherslulitur</string>
+    <string name="search_field_color_contrast">Andstæða</string>
+    <string name="search_field_color_outline">Útlína</string>
+    <string name="search_field_shape_square">Kantað</string>
+    <string name="search_field_shape_rounded">Rúnnað</string>
+    <string name="search_field_shape_pill">Hylki</string>
+    <string name="search_field_shadow_none">Enginn</string>
+    <string name="search_field_shadow_soft">Mjúkur</string>
+    <string name="search_field_shadow_strong">Sterkur</string>
 </resources>

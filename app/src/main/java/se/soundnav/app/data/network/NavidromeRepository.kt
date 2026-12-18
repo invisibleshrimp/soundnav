@@ -157,6 +157,15 @@ class NavidromeRepository(
             .sortedWith(compareByDescending<Genre> { it.songCount }.thenBy { it.value.lowercase() })
     }
 
+    /** Albums tagged with [genre], used for the cover collage on genre cards. */
+    suspend fun getAlbumsByGenre(genre: String, size: Int = 6): List<Album> {
+        if (genre.isBlank()) return emptyList()
+        val response = unwrap(
+            api().getAlbumList2(auth = authParams(), type = "byGenre", size = size, genre = genre).response,
+        )
+        return response.albumList2?.album.orEmpty()
+    }
+
     suspend fun getSongsByGenre(genre: String, count: Int = 500): List<Song> {
         if (genre.isBlank()) return emptyList()
         val response = unwrap(api().getSongsByGenre(authParams(), genre, count).response)

@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">%1$d na fila</string>
     <string name="settings_badge_update">Nova versão</string>
     <string name="settings_hub_notifications_short_subtitle">Artistas, autores e histórico</string>
+    <string name="settings_mini_player_compact">Minileitor compacto</string>
+    <string name="settings_mini_player_compact_hint">Barra mais baixa com título e artista numa linha</string>
+    <string name="settings_genre_covers">Capas nos blocos de género</string>
+    <string name="settings_genre_covers_hint">Mostrar capas de álbuns de cada género em vez de ícones na Pesquisa</string>
+    <string name="settings_section_search_field">Campo de pesquisa</string>
+    <string name="settings_search_field_color">Cor</string>
+    <string name="settings_search_field_shape">Arredondamento</string>
+    <string name="settings_search_field_shadow">Sombra</string>
+    <string name="search_field_color_surface">Padrão</string>
+    <string name="search_field_color_accent">Cor de destaque</string>
+    <string name="search_field_color_contrast">Contraste</string>
+    <string name="search_field_color_outline">Contorno</string>
+    <string name="search_field_shape_square">Quadrado</string>
+    <string name="search_field_shape_rounded">Arredondado</string>
+    <string name="search_field_shape_pill">Pílula</string>
+    <string name="search_field_shadow_none">Nenhuma</string>
+    <string name="search_field_shadow_soft">Suave</string>
+    <string name="search_field_shadow_strong">Forte</string>
 </resources>

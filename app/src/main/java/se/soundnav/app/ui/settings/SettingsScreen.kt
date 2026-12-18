@@ -9,6 +9,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import se.soundnav.app.ui.theme.DarkGray
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -202,6 +207,7 @@ fun SettingsScreen(
     onOnAccentColorChanged: (SoundnavOnAccentColor) -> Unit = {},
     onThemeModeChanged: (SoundnavThemeMode) -> Unit = {},
     onMiniPlayerStyleChanged: (MiniPlayerStyle) -> Unit = {},
+    onMiniPlayerCompactChanged: (Boolean) -> Unit = {},
     onMiniPlayerPlayButtonStyleChanged: (MiniPlayerPlayButtonStyle) -> Unit = {},
     onMiniPlayerColorModeChanged: (PlayerColorMode) -> Unit = {},
     onMiniPlayerSolidColorChanged: (SoundnavAccentColor) -> Unit = {},
@@ -210,6 +216,8 @@ fun SettingsScreen(
     onBottomNavIconsChanged: (BottomNavIconPreferences) -> Unit = {},
     onBottomNavTabOrderChanged: (List<BottomNavTabId>) -> Unit = {},
     onCompactGenreGridChanged: (Boolean) -> Unit = {},
+    onGenreCoversChanged: (Boolean) -> Unit = {},
+    onSearchFieldStyleChanged: (se.soundnav.app.data.local.SearchFieldStyle) -> Unit = {},
     onBottomNavOpacityChanged: (BottomNavOpacityLevel) -> Unit = {},
     onBottomNavSelectionStyleChanged: (BottomNavSelectionStyle) -> Unit = {},
     onArtworkTreatmentChanged: (ArtworkTreatment) -> Unit = {},
@@ -248,6 +256,7 @@ fun SettingsScreen(
     var onAccentColor by remember { mutableStateOf(appPrefs.getOnAccentColor()) }
     var themeMode by remember { mutableStateOf(appPrefs.getThemeMode()) }
     var miniPlayerStyle by remember { mutableStateOf(appPrefs.getMiniPlayerStyle()) }
+    var miniPlayerCompact by remember { mutableStateOf(appPrefs.isMiniPlayerCompact()) }
     var miniPlayerPlayButtonStyle by remember {
         mutableStateOf(appPrefs.getMiniPlayerPlayButtonStyle())
     }
@@ -258,6 +267,8 @@ fun SettingsScreen(
     var bottomNavIcons by remember { mutableStateOf(appPrefs.getBottomNavIconPreferences()) }
     var bottomNavTabOrder by remember { mutableStateOf(appPrefs.getBottomNavTabOrder()) }
     var compactGenreGridEnabled by remember { mutableStateOf(appPrefs.isCompactGenreGridEnabled()) }
+    var genreCoversEnabled by remember { mutableStateOf(appPrefs.isGenreCoversEnabled()) }
+    var searchFieldStyle by remember { mutableStateOf(appPrefs.getSearchFieldStyle()) }
     var bottomNavOpacityLevel by remember {
         mutableStateOf(appPrefs.getBottomNavOpacityLevel())
     }
@@ -397,6 +408,7 @@ fun SettingsScreen(
         accentColor = appPrefs.getAccentColor()
         onAccentColor = appPrefs.getOnAccentColor()
         miniPlayerStyle = appPrefs.getMiniPlayerStyle()
+        miniPlayerCompact = appPrefs.isMiniPlayerCompact()
         miniPlayerPlayButtonStyle = appPrefs.getMiniPlayerPlayButtonStyle()
         miniPlayerColorMode = appPrefs.getMiniPlayerColorMode()
         miniPlayerSolidColor = appPrefs.getMiniPlayerSolidColor()
@@ -405,6 +417,8 @@ fun SettingsScreen(
         bottomNavIcons = appPrefs.getBottomNavIconPreferences()
         bottomNavTabOrder = appPrefs.getBottomNavTabOrder()
         compactGenreGridEnabled = appPrefs.isCompactGenreGridEnabled()
+        genreCoversEnabled = appPrefs.isGenreCoversEnabled()
+        searchFieldStyle = appPrefs.getSearchFieldStyle()
         bottomNavOpacityLevel = appPrefs.getBottomNavOpacityLevel()
         bottomNavSelectionStyle = appPrefs.getBottomNavSelectionStyle()
         artworkTreatment = appPrefs.getArtworkTreatment()
@@ -424,6 +438,7 @@ fun SettingsScreen(
         onAccentColorChanged(accentColor)
         onOnAccentColorChanged(onAccentColor)
         onMiniPlayerStyleChanged(miniPlayerStyle)
+        onMiniPlayerCompactChanged(miniPlayerCompact)
         onMiniPlayerPlayButtonStyleChanged(miniPlayerPlayButtonStyle)
         onMiniPlayerColorModeChanged(miniPlayerColorMode)
         onMiniPlayerSolidColorChanged(miniPlayerSolidColor)
@@ -432,6 +447,8 @@ fun SettingsScreen(
         onBottomNavIconsChanged(bottomNavIcons)
         onBottomNavTabOrderChanged(bottomNavTabOrder)
         onCompactGenreGridChanged(compactGenreGridEnabled)
+        onGenreCoversChanged(genreCoversEnabled)
+        onSearchFieldStyleChanged(searchFieldStyle)
         onBottomNavOpacityChanged(bottomNavOpacityLevel)
         onBottomNavSelectionStyleChanged(bottomNavSelectionStyle)
         onArtworkTreatmentChanged(artworkTreatment)
@@ -631,10 +648,18 @@ fun SettingsScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(
+                        onClick = onBack,
+                        modifier = Modifier
+                            .padding(start = 8.dp)
+                            .size(44.dp)
+                            .clip(CircleShape)
+                            .background(DarkGray),
+                    ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.settings_back),
+                            modifier = Modifier.size(22.dp),
                         )
                     }
                 },
@@ -1022,6 +1047,18 @@ fun SettingsScreen(
                                 Text(stringResource(R.string.settings_mini_player_reset_hint))
                             }
                         }
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_mini_player_compact),
+                            subtitle = stringResource(R.string.settings_mini_player_compact_hint),
+                            checked = miniPlayerCompact,
+                            enabled = miniPlayerStyle != MiniPlayerStyle.PILL,
+                            onCheckedChange = { compact ->
+                                miniPlayerCompact = compact
+                                appPrefs.setMiniPlayerCompact(compact)
+                                onMiniPlayerCompactChanged(compact)
+                            },
+                            showDivider = true,
+                        )
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_mini_player_play_button),
                             subtitle = stringResource(R.string.settings_mini_player_play_button_hint),
@@ -1285,6 +1322,16 @@ fun SettingsScreen(
                             )
                         }
                     }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_search_field)) {
+                        SearchFieldStyleSettings(
+                            style = searchFieldStyle,
+                            onChange = { style ->
+                                searchFieldStyle = style
+                                appPrefs.setSearchFieldStyle(style)
+                                onSearchFieldStyleChanged(style)
+                            },
+                        )
+                    }
                     HomeLayoutSettingsCard(
                         homeSectionConfigStore = container.homeSectionConfigStore,
                         onLayoutChanged = onHomeLayoutChanged,
@@ -1345,6 +1392,17 @@ fun SettingsScreen(
                                 },
                             )
                         }
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_genre_covers),
+                            subtitle = stringResource(R.string.settings_genre_covers_hint),
+                            checked = genreCoversEnabled,
+                            onCheckedChange = { enabled ->
+                                genreCoversEnabled = enabled
+                                appPrefs.setGenreCoversEnabled(enabled)
+                                onGenreCoversChanged(enabled)
+                            },
+                            showDivider = true,
+                        )
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_artwork_treatment),
                             subtitle = stringResource(R.string.settings_artwork_treatment_hint),
@@ -1986,6 +2044,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v1360_title to R.string.changelog_v1360_body,
                             R.string.changelog_v1350_title to R.string.changelog_v1350_body,
                             R.string.changelog_v1340_title to R.string.changelog_v1340_body,
                             R.string.changelog_v1330_title to R.string.changelog_v1330_body,

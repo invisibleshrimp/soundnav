@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">W kolejce: %1$d</string>
     <string name="settings_badge_update">Nowa wersja</string>
     <string name="settings_hub_notifications_short_subtitle">Wykonawcy, autorzy i historia</string>
+    <string name="settings_mini_player_compact">Kompaktowy miniodtwarzacz</string>
+    <string name="settings_mini_player_compact_hint">Niższy pasek z tytułem i wykonawcą w jednym wierszu</string>
+    <string name="settings_genre_covers">Okładki na kafelkach gatunków</string>
+    <string name="settings_genre_covers_hint">Pokazuj w wyszukiwaniu okładki albumów z danego gatunku zamiast ikon</string>
+    <string name="settings_section_search_field">Pole wyszukiwania</string>
+    <string name="settings_search_field_color">Kolor</string>
+    <string name="settings_search_field_shape">Zaokrąglenie</string>
+    <string name="settings_search_field_shadow">Cień</string>
+    <string name="search_field_color_surface">Standardowy</string>
+    <string name="search_field_color_accent">Kolor akcentu</string>
+    <string name="search_field_color_contrast">Kontrast</string>
+    <string name="search_field_color_outline">Obrys</string>
+    <string name="search_field_shape_square">Kanciaste</string>
+    <string name="search_field_shape_rounded">Zaokrąglone</string>
+    <string name="search_field_shape_pill">Pigułka</string>
+    <string name="search_field_shadow_none">Brak</string>
+    <string name="search_field_shadow_soft">Delikatny</string>
+    <string name="search_field_shadow_strong">Mocny</string>
 </resources>

@@ -1070,4 +1070,22 @@
     <string name="settings_badge_queue">U redu: %1$d</string>
     <string name="settings_badge_update">Nova verzija</string>
     <string name="settings_hub_notifications_short_subtitle">Izvođači, autori i povijest</string>
+    <string name="settings_mini_player_compact">Kompaktni mini reproduktor</string>
+    <string name="settings_mini_player_compact_hint">Niža traka s naslovom i izvođačem u jednom retku</string>
+    <string name="settings_genre_covers">Omoti albuma na pločicama žanrova</string>
+    <string name="settings_genre_covers_hint">U pretraživanju prikaži omote albuma iz svakog žanra umjesto ikona</string>
+    <string name="settings_section_search_field">Polje za pretraživanje</string>
+    <string name="settings_search_field_color">Boja</string>
+    <string name="settings_search_field_shape">Zaobljenost</string>
+    <string name="settings_search_field_shadow">Sjena</string>
+    <string name="search_field_color_surface">Standardna</string>
+    <string name="search_field_color_accent">Boja isticanja</string>
+    <string name="search_field_color_contrast">Kontrast</string>
+    <string name="search_field_color_outline">Obrub</string>
+    <string name="search_field_shape_square">Uglato</string>
+    <string name="search_field_shape_rounded">Zaobljeno</string>
+    <string name="search_field_shape_pill">Kapsula</string>
+    <string name="search_field_shadow_none">Bez</string>
+    <string name="search_field_shadow_soft">Blaga</string>
+    <string name="search_field_shadow_strong">Jaka</string>
 </resources>

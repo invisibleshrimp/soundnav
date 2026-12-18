@@ -1071,4 +1071,22 @@
     <string name="settings_badge_queue">В опашка: %1$d</string>
     <string name="settings_badge_update">Нова версия</string>
     <string name="settings_hub_notifications_short_subtitle">Изпълнители, автори и история</string>
+    <string name="settings_mini_player_compact">Компактен мини плейър</string>
+    <string name="settings_mini_player_compact_hint">По-ниска лента със заглавие и изпълнител на един ред</string>
+    <string name="settings_genre_covers">Обложки на плочките за жанр</string>
+    <string name="settings_genre_covers_hint">Показване на обложки на албуми от всеки жанр вместо икони в Търсене</string>
+    <string name="settings_section_search_field">Поле за търсене</string>
+    <string name="settings_search_field_color">Цвят</string>
+    <string name="settings_search_field_shape">Заобляне</string>
+    <string name="settings_search_field_shadow">Сянка</string>
+    <string name="search_field_color_surface">Стандартен</string>
+    <string name="search_field_color_accent">Акцентен цвят</string>
+    <string name="search_field_color_contrast">Контраст</string>
+    <string name="search_field_color_outline">Контур</string>
+    <string name="search_field_shape_square">Квадратно</string>
+    <string name="search_field_shape_rounded">Заоблено</string>
+    <string name="search_field_shape_pill">Капсула</string>
+    <string name="search_field_shadow_none">Без</string>
+    <string name="search_field_shadow_soft">Мека</string>
+    <string name="search_field_shadow_strong">Силна</string>
 </resources>
