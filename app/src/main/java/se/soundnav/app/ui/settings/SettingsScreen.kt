@@ -195,6 +195,7 @@ fun SettingsScreen(
     onAudiobooksChanged: () -> Unit = {},
     onStatsChanged: () -> Unit = {},
     onSleepTimerChanged: () -> Unit = {},
+    onAudioEffectsChanged: () -> Unit = {},
     onHomeLayoutChanged: () -> Unit = {},
     onImportPlaylist: () -> Unit = {},
     onImportSeries: () -> Unit = {},
@@ -1233,6 +1234,7 @@ fun SettingsScreen(
                         )
                     }
                     SettingsHubSection(title = stringResource(R.string.settings_section_navigation)) {
+                        BottomNavHeightSetting(appearance, appPrefs::setAppearanceOptions)
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_bottom_nav_icons),
                             subtitle = stringResource(R.string.settings_bottom_nav_icons_hint),
@@ -1712,6 +1714,10 @@ fun SettingsScreen(
                             }
                         }
                     }
+                    AudioEffectsSettings(
+                        preferences = musicPrefs,
+                        onChanged = onAudioEffectsChanged,
+                    )
                     SettingsHubSection(title = stringResource(R.string.settings_section_library)) {
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_music_default_view),
@@ -2059,6 +2065,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v1390_title to R.string.changelog_v1390_body,
                             R.string.changelog_v1380_title to R.string.changelog_v1380_body,
                             R.string.changelog_v1370_title to R.string.changelog_v1370_body,
                             R.string.changelog_v1360_title to R.string.changelog_v1360_body,

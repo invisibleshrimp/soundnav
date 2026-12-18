@@ -60,6 +60,55 @@ class MusicPreferenceStore(context: Context) {
     /** Music-only volume overlap between tracks. Off when duration is 0. */
     fun isCrossfadeEnabled(): Boolean = getCrossfadeDurationSeconds() > 0
 
+    fun getReplayGainMode(): ReplayGainMode =
+        ReplayGainMode.fromStorage(prefs.getString(KEY_REPLAY_GAIN_MODE, null))
+
+    fun setReplayGainMode(mode: ReplayGainMode) {
+        prefs.edit().putString(KEY_REPLAY_GAIN_MODE, mode.storageValue).apply()
+    }
+
+    /** Extra gain in dB added on top of ReplayGain (-6…+6). */
+    fun getReplayGainPreampDb(): Int = prefs.getInt(KEY_REPLAY_GAIN_PREAMP, 0).coerceIn(-6, 6)
+
+    fun setReplayGainPreampDb(db: Int) {
+        prefs.edit().putInt(KEY_REPLAY_GAIN_PREAMP, db.coerceIn(-6, 6)).apply()
+    }
+
+    fun isEqualizerEnabled(): Boolean = prefs.getBoolean(KEY_EQ_ENABLED, false)
+
+    fun setEqualizerEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_EQ_ENABLED, enabled).apply()
+    }
+
+    fun getEqualizerPreset(): EqualizerPreset =
+        EqualizerPreset.fromStorage(prefs.getString(KEY_EQ_PRESET, null))
+
+    fun setEqualizerPreset(preset: EqualizerPreset) {
+        prefs.edit().putString(KEY_EQ_PRESET, preset.storageValue).apply()
+    }
+
+    /** Custom band gains in dB, one per [EqualizerBandFrequencies]. */
+    fun getCustomEqualizerBands(): IntArray {
+        val stored = prefs.getString(KEY_EQ_CUSTOM_BANDS, null)
+            ?.split(',')
+            ?.mapNotNull { it.trim().toIntOrNull() }
+            .orEmpty()
+        return IntArray(EqualizerBandFrequencies.size) { index ->
+            (stored.getOrNull(index) ?: 0).coerceIn(-EqualizerMaxBandDb, EqualizerMaxBandDb)
+        }
+    }
+
+    fun setCustomEqualizerBands(bands: IntArray) {
+        val value = bands.joinToString(",") { it.coerceIn(-EqualizerMaxBandDb, EqualizerMaxBandDb).toString() }
+        prefs.edit().putString(KEY_EQ_CUSTOM_BANDS, value).apply()
+    }
+
+    /** Band gains in dB for the active preset (custom bands when [EqualizerPreset.CUSTOM]). */
+    fun getActiveEqualizerBands(): IntArray {
+        val preset = getEqualizerPreset()
+        return if (preset == EqualizerPreset.CUSTOM) getCustomEqualizerBands() else preset.bandsDb.copyOf()
+    }
+
     fun getCrossfadeDurationSeconds(): Int =
         prefs.getInt(KEY_CROSSFADE_SECONDS, DEFAULT_CROSSFADE_SECONDS).coerceIn(0, MAX_CROSSFADE_SECONDS)
 
@@ -150,6 +199,11 @@ class MusicPreferenceStore(context: Context) {
         const val KEY_LYRICS_ENABLED = "lyrics_enabled"
         const val KEY_LYRICS_SOURCE = "lyrics_source"
         const val KEY_CROSSFADE_SECONDS = "crossfade_seconds"
+        const val KEY_REPLAY_GAIN_MODE = "replay_gain_mode"
+        const val KEY_REPLAY_GAIN_PREAMP = "replay_gain_preamp_db"
+        const val KEY_EQ_ENABLED = "equalizer_enabled"
+        const val KEY_EQ_PRESET = "equalizer_preset"
+        const val KEY_EQ_CUSTOM_BANDS = "equalizer_custom_bands"
         const val KEY_FOLLOWED_ARTIST_NOTIFICATIONS = "followed_artist_notifications_enabled"
         const val KEY_DEFAULT_LIBRARY_FILTER = "default_library_filter"
         const val DEFAULT_CROSSFADE_SECONDS = 0

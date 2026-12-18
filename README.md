@@ -39,7 +39,9 @@ Get the latest signed APK from [Releases](https://github.com/invisibleshrimp/sou
 
 ## Features
 
-- **Music (Navidrome / Subsonic API 1.16.0):** browse and search playlists, songs, albums, artists and genres; like songs; manage playlists; queue, shuffle and repeat; optional lyrics, crossfade and online cover fallback.
+- **Music (Navidrome / Subsonic API 1.16.0):** browse and search playlists, songs, albums, artists and genres; like and rate songs (1–5 stars); manage playlists; queue, shuffle and repeat; instant mixes of similar songs from a song or artist; optional lyrics, crossfade and online cover fallback.
+- **Sound:** ReplayGain (track, album or automatic, with pre-amp) and a five-band equalizer with presets.
+- **Home-screen widget** with cover, title and playback controls.
 - **Audiobooks (Audiobookshelf):** browse, search and filter books, series, collections and authors; per-book speed, chapters, bookmarks with notes, sleep timer with fade-out, and protection against accidental timeline jumps (with Undo).
 - **Progress sync:** Audiobookshelf progress is saved locally first and synced when connected. Listening sessions are reported so ABS stats work. Conflicting changes from other devices can be resolved by choosing the device or server position.
 - **Offline:** queue songs, playlists and audiobooks for background download (Wi-Fi/charging constraints, storage limits, cleanup rules, optional next-in-series automation). Downloaded books resume offline after restart.

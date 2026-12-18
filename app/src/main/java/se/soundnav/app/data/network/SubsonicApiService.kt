@@ -25,6 +25,27 @@ interface SubsonicApiService {
     @GET("getGenres.view")
     suspend fun getGenres(@QueryMap auth: Map<String, String>): SubsonicResponseWrapper
 
+    @GET("getSimilarSongs2.view")
+    suspend fun getSimilarSongs2(
+        @QueryMap auth: Map<String, String>,
+        @Query("id") id: String,
+        @Query("count") count: Int = 50,
+    ): SubsonicResponseWrapper
+
+    @GET("getTopSongs.view")
+    suspend fun getTopSongs(
+        @QueryMap auth: Map<String, String>,
+        @Query("artist") artist: String,
+        @Query("count") count: Int = 50,
+    ): SubsonicResponseWrapper
+
+    @GET("setRating.view")
+    suspend fun setRating(
+        @QueryMap auth: Map<String, String>,
+        @Query("id") id: String,
+        @Query("rating") rating: Int,
+    ): SubsonicResponseWrapper
+
     @GET("getSongsByGenre.view")
     suspend fun getSongsByGenre(
         @QueryMap auth: Map<String, String>,

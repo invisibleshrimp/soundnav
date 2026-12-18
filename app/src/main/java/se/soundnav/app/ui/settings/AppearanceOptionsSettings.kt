@@ -13,6 +13,8 @@ import se.soundnav.app.ui.common.SoundnavSearchField
 import se.soundnav.app.ui.common.FilterSelectionPill
 import se.soundnav.app.ui.common.LocalFilterPillStyle
 import se.soundnav.app.data.local.FilterPillStyle
+import se.soundnav.app.data.local.AppFont
+import se.soundnav.app.data.local.BottomNavHeight
 import se.soundnav.app.data.local.PillFillStyle
 import se.soundnav.app.data.local.PillShapeStyle
 import androidx.compose.foundation.layout.Arrangement
@@ -110,11 +112,49 @@ internal fun ReadingAppearanceSettings(
             onSelected = { onChange(appearance.copy(textSizePercent = it)) },
         )
     }
+    SettingsFieldBlock(
+        title = stringResource(R.string.appearance_font),
+        subtitle = stringResource(R.string.appearance_font_hint),
+        showDivider = true,
+    ) {
+        AppearanceDropdown(
+            selected = appearance.font,
+            options = listOf(
+                AppFont.PLUS_JAKARTA_SANS to stringResource(R.string.font_name_plus_jakarta_sans),
+                AppFont.INTER to stringResource(R.string.font_name_inter),
+                AppFont.MANROPE to stringResource(R.string.font_name_manrope),
+            ),
+            onSelected = { onChange(appearance.copy(font = it)) },
+        )
+    }
     SettingsToggleRow(
         title = stringResource(R.string.appearance_high_contrast),
         checked = appearance.highContrast,
         onCheckedChange = { onChange(appearance.copy(highContrast = it)) },
     )
+}
+
+/** Settings → Layout & navigation → Navigation: bottom bar height. */
+@Composable
+internal fun BottomNavHeightSetting(
+    appearance: AppearanceOptions,
+    onChange: (AppearanceOptions) -> Unit,
+) {
+    SettingsFieldBlock(
+        title = stringResource(R.string.settings_bottom_nav_height),
+        subtitle = stringResource(R.string.settings_bottom_nav_height_hint),
+        showDivider = true,
+    ) {
+        AppearanceDropdown(
+            selected = appearance.bottomNavHeight,
+            options = listOf(
+                BottomNavHeight.LOW to stringResource(R.string.bottom_nav_height_low),
+                BottomNavHeight.MEDIUM to stringResource(R.string.bottom_nav_height_medium),
+                BottomNavHeight.HIGH to stringResource(R.string.bottom_nav_height_high),
+            ),
+            onSelected = { onChange(appearance.copy(bottomNavHeight = it)) },
+        )
+    }
 }
 
 @Composable

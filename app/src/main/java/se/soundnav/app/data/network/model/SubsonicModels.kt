@@ -208,6 +208,18 @@ object SongSerializer : KSerializer<Song> {
                 value.duration?.let { put("duration", it) }
                 value.coverArt?.let { put("coverArt", it) }
                 value.created?.let { put("created", it) }
+                value.userRating?.let { put("userRating", it) }
+                if (value.replayTrackGain != null || value.replayAlbumGain != null) {
+                    put(
+                        "replayGain",
+                        buildJsonObject {
+                            value.replayTrackGain?.let { put("trackGain", it) }
+                            value.replayAlbumGain?.let { put("albumGain", it) }
+                            value.replayTrackPeak?.let { put("trackPeak", it) }
+                            value.replayAlbumPeak?.let { put("albumPeak", it) }
+                        },
+                    )
+                }
             },
         )
     }
@@ -235,7 +247,18 @@ internal fun parseSong(element: JsonElement): Song? {
         size = softLong(obj["size"]),
         path = softString(obj["path"]).ifBlank { null },
         created = softString(obj["created"]).ifBlank { null },
+        userRating = softInt(obj["userRating"])?.takeIf { it in 1..5 },
+        replayTrackGain = softFloat((obj["replayGain"] as? JsonObject)?.get("trackGain")),
+        replayAlbumGain = softFloat((obj["replayGain"] as? JsonObject)?.get("albumGain")),
+        replayTrackPeak = softFloat((obj["replayGain"] as? JsonObject)?.get("trackPeak"))?.takeIf { it > 0f },
+        replayAlbumPeak = softFloat((obj["replayGain"] as? JsonObject)?.get("albumPeak"))?.takeIf { it > 0f },
     )
+}
+
+internal fun softFloat(element: JsonElement?): Float? {
+    val primitive = element as? JsonPrimitive ?: return null
+    primitive.doubleOrNull?.let { return it.toFloat().takeIf(Float::isFinite) }
+    return primitive.contentOrNull?.toFloatOrNull()?.takeIf(Float::isFinite)
 }
 
 /**
@@ -322,6 +345,10 @@ data class SubsonicResponse(
     val artists: ArtistsContainer? = null,
     val genres: GenresContainer? = null,
     val songsByGenre: SongsByGenreContainer? = null,
+    /** getSimilarSongs2 result; same `{ song: [] }` shape as songsByGenre. */
+    val similarSongs2: SongsByGenreContainer? = null,
+    /** getTopSongs result; same `{ song: [] }` shape as songsByGenre. */
+    val topSongs: SongsByGenreContainer? = null,
     val lyrics: Lyrics? = null,
     val lyricsList: LyricsList? = null,
 )
@@ -451,6 +478,13 @@ data class Song(
     val size: Long? = null,
     val path: String? = null,
     val created: String? = null,
+    /** User rating 1–5 (0 or null = unrated). */
+    val userRating: Int? = null,
+    /** ReplayGain values in dB / linear peak, from the OpenSubsonic `replayGain` object. */
+    val replayTrackGain: Float? = null,
+    val replayAlbumGain: Float? = null,
+    val replayTrackPeak: Float? = null,
+    val replayAlbumPeak: Float? = null,
 ) {
     val displayTitle: String
         get() = title.ifBlank { name.orEmpty() }

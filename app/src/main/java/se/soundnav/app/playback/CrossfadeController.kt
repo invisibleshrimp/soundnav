@@ -25,6 +25,8 @@ class CrossfadeController(
     private val isAbsTrackId: (String) -> Boolean,
     private val isCasting: () -> Boolean,
     private val isSleepFading: () -> Boolean,
+    /** Linear ReplayGain factor for a media id, so the incoming track matches after handoff. */
+    private val replayGainFor: (String) -> Float = { 1f },
 ) {
     @Volatile
     var isCrossfading: Boolean = false
@@ -103,7 +105,10 @@ class CrossfadeController(
         fadeJob?.cancel()
         fadeJob = scope.launch {
             isCrossfading = true
-            val secondaryPlayer = ExoPlayer.Builder(context)
+            val secondaryGain = GainAudioProcessor().apply {
+                targetGain = replayGainFor(nextItem.mediaId)
+            }
+            val secondaryPlayer = ExoPlayer.Builder(context, gainRenderersFactory(context, secondaryGain))
                 .setAudioAttributes(AudioAttributes.DEFAULT, /* handleAudioFocus= */ false)
                 .setHandleAudioBecomingNoisy(false)
                 .build()

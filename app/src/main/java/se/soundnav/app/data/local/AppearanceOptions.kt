@@ -10,6 +10,12 @@ enum class PlayerBackdrop { PRESET, SOLID, COVER_TINT, BLURRED_COVER }
 
 enum class PlayerLayout { STANDARD, LARGE_ARTWORK, CHAPTER_FOCUS }
 
+/** Typeface used across the whole app. All three are bundled under the SIL Open Font License. */
+enum class AppFont { PLUS_JAKARTA_SANS, INTER, MANROPE }
+
+/** Height of the bottom navigation bar, in dp. */
+enum class BottomNavHeight(val heightDp: Int) { LOW(48), MEDIUM(56), HIGH(68) }
+
 @Serializable
 data class AppearanceOptions(
     val textSizePercent: Int = 100,
@@ -21,6 +27,8 @@ data class AppearanceOptions(
     val audiobookPlayerLayout: PlayerLayout = PlayerLayout.STANDARD,
     val musicDensity: LibraryDensityLevel? = null,
     val audiobookDensity: LibraryDensityLevel? = null,
+    val font: AppFont = AppFont.PLUS_JAKARTA_SANS,
+    val bottomNavHeight: BottomNavHeight = BottomNavHeight.MEDIUM,
 ) {
     internal fun encode(): String = json.encodeToString(this)
 

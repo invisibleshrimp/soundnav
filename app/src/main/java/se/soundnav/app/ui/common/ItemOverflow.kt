@@ -35,6 +35,8 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Upload
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -470,4 +472,6 @@ object ItemActionIcons {
     val MarkFinished = Icons.Default.CheckCircle
     val MarkUnfinished = Icons.Default.Replay
     val Export = Icons.Default.Upload
+    val InstantMix = Icons.Default.AutoAwesome
+    val Rate = Icons.Default.StarBorder
 }

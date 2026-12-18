@@ -157,6 +157,27 @@ class NavidromeRepository(
             .sortedWith(compareByDescending<Genre> { it.songCount }.thenBy { it.value.lowercase() })
     }
 
+    /**
+     * Instant mix: [seed] first, then songs similar to it (getSimilarSongs2 accepts a song,
+     * album or artist id). Falls back to the artist's top songs when the server has no
+     * similarity data (e.g. no Last.fm agent configured in Navidrome).
+     */
+    suspend fun getInstantMix(seedId: String, artistName: String?, count: Int = 50): List<Song> =
+        withContext(Dispatchers.IO) {
+            val similar = runCatching {
+                unwrap(api().getSimilarSongs2(authParams(), seedId, count).response)
+                    .similarSongs2?.song.orEmpty()
+            }.getOrDefault(emptyList())
+            if (similar.isNotEmpty() || artistName.isNullOrBlank()) return@withContext similar
+            unwrap(api().getTopSongs(authParams(), artistName, count).response).topSongs?.song.orEmpty()
+        }
+
+    /** Sets the user rating (1–5) for a song, album or artist; 0 clears it. */
+    suspend fun setRating(id: String, rating: Int) = withContext(Dispatchers.IO) {
+        unwrap(api().setRating(authParams(), id, rating.coerceIn(0, 5)).response)
+        Unit
+    }
+
     /** Albums tagged with [genre], used for the cover collage on genre cards. */
     suspend fun getAlbumsByGenre(genre: String, size: Int = 6): List<Album> {
         if (genre.isBlank()) return emptyList()

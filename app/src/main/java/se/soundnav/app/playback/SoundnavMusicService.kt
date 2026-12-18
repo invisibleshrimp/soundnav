@@ -157,6 +157,10 @@ class SoundnavMusicService : MediaLibraryService() {
 
     private val queue = ArrayList<Song>()
     private var currentIndex = -1
+
+    /** ReplayGain is applied as PCM gain so it never fights crossfade / sleep-fade volume. */
+    private val gainProcessor = GainAudioProcessor()
+    private lateinit var audioEffects: EqualizerController
     /** Songs seen while browsing Auto — playFromMediaId only sends mediaId (no extras/URI). */
     private val songCache = java.util.concurrent.ConcurrentHashMap<String, Song>()
     /** Parent collection for a browsed track so Auto can expand album/playlist queues. */
@@ -210,12 +214,18 @@ class SoundnavMusicService : MediaLibraryService() {
             appPreferenceStore = app.container.appPreferenceStore
             audiobooksVisible = app.container.isAudiobooksTabVisible()
 
-            exoPlayer = ExoPlayer.Builder(this)
+            audioEffects = EqualizerController(musicPreferenceStore)
+            exoPlayer = ExoPlayer.Builder(this, gainRenderersFactory(this, gainProcessor))
                 .setAudioAttributes(AudioAttributes.DEFAULT, /* handleAudioFocus= */ true)
                 .setHandleAudioBecomingNoisy(true)
                 .build()
             exoPlayer.volume = 1f
+            audioEffects.apply(exoPlayer.audioSessionId)
             exoPlayer.addListener(object : Player.Listener {
+                override fun onAudioSessionIdChanged(audioSessionId: Int) {
+                    audioEffects.apply(audioSessionId)
+                }
+
                 override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
                     flushLocalListening(continueIfPlaying = false)
                     submitPendingMusicScrobble()
@@ -223,6 +233,7 @@ class SoundnavMusicService : MediaLibraryService() {
                     val song = queue.getOrNull(currentIndex)
                         ?: mediaItem?.let(::songFromMediaItem)
                     recordLastPlayedMusicSong(song)
+                    applyReplayGainForCurrentItem()
                     beginMusicScrobbleCandidate(song)
                     song?.let { applyPlaybackSpeedForQueue(listOf(it), exoPlayer) }
                     scheduleArtworkEmbeddingForCurrentItem()
@@ -312,6 +323,14 @@ class SoundnavMusicService : MediaLibraryService() {
                     ) {
                         updatePlayerCustomLayout()
                     }
+                    if (events.containsAny(
+                            Player.EVENT_IS_PLAYING_CHANGED,
+                            Player.EVENT_MEDIA_METADATA_CHANGED,
+                            Player.EVENT_MEDIA_ITEM_TRANSITION,
+                        )
+                    ) {
+                        SoundnavWidgetProvider.push(this@SoundnavMusicService, widgetState())
+                    }
                 }
             })
 
@@ -345,6 +364,19 @@ class SoundnavMusicService : MediaLibraryService() {
                 isAbsTrackId = { id -> audiobookshelfRepository.isAbsTrackId(id) },
                 isCasting = { usingCastPlayer },
                 isSleepFading = { sleepFadeInProgress },
+                replayGainFor = { mediaId ->
+                    val index = queue.indexOfFirst { it.id == mediaId }
+                    val song = queue.getOrNull(index)
+                    val album = song?.album
+                    replayGainFactor(
+                        song = song,
+                        mode = musicPreferenceStore.getReplayGainMode(),
+                        preampDb = musicPreferenceStore.getReplayGainPreampDb(),
+                        sameAlbumAsNeighbour = album != null &&
+                            (queue.getOrNull(index - 1)?.album == album ||
+                                queue.getOrNull(index + 1)?.album == album),
+                    )
+                },
             ).also { it.start() }
             // Defer Cast init so Play Services never blocks service create / login.
             serviceScope.launch {
@@ -364,6 +396,7 @@ class SoundnavMusicService : MediaLibraryService() {
                 ACTION_ADD_TO_QUEUE,
                 ACTION_PLAY_NEXT,
                 ACTION_REFRESH_SLEEP_TIMER,
+                ACTION_REFRESH_AUDIO_EFFECTS,
                 ACTION_PHONE_INTERACTION,
                 ACTION_DISCONNECT_CAST,
                 -> {
@@ -390,6 +423,10 @@ class SoundnavMusicService : MediaLibraryService() {
                                 playNext(songs)
                             }
                             ACTION_REFRESH_SLEEP_TIMER -> scheduleSleepTimer()
+                            ACTION_REFRESH_AUDIO_EFFECTS -> {
+                                applyReplayGainForCurrentItem()
+                                audioEffects.apply(exoPlayer.audioSessionId)
+                            }
                             ACTION_PHONE_INTERACTION -> onUserActivity()
                             ACTION_DISCONNECT_CAST -> disconnectCast()
                         }
@@ -415,6 +452,11 @@ class SoundnavMusicService : MediaLibraryService() {
         val coverArts = intent.getStringArrayExtra(EXTRA_SONG_COVER_ARTS).orEmpty()
         val streamUrls = intent.getStringArrayExtra(EXTRA_SONG_STREAM_URLS).orEmpty()
         val durations = intent.getIntArrayExtra(EXTRA_SONG_DURATIONS)
+        val trackGains = intent.getFloatArrayExtra(EXTRA_SONG_TRACK_GAINS)
+        val albumGains = intent.getFloatArrayExtra(EXTRA_SONG_ALBUM_GAINS)
+        val trackPeaks = intent.getFloatArrayExtra(EXTRA_SONG_TRACK_PEAKS)
+        val albumPeaks = intent.getFloatArrayExtra(EXTRA_SONG_ALBUM_PEAKS)
+        fun FloatArray?.valueAt(index: Int): Float? = this?.getOrNull(index)?.takeIf { !it.isNaN() }
         return ids.mapIndexed { index, id ->
             Song(
                 id = id,
@@ -425,6 +467,10 @@ class SoundnavMusicService : MediaLibraryService() {
                 duration = durations?.getOrNull(index)?.takeIf { it >= 0 },
                 coverArt = coverArts.getOrNull(index)?.ifBlank { null },
                 path = streamUrls.getOrNull(index)?.ifBlank { null },
+                replayTrackGain = trackGains.valueAt(index),
+                replayAlbumGain = albumGains.valueAt(index),
+                replayTrackPeak = trackPeaks.valueAt(index),
+                replayAlbumPeak = albumPeaks.valueAt(index),
             )
         }
     }
@@ -466,6 +512,8 @@ class SoundnavMusicService : MediaLibraryService() {
     override fun onDestroy() {
         crossfadeController?.stop()
         crossfadeController = null
+        if (::audioEffects.isInitialized) audioEffects.release()
+        SoundnavWidgetProvider.push(this, state = null)
         sleepTimerJob?.cancel()
         restorePlayerVolumeIfNeeded()
         audiobookProgressJob?.cancel()
@@ -642,6 +690,38 @@ class SoundnavMusicService : MediaLibraryService() {
     }
 
     private fun activePlayer(): Player = mediaLibrarySession?.player ?: exoPlayer
+
+    /** Sets the ReplayGain factor for the item now playing on the local player. */
+    private fun applyReplayGainForCurrentItem() {
+        if (!::exoPlayer.isInitialized || !::musicPreferenceStore.isInitialized) return
+        val mediaId = exoPlayer.currentMediaItem?.mediaId
+        val index = queue.indexOfFirst { it.id == mediaId }
+        val song = queue.getOrNull(index)
+        val album = song?.album
+        val sameAlbumAsNeighbour = album != null &&
+            (queue.getOrNull(index - 1)?.album == album || queue.getOrNull(index + 1)?.album == album)
+        gainProcessor.targetGain = replayGainFactor(
+            song = song,
+            mode = musicPreferenceStore.getReplayGainMode(),
+            preampDb = musicPreferenceStore.getReplayGainPreampDb(),
+            sameAlbumAsNeighbour = sameAlbumAsNeighbour,
+        )
+    }
+
+    /** Snapshot of what the local player is doing, for the home-screen widget. */
+    internal fun widgetState(): SoundnavWidgetProvider.State? {
+        if (!::exoPlayer.isInitialized) return null
+        val player = activePlayer()
+        val metadata = player.mediaMetadata
+        val title = metadata.title?.toString().orEmpty()
+        if (player.currentMediaItem == null || title.isBlank()) return null
+        return SoundnavWidgetProvider.State(
+            title = title,
+            subtitle = metadata.artist?.toString().orEmpty(),
+            isPlaying = player.isPlaying,
+            artworkUri = metadata.artworkUri?.toString(),
+        )
+    }
 
     private fun ensurePlaybackVolume(player: Player = activePlayer()) {
         if (sleepFadeInProgress) return
@@ -3713,6 +3793,11 @@ class SoundnavMusicService : MediaLibraryService() {
         const val EXTRA_SONG_COVER_ARTS = "extra_song_cover_arts"
         const val EXTRA_SONG_STREAM_URLS = "extra_song_stream_urls"
         const val EXTRA_SONG_DURATIONS = "extra_song_durations"
+        const val EXTRA_SONG_TRACK_GAINS = "extra_song_track_gains"
+        const val EXTRA_SONG_ALBUM_GAINS = "extra_song_album_gains"
+        const val EXTRA_SONG_TRACK_PEAKS = "extra_song_track_peaks"
+        const val EXTRA_SONG_ALBUM_PEAKS = "extra_song_album_peaks"
+        const val ACTION_REFRESH_AUDIO_EFFECTS = "se.soundnav.app.action.REFRESH_AUDIO_EFFECTS"
         const val EXTRA_START_INDEX = "extra_start_index"
         const val EXTRA_START_POSITION_MS = "extra_start_position_ms"
         private const val AUDIOBOOK_PROGRESS_SYNC_INTERVAL_MS = 20_000L
@@ -3778,6 +3863,13 @@ object PlaybackCommands {
         songs: List<Song>,
     ): Intent = songsIntent(context, SoundnavMusicService.ACTION_PLAY_NEXT, songs)
 
+    /** Re-read ReplayGain and equalizer settings and apply them to playback. */
+    fun refreshAudioEffectsIntent(context: android.content.Context): Intent {
+        return Intent(context, SoundnavMusicService::class.java).setAction(
+            SoundnavMusicService.ACTION_REFRESH_AUDIO_EFFECTS,
+        )
+    }
+
     fun refreshSleepTimerIntent(context: android.content.Context): Intent {
         return Intent(context, SoundnavMusicService::class.java).setAction(
             SoundnavMusicService.ACTION_REFRESH_SLEEP_TIMER,
@@ -3828,6 +3920,23 @@ object PlaybackCommands {
             putExtra(
                 SoundnavMusicService.EXTRA_SONG_DURATIONS,
                 songs.map { it.duration ?: -1 }.toIntArray(),
+            )
+            // ReplayGain values; NaN marks "not tagged".
+            putExtra(
+                SoundnavMusicService.EXTRA_SONG_TRACK_GAINS,
+                songs.map { it.replayTrackGain ?: Float.NaN }.toFloatArray(),
+            )
+            putExtra(
+                SoundnavMusicService.EXTRA_SONG_ALBUM_GAINS,
+                songs.map { it.replayAlbumGain ?: Float.NaN }.toFloatArray(),
+            )
+            putExtra(
+                SoundnavMusicService.EXTRA_SONG_TRACK_PEAKS,
+                songs.map { it.replayTrackPeak ?: Float.NaN }.toFloatArray(),
+            )
+            putExtra(
+                SoundnavMusicService.EXTRA_SONG_ALBUM_PEAKS,
+                songs.map { it.replayAlbumPeak ?: Float.NaN }.toFloatArray(),
             )
         }
     }

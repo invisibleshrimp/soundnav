@@ -69,6 +69,8 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.Dns
@@ -282,7 +284,11 @@ import se.soundnav.app.ui.theme.motionSpring
 import se.soundnav.app.ui.theme.motionTween
 import androidx.navigation.NavType
 
-private val BottomBarBodyHeight = BottomMenuBarHeight
+/** Bottom bar height chosen under Settings → Layout & navigation (low / medium / high). */
+private val BottomBarBodyHeight: androidx.compose.ui.unit.Dp
+    @androidx.compose.runtime.Composable
+    @androidx.compose.runtime.ReadOnlyComposable
+    get() = LocalAppearanceOptions.current.bottomNavHeight.heightDp.dp
 private val TopBarHeight = 48.dp
 private val SearchTopBarBottomPadding = 8.dp
 private val SearchTopBarHeight = TopBarHeight + SearchTopBarBottomPadding
@@ -557,6 +563,9 @@ fun MainScreen(
     var pickerPlaylists by remember { mutableStateOf<List<Playlist>>(emptyList()) }
     var pickerLoading by remember { mutableStateOf(false) }
     var songInfoTarget by remember { mutableStateOf<Song?>(null) }
+    var ratingTarget by remember { mutableStateOf<Song?>(null) }
+    /** Ratings set in this session, so reopening the dialog shows the new value. */
+    var localRatings by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
     var songLiked by remember { mutableStateOf(false) }
     var albumLiked by remember { mutableStateOf(false) }
     var playerLiked by remember { mutableStateOf(false) }
@@ -1072,6 +1081,18 @@ fun MainScreen(
         startPlaybackService(PlaybackCommands.addToQueueIntent(context, songs))
     }
 
+    /** Plays [seed] (when given) followed by songs similar to [seedId] from the server. */
+    suspend fun startInstantMix(seed: Song?, seedId: String, artistName: String?) {
+        val similar = container.repository.getInstantMix(seedId, artistName)
+            .filter { it.id != seed?.id }
+        if (similar.isEmpty()) {
+            throw IllegalStateException(context.getString(R.string.instant_mix_empty))
+        }
+        val songs = (listOfNotNull(seed) + similar).distinctBy { it.id }
+        playbackViewModel.ensureConnected()
+        startPlaybackService(PlaybackCommands.playSongsIntent(context, songs, 0))
+    }
+
     fun playNextSongs(songs: List<Song>) {
         if (songs.isEmpty()) {
             throw IllegalStateException(context.getString(R.string.item_action_queue_empty))
@@ -1248,6 +1269,26 @@ fun MainScreen(
                             onError = { e ->
                                 showOverflowActionError(e, R.string.item_action_download_failed)
                             },
+                        ),
+                    )
+                    add(
+                        ItemAction(
+                            label = context.getString(R.string.item_action_instant_mix),
+                            subtitle = context.getString(R.string.item_action_instant_mix_hint),
+                            icon = ItemActionIcons.InstantMix,
+                            animateSuccess = true,
+                            onClickAsync = { startInstantMix(song, song.id, song.artist) },
+                            onError = { e ->
+                                showOverflowActionError(e, R.string.instant_mix_empty)
+                            },
+                        ),
+                    )
+                    add(
+                        ItemAction(
+                            label = context.getString(R.string.item_action_rate),
+                            subtitle = context.getString(R.string.item_action_rate_hint),
+                            icon = ItemActionIcons.Rate,
+                            onClick = { ratingTarget = song },
                         ),
                     )
                     add(
@@ -1494,6 +1535,18 @@ fun MainScreen(
                 }
                 is OverflowTarget.ArtistItem -> {
                     val artist = target.artist
+                    add(
+                        ItemAction(
+                            label = context.getString(R.string.item_action_artist_mix),
+                            subtitle = context.getString(R.string.item_action_instant_mix_hint),
+                            icon = ItemActionIcons.InstantMix,
+                            animateSuccess = true,
+                            onClickAsync = { startInstantMix(null, artist.id, artist.name) },
+                            onError = { e ->
+                                showOverflowActionError(e, R.string.instant_mix_empty)
+                            },
+                        ),
+                    )
                     add(
                         ItemAction(
                             label = context.getString(R.string.item_action_add_to_playlist),
@@ -1836,6 +1889,63 @@ fun MainScreen(
                 onDismiss = { songInfoTarget = null },
             )
         }
+    }
+
+    ratingTarget?.let { song ->
+        val current = localRatings[song.id] ?: song.userRating ?: 0
+        fun submitRating(rating: Int) {
+            ratingTarget = null
+            scope.launch {
+                try {
+                    container.repository.setRating(song.id, rating)
+                    localRatings = localRatings + (song.id to rating)
+                    toastHostState.showSuccess(
+                        context.getString(
+                            if (rating == 0) R.string.rating_cleared else R.string.rating_saved,
+                        ),
+                    )
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    toastHostState.showWarning(context.getString(R.string.rating_failed))
+                }
+            }
+        }
+        AlertDialog(
+            onDismissRequest = { ratingTarget = null },
+            title = { Text(song.displayTitle, maxLines = 2) },
+            text = {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center,
+                ) {
+                    (1..5).forEach { star ->
+                        IconButton(onClick = { submitRating(star) }) {
+                            Icon(
+                                imageVector = if (star <= current) Icons.Default.Star else Icons.Default.StarBorder,
+                                contentDescription = context.getString(R.string.rating_stars, star),
+                                tint = if (star <= current) SoundnavPurpleLight else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(32.dp),
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { ratingTarget = null }) {
+                    Text(stringResource(R.string.common_close))
+                }
+            },
+            dismissButton = if (current > 0) {
+                {
+                    TextButton(onClick = { submitRating(0) }) {
+                        Text(stringResource(R.string.rating_clear))
+                    }
+                }
+            } else {
+                null
+            },
+        )
     }
 
     absBookInfo?.let { book ->
@@ -3017,6 +3127,13 @@ fun MainScreen(
                                             context.startService(
                                                 PlaybackCommands.refreshSleepTimerIntent(context),
                                             )
+                                        },
+                                        onAudioEffectsChanged = {
+                                            runCatching {
+                                                context.startService(
+                                                    PlaybackCommands.refreshAudioEffectsIntent(context),
+                                                )
+                                            }
                                         },
                                         onHomeLayoutChanged = { homeRefreshToken++ },
                                         onImportPlaylist = {

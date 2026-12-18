@@ -178,7 +178,7 @@ fun SoundnavTheme(
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = Typography,
+            typography = appearance.font.typography(),
             content = content,
         )
     }

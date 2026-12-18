@@ -8,6 +8,8 @@ It bundles or depends on the following third-party material, which keeps its own
 | Asset | Location | License |
 |---|---|---|
 | Plus Jakarta Sans (Tokotype) | `app/src/main/res/font/plus_jakarta_sans_*.ttf` | [SIL Open Font License 1.1](https://github.com/tokotype/PlusJakartaSans/blob/master/OFL.txt) |
+| Inter (The Inter Project Authors) | `app/src/main/res/font/inter_variable.ttf` | [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt) |
+| Manrope (The Manrope Project Authors) | `app/src/main/res/font/manrope_variable.ttf` | [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt) |
 
 ## Libraries (Gradle dependencies)
 

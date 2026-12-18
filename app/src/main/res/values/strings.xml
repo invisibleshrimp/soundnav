@@ -1034,6 +1034,8 @@
     <string name="update_up_to_date">Soundnav is up to date</string>
     <string name="update_check_failed">Could not check for updates</string>
     <string name="update_open_failed">Could not open the download link</string>
+    <string name="changelog_v1390_title">Version 1.3.9</string>
+    <string name="changelog_v1390_body">- ReplayGain: play music at an even volume (track, album or automatic) with an optional pre-amp.\n- Five-band equalizer with presets or your own curve.\n- Home-screen widget with cover, title and playback controls.\n- Start a mix of similar songs from any song or artist.\n- Rate songs with 1 to 5 stars.\n- Choose the app font (Plus Jakarta Sans, Inter or Manrope) and the bottom menu height.</string>
     <string name="changelog_v1380_title">Version 1.3.8</string>
     <string name="changelog_v1380_body">- All rows in the settings menu have the same height, with a one-line description and a narrower coloured strip.</string>
     <string name="changelog_v1370_title">Version 1.3.7</string>
@@ -1138,4 +1140,49 @@
     <string name="filter_pill_shape_round">Capsule</string>
     <string name="filter_pill_fill_outlined">Outlined</string>
     <string name="filter_pill_fill_filled">Filled</string>
+    <string name="font_name_plus_jakarta_sans" translatable="false">Plus Jakarta Sans</string>
+    <string name="font_name_inter" translatable="false">Inter</string>
+    <string name="font_name_manrope" translatable="false">Manrope</string>
+    <string name="appearance_font">Font</string>
+    <string name="appearance_font_hint">Typeface used throughout the app</string>
+    <string name="settings_bottom_nav_height">Bottom menu height</string>
+    <string name="settings_bottom_nav_height_hint">How tall the bottom menu is</string>
+    <string name="bottom_nav_height_low">Low</string>
+    <string name="bottom_nav_height_medium">Medium</string>
+    <string name="bottom_nav_height_high">High</string>
+    <string name="settings_section_sound">Sound</string>
+    <string name="settings_replay_gain">ReplayGain</string>
+    <string name="settings_replay_gain_hint">Play songs at an even volume using loudness tags from the server</string>
+    <string name="replay_gain_off">Off</string>
+    <string name="replay_gain_track">Track</string>
+    <string name="replay_gain_album">Album</string>
+    <string name="replay_gain_auto">Automatic</string>
+    <string name="settings_replay_gain_preamp">Pre-amp</string>
+    <string name="settings_replay_gain_preamp_hint">Extra gain added on top of ReplayGain</string>
+    <string name="settings_equalizer">Equalizer</string>
+    <string name="settings_equalizer_hint">Shape the sound with a five-band equalizer</string>
+    <string name="settings_equalizer_preset">Preset</string>
+    <string name="eq_preset_flat">Flat</string>
+    <string name="eq_preset_bass">Bass boost</string>
+    <string name="eq_preset_treble">Treble boost</string>
+    <string name="eq_preset_vocal">Vocal</string>
+    <string name="eq_preset_rock">Rock</string>
+    <string name="eq_preset_pop">Pop</string>
+    <string name="eq_preset_jazz">Jazz</string>
+    <string name="eq_preset_classical">Classical</string>
+    <string name="eq_preset_electronic">Electronic</string>
+    <string name="eq_preset_custom">Custom</string>
+    <string name="widget_description">Now playing with playback controls</string>
+    <string name="widget_nothing_playing">Nothing playing</string>
+    <string name="item_action_instant_mix">Start mix</string>
+    <string name="item_action_instant_mix_hint">Play similar songs from your library</string>
+    <string name="item_action_artist_mix">Start artist mix</string>
+    <string name="instant_mix_empty">No similar songs found</string>
+    <string name="item_action_rate">Rate</string>
+    <string name="item_action_rate_hint">Give the song 1 to 5 stars</string>
+    <string name="rating_saved">Rating saved</string>
+    <string name="rating_cleared">Rating removed</string>
+    <string name="rating_failed">Could not save the rating</string>
+    <string name="rating_stars">%1$d stars</string>
+    <string name="rating_clear">Remove rating</string>
 </resources>
