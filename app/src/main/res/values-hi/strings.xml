@@ -230,6 +230,8 @@
     <string name="settings_artwork_treatment_ambient_halo">कवर के चारों ओर आभा</string>
     <string name="settings_now_playing_indicator_style">अभी चल रहे आइटम का संकेतक</string>
     <string name="settings_now_playing_indicator_style_hint">चुनें कि अभी चल रहे आइटम को कैसे चिह्नित किया जाए।</string>
+    <string name="settings_now_playing_indicator_background">संकेतक की पृष्ठभूमि</string>
+    <string name="settings_now_playing_indicator_background_hint">संकेतक के पीछे एक सफ़ेद बॉक्स दिखाएँ।</string>
     <string name="settings_now_playing_indicator_animated_bars">चलती पट्टियाँ</string>
     <string name="settings_now_playing_indicator_pulsing_dot">धड़कता बिंदु</string>
     <string name="settings_now_playing_indicator_static_dot">स्थिर एक्सेंट बिंदु</string>

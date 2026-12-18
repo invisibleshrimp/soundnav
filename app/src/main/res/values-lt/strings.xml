@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Aplinkinis viršelio švytėjimas</string>
     <string name="settings_now_playing_indicator_style">Dabar leidžiamo kūrinio indikatorius</string>
     <string name="settings_now_playing_indicator_style_hint">Pasirinkite, kaip pažymėti šiuo metu leidžiamą elementą.</string>
+    <string name="settings_now_playing_indicator_background">Indikatoriaus fonas</string>
+    <string name="settings_now_playing_indicator_background_hint">Rodyti baltą langelį už indikatoriaus.</string>
     <string name="settings_now_playing_indicator_animated_bars">Animuotos juostos</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Pulsuojantis taškas</string>
     <string name="settings_now_playing_indicator_static_dot">Statinis akcento taškas</string>

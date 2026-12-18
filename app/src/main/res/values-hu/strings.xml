@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Borító körüli fényudvar</string>
     <string name="settings_now_playing_indicator_style">Lejátszásjelző</string>
     <string name="settings_now_playing_indicator_style_hint">Válaszd ki, hogyan legyen megjelölve az éppen lejátszott elem.</string>
+    <string name="settings_now_playing_indicator_background">Jelző háttere</string>
+    <string name="settings_now_playing_indicator_background_hint">Fehér doboz megjelenítése a jelző mögött.</string>
     <string name="settings_now_playing_indicator_animated_bars">Animált sávok</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Pulzáló pont</string>
     <string name="settings_now_playing_indicator_static_dot">Statikus kiemelő pont</string>

@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Alone ambientale della copertina</string>
     <string name="settings_now_playing_indicator_style">Indicatore di riproduzione</string>
     <string name="settings_now_playing_indicator_style_hint">Scegli come contrassegnare l\'elemento in riproduzione.</string>
+    <string name="settings_now_playing_indicator_background">Sfondo dell\'indicatore</string>
+    <string name="settings_now_playing_indicator_background_hint">Mostra un riquadro bianco dietro l\'indicatore.</string>
     <string name="settings_now_playing_indicator_animated_bars">Barre animate</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Punto pulsante</string>
     <string name="settings_now_playing_indicator_static_dot">Punto statico in risalto</string>

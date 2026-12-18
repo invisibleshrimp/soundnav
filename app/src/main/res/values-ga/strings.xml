@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Luanghlas timpeall an chlúdaigh</string>
     <string name="settings_now_playing_indicator_style">Táscaire á sheinm anois</string>
     <string name="settings_now_playing_indicator_style_hint">Roghnaigh conas a mharcáiltear an mhír atá á seinm faoi láthair.</string>
+    <string name="settings_now_playing_indicator_background">Cúlra an táscaire</string>
+    <string name="settings_now_playing_indicator_background_hint">Taispeáin bosca bán taobh thiar den táscaire.</string>
     <string name="settings_now_playing_indicator_animated_bars">Barraí beoite</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Ponc bíogach</string>
     <string name="settings_now_playing_indicator_static_dot">Ponc buaicdhatha statach</string>

@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Kansikuvan ympäröivä hehku</string>
     <string name="settings_now_playing_indicator_style">Nyt soi -ilmaisin</string>
     <string name="settings_now_playing_indicator_style_hint">Valitse, miten parhaillaan toistettava kohde merkitään.</string>
+    <string name="settings_now_playing_indicator_background">Ilmaisimen tausta</string>
+    <string name="settings_now_playing_indicator_background_hint">Näytä valkoinen laatikko ilmaisimen takana.</string>
     <string name="settings_now_playing_indicator_animated_bars">Animoidut palkit</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Sykkivä piste</string>
     <string name="settings_now_playing_indicator_static_dot">Staattinen korostuspiste</string>

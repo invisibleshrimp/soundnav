@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Omgivende glorie om omslaget</string>
     <string name="settings_now_playing_indicator_style">Indikator for afspilning</string>
     <string name="settings_now_playing_indicator_style_hint">Vælg, hvordan det element, der afspilles, markeres.</string>
+    <string name="settings_now_playing_indicator_background">Baggrund bag indikatoren</string>
+    <string name="settings_now_playing_indicator_background_hint">Vis en hvid boks bag indikatoren.</string>
     <string name="settings_now_playing_indicator_animated_bars">Animerede bjælker</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Pulserende prik</string>
     <string name="settings_now_playing_indicator_static_dot">Statisk accentprik</string>

@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Ambientni sij naslovnice</string>
     <string name="settings_now_playing_indicator_style">Kazalnik trenutnega predvajanja</string>
     <string name="settings_now_playing_indicator_style_hint">Izberite, kako je označen trenutno predvajani element.</string>
+    <string name="settings_now_playing_indicator_background">Ozadje indikatorja</string>
+    <string name="settings_now_playing_indicator_background_hint">Prikaži bel okvir za indikatorjem.</string>
     <string name="settings_now_playing_indicator_animated_bars">Animirani stolpci</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Utripajoča pika</string>
     <string name="settings_now_playing_indicator_static_dot">Statična poudarjena pika</string>

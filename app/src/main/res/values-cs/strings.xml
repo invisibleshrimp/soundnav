@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Okolní záře obalu</string>
     <string name="settings_now_playing_indicator_style">Indikátor přehrávání</string>
     <string name="settings_now_playing_indicator_style_hint">Zvolte, jak se označí právě přehrávaná položka.</string>
+    <string name="settings_now_playing_indicator_background">Pozadí indikátoru</string>
+    <string name="settings_now_playing_indicator_background_hint">Zobrazit bílý rámeček za indikátorem.</string>
     <string name="settings_now_playing_indicator_animated_bars">Animované sloupce</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Pulzující tečka</string>
     <string name="settings_now_playing_indicator_static_dot">Statická barevná tečka</string>

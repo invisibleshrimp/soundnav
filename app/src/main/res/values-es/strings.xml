@@ -230,6 +230,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Halo ambiental de la carátula</string>
     <string name="settings_now_playing_indicator_style">Indicador de reproducción actual</string>
     <string name="settings_now_playing_indicator_style_hint">Elige cómo se marca el elemento que se está reproduciendo.</string>
+    <string name="settings_now_playing_indicator_background">Fondo del indicador</string>
+    <string name="settings_now_playing_indicator_background_hint">Mostrar un recuadro blanco detrás del indicador.</string>
     <string name="settings_now_playing_indicator_animated_bars">Barras animadas</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Punto pulsante</string>
     <string name="settings_now_playing_indicator_static_dot">Punto de acento estático</string>

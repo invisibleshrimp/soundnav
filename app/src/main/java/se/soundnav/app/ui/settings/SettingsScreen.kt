@@ -1168,6 +1168,7 @@ fun SettingsScreen(
                             title = stringResource(R.string.settings_now_playing_indicator_style),
                             subtitle = stringResource(R.string.settings_now_playing_indicator_style_hint),
                             icon = Icons.Default.GraphicEq,
+                            showDivider = nowPlayingIndicatorStyle != NowPlayingIndicatorStyle.COVER_BORDER,
                         ) {
                             NowPlayingIndicatorPreview()
                             NowPlayingIndicatorStylePicker(
@@ -1176,6 +1177,18 @@ fun SettingsScreen(
                                     nowPlayingIndicatorStyle = style
                                     appPrefs.setNowPlayingIndicatorStyle(style)
                                     onNowPlayingIndicatorStyleChanged(style)
+                                },
+                            )
+                        }
+                        if (nowPlayingIndicatorStyle != NowPlayingIndicatorStyle.COVER_BORDER) {
+                            SettingsToggleRow(
+                                title = stringResource(R.string.settings_now_playing_indicator_background),
+                                subtitle = stringResource(R.string.settings_now_playing_indicator_background_hint),
+                                checked = appearance.nowPlayingIndicatorBackground,
+                                onCheckedChange = { enabled ->
+                                    appPrefs.setAppearanceOptions(
+                                        appearance.copy(nowPlayingIndicatorBackground = enabled),
+                                    )
                                 },
                             )
                         }
@@ -1250,6 +1263,8 @@ fun SettingsScreen(
                                 tabOrder = bottomNavTabOrder,
                                 bottomNavOpacity = bottomNavOpacityLevel.alpha,
                                 showLabels = bottomNavLabelMode.showLabels,
+                                barHeight = appearance.bottomNavHeight.heightDp.dp,
+                                selectionStyle = bottomNavSelectionStyle,
                                 onHomeSelected = { icon ->
                                     val updated = bottomNavIcons.copy(home = icon)
                                     bottomNavIcons = updated
@@ -2077,6 +2092,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v1440_title to R.string.changelog_v1440_body,
                             R.string.changelog_v1430_title to R.string.changelog_v1430_body,
                             R.string.changelog_v1420_title to R.string.changelog_v1420_body,
                             R.string.changelog_v1410_title to R.string.changelog_v1410_body,

@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Halo ambiente da capa</string>
     <string name="settings_now_playing_indicator_style">Indicador de reprodução atual</string>
     <string name="settings_now_playing_indicator_style_hint">Escolha como é marcado o item em reprodução.</string>
+    <string name="settings_now_playing_indicator_background">Fundo do indicador</string>
+    <string name="settings_now_playing_indicator_background_hint">Mostrar uma caixa branca atrás do indicador.</string>
     <string name="settings_now_playing_indicator_animated_bars">Barras animadas</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Ponto pulsante</string>
     <string name="settings_now_playing_indicator_static_dot">Ponto de destaque estático</string>

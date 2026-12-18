@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Halou ambiental al coperții</string>
     <string name="settings_now_playing_indicator_style">Indicator de redare curentă</string>
     <string name="settings_now_playing_indicator_style_hint">Alege cum este marcat elementul redat în prezent.</string>
+    <string name="settings_now_playing_indicator_background">Fundalul indicatorului</string>
+    <string name="settings_now_playing_indicator_background_hint">Afișează o casetă albă în spatele indicatorului.</string>
     <string name="settings_now_playing_indicator_animated_bars">Bare animate</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Punct pulsatoriu</string>
     <string name="settings_now_playing_indicator_static_dot">Punct de accent static</string>

@@ -230,6 +230,8 @@
     <string name="settings_artwork_treatment_ambient_halo">封面环境光晕</string>
     <string name="settings_now_playing_indicator_style">正在播放指示器</string>
     <string name="settings_now_playing_indicator_style_hint">选择如何标记当前正在播放的项目。</string>
+    <string name="settings_now_playing_indicator_background">指示器背景</string>
+    <string name="settings_now_playing_indicator_background_hint">在指示器后显示白色方框。</string>
     <string name="settings_now_playing_indicator_animated_bars">动态条形</string>
     <string name="settings_now_playing_indicator_pulsing_dot">脉动圆点</string>
     <string name="settings_now_playing_indicator_static_dot">静态强调色圆点</string>

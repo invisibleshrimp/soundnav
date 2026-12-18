@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Raġġ madwar il-qoxra</string>
     <string name="settings_now_playing_indicator_style">Indikatur ta’ dak li qed jindaqq</string>
     <string name="settings_now_playing_indicator_style_hint">Agħżel kif jiġi mmarkat l-oġġett li qed jindaqq.</string>
+    <string name="settings_now_playing_indicator_background">Sfond tal-indikatur</string>
+    <string name="settings_now_playing_indicator_background_hint">Uri kaxxa bajda wara l-indikatur.</string>
     <string name="settings_now_playing_indicator_animated_bars">Vireg animati</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Tikka tħabbat</string>
     <string name="settings_now_playing_indicator_static_dot">Tikka statika tal-aċċent</string>

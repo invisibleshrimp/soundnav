@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Ambijentalni sjaj naslovnice</string>
     <string name="settings_now_playing_indicator_style">Pokazatelj trenutne reprodukcije</string>
     <string name="settings_now_playing_indicator_style_hint">Odaberite kako će se označiti stavka koja se trenutačno reproducira.</string>
+    <string name="settings_now_playing_indicator_background">Pozadina indikatora</string>
+    <string name="settings_now_playing_indicator_background_hint">Prikaži bijeli okvir iza indikatora.</string>
     <string name="settings_now_playing_indicator_animated_bars">Animirane trake</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Pulsirajuća točka</string>
     <string name="settings_now_playing_indicator_static_dot">Statična naglašena točka</string>

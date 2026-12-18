@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import se.soundnav.app.data.local.NowPlayingIndicatorStyle
+import se.soundnav.app.ui.theme.LocalAppearanceOptions
 import se.soundnav.app.ui.theme.LocalNowPlayingIndicatorStyle
 import se.soundnav.app.ui.theme.SoundnavPurpleLight
 
@@ -52,10 +53,15 @@ fun NowPlayingIndicator(
     val style = LocalNowPlayingIndicatorStyle.current
     if (style == NowPlayingIndicatorStyle.COVER_BORDER) return
 
-    val borderedModifier = modifier
-        .size(IndicatorSize)
-        .background(Color.White, IndicatorShape)
-        .border(1.dp, Color.White, IndicatorShape)
+    val showBackground = LocalAppearanceOptions.current.nowPlayingIndicatorBackground
+    val borderedModifier = if (showBackground) {
+        modifier
+            .size(IndicatorSize)
+            .background(Color.White, IndicatorShape)
+            .border(1.dp, Color.White, IndicatorShape)
+    } else {
+        modifier.size(IndicatorSize)
+    }
 
     when (style) {
         NowPlayingIndicatorStyle.PULSING_DOT -> {

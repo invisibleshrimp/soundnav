@@ -225,6 +225,7 @@ import se.soundnav.app.ui.library.LibraryViewModel
 import se.soundnav.app.ui.library.LibraryViewModelFactory
 import se.soundnav.app.ui.library.nextDefaultPlaylistName
 import se.soundnav.app.ui.navigation.SoundnavDestination
+import se.soundnav.app.ui.navigation.bottomNavSelectedTreatment
 import se.soundnav.app.ui.navigation.iconPairFor
 import se.soundnav.app.ui.navigation.isBottomTabRoute
 import se.soundnav.app.ui.navigation.isNestedDetailRoute
@@ -4629,25 +4630,7 @@ private fun BottomBarTab(
         dampingRatio = Spring.DampingRatioNoBouncy,
         stiffness = Spring.StiffnessMedium,
     )
-    val selectedTreatment = when {
-        !selected -> Modifier
-        selectionStyle == BottomNavSelectionStyle.FILLED_PILL -> Modifier
-            .background(
-                color = tint.copy(alpha = 0.16f),
-                shape = RoundedCornerShape(18.dp),
-            )
-            .padding(horizontal = 14.dp, vertical = 2.dp)
-        selectionStyle == BottomNavSelectionStyle.ACCENT_GLOW -> Modifier
-            .shadow(
-                elevation = 12.dp,
-                shape = CircleShape,
-                ambientColor = tint,
-                spotColor = tint,
-            )
-            .background(tint.copy(alpha = 0.12f), CircleShape)
-            .padding(horizontal = 12.dp, vertical = 2.dp)
-        else -> Modifier
-    }
+    val selectedTreatment = Modifier.bottomNavSelectedTreatment(selected, selectionStyle, tint)
     Column(
         modifier = modifier
             .clickable(
@@ -4700,16 +4683,7 @@ private fun BottomBarTab(
                 )
             }
         }
-        if (selected && selectionStyle == BottomNavSelectionStyle.UNDERLINE) {
-            Spacer(modifier = Modifier.height(2.dp))
-            Box(
-                modifier = Modifier
-                    .width(22.dp)
-                    .height(2.dp)
-                    .clip(CircleShape)
-                    .background(tint),
-            )
-        }
+        se.soundnav.app.ui.navigation.BottomNavSelectedUnderline(selected, selectionStyle, tint)
     }
 }
 

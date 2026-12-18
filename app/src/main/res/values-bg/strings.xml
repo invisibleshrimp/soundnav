@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Ореол около обложката</string>
     <string name="settings_now_playing_indicator_style">Индикатор за текущо възпроизвеждане</string>
     <string name="settings_now_playing_indicator_style_hint">Изберете как да се маркира текущо възпроизвежданият елемент.</string>
+    <string name="settings_now_playing_indicator_background">Фон на индикатора</string>
+    <string name="settings_now_playing_indicator_background_hint">Показване на бяло поле зад индикатора.</string>
     <string name="settings_now_playing_indicator_animated_bars">Анимирани ленти</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Пулсираща точка</string>
     <string name="settings_now_playing_indicator_static_dot">Статична акцентна точка</string>

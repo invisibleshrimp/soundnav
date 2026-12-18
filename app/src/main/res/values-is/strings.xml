@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Umlykjandi baugur umslags</string>
     <string name="settings_now_playing_indicator_style">Vísir fyrir það sem er í spilun</string>
     <string name="settings_now_playing_indicator_style_hint">Veldu hvernig atriðið sem er í spilun er merkt.</string>
+    <string name="settings_now_playing_indicator_background">Bakgrunnur vísis</string>
+    <string name="settings_now_playing_indicator_background_hint">Sýna hvítan reit á bak við vísinn.</string>
     <string name="settings_now_playing_indicator_animated_bars">Hreyfðar súlur</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Púlsandi punktur</string>
     <string name="settings_now_playing_indicator_static_dot">Kyrrstæður áherslupunktur</string>

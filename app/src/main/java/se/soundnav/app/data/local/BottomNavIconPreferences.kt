@@ -19,11 +19,9 @@ enum class BottomNavTabId(val storageValue: String) {
             val parsed = value.split(',')
                 .mapNotNull { fromStorage(it.trim()) }
                 .distinct()
-            return DEFAULT_ORDER.map { tab ->
-                parsed.firstOrNull { it == tab }
-            }.filterNotNull().ifEmpty { DEFAULT_ORDER }.let { ordered ->
-                ordered + DEFAULT_ORDER.filter { it !in ordered }
-            }
+            if (parsed.isEmpty()) return DEFAULT_ORDER
+            // Keep the saved order; append any tabs added in later versions.
+            return parsed + DEFAULT_ORDER.filter { it !in parsed }
         }
 
         fun orderToStorage(order: List<BottomNavTabId>): String =

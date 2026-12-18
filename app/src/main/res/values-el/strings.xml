@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Περιβάλλουσα άλως εξωφύλλου</string>
     <string name="settings_now_playing_indicator_style">Ένδειξη τρέχουσας αναπαραγωγής</string>
     <string name="settings_now_playing_indicator_style_hint">Επιλέξτε πώς θα επισημαίνεται το στοιχείο που αναπαράγεται.</string>
+    <string name="settings_now_playing_indicator_background">Φόντο ένδειξης</string>
+    <string name="settings_now_playing_indicator_background_hint">Εμφάνιση λευκού πλαισίου πίσω από την ένδειξη.</string>
     <string name="settings_now_playing_indicator_animated_bars">Κινούμενες μπάρες</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Παλλόμενη τελεία</string>
     <string name="settings_now_playing_indicator_static_dot">Στατική τελεία έμφασης</string>

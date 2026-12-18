@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Umgebender Cover-Lichtschein</string>
     <string name="settings_now_playing_indicator_style">Wiedergabeanzeige</string>
     <string name="settings_now_playing_indicator_style_hint">Lege fest, wie das aktuell wiedergegebene Element markiert wird.</string>
+    <string name="settings_now_playing_indicator_background">Hintergrund der Anzeige</string>
+    <string name="settings_now_playing_indicator_background_hint">Weißes Feld hinter der Anzeige anzeigen.</string>
     <string name="settings_now_playing_indicator_animated_bars">Animierte Balken</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Pulsierender Punkt</string>
     <string name="settings_now_playing_indicator_static_dot">Statischer Akzentpunkt</string>

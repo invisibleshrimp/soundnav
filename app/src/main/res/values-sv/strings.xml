@@ -296,6 +296,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Omgivande gloria runt omslaget</string>
     <string name="settings_now_playing_indicator_style">Indikator för det som spelas</string>
     <string name="settings_now_playing_indicator_style_hint">Välj hur objektet som spelas markeras.</string>
+    <string name="settings_now_playing_indicator_background">Bakgrund bakom indikatorn</string>
+    <string name="settings_now_playing_indicator_background_hint">Visa en vit ruta bakom indikatorn.</string>
     <string name="settings_now_playing_indicator_animated_bars">Animerade staplar</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Pulserande punkt</string>
     <string name="settings_now_playing_indicator_static_dot">Statisk accentpunkt</string>
@@ -1030,6 +1032,8 @@
     <string name="update_up_to_date">Soundnav är uppdaterad</string>
     <string name="update_check_failed">Kunde inte söka efter uppdateringar</string>
     <string name="update_open_failed">Kunde inte öppna nedladdningslänken</string>
+    <string name="changelog_v1440_title">Version 1.4.4</string>
+    <string name="changelog_v1440_body">- Åtgärdat: ordningen på flikarna i bottenmenyn återställdes när appen startades om eller uppdaterades.\n- Förhandsvisningen av bottenmenyn följer menyns höjd och stilen för vald flik.\n- Förhandsvisningen av miniplayern följer stilen på play-knappen och färginställningen.\n- Nytt val för att visa eller dölja bakgrunden bakom nu spelas-indikatorn.</string>
     <string name="changelog_v1430_title">Version 1.4.3</string>
     <string name="changelog_v1430_body">- Filterpills överst på Statistik visar alla källor eller bara Soundnav, ljudböcker eller musik. Endast aktiverade källor visas.</string>
     <string name="changelog_v1420_title">Version 1.4.2</string>

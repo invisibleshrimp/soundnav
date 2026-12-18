@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Otaczająca poświata okładki</string>
     <string name="settings_now_playing_indicator_style">Wskaźnik odtwarzania</string>
     <string name="settings_now_playing_indicator_style_hint">Wybierz sposób oznaczenia aktualnie odtwarzanego elementu.</string>
+    <string name="settings_now_playing_indicator_background">Tło wskaźnika</string>
+    <string name="settings_now_playing_indicator_background_hint">Pokaż białe pole za wskaźnikiem.</string>
     <string name="settings_now_playing_indicator_animated_bars">Animowane paski</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Pulsująca kropka</string>
     <string name="settings_now_playing_indicator_static_dot">Statyczna kropka akcentu</string>

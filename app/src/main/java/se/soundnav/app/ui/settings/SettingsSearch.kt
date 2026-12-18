@@ -83,6 +83,7 @@ val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.appearance_music_player_layout, SettingsCategory.Players),
     SettingsSearchEntry(R.string.appearance_audiobook_player_layout, SettingsCategory.Players),
     SettingsSearchEntry(R.string.settings_now_playing_indicator_style, SettingsCategory.Players),
+    SettingsSearchEntry(R.string.settings_now_playing_indicator_background, SettingsCategory.Players),
     // Layout and navigation
     SettingsSearchEntry(R.string.settings_music_show, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.settings_audiobooks_show, SettingsCategory.Layout),

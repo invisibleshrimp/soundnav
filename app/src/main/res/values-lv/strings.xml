@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Apkārtējs vāka oreols</string>
     <string name="settings_now_playing_indicator_style">Pašlaik atskaņotā indikators</string>
     <string name="settings_now_playing_indicator_style_hint">Izvēlieties, kā atzīmēt pašlaik atskaņoto vienumu.</string>
+    <string name="settings_now_playing_indicator_background">Indikatora fons</string>
+    <string name="settings_now_playing_indicator_background_hint">Rādīt baltu lodziņu aiz indikatora.</string>
     <string name="settings_now_playing_indicator_animated_bars">Animētas joslas</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Pulsējošs punkts</string>
     <string name="settings_now_playing_indicator_static_dot">Statisks akcenta punkts</string>

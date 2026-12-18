@@ -43,18 +43,22 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import se.soundnav.app.R
 import se.soundnav.app.data.local.AudiobooksBottomNavIcon
 import se.soundnav.app.data.local.BottomNavIconPreferences
+import se.soundnav.app.data.local.BottomNavSelectionStyle
 import se.soundnav.app.data.local.BottomNavTabId
 import se.soundnav.app.data.local.HomeBottomNavIcon
 import se.soundnav.app.data.local.MusicBottomNavIcon
 import se.soundnav.app.data.local.SearchBottomNavIcon
 import se.soundnav.app.data.local.StatsBottomNavIcon
 import se.soundnav.app.ui.common.BottomMenuBarHeight
+import se.soundnav.app.ui.navigation.BottomNavSelectedUnderline
+import se.soundnav.app.ui.navigation.bottomNavSelectedTreatment
 import se.soundnav.app.ui.navigation.iconPair
 import se.soundnav.app.ui.navigation.iconPairFor
 import se.soundnav.app.ui.navigation.toDestination
@@ -79,6 +83,8 @@ fun BottomNavIconSettings(
     modifier: Modifier = Modifier,
     bottomNavOpacity: Float = 1f,
     showLabels: Boolean = true,
+    barHeight: Dp = BottomMenuBarHeight,
+    selectionStyle: BottomNavSelectionStyle = BottomNavSelectionStyle.ICON_TINT,
 ) {
     var editingTab by remember { mutableStateOf<BottomNavTabId?>(null) }
     val previewColors = if (LocalSoundnavColors.current.isDark) {
@@ -107,6 +113,8 @@ fun BottomNavIconSettings(
             colors = previewColors,
             bottomNavOpacity = bottomNavOpacity,
             showLabels = showLabels,
+            barHeight = barHeight,
+            selectionStyle = selectionStyle,
             onTabClick = { editingTab = it },
             onReorder = { from, to ->
                 if (from == to) return@ReorderableBottomNavPreview
@@ -154,6 +162,8 @@ private fun ReorderableBottomNavPreview(
     colors: SoundnavColors,
     bottomNavOpacity: Float,
     showLabels: Boolean,
+    barHeight: Dp,
+    selectionStyle: BottomNavSelectionStyle,
     onTabClick: (BottomNavTabId) -> Unit,
     onReorder: (from: Int, to: Int) -> Unit,
 ) {
@@ -172,7 +182,7 @@ private fun ReorderableBottomNavPreview(
                 .clip(shape)
                 .border(width = 1.dp, color = colors.sheetBorder, shape = shape)
                 .background(barColor)
-                .height(BottomMenuBarHeight)
+                .height(barHeight)
                 .padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -227,23 +237,30 @@ private fun ReorderableBottomNavPreview(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    Icon(
-                        imageVector = if (selected) icons.filled else icons.outlined,
-                        contentDescription = label,
-                        tint = tint,
-                        modifier = Modifier.size(if (showLabels) 24.dp else 26.dp),
-                    )
-                    if (showLabels) {
-                        Spacer(modifier = Modifier.height(1.dp))
-                        Text(
-                            text = label,
-                            color = tint,
-                            fontSize = 10.sp,
-                            lineHeight = 12.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                    Column(
+                        modifier = Modifier.bottomNavSelectedTreatment(selected, selectionStyle, tint),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Icon(
+                            imageVector = if (selected) icons.filled else icons.outlined,
+                            contentDescription = label,
+                            tint = tint,
+                            modifier = Modifier.size(if (showLabels) 28.dp else 30.dp),
                         )
+                        if (showLabels) {
+                            Spacer(modifier = Modifier.height(1.dp))
+                            Text(
+                                text = label,
+                                color = tint,
+                                fontSize = 10.sp,
+                                lineHeight = 12.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
+                    BottomNavSelectedUnderline(selected, selectionStyle, tint)
                 }
             }
         }

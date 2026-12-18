@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Kaanepildi hajus halo</string>
     <string name="settings_now_playing_indicator_style">Praegu esitamise näidik</string>
     <string name="settings_now_playing_indicator_style_hint">Vali, kuidas praegu esitatav üksus tähistatakse.</string>
+    <string name="settings_now_playing_indicator_background">Näidiku taust</string>
+    <string name="settings_now_playing_indicator_background_hint">Näita näidiku taga valget kasti.</string>
     <string name="settings_now_playing_indicator_animated_bars">Animeeritud tulbad</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Pulseeriv punkt</string>
     <string name="settings_now_playing_indicator_static_dot">Staatiline rõhuvärvi punkt</string>

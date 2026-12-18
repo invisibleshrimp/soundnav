@@ -44,7 +44,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.fillMaxHeight
 import se.soundnav.app.R
+import se.soundnav.app.data.local.MiniPlayerPlayButtonStyle
 import se.soundnav.app.data.local.MiniPlayerStyle
+import se.soundnav.app.data.local.PlayerColorMode
 import se.soundnav.app.data.local.StatsChartTheme
 import se.soundnav.app.ui.common.genreGradient
 import se.soundnav.app.ui.common.genreIcon
@@ -53,7 +55,11 @@ import se.soundnav.app.ui.player.MiniPlayerHeight
 import se.soundnav.app.ui.theme.DarkGray
 import se.soundnav.app.ui.theme.DarkSoundnavColors
 import se.soundnav.app.ui.theme.LightSoundnavColors
+import se.soundnav.app.ui.theme.LocalMiniPlayerColorMode
+import se.soundnav.app.ui.theme.LocalMiniPlayerPlayButtonStyle
+import se.soundnav.app.ui.theme.LocalMiniPlayerSolidColor
 import se.soundnav.app.ui.theme.LocalSoundnavColors
+import se.soundnav.app.ui.theme.palette
 import se.soundnav.app.ui.theme.OnSoundnavPurple
 import se.soundnav.app.ui.theme.SoundnavColors
 import se.soundnav.app.ui.theme.SoundnavPurple
@@ -66,6 +72,8 @@ private val PreviewGenreNames = listOf("Rock", "Jazz", "Electronic", "Podcast")
 private val CompactGenreCellHeight = 56.dp
 private val CompactGenreDividerThickness = 2.dp
 private val GenreCardPreviewHeight = 72.dp
+/** Stand-in for a colour sampled from cover art in the mini player preview. */
+private val PreviewCoverAccent = Color(0xFFD9774B)
 
 @Composable
 fun MiniPlayerStylePicker(
@@ -289,13 +297,28 @@ private fun MiniPlayerPreviewBar(
     val isFloating = style == MiniPlayerStyle.FLOATING
     val isPill = style == MiniPlayerStyle.PILL
     val isDark = LocalSoundnavColors.current.isDark
+    // Mirror the real mini player's colour mode and play button style so the preview follows
+    // every mini player setting, not only the shell style.
+    val colorMode = LocalMiniPlayerColorMode.current
+    val solidPalette = LocalMiniPlayerSolidColor.current.palette()
+    val tintColor = when (colorMode) {
+        PlayerColorMode.FROM_COVER -> PreviewCoverAccent
+        PlayerColorMode.ACCENT -> SoundnavPurple
+        PlayerColorMode.SOLID -> solidPalette.accent
+    }
+    val tintOnColor = when (colorMode) {
+        PlayerColorMode.FROM_COVER -> Color.White
+        PlayerColorMode.ACCENT -> OnSoundnavPurple
+        PlayerColorMode.SOLID -> solidPalette.onAccent
+    }
+    val tinted = isPill || colorMode == PlayerColorMode.SOLID
     val shellBackground = when {
-        isPill -> SoundnavPurple
+        tinted -> tintColor
         isDark -> Color(0xFF19171B)
         else -> Color(0xFFF7F5F9)
     }
     val shellBorder = when {
-        isPill -> OnSoundnavPurple.copy(alpha = 0.22f)
+        tinted -> tintOnColor.copy(alpha = 0.22f)
         isDark -> Color.White.copy(alpha = if (isFloating) 0.18f else 0.12f)
         else -> Color.Black.copy(alpha = if (isFloating) 0.1f else 0.08f)
     }
@@ -304,27 +327,31 @@ private fun MiniPlayerPreviewBar(
         isFloating -> RoundedCornerShape(SoundnavRadii.Md)
         else -> RoundedCornerShape(0.dp)
     }
-    val primaryContent = if (isPill) {
-        OnSoundnavPurple
+    val primaryContent = if (tinted) {
+        tintOnColor
     } else if (isDark) {
         Color.White
     } else {
         Color(0xFF171419)
     }
-    val secondaryContent = primaryContent.copy(alpha = if (isPill) 0.84f else 0.72f)
-    val playBackground = if (isPill) {
-        OnSoundnavPurple.copy(alpha = 0.2f)
-    } else if (isDark) {
-        Color.White
-    } else {
-        Color(0xFF171419)
+    val secondaryContent = primaryContent.copy(alpha = if (tinted) 0.84f else 0.72f)
+    val playButtonStyle = LocalMiniPlayerPlayButtonStyle.current
+    val playBackground = when {
+        playButtonStyle == MiniPlayerPlayButtonStyle.TRANSPARENT -> Color.Transparent
+        tinted -> tintOnColor.copy(alpha = 0.2f)
+        isDark -> Color.White
+        else -> Color(0xFF171419)
     }
-    val playContent = if (isPill) {
-        OnSoundnavPurple
-    } else if (isDark) {
-        Color(0xFF171419)
+    val playContent = when {
+        playButtonStyle == MiniPlayerPlayButtonStyle.TRANSPARENT -> primaryContent
+        tinted -> tintOnColor
+        isDark -> Color(0xFF171419)
+        else -> Color.White
+    }
+    val playShape = if (playButtonStyle == MiniPlayerPlayButtonStyle.SQUARE) {
+        RoundedCornerShape(SoundnavRadii.Sm)
     } else {
-        Color.White
+        CircleShape
     }
     val height = if (isPill) MiniPlayerDockedFabSize else se.soundnav.app.ui.player.LocalMiniPlayerHeight.current
     val elevation = when {
@@ -355,10 +382,10 @@ private fun MiniPlayerPreviewBar(
                     .size(if (isPill) 40.dp else 44.dp)
                     .clip(if (isPill) CircleShape else RoundedCornerShape(SoundnavRadii.Sm))
                     .background(
-                        if (isPill) {
-                            OnSoundnavPurple.copy(alpha = 0.18f)
+                        if (tinted) {
+                            tintOnColor.copy(alpha = 0.18f)
                         } else {
-                            SoundnavPurple.copy(alpha = 0.35f)
+                            tintColor.copy(alpha = 0.35f)
                         },
                     ),
                 contentAlignment = Alignment.Center,
@@ -395,7 +422,7 @@ private fun MiniPlayerPreviewBar(
             Box(
                 modifier = Modifier
                     .size(32.dp)
-                    .clip(CircleShape)
+                    .clip(playShape)
                     .background(playBackground),
                 contentAlignment = Alignment.Center,
             ) {

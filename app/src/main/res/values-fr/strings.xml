@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Halo ambiant de la pochette</string>
     <string name="settings_now_playing_indicator_style">Indicateur de lecture en cours</string>
     <string name="settings_now_playing_indicator_style_hint">Choisissez comment l\'élément en cours de lecture est signalé.</string>
+    <string name="settings_now_playing_indicator_background">Fond de l\'indicateur</string>
+    <string name="settings_now_playing_indicator_background_hint">Afficher un cadre blanc derrière l\'indicateur.</string>
     <string name="settings_now_playing_indicator_animated_bars">Barres animées</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Point pulsant</string>
     <string name="settings_now_playing_indicator_static_dot">Point coloré statique</string>

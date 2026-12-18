@@ -225,6 +225,8 @@
     <string name="settings_artwork_treatment_ambient_halo">Omgevingsgloed rond hoes</string>
     <string name="settings_now_playing_indicator_style">Indicator voor wat nu speelt</string>
     <string name="settings_now_playing_indicator_style_hint">Kies hoe het item dat nu speelt wordt gemarkeerd.</string>
+    <string name="settings_now_playing_indicator_background">Achtergrond van indicator</string>
+    <string name="settings_now_playing_indicator_background_hint">Toon een wit vak achter de indicator.</string>
     <string name="settings_now_playing_indicator_animated_bars">Geanimeerde balken</string>
     <string name="settings_now_playing_indicator_pulsing_dot">Pulserende stip</string>
     <string name="settings_now_playing_indicator_static_dot">Statische accentstip</string>
