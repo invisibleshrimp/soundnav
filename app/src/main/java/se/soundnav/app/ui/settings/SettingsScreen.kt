@@ -1121,6 +1121,13 @@ fun SettingsScreen(
                             icon = Icons.Default.Image,
                             showDivider = true,
                         ) {
+                            FullPlayerPreview(
+                                look = fullPlayerLook,
+                                colorMode = fullPlayerColorMode,
+                                solidColor = fullPlayerSolidColor,
+                                appearance = appearance,
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
                             FullPlayerLookPicker(
                                 selected = fullPlayerLook,
                                 onSelected = { preset ->
@@ -2092,6 +2099,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v1450_title to R.string.changelog_v1450_body,
                             R.string.changelog_v1440_title to R.string.changelog_v1440_body,
                             R.string.changelog_v1430_title to R.string.changelog_v1430_body,
                             R.string.changelog_v1420_title to R.string.changelog_v1420_body,

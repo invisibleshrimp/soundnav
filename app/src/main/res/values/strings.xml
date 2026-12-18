@@ -1036,6 +1036,8 @@
     <string name="update_up_to_date">Soundnav is up to date</string>
     <string name="update_check_failed">Could not check for updates</string>
     <string name="update_open_failed">Could not open the download link</string>
+    <string name="changelog_v1450_title">Version 1.4.5</string>
+    <string name="changelog_v1450_body">- New live preview of the full player under Players. It shows a music and an audiobook player side by side and follows the look, backdrop, colour, high contrast and layout settings.</string>
     <string name="changelog_v1440_title">Version 1.4.4</string>
     <string name="changelog_v1440_body">- Fixed: the bottom menu tab order was reset after restarting or updating the app.\n- The bottom menu preview follows the menu height and the selected-tab style.\n- The mini player preview follows the play button style and the colour setting.\n- New option to show or hide the background behind the now-playing indicator.</string>
     <string name="changelog_v1430_title">Version 1.4.3</string>
