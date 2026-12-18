@@ -1150,4 +1150,7 @@
     <string name="progress_color_accent">Akcento spalva</string>
     <string name="progress_color_white">Balta</string>
     <string name="progress_color_green">Žalia</string>
+    <string name="player_repeat_label_off">Kartoti</string>
+    <string name="player_repeat_label_all">Visus</string>
+    <string name="player_repeat_label_one">Vieną</string>
 </resources>

@@ -1150,4 +1150,7 @@
     <string name="progress_color_accent">Korostusväri</string>
     <string name="progress_color_white">Valkoinen</string>
     <string name="progress_color_green">Vihreä</string>
+    <string name="player_repeat_label_off">Toista</string>
+    <string name="player_repeat_label_all">Kaikki</string>
+    <string name="player_repeat_label_one">Yksi</string>
 </resources>

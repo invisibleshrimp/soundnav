@@ -613,8 +613,6 @@ fun SoundnavFullScreenPlayer(
                 chaptersAvailable = chaptersAvailable,
                 canSkipPreviousChapter = canSkipPreviousChapter,
                 canSkipNextChapter = canSkipNextChapter,
-                repeatMode = uiState.repeatMode,
-                showRepeat = !isAudiobook,
                 emphasizeSkip = chapterFocus,
                 onSeekRelative = onSeekRelative,
                 onSkipPrevious = onSkipPrevious,
@@ -625,7 +623,6 @@ fun SoundnavFullScreenPlayer(
                     haptics.perform(HapticFeedbackType.TextHandleMove)
                     onPlayPause()
                 },
-                onCycleRepeat = onCycleRepeat,
             )
 
             Spacer(modifier = if (scrollPlayer) Modifier.height(12.dp) else Modifier.weight(1f))
@@ -634,6 +631,8 @@ fun SoundnavFullScreenPlayer(
                 playbackSpeed = uiState.playbackSpeed,
                 sleepTimerMinutes = sleepTimerMinutes,
                 shuffleEnabled = uiState.shuffleEnabled,
+                repeatMode = uiState.repeatMode,
+                showRepeat = !isAudiobook,
                 queueAvailable = uiState.queue.isNotEmpty(),
                 queueExpanded = queueExpanded,
                 chaptersAvailable = chaptersAvailable,
@@ -642,6 +641,7 @@ fun SoundnavFullScreenPlayer(
                 onCyclePlaybackSpeed = onCyclePlaybackSpeed,
                 onSleepClick = { showSleepTimerDialog = true },
                 onToggleShuffle = onToggleShuffle,
+                onCycleRepeat = onCycleRepeat,
                 onToggleQueue = { queueExpanded = !queueExpanded },
                 onChaptersClick = { showChaptersSheet = true },
                 onBookmarksClick = { showBookmarksSheet = true },
@@ -1141,8 +1141,6 @@ private fun PlayerTransportRow(
     chaptersAvailable: Boolean,
     canSkipPreviousChapter: Boolean,
     canSkipNextChapter: Boolean,
-    repeatMode: Int,
-    showRepeat: Boolean,
     emphasizeSkip: Boolean,
     onSeekRelative: (Long) -> Unit,
     onSkipPrevious: () -> Unit,
@@ -1150,7 +1148,6 @@ private fun PlayerTransportRow(
     onSkipPreviousChapter: () -> Unit,
     onSkipNextChapter: () -> Unit,
     onPlayPause: () -> Unit,
-    onCycleRepeat: () -> Unit,
 ) {
     val skipIntervalMs = skipIntervalSeconds * 1_000L
     val skipBackDescription = stringResource(R.string.player_skip_back_seconds, skipIntervalSeconds)
@@ -1243,30 +1240,6 @@ private fun PlayerTransportRow(
                 tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(skipIconSize),
             )
-        }
-
-        if (showRepeat) {
-            IconButtonLite(onClick = onCycleRepeat) {
-                Icon(
-                    imageVector = when (repeatMode) {
-                        Player.REPEAT_MODE_ONE -> Icons.Default.RepeatOne
-                        else -> Icons.Default.Repeat
-                    },
-                    contentDescription = stringResource(
-                        when (repeatMode) {
-                            Player.REPEAT_MODE_ONE -> R.string.player_repeat_one
-                            Player.REPEAT_MODE_ALL -> R.string.player_repeat_all
-                            else -> R.string.player_repeat_off
-                        },
-                    ),
-                    tint = if (repeatMode == Player.REPEAT_MODE_OFF) {
-                        MaterialTheme.colorScheme.onSurface
-                    } else {
-                        SoundnavPurpleLight
-                    },
-                    modifier = Modifier.size(28.dp),
-                )
-            }
         }
     }
 }
@@ -1377,6 +1350,8 @@ private fun PlayerUtilityRow(
     playbackSpeed: Float,
     sleepTimerMinutes: Int?,
     shuffleEnabled: Boolean,
+    repeatMode: Int,
+    showRepeat: Boolean,
     queueAvailable: Boolean,
     queueExpanded: Boolean,
     chaptersAvailable: Boolean,
@@ -1385,6 +1360,7 @@ private fun PlayerUtilityRow(
     onCyclePlaybackSpeed: () -> Unit,
     onSleepClick: () -> Unit,
     onToggleShuffle: () -> Unit,
+    onCycleRepeat: () -> Unit,
     onToggleQueue: () -> Unit,
     onChaptersClick: () -> Unit,
     onBookmarksClick: () -> Unit,
@@ -1427,6 +1403,29 @@ private fun PlayerUtilityRow(
                 modifier = Modifier.weight(1f),
             )
         }
+        if (showRepeat) {
+            // Repeat sits next to shuffle so the transport row stays symmetric around play/pause.
+            PlayerUtilityButton(
+                icon = if (repeatMode == Player.REPEAT_MODE_ONE) Icons.Default.RepeatOne else Icons.Default.Repeat,
+                label = stringResource(
+                    when (repeatMode) {
+                        Player.REPEAT_MODE_ONE -> R.string.player_repeat_label_one
+                        Player.REPEAT_MODE_ALL -> R.string.player_repeat_label_all
+                        else -> R.string.player_repeat_label_off
+                    },
+                ),
+                contentDescription = stringResource(
+                    when (repeatMode) {
+                        Player.REPEAT_MODE_ONE -> R.string.player_repeat_one
+                        Player.REPEAT_MODE_ALL -> R.string.player_repeat_all
+                        else -> R.string.player_repeat_off
+                    },
+                ),
+                active = repeatMode != Player.REPEAT_MODE_OFF,
+                onClick = onCycleRepeat,
+                modifier = Modifier.weight(1f),
+            )
+        }
         if (bookmarksAvailable) {
             PlayerUtilityButton(
                 icon = Icons.Default.BookmarkBorder,
@@ -1464,6 +1463,7 @@ private fun PlayerUtilityButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    contentDescription: String = label,
 ) {
     Column(
         modifier = modifier
@@ -1474,7 +1474,7 @@ private fun PlayerUtilityButton(
     ) {
         Icon(
             imageVector = icon,
-            contentDescription = label,
+            contentDescription = contentDescription,
             tint = if (active) SoundnavPurpleLight else MaterialTheme.colorScheme.onSurface.copy(alpha = if (enabled) 0.9f else 0.35f),
             modifier = Modifier.size(20.dp),
         )

@@ -1150,4 +1150,7 @@
     <string name="progress_color_accent">Culoare de accent</string>
     <string name="progress_color_white">Alb</string>
     <string name="progress_color_green">Verde</string>
+    <string name="player_repeat_label_off">Repetă</string>
+    <string name="player_repeat_label_all">Tot</string>
+    <string name="player_repeat_label_one">Una</string>
 </resources>

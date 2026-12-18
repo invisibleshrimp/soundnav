@@ -1150,4 +1150,7 @@
     <string name="progress_color_accent">Rõhuvärv</string>
     <string name="progress_color_white">Valge</string>
     <string name="progress_color_green">Roheline</string>
+    <string name="player_repeat_label_off">Korda</string>
+    <string name="player_repeat_label_all">Kõik</string>
+    <string name="player_repeat_label_one">Üks</string>
 </resources>

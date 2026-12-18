@@ -1166,4 +1166,7 @@
     <string name="progress_color_accent">एक्सेंट रंग</string>
     <string name="progress_color_white">सफ़ेद</string>
     <string name="progress_color_green">हरा</string>
+    <string name="player_repeat_label_off">दोहराएँ</string>
+    <string name="player_repeat_label_all">सभी</string>
+    <string name="player_repeat_label_one">एक</string>
 </resources>

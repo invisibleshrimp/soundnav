@@ -1150,4 +1150,7 @@
     <string name="progress_color_accent">Couleur d\'accent</string>
     <string name="progress_color_white">Blanc</string>
     <string name="progress_color_green">Vert</string>
+    <string name="player_repeat_label_off">Répéter</string>
+    <string name="player_repeat_label_all">Tout</string>
+    <string name="player_repeat_label_one">Un</string>
 </resources>

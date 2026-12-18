@@ -1151,4 +1151,7 @@
     <string name="progress_color_accent">Akzentfarbe</string>
     <string name="progress_color_white">Weiß</string>
     <string name="progress_color_green">Grün</string>
+    <string name="player_repeat_label_off">Wiederholen</string>
+    <string name="player_repeat_label_all">Alle</string>
+    <string name="player_repeat_label_one">Eins</string>
 </resources>

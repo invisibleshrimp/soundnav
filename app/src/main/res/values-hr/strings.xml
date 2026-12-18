@@ -1150,4 +1150,7 @@
     <string name="progress_color_accent">Boja isticanja</string>
     <string name="progress_color_white">Bijela</string>
     <string name="progress_color_green">Zelena</string>
+    <string name="player_repeat_label_off">Ponavljaj</string>
+    <string name="player_repeat_label_all">Sve</string>
+    <string name="player_repeat_label_one">Jednu</string>
 </resources>

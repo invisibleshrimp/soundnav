@@ -1150,4 +1150,7 @@
     <string name="progress_color_accent">Cor de destaque</string>
     <string name="progress_color_white">Branco</string>
     <string name="progress_color_green">Verde</string>
+    <string name="player_repeat_label_off">Repetir</string>
+    <string name="player_repeat_label_all">Tudo</string>
+    <string name="player_repeat_label_one">Uma</string>
 </resources>

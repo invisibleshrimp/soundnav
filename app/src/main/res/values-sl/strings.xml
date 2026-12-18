@@ -1150,4 +1150,7 @@
     <string name="progress_color_accent">Poudarna barva</string>
     <string name="progress_color_white">Bela</string>
     <string name="progress_color_green">Zelena</string>
+    <string name="player_repeat_label_off">Ponavljaj</string>
+    <string name="player_repeat_label_all">Vse</string>
+    <string name="player_repeat_label_one">Eno</string>
 </resources>

@@ -1151,4 +1151,7 @@
     <string name="progress_color_accent">Акцентен цвят</string>
     <string name="progress_color_white">Бял</string>
     <string name="progress_color_green">Зелен</string>
+    <string name="player_repeat_label_off">Повтаряне</string>
+    <string name="player_repeat_label_all">Всички</string>
+    <string name="player_repeat_label_one">Една</string>
 </resources>

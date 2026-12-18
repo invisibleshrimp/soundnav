@@ -1150,4 +1150,7 @@
     <string name="progress_color_accent">Áherslulitur</string>
     <string name="progress_color_white">Hvítur</string>
     <string name="progress_color_green">Grænn</string>
+    <string name="player_repeat_label_off">Endurtaka</string>
+    <string name="player_repeat_label_all">Allt</string>
+    <string name="player_repeat_label_one">Eitt</string>
 </resources>

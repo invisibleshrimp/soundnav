@@ -1150,4 +1150,7 @@
     <string name="progress_color_accent">Χρώμα έμφασης</string>
     <string name="progress_color_white">Λευκό</string>
     <string name="progress_color_green">Πράσινο</string>
+    <string name="player_repeat_label_off">Επανάληψη</string>
+    <string name="player_repeat_label_all">Όλα</string>
+    <string name="player_repeat_label_one">Ένα</string>
 </resources>

@@ -1150,4 +1150,7 @@
     <string name="progress_color_accent">Kiemelőszín</string>
     <string name="progress_color_white">Fehér</string>
     <string name="progress_color_green">Zöld</string>
+    <string name="player_repeat_label_off">Ismétlés</string>
+    <string name="player_repeat_label_all">Mind</string>
+    <string name="player_repeat_label_one">Egy</string>
 </resources>

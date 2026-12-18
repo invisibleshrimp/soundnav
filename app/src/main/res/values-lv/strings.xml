@@ -1150,4 +1150,7 @@
     <string name="progress_color_accent">Akcenta krāsa</string>
     <string name="progress_color_white">Balta</string>
     <string name="progress_color_green">Zaļa</string>
+    <string name="player_repeat_label_off">Atkārtot</string>
+    <string name="player_repeat_label_all">Visu</string>
+    <string name="player_repeat_label_one">Vienu</string>
 </resources>

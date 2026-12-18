@@ -1151,4 +1151,7 @@
     <string name="progress_color_accent">Accentfarve</string>
     <string name="progress_color_white">Hvid</string>
     <string name="progress_color_green">Grøn</string>
+    <string name="player_repeat_label_off">Gentag</string>
+    <string name="player_repeat_label_all">Alle</string>
+    <string name="player_repeat_label_one">Én</string>
 </resources>

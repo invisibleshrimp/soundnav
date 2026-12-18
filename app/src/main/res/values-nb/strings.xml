@@ -1150,4 +1150,7 @@
     <string name="progress_color_accent">Aksentfarge</string>
     <string name="progress_color_white">Hvit</string>
     <string name="progress_color_green">Grønn</string>
+    <string name="player_repeat_label_off">Gjenta</string>
+    <string name="player_repeat_label_all">Alle</string>
+    <string name="player_repeat_label_one">Én</string>
 </resources>

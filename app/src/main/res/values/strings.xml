@@ -1212,4 +1212,9 @@
     <string name="progress_color_accent">Accent color</string>
     <string name="progress_color_white">White</string>
     <string name="progress_color_green">Green</string>
+    <string name="player_repeat_label_off">Repeat</string>
+    <string name="player_repeat_label_all">All</string>
+    <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v1470_title">Version 1.4.7</string>
+    <string name="changelog_v1470_body">- Full player: the repeat button moved down next to shuffle, so play/pause is centred between the skip buttons.</string>
 </resources>

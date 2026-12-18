@@ -1151,4 +1151,7 @@
     <string name="progress_color_accent">Barva zvýraznění</string>
     <string name="progress_color_white">Bílá</string>
     <string name="progress_color_green">Zelená</string>
+    <string name="player_repeat_label_off">Opakovat</string>
+    <string name="player_repeat_label_all">Vše</string>
+    <string name="player_repeat_label_one">Jednu</string>
 </resources>

@@ -1166,4 +1166,7 @@
     <string name="progress_color_accent">强调色</string>
     <string name="progress_color_white">白色</string>
     <string name="progress_color_green">绿色</string>
+    <string name="player_repeat_label_off">重复</string>
+    <string name="player_repeat_label_all">全部</string>
+    <string name="player_repeat_label_one">单曲</string>
 </resources>

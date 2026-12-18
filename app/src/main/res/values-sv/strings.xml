@@ -1203,4 +1203,9 @@
     <string name="progress_color_accent">Accentfärg</string>
     <string name="progress_color_white">Vit</string>
     <string name="progress_color_green">Grön</string>
+    <string name="player_repeat_label_off">Repetera</string>
+    <string name="player_repeat_label_all">Alla</string>
+    <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v1470_title">Version 1.4.7</string>
+    <string name="changelog_v1470_body">- Fullskärmsspelaren: repetera-knappen har flyttats ned bredvid blanda, så att spela/paus ligger centrerad mellan hoppknapparna.</string>
 </resources>

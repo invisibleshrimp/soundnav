@@ -1150,4 +1150,7 @@
     <string name="progress_color_accent">Colore di accento</string>
     <string name="progress_color_white">Bianco</string>
     <string name="progress_color_green">Verde</string>
+    <string name="player_repeat_label_off">Ripeti</string>
+    <string name="player_repeat_label_all">Tutti</string>
+    <string name="player_repeat_label_one">Uno</string>
 </resources>
