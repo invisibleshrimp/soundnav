@@ -140,9 +140,8 @@ fun SettingsHubRow(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    // Intrinsic height lets the colour strip fill the whole row.
-                    .height(IntrinsicSize.Min)
-                    .heightIn(min = SettingsRowMinHeight)
+                    // Fixed height: every menu row is the same size and the strip fills it.
+                    .height(SettingsHubRowHeight)
                     .clickable(onClick = onClick),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -154,7 +153,7 @@ fun SettingsHubRow(
                 Row(
                     modifier = Modifier
                         .weight(1f)
-                        .padding(horizontal = SoundnavSpacing.Md, vertical = 12.dp),
+                        .padding(horizontal = SoundnavSpacing.Md),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                 if (tileColor == null) {
@@ -175,13 +174,13 @@ fun SettingsHubRow(
                         overflow = TextOverflow.Ellipsis,
                     )
                     if (subtitle.isNotBlank()) {
-                        Spacer(modifier = Modifier.height(SoundnavSpacing.Xs))
+                        Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = subtitle,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            // Two lines rather than an ellipsis: clipped text looks unfinished.
-                            maxLines = 2,
+                            // One line so every menu row has the same height.
+                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
@@ -245,7 +244,8 @@ fun SettingsHubFooterRow(
                         Modifier
                     },
                 )
-                .padding(horizontal = SoundnavSpacing.Md, vertical = 16.dp),
+                .height(SettingsHubRowHeight)
+                .padding(horizontal = SoundnavSpacing.Md),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (icon != null) {

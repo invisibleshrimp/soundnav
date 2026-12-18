@@ -96,7 +96,10 @@ fun SettingsIconTile(
 }
 
 /** Width of the coloured strip at the left edge of hub rows. */
-internal val SettingsColorStripWidth = 60.dp
+internal val SettingsColorStripWidth = 48.dp
+
+/** Fixed height of every row in the settings menu (title + one-line description). */
+internal val SettingsHubRowHeight = 68.dp
 
 /**
  * Full-height coloured strip with a white icon, placed at the left edge of a hub row.
@@ -119,7 +122,7 @@ fun SettingsColorStrip(
             imageVector = icon,
             contentDescription = null,
             tint = Color.White,
-            modifier = Modifier.size(24.dp),
+            modifier = Modifier.size(22.dp),
         )
     }
 }

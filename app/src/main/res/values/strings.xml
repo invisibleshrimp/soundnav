@@ -1034,6 +1034,8 @@
     <string name="update_up_to_date">Soundnav is up to date</string>
     <string name="update_check_failed">Could not check for updates</string>
     <string name="update_open_failed">Could not open the download link</string>
+    <string name="changelog_v1380_title">Version 1.3.8</string>
+    <string name="changelog_v1380_body">- All rows in the settings menu have the same height, with a one-line description and a narrower coloured strip.</string>
     <string name="changelog_v1370_title">Version 1.3.7</string>
     <string name="changelog_v1370_body">- Choose the shape (rounded rectangle or capsule) and style (outlined or filled) of filter buttons.\n- The genre layout preview shows album covers when that option is on.\n- A tidier Continue listening card: smaller title, author and time left on one line, square cover, and no progress bar below 1 %.\n- Settings menu rows start with a coloured strip and a white icon.</string>
     <string name="changelog_v1360_title">Version 1.3.6</string>
