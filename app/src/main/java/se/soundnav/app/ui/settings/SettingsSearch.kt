@@ -98,6 +98,7 @@ val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.settings_library_density, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.appearance_music_density, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.appearance_audiobook_density, SettingsCategory.Layout),
+    SettingsSearchEntry(R.string.settings_audiobook_progress_style, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.settings_cover_corner_style, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.settings_genre_layout, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.settings_genre_covers, SettingsCategory.Layout),
@@ -127,32 +128,23 @@ val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.settings_title_changelog, SettingsCategory.Changelog),
 )
 
+/**
+ * Search field for the settings hub. Uses the same component and user-chosen style
+ * (colour, rounding, shadow) as the field on the Search page.
+ */
 @Composable
 fun SettingsSearchField(
     query: String,
     onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier,
+    style: se.soundnav.app.data.local.SearchFieldStyle? = null,
 ) {
-    OutlinedTextField(
-        value = query,
-        onValueChange = onQueryChange,
+    se.soundnav.app.ui.common.SoundnavSearchField(
+        query = query,
+        onQueryChange = onQueryChange,
+        placeholder = stringResource(R.string.settings_search_hint),
         modifier = modifier.fillMaxWidth(),
-        singleLine = true,
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(50),
-        placeholder = { Text(stringResource(R.string.settings_search_hint)) },
-        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-        trailingIcon = if (query.isNotEmpty()) {
-            {
-                IconButton(onClick = { onQueryChange("") }) {
-                    Icon(
-                        Icons.Default.Close,
-                        contentDescription = stringResource(R.string.settings_search_clear),
-                    )
-                }
-            }
-        } else {
-            null
-        },
+        style = style,
     )
 }
 

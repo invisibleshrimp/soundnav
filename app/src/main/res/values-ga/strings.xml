@@ -1137,4 +1137,15 @@
     <string name="rating_failed">Níorbh fhéidir an rátáil a shábháil</string>
     <string name="rating_stars">Réaltaí: %1$d</string>
     <string name="rating_clear">Bain an rátáil</string>
+    <string name="settings_audiobook_progress_style">Dul chun cinn closleabhar</string>
+    <string name="settings_audiobook_progress_style_hint">Conas a thaispeántar an dul chun cinn ar chártaí</string>
+    <string name="progress_style_labeled_bar">Barra le téacs</string>
+    <string name="progress_style_thin_bar">Barra tanaí</string>
+    <string name="progress_style_percent_badge">Suaitheantas céatadáin</string>
+    <string name="progress_style_ring">Fáinne</string>
+    <string name="progress_style_hidden">Folaithe</string>
+    <string name="settings_audiobook_progress_color">Dath an dul chun cinn</string>
+    <string name="progress_color_accent">Dath aibhsithe</string>
+    <string name="progress_color_white">Bán</string>
+    <string name="progress_color_green">Glas</string>
 </resources>

@@ -1137,4 +1137,15 @@
     <string name="rating_failed">Evaluarea nu a putut fi salvată</string>
     <string name="rating_stars">%1$d stele</string>
     <string name="rating_clear">Elimină evaluarea</string>
+    <string name="settings_audiobook_progress_style">Progresul cărților audio</string>
+    <string name="settings_audiobook_progress_style_hint">Cum este afișat progresul ascultării pe carduri</string>
+    <string name="progress_style_labeled_bar">Bară cu text</string>
+    <string name="progress_style_thin_bar">Bară subțire</string>
+    <string name="progress_style_percent_badge">Insignă procentuală</string>
+    <string name="progress_style_ring">Inel</string>
+    <string name="progress_style_hidden">Ascuns</string>
+    <string name="settings_audiobook_progress_color">Culoarea progresului</string>
+    <string name="progress_color_accent">Culoare de accent</string>
+    <string name="progress_color_white">Alb</string>
+    <string name="progress_color_green">Verde</string>
 </resources>

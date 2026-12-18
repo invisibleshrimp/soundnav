@@ -1137,4 +1137,15 @@
     <string name="rating_failed">Impossible d\'enregistrer la note</string>
     <string name="rating_stars">%1$d étoiles</string>
     <string name="rating_clear">Supprimer la note</string>
+    <string name="settings_audiobook_progress_style">Progression des livres audio</string>
+    <string name="settings_audiobook_progress_style_hint">Affichage de la progression d\'écoute sur les cartes</string>
+    <string name="progress_style_labeled_bar">Barre avec texte</string>
+    <string name="progress_style_thin_bar">Barre fine</string>
+    <string name="progress_style_percent_badge">Badge de pourcentage</string>
+    <string name="progress_style_ring">Anneau</string>
+    <string name="progress_style_hidden">Masquée</string>
+    <string name="settings_audiobook_progress_color">Couleur de la progression</string>
+    <string name="progress_color_accent">Couleur d\'accent</string>
+    <string name="progress_color_white">Blanc</string>
+    <string name="progress_color_green">Vert</string>
 </resources>

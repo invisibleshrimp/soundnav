@@ -1138,4 +1138,15 @@
     <string name="rating_failed">Kunne ikke gemme bedømmelsen</string>
     <string name="rating_stars">%1$d stjerner</string>
     <string name="rating_clear">Fjern bedømmelse</string>
+    <string name="settings_audiobook_progress_style">Lydbogsforløb</string>
+    <string name="settings_audiobook_progress_style_hint">Hvordan lytteforløbet vises på bogkortene</string>
+    <string name="progress_style_labeled_bar">Bjælke med tekst</string>
+    <string name="progress_style_thin_bar">Tynd bjælke</string>
+    <string name="progress_style_percent_badge">Procentmærke</string>
+    <string name="progress_style_ring">Ring</string>
+    <string name="progress_style_hidden">Skjult</string>
+    <string name="settings_audiobook_progress_color">Forløbsfarve</string>
+    <string name="progress_color_accent">Accentfarve</string>
+    <string name="progress_color_white">Hvid</string>
+    <string name="progress_color_green">Grøn</string>
 </resources>

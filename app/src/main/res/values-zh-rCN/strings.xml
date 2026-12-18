@@ -1153,4 +1153,15 @@
     <string name="rating_failed">无法保存评分</string>
     <string name="rating_stars">%1$d 星</string>
     <string name="rating_clear">移除评分</string>
+    <string name="settings_audiobook_progress_style">有声书进度</string>
+    <string name="settings_audiobook_progress_style_hint">在书籍卡片上显示收听进度的方式</string>
+    <string name="progress_style_labeled_bar">带文字的进度条</string>
+    <string name="progress_style_thin_bar">细进度条</string>
+    <string name="progress_style_percent_badge">百分比徽章</string>
+    <string name="progress_style_ring">圆环</string>
+    <string name="progress_style_hidden">隐藏</string>
+    <string name="settings_audiobook_progress_color">进度颜色</string>
+    <string name="progress_color_accent">强调色</string>
+    <string name="progress_color_white">白色</string>
+    <string name="progress_color_green">绿色</string>
 </resources>

@@ -1137,4 +1137,15 @@
     <string name="rating_failed">Nem sikerült menteni az értékelést</string>
     <string name="rating_stars">%1$d csillag</string>
     <string name="rating_clear">Értékelés törlése</string>
+    <string name="settings_audiobook_progress_style">Hangoskönyv-előrehaladás</string>
+    <string name="settings_audiobook_progress_style_hint">Hogyan jelenjen meg a hallgatás előrehaladása a kártyákon</string>
+    <string name="progress_style_labeled_bar">Sáv szöveggel</string>
+    <string name="progress_style_thin_bar">Vékony sáv</string>
+    <string name="progress_style_percent_badge">Százalékjelvény</string>
+    <string name="progress_style_ring">Gyűrű</string>
+    <string name="progress_style_hidden">Rejtett</string>
+    <string name="settings_audiobook_progress_color">Előrehaladás színe</string>
+    <string name="progress_color_accent">Kiemelőszín</string>
+    <string name="progress_color_white">Fehér</string>
+    <string name="progress_color_green">Zöld</string>
 </resources>

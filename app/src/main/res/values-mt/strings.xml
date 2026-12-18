@@ -1137,4 +1137,15 @@
     <string name="rating_failed">Ma setgħetx tiġi salvata l-valutazzjoni</string>
     <string name="rating_stars">Stilel: %1$d</string>
     <string name="rating_clear">Neħħi l-valutazzjoni</string>
+    <string name="settings_audiobook_progress_style">Progress tal-audiobooks</string>
+    <string name="settings_audiobook_progress_style_hint">Kif jidher il-progress tas-smigħ fuq il-karti</string>
+    <string name="progress_style_labeled_bar">Bar b\'test</string>
+    <string name="progress_style_thin_bar">Bar irqiq</string>
+    <string name="progress_style_percent_badge">Badge tal-perċentwal</string>
+    <string name="progress_style_ring">Ċirku</string>
+    <string name="progress_style_hidden">Moħbi</string>
+    <string name="settings_audiobook_progress_color">Kulur tal-progress</string>
+    <string name="progress_color_accent">Kulur tal-enfasi</string>
+    <string name="progress_color_white">Abjad</string>
+    <string name="progress_color_green">Aħdar</string>
 </resources>

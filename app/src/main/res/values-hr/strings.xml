@@ -1137,4 +1137,15 @@
     <string name="rating_failed">Ocjenu nije moguće spremiti</string>
     <string name="rating_stars">Zvjezdice: %1$d</string>
     <string name="rating_clear">Ukloni ocjenu</string>
+    <string name="settings_audiobook_progress_style">Napredak zvučnih knjiga</string>
+    <string name="settings_audiobook_progress_style_hint">Kako se napredak slušanja prikazuje na karticama</string>
+    <string name="progress_style_labeled_bar">Traka s tekstom</string>
+    <string name="progress_style_thin_bar">Tanka traka</string>
+    <string name="progress_style_percent_badge">Oznaka postotka</string>
+    <string name="progress_style_ring">Prsten</string>
+    <string name="progress_style_hidden">Skriveno</string>
+    <string name="settings_audiobook_progress_color">Boja napretka</string>
+    <string name="progress_color_accent">Boja isticanja</string>
+    <string name="progress_color_white">Bijela</string>
+    <string name="progress_color_green">Zelena</string>
 </resources>

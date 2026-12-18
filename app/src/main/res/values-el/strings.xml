@@ -1137,4 +1137,15 @@
     <string name="rating_failed">Δεν ήταν δυνατή η αποθήκευση της βαθμολογίας</string>
     <string name="rating_stars">Αστέρια: %1$d</string>
     <string name="rating_clear">Αφαίρεση βαθμολογίας</string>
+    <string name="settings_audiobook_progress_style">Πρόοδος ηχητικών βιβλίων</string>
+    <string name="settings_audiobook_progress_style_hint">Πώς εμφανίζεται η πρόοδος ακρόασης στις κάρτες</string>
+    <string name="progress_style_labeled_bar">Μπάρα με κείμενο</string>
+    <string name="progress_style_thin_bar">Λεπτή μπάρα</string>
+    <string name="progress_style_percent_badge">Σήμα ποσοστού</string>
+    <string name="progress_style_ring">Δακτύλιος</string>
+    <string name="progress_style_hidden">Κρυφό</string>
+    <string name="settings_audiobook_progress_color">Χρώμα προόδου</string>
+    <string name="progress_color_accent">Χρώμα έμφασης</string>
+    <string name="progress_color_white">Λευκό</string>
+    <string name="progress_color_green">Πράσινο</string>
 </resources>

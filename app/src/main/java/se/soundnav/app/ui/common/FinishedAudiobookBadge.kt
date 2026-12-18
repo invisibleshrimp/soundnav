@@ -26,6 +26,9 @@ fun AudiobookListeningProgressBar(
     modifier: Modifier = Modifier,
     isFinished: Boolean = false,
 ) {
+    val options = se.soundnav.app.ui.theme.LocalAppearanceOptions.current
+    if (options.audiobookProgressStyle == se.soundnav.app.data.local.AudiobookProgressStyle.HIDDEN) return
+    val fill = se.soundnav.app.ui.audiobooks.audiobookProgressFill(options.audiobookProgressColor)
     progress
         ?.takeIf { !isFinished && it > 0f }
         ?.let { played ->
@@ -34,7 +37,7 @@ fun AudiobookListeningProgressBar(
                 modifier = modifier
                     .fillMaxWidth()
                     .height(3.dp),
-                color = SoundnavPurple,
+                color = fill,
                 trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
             )
         }

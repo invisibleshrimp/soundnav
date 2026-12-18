@@ -1137,4 +1137,15 @@
     <string name="rating_failed">Neizdevās saglabāt vērtējumu</string>
     <string name="rating_stars">Zvaigznes: %1$d</string>
     <string name="rating_clear">Noņemt vērtējumu</string>
+    <string name="settings_audiobook_progress_style">Audiogrāmatu progress</string>
+    <string name="settings_audiobook_progress_style_hint">Kā klausīšanās progress tiek rādīts kartītēs</string>
+    <string name="progress_style_labeled_bar">Josla ar tekstu</string>
+    <string name="progress_style_thin_bar">Plāna josla</string>
+    <string name="progress_style_percent_badge">Procentu emblēma</string>
+    <string name="progress_style_ring">Gredzens</string>
+    <string name="progress_style_hidden">Paslēpts</string>
+    <string name="settings_audiobook_progress_color">Progresa krāsa</string>
+    <string name="progress_color_accent">Akcenta krāsa</string>
+    <string name="progress_color_white">Balta</string>
+    <string name="progress_color_green">Zaļa</string>
 </resources>

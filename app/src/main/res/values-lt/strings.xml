@@ -1137,4 +1137,15 @@
     <string name="rating_failed">Nepavyko išsaugoti įvertinimo</string>
     <string name="rating_stars">Žvaigždutės: %1$d</string>
     <string name="rating_clear">Pašalinti įvertinimą</string>
+    <string name="settings_audiobook_progress_style">Garsinių knygų eiga</string>
+    <string name="settings_audiobook_progress_style_hint">Kaip klausymo eiga rodoma kortelėse</string>
+    <string name="progress_style_labeled_bar">Juosta su tekstu</string>
+    <string name="progress_style_thin_bar">Plona juosta</string>
+    <string name="progress_style_percent_badge">Procentų ženklelis</string>
+    <string name="progress_style_ring">Žiedas</string>
+    <string name="progress_style_hidden">Paslėpta</string>
+    <string name="settings_audiobook_progress_color">Eigos spalva</string>
+    <string name="progress_color_accent">Akcento spalva</string>
+    <string name="progress_color_white">Balta</string>
+    <string name="progress_color_green">Žalia</string>
 </resources>

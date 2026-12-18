@@ -1137,4 +1137,15 @@
     <string name="rating_failed">Hinnet ei saanud salvestada</string>
     <string name="rating_stars">Tärne: %1$d</string>
     <string name="rating_clear">Eemalda hinne</string>
+    <string name="settings_audiobook_progress_style">Audioraamatu edenemine</string>
+    <string name="settings_audiobook_progress_style_hint">Kuidas kuulamise edenemist raamatukaartidel näidatakse</string>
+    <string name="progress_style_labeled_bar">Riba tekstiga</string>
+    <string name="progress_style_thin_bar">Õhuke riba</string>
+    <string name="progress_style_percent_badge">Protsendimärk</string>
+    <string name="progress_style_ring">Rõngas</string>
+    <string name="progress_style_hidden">Peidetud</string>
+    <string name="settings_audiobook_progress_color">Edenemise värv</string>
+    <string name="progress_color_accent">Rõhuvärv</string>
+    <string name="progress_color_white">Valge</string>
+    <string name="progress_color_green">Roheline</string>
 </resources>

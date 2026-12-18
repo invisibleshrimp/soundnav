@@ -2870,6 +2870,7 @@ fun MainScreen(
                                             SettingsSearchField(
                                                 query = settingsSearchQuery,
                                                 onQueryChange = { settingsSearchQuery = it },
+                                                style = searchFieldStyle,
                                             )
                                             if (settingsSearchQuery.isNotBlank()) {
                                                 SettingsSearchResults(
@@ -2884,14 +2885,24 @@ fun MainScreen(
                                             SettingsStatusCard(
                                                 items = listOf(
                                                     SettingsStatusItem(
-                                                        title = stringResource(R.string.settings_server_navidrome_title),
+                                                        title = stringResource(R.string.settings_title_music),
                                                         status = if (musicConnected) connectedLabel else notConnectedLabel,
                                                         ok = musicConnected,
+                                                        icon = Icons.Outlined.LibraryMusic,
+                                                        detail = container.credentialsStore.getCredentials()
+                                                            ?.displayLabel()
+                                                            ?.substringAfter("://")
+                                                            ?.trimEnd('/'),
                                                     ),
                                                     SettingsStatusItem(
-                                                        title = stringResource(R.string.settings_server_abs_title),
+                                                        title = stringResource(R.string.settings_title_audiobooks),
                                                         status = if (audiobooksConnected) connectedLabel else notConnectedLabel,
                                                         ok = audiobooksConnected,
+                                                        icon = Icons.AutoMirrored.Outlined.MenuBook,
+                                                        detail = container.audiobookshelfCredentialsStore.getCredentials()
+                                                            ?.displayLabel()
+                                                            ?.substringAfter("://")
+                                                            ?.trimEnd('/'),
                                                     ),
                                                 ),
                                                 onClick = { drawerSettingsCategory = SettingsCategory.Servers },

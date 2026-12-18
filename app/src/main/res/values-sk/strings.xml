@@ -1137,4 +1137,15 @@
     <string name="rating_failed">Hodnotenie sa nepodarilo uložiť</string>
     <string name="rating_stars">Hviezdičky: %1$d</string>
     <string name="rating_clear">Odstrániť hodnotenie</string>
+    <string name="settings_audiobook_progress_style">Priebeh audiokníh</string>
+    <string name="settings_audiobook_progress_style_hint">Ako sa priebeh počúvania zobrazuje na kartách</string>
+    <string name="progress_style_labeled_bar">Pruh s textom</string>
+    <string name="progress_style_thin_bar">Tenký pruh</string>
+    <string name="progress_style_percent_badge">Percentuálny štítok</string>
+    <string name="progress_style_ring">Kruh</string>
+    <string name="progress_style_hidden">Skryté</string>
+    <string name="settings_audiobook_progress_color">Farba priebehu</string>
+    <string name="progress_color_accent">Farba zvýraznenia</string>
+    <string name="progress_color_white">Biela</string>
+    <string name="progress_color_green">Zelená</string>
 </resources>

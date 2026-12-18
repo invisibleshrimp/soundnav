@@ -1138,4 +1138,15 @@
     <string name="rating_failed">Оценката не можа да бъде запазена</string>
     <string name="rating_stars">Звезди: %1$d</string>
     <string name="rating_clear">Премахване на оценката</string>
+    <string name="settings_audiobook_progress_style">Напредък на аудиокнигите</string>
+    <string name="settings_audiobook_progress_style_hint">Как се показва напредъкът на слушане в картите</string>
+    <string name="progress_style_labeled_bar">Лента с текст</string>
+    <string name="progress_style_thin_bar">Тънка лента</string>
+    <string name="progress_style_percent_badge">Значка с процент</string>
+    <string name="progress_style_ring">Пръстен</string>
+    <string name="progress_style_hidden">Скрит</string>
+    <string name="settings_audiobook_progress_color">Цвят на напредъка</string>
+    <string name="progress_color_accent">Акцентен цвят</string>
+    <string name="progress_color_white">Бял</string>
+    <string name="progress_color_green">Зелен</string>
 </resources>

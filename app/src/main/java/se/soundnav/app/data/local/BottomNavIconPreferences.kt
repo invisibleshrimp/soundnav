@@ -40,6 +40,16 @@ enum class HomeBottomNavIcon(val storageValue: String) {
     Star("star"),
     Favorite("favorite"),
     Widgets("widgets"),
+    House("house"),
+    Villa("villa"),
+    Apartment("apartment"),
+    SpaceDashboard("space_dashboard"),
+    Weekend("weekend"),
+    Spa("spa"),
+    AutoAwesome("auto_awesome"),
+    Bolt("bolt"),
+    Lightbulb("lightbulb"),
+    Pets("pets"),
     ;
 
     companion object {
@@ -57,6 +67,16 @@ enum class SearchBottomNavIcon(val storageValue: String) {
     Category("category"),
     Hub("hub"),
     PersonSearch("person_search"),
+    ZoomIn("zoom_in"),
+    Radar("radar"),
+    FindInPage("find_in_page"),
+    ImageSearch("image_search"),
+    Policy("policy"),
+    Map("map"),
+    Language("language"),
+    Lens("lens"),
+    Visibility("visibility"),
+    FilterList("filter_list"),
     ;
 
     companion object {
@@ -74,6 +94,16 @@ enum class MusicBottomNavIcon(val storageValue: String) {
     Radio("radio"),
     Equalizer("equalizer"),
     Piano("piano"),
+    MusicVideo("music_video"),
+    Speaker("speaker"),
+    Headphones("headphones"),
+    Mic("mic"),
+    Nightlife("nightlife"),
+    GraphicEq("graphic_eq"),
+    Podcasts("podcasts"),
+    SurroundSound("surround_sound"),
+    Lyrics("lyrics"),
+    Celebration("celebration"),
     ;
 
     companion object {
@@ -91,6 +121,16 @@ enum class AudiobooksBottomNavIcon(val storageValue: String) {
     Book("book"),
     LocalLibrary("local_library"),
     SpeakerNotes("speaker_notes"),
+    Bookmarks("bookmarks"),
+    ImportContacts("import_contacts"),
+    LibraryBooks("library_books"),
+    Class("class"),
+    CollectionsBookmark("collections_bookmark"),
+    School("school"),
+    Psychology("psychology"),
+    Nightlight("nightlight"),
+    Hearing("hearing"),
+    TheaterComedy("theater_comedy"),
     ;
 
     companion object {
@@ -108,6 +148,16 @@ enum class StatsBottomNavIcon(val storageValue: String) {
     Timeline("timeline"),
     Assessment("assessment"),
     QueryStats("query_stats"),
+    PieChart("pie_chart"),
+    Leaderboard("leaderboard"),
+    DonutLarge("donut_large"),
+    StackedBarChart("stacked_bar_chart"),
+    StackedLineChart("stacked_line_chart"),
+    TrendingUp("trending_up"),
+    MultilineChart("multiline_chart"),
+    DataUsage("data_usage"),
+    Speed("speed"),
+    EmojiEvents("emoji_events"),
     ;
 
     companion object {

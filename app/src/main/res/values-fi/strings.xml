@@ -1137,4 +1137,15 @@
     <string name="rating_failed">Arviota ei voitu tallentaa</string>
     <string name="rating_stars">%1$d tähteä</string>
     <string name="rating_clear">Poista arvio</string>
+    <string name="settings_audiobook_progress_style">Äänikirjan edistyminen</string>
+    <string name="settings_audiobook_progress_style_hint">Miten kuunteluedistyminen näkyy kirjakorteissa</string>
+    <string name="progress_style_labeled_bar">Palkki ja teksti</string>
+    <string name="progress_style_thin_bar">Ohut palkki</string>
+    <string name="progress_style_percent_badge">Prosenttimerkki</string>
+    <string name="progress_style_ring">Rengas</string>
+    <string name="progress_style_hidden">Piilotettu</string>
+    <string name="settings_audiobook_progress_color">Edistymisen väri</string>
+    <string name="progress_color_accent">Korostusväri</string>
+    <string name="progress_color_white">Valkoinen</string>
+    <string name="progress_color_green">Vihreä</string>
 </resources>

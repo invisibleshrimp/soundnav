@@ -1034,6 +1034,8 @@
     <string name="update_up_to_date">Soundnav is up to date</string>
     <string name="update_check_failed">Could not check for updates</string>
     <string name="update_open_failed">Could not open the download link</string>
+    <string name="changelog_v1400_title">Version 1.4.0</string>
+    <string name="changelog_v1400_body">- Ten more icons to choose from for each tab in the bottom menu.\n- Choose how audiobook progress looks on book cards: bar with text, thin bar, percentage badge, ring or hidden, in accent, white or green.\n- The Settings search field now matches the Search page field and its style.\n- A new server status card at the top of Settings.</string>
     <string name="changelog_v1390_title">Version 1.3.9</string>
     <string name="changelog_v1390_body">- ReplayGain: play music at an even volume (track, album or automatic) with an optional pre-amp.\n- Five-band equalizer with presets or your own curve.\n- Home-screen widget with cover, title and playback controls.\n- Start a mix of similar songs from any song or artist.\n- Rate songs with 1 to 5 stars.\n- Choose the app font (Plus Jakarta Sans, Inter or Manrope) and the bottom menu height.</string>
     <string name="changelog_v1380_title">Version 1.3.8</string>
@@ -1185,4 +1187,15 @@
     <string name="rating_failed">Could not save the rating</string>
     <string name="rating_stars">%1$d stars</string>
     <string name="rating_clear">Remove rating</string>
+    <string name="settings_audiobook_progress_style">Audiobook progress</string>
+    <string name="settings_audiobook_progress_style_hint">How listening progress is shown on book cards</string>
+    <string name="progress_style_labeled_bar">Bar with text</string>
+    <string name="progress_style_thin_bar">Thin bar</string>
+    <string name="progress_style_percent_badge">Percentage badge</string>
+    <string name="progress_style_ring">Ring</string>
+    <string name="progress_style_hidden">Hidden</string>
+    <string name="settings_audiobook_progress_color">Progress color</string>
+    <string name="progress_color_accent">Accent color</string>
+    <string name="progress_color_white">White</string>
+    <string name="progress_color_green">Green</string>
 </resources>

@@ -14,6 +14,8 @@ import se.soundnav.app.ui.common.FilterSelectionPill
 import se.soundnav.app.ui.common.LocalFilterPillStyle
 import se.soundnav.app.data.local.FilterPillStyle
 import se.soundnav.app.data.local.AppFont
+import se.soundnav.app.data.local.AudiobookProgressColor
+import se.soundnav.app.data.local.AudiobookProgressStyle
 import se.soundnav.app.data.local.BottomNavHeight
 import se.soundnav.app.data.local.PillFillStyle
 import se.soundnav.app.data.local.PillShapeStyle
@@ -132,6 +134,55 @@ internal fun ReadingAppearanceSettings(
         checked = appearance.highContrast,
         onCheckedChange = { onChange(appearance.copy(highContrast = it)) },
     )
+}
+
+/** Settings → Layout & navigation → Library: how audiobook listening progress is drawn. */
+@Composable
+internal fun AudiobookProgressSettings(
+    appearance: AppearanceOptions,
+    onChange: (AppearanceOptions) -> Unit,
+) {
+    SettingsFieldBlock(
+        title = stringResource(R.string.settings_audiobook_progress_style),
+        subtitle = stringResource(R.string.settings_audiobook_progress_style_hint),
+        showDivider = true,
+    ) {
+        AppearanceDropdown(
+            selected = appearance.audiobookProgressStyle,
+            options = listOf(
+                AudiobookProgressStyle.LABELED_BAR to stringResource(R.string.progress_style_labeled_bar),
+                AudiobookProgressStyle.THIN_BAR to stringResource(R.string.progress_style_thin_bar),
+                AudiobookProgressStyle.PERCENT_BADGE to stringResource(R.string.progress_style_percent_badge),
+                AudiobookProgressStyle.RING to stringResource(R.string.progress_style_ring),
+                AudiobookProgressStyle.HIDDEN to stringResource(R.string.progress_style_hidden),
+            ),
+            onSelected = { onChange(appearance.copy(audiobookProgressStyle = it)) },
+        )
+    }
+    if (appearance.audiobookProgressStyle != AudiobookProgressStyle.HIDDEN) {
+        SettingsFieldBlock(
+            title = stringResource(R.string.settings_audiobook_progress_color),
+            showDivider = true,
+        ) {
+            AppearanceDropdown(
+                selected = appearance.audiobookProgressColor,
+                options = listOf(
+                    AudiobookProgressColor.ACCENT to stringResource(R.string.progress_color_accent),
+                    AudiobookProgressColor.WHITE to stringResource(R.string.progress_color_white),
+                    AudiobookProgressColor.GREEN to stringResource(R.string.progress_color_green),
+                ),
+                onSelected = { onChange(appearance.copy(audiobookProgressColor = it)) },
+            )
+        }
+        // Live preview: a book at 42 % with 3 h 12 m left.
+        SettingsGroupContent(showDivider = true) {
+            se.soundnav.app.ui.audiobooks.AudiobookProgress(
+                progress = 0.42f,
+                isFinished = false,
+                remainingTimeSeconds = 3 * 3600.0 + 12 * 60.0,
+            )
+        }
+    }
 }
 
 /** Settings → Layout & navigation → Navigation: bottom bar height. */

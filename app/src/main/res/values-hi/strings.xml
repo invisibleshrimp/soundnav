@@ -1153,4 +1153,15 @@
     <string name="rating_failed">रेटिंग सहेजी नहीं जा सकी</string>
     <string name="rating_stars">%1$d स्टार</string>
     <string name="rating_clear">रेटिंग हटाएँ</string>
+    <string name="settings_audiobook_progress_style">ऑडियोबुक प्रगति</string>
+    <string name="settings_audiobook_progress_style_hint">किताब कार्ड पर सुनने की प्रगति कैसे दिखे</string>
+    <string name="progress_style_labeled_bar">टेक्स्ट के साथ बार</string>
+    <string name="progress_style_thin_bar">पतला बार</string>
+    <string name="progress_style_percent_badge">प्रतिशत बैज</string>
+    <string name="progress_style_ring">रिंग</string>
+    <string name="progress_style_hidden">छिपा हुआ</string>
+    <string name="settings_audiobook_progress_color">प्रगति का रंग</string>
+    <string name="progress_color_accent">एक्सेंट रंग</string>
+    <string name="progress_color_white">सफ़ेद</string>
+    <string name="progress_color_green">हरा</string>
 </resources>

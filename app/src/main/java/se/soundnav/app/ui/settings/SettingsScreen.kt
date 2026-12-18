@@ -1378,6 +1378,7 @@ fun SettingsScreen(
                             selected = appearance.audiobookDensity,
                             onSelected = { appPrefs.setAppearanceOptions(appearance.copy(audiobookDensity = it)) },
                         )
+                        AudiobookProgressSettings(appearance, appPrefs::setAppearanceOptions)
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_cover_corner_style),
                             subtitle = stringResource(R.string.settings_cover_corner_style_hint),
@@ -2065,6 +2066,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v1400_title to R.string.changelog_v1400_body,
                             R.string.changelog_v1390_title to R.string.changelog_v1390_body,
                             R.string.changelog_v1380_title to R.string.changelog_v1380_body,
                             R.string.changelog_v1370_title to R.string.changelog_v1370_body,

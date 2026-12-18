@@ -1138,4 +1138,15 @@
     <string name="rating_failed">Bewertung konnte nicht gespeichert werden</string>
     <string name="rating_stars">%1$d Sterne</string>
     <string name="rating_clear">Bewertung entfernen</string>
+    <string name="settings_audiobook_progress_style">Hörbuch-Fortschritt</string>
+    <string name="settings_audiobook_progress_style_hint">Wie der Hörfortschritt auf Buchkarten angezeigt wird</string>
+    <string name="progress_style_labeled_bar">Balken mit Text</string>
+    <string name="progress_style_thin_bar">Schmaler Balken</string>
+    <string name="progress_style_percent_badge">Prozent-Badge</string>
+    <string name="progress_style_ring">Ring</string>
+    <string name="progress_style_hidden">Ausgeblendet</string>
+    <string name="settings_audiobook_progress_color">Fortschrittsfarbe</string>
+    <string name="progress_color_accent">Akzentfarbe</string>
+    <string name="progress_color_white">Weiß</string>
+    <string name="progress_color_green">Grün</string>
 </resources>

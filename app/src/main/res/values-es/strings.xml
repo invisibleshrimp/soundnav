@@ -1153,4 +1153,15 @@
     <string name="rating_failed">No se pudo guardar la valoración</string>
     <string name="rating_stars">%1$d estrellas</string>
     <string name="rating_clear">Quitar valoración</string>
+    <string name="settings_audiobook_progress_style">Progreso de audiolibros</string>
+    <string name="settings_audiobook_progress_style_hint">Cómo se muestra el progreso de escucha en las tarjetas</string>
+    <string name="progress_style_labeled_bar">Barra con texto</string>
+    <string name="progress_style_thin_bar">Barra fina</string>
+    <string name="progress_style_percent_badge">Insignia de porcentaje</string>
+    <string name="progress_style_ring">Anillo</string>
+    <string name="progress_style_hidden">Oculto</string>
+    <string name="settings_audiobook_progress_color">Color del progreso</string>
+    <string name="progress_color_accent">Color de acento</string>
+    <string name="progress_color_white">Blanco</string>
+    <string name="progress_color_green">Verde</string>
 </resources>

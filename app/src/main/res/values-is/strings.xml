@@ -1137,4 +1137,15 @@
     <string name="rating_failed">Ekki tókst að vista einkunnina</string>
     <string name="rating_stars">%1$d stjörnur</string>
     <string name="rating_clear">Fjarlægja einkunn</string>
+    <string name="settings_audiobook_progress_style">Framvinda hljóðbóka</string>
+    <string name="settings_audiobook_progress_style_hint">Hvernig hlustunarframvinda birtist á bókaspjöldum</string>
+    <string name="progress_style_labeled_bar">Stika með texta</string>
+    <string name="progress_style_thin_bar">Mjó stika</string>
+    <string name="progress_style_percent_badge">Prósentumerki</string>
+    <string name="progress_style_ring">Hringur</string>
+    <string name="progress_style_hidden">Falið</string>
+    <string name="settings_audiobook_progress_color">Litur framvindu</string>
+    <string name="progress_color_accent">Áherslulitur</string>
+    <string name="progress_color_white">Hvítur</string>
+    <string name="progress_color_green">Grænn</string>
 </resources>

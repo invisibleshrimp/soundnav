@@ -26,7 +26,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import se.soundnav.app.data.audiobookshelf.AbsBook
 import se.soundnav.app.data.audiobookshelf.AbsChapter
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.ui.graphics.StrokeCap
+import se.soundnav.app.data.local.AudiobookProgressColor
+import se.soundnav.app.data.local.AudiobookProgressStyle
 import se.soundnav.app.ui.theme.DarkGray
+import se.soundnav.app.ui.theme.DownloadedGreen
+import se.soundnav.app.ui.theme.LocalAppearanceOptions
 import se.soundnav.app.ui.theme.SoundnavPurple
 import kotlin.math.roundToInt
 
@@ -75,8 +83,84 @@ internal fun AudiobookProgress(
     val played = progress?.coerceIn(0f, 1f) ?: return
     if (isFinished || played <= 0f || played >= CompletedProgressThreshold) return
 
+    val options = LocalAppearanceOptions.current
+    val fill = audiobookProgressFill(options.audiobookProgressColor)
     val percentLabel = "${(played * 100).roundToInt()}%"
     val timeLeftLabel = remainingTimeSeconds?.toTimeLeftLabel()
+    when (options.audiobookProgressStyle) {
+        AudiobookProgressStyle.HIDDEN -> return
+        AudiobookProgressStyle.THIN_BAR -> {
+            Box(
+                modifier = modifier
+                    .fillMaxWidth()
+                    .height(4.dp)
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(DarkGray),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .fillMaxWidth(played)
+                        .background(fill),
+                )
+            }
+            return
+        }
+        AudiobookProgressStyle.PERCENT_BADGE -> {
+            Row(
+                modifier = modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = percentLabel,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = audiobookProgressOnFill(options.audiobookProgressColor),
+                    maxLines = 1,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(fill)
+                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                timeLeftLabel?.let { timeLeft ->
+                    Text(
+                        text = timeLeft,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            return
+        }
+        AudiobookProgressStyle.RING -> {
+            Row(
+                modifier = modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                CircularProgressIndicator(
+                    progress = { played },
+                    modifier = Modifier.size(18.dp),
+                    color = fill,
+                    strokeWidth = 3.dp,
+                    trackColor = DarkGray,
+                    strokeCap = StrokeCap.Round,
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = listOfNotNull(percentLabel, timeLeftLabel).joinToString(" · "),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            return
+        }
+        AudiobookProgressStyle.LABELED_BAR -> Unit
+    }
     val labelStyle = MaterialTheme.typography.labelSmall.copy(
         fontSize = 10.sp,
         lineHeight = 11.sp,
@@ -101,7 +185,7 @@ internal fun AudiobookProgress(
             modifier = Modifier
                 .fillMaxHeight()
                 .fillMaxWidth(played)
-                .background(SoundnavPurple),
+                .background(fill),
         )
         Row(
             modifier = Modifier
@@ -125,6 +209,21 @@ internal fun AudiobookProgress(
             }
         }
     }
+}
+
+/** Fill colour for audiobook progress under the user's colour choice. */
+@Composable
+internal fun audiobookProgressFill(color: AudiobookProgressColor): Color = when (color) {
+    AudiobookProgressColor.ACCENT -> SoundnavPurple
+    AudiobookProgressColor.WHITE -> MaterialTheme.colorScheme.onSurface
+    AudiobookProgressColor.GREEN -> DownloadedGreen
+}
+
+@Composable
+private fun audiobookProgressOnFill(color: AudiobookProgressColor): Color = when (color) {
+    AudiobookProgressColor.ACCENT -> MaterialTheme.colorScheme.onPrimary
+    AudiobookProgressColor.WHITE -> MaterialTheme.colorScheme.surface
+    AudiobookProgressColor.GREEN -> Color.Black
 }
 
 internal fun AbsBook.remainingTimeSeconds(): Double? {
