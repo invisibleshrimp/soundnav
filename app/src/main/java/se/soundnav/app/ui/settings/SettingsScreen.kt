@@ -8,6 +8,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.background
@@ -1560,8 +1564,10 @@ fun SettingsScreen(
                         removeAction = if (credentials != null) ({ showRemoveConfirm = true }) else null,
                         removeLabel = stringResource(R.string.settings_server_remove),
                         statusMessage = statusMessage,
+                        icon = Icons.Default.LibraryMusic,
                     )
                     ServerSettingsCard(
+                        icon = Icons.AutoMirrored.Filled.MenuBook,
                         title = stringResource(R.string.settings_server_abs_title),
                         hint = stringResource(R.string.settings_audiobooks_hint),
                         serverUrl = absCredentials?.displayLabel(),
@@ -1579,13 +1585,13 @@ fun SettingsScreen(
                         removeAction = if (absCredentials != null) ({ showAbsRemoveConfirm = true }) else null,
                         removeLabel = stringResource(R.string.settings_abs_remove),
                         statusMessage = absStatusMessage,
-                    )
-                    if (absCredentials != null) {
-                        SettingsHubSection(title = stringResource(R.string.settings_abs_library)) {
+                        extraContent = {
+                            if (absCredentials != null) {
                             SettingsFieldBlock(
                                 title = stringResource(R.string.settings_abs_library),
                                 subtitle = stringResource(R.string.settings_abs_library_hint),
                                 icon = Icons.Default.ViewModule,
+                                showDivider = true,
                             ) {
                                 if (isLoadingLibraries) {
                                     CircularProgressIndicator(
@@ -1619,8 +1625,9 @@ fun SettingsScreen(
                                     )
                                 }
                             }
-                        }
-                    }
+                            }
+                        },
+                    )
                     SettingsHubSection(title = stringResource(R.string.settings_section_cast)) {
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_cast_server_url),
@@ -2066,6 +2073,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v1410_title to R.string.changelog_v1410_body,
                             R.string.changelog_v1400_title to R.string.changelog_v1400_body,
                             R.string.changelog_v1390_title to R.string.changelog_v1390_body,
                             R.string.changelog_v1380_title to R.string.changelog_v1380_body,
@@ -2463,43 +2471,87 @@ private fun ServerSettingsCard(
     removeAction: (() -> Unit)?,
     removeLabel: String,
     statusMessage: String?,
+    icon: androidx.compose.ui.graphics.vector.ImageVector = Icons.Default.Link,
+    /** Extra settings shown between the header and the actions (e.g. the ABS library). */
+    extraContent: (@Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit)? = null,
 ) {
+    val connected = serverUrl != null && signedInAs != null
+    val statusColor = if (connected) SettingsTileColors.Green else SettingsTileColors.Slate
     SettingsHubSection(title = title) {
-        SettingsGroupContent {
-            Text(
-                text = hint,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            if (serverUrl != null && signedInAs != null) {
-                SettingsConnectionInfo(
-                    serverUrl = serverUrl,
-                    signedInAs = stringResource(R.string.settings_server_user, signedInAs),
-                    linkIcon = Icons.Default.Link,
-                    personIcon = Icons.Default.Person,
-                )
-                Spacer(modifier = Modifier.height(20.dp))
-            } else {
+        // Header: colour strip with the server icon, address / user, and a status pill.
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(androidx.compose.foundation.layout.IntrinsicSize.Min)
+                .heightIn(min = 76.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            SettingsColorStrip(icon = icon, color = statusColor)
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = SoundnavSpacing.Md, vertical = 12.dp),
+            ) {
                 Text(
-                    text = emptyMessage,
+                    text = if (connected) serverUrl.orEmpty().substringAfter("://").trimEnd('/') else emptyMessage,
                     style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 )
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = if (connected) {
+                        stringResource(R.string.settings_server_user, signedInAs.orEmpty())
+                    } else {
+                        hint
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                )
             }
-            SettingsPrimaryButton(onClick = primaryAction) {
-                Text(primaryLabel)
-            }
-            removeAction?.let {
-                Spacer(modifier = Modifier.height(8.dp))
-                SettingsOutlineButton(onClick = it) {
-                    Text(removeLabel)
-                }
-            }
-            statusMessage?.let { message ->
-                Spacer(modifier = Modifier.height(12.dp))
-                Text(text = message, color = SoundnavPurpleLight)
+            Text(
+                text = stringResource(
+                    if (connected) R.string.settings_status_connected else R.string.settings_status_not_connected,
+                ),
+                style = MaterialTheme.typography.labelMedium,
+                color = if (connected) statusColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                modifier = Modifier
+                    .padding(end = SoundnavSpacing.Md)
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(50))
+                    .background(statusColor.copy(alpha = 0.14f))
+                    .padding(horizontal = 10.dp, vertical = 3.dp),
+            )
+        }
+        SettingsItemDivider()
+        extraContent?.invoke(this)
+        SettingsClickRow(
+            title = primaryLabel,
+            subtitle = if (connected) null else hint,
+            icon = if (connected) Icons.Default.Edit else Icons.Default.Add,
+            onClick = primaryAction,
+            showDivider = removeAction != null || statusMessage != null,
+        )
+        removeAction?.let { remove ->
+            SettingsClickRow(
+                title = removeLabel,
+                icon = Icons.Default.DeleteForever,
+                showChevron = false,
+                destructive = true,
+                onClick = remove,
+                showDivider = statusMessage != null,
+            )
+        }
+        statusMessage?.let { message ->
+            SettingsGroupContent {
+                Text(
+                    text = message,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = SoundnavPurpleLight,
+                )
             }
         }
     }
