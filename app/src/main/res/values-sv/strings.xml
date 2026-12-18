@@ -1032,6 +1032,8 @@
     <string name="update_up_to_date">Soundnav är uppdaterad</string>
     <string name="update_check_failed">Kunde inte söka efter uppdateringar</string>
     <string name="update_open_failed">Kunde inte öppna nedladdningslänken</string>
+    <string name="changelog_v1460_title">Version 1.4.6</string>
+    <string name="changelog_v1460_body">- Åtgärdat: att trycka på en låt direkt på Musik-sidan kunde ge ett uppspelningsfel i stora bibliotek, eftersom hela låtlistan var för stor att skicka till spelaren.</string>
     <string name="changelog_v1450_title">Version 1.4.5</string>
     <string name="changelog_v1450_body">- Ny förhandsvisning av den fullständiga spelaren under Spelare. Den visar en musik- och en ljudboksspelare bredvid varandra och följer utseende, bakgrund, färg, hög kontrast och layout.</string>
     <string name="changelog_v1440_title">Version 1.4.4</string>

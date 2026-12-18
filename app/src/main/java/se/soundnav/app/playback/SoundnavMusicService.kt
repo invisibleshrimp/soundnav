@@ -444,6 +444,7 @@ class SoundnavMusicService : MediaLibraryService() {
     }
 
     private fun parseSongsFromIntent(intent: Intent): List<Song> {
+        PlaybackCommands.songsForToken(intent.getStringExtra(EXTRA_SONGS_TOKEN))?.let { return it }
         val ids = intent.getStringArrayExtra(EXTRA_SONG_IDS).orEmpty()
         val titles = intent.getStringArrayExtra(EXTRA_SONG_TITLES).orEmpty()
         val artists = intent.getStringArrayExtra(EXTRA_SONG_ARTISTS).orEmpty()
@@ -3786,6 +3787,7 @@ class SoundnavMusicService : MediaLibraryService() {
         const val ACTION_PHONE_INTERACTION = "se.soundnav.app.action.PHONE_INTERACTION"
         const val ACTION_DISCONNECT_CAST = "se.soundnav.app.action.DISCONNECT_CAST"
         const val EXTRA_SONG_IDS = "extra_song_ids"
+        const val EXTRA_SONGS_TOKEN = "extra_songs_token"
         const val EXTRA_SONG_TITLES = "extra_song_titles"
         const val EXTRA_SONG_ARTISTS = "extra_song_artists"
         const val EXTRA_SONG_ARTIST_IDS = "extra_song_artist_ids"
@@ -3895,6 +3897,12 @@ object PlaybackCommands {
     ): Intent {
         return Intent(context, SoundnavMusicService::class.java).apply {
             this.action = action
+            // The service runs in the app process, so hand the list over in memory. Large
+            // queues (e.g. "all songs" on the Music tab) exceed Binder's ~1 MB transaction
+            // limit as extras and startService() then throws TransactionTooLargeException.
+            putExtra(SoundnavMusicService.EXTRA_SONGS_TOKEN, rememberSongs(songs))
+            // Small lists also travel as extras, as a fallback if the in-memory copy is gone.
+            if (songs.size > MAX_INLINE_SONGS) return@apply
             putExtra(SoundnavMusicService.EXTRA_SONG_IDS, songs.map { it.id }.toTypedArray())
             putExtra(SoundnavMusicService.EXTRA_SONG_TITLES, songs.map { it.displayTitle }.toTypedArray())
             putExtra(
@@ -3939,5 +3947,36 @@ object PlaybackCommands {
                 songs.map { it.replayAlbumPeak ?: Float.NaN }.toFloatArray(),
             )
         }
+    }
+
+    private const val MAX_INLINE_SONGS = 300
+    private const val MAX_PENDING_SONG_LISTS = 8
+
+    /** Recent song lists keyed by token. Kept (not removed on read) so retries can reuse an intent. */
+    private val pendingSongLists = object : LinkedHashMap<String, List<Song>>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<Song>>?): Boolean =
+            size > MAX_PENDING_SONG_LISTS
+    }
+
+    private fun rememberSongs(songs: List<Song>): String {
+        val token = java.util.UUID.randomUUID().toString()
+        // Same normalisation as the extras path in parseSongsFromIntent.
+        val normalized = songs.map { song ->
+            song.copy(
+                title = song.displayTitle.ifBlank { "Unknown" },
+                artist = song.artist?.ifBlank { null },
+                artistId = song.artistId?.ifBlank { null },
+                album = song.album?.ifBlank { null },
+                coverArt = song.coverArt?.ifBlank { null },
+                path = song.path?.ifBlank { null },
+            )
+        }
+        synchronized(pendingSongLists) { pendingSongLists[token] = normalized }
+        return token
+    }
+
+    internal fun songsForToken(token: String?): List<Song>? {
+        if (token.isNullOrBlank()) return null
+        return synchronized(pendingSongLists) { pendingSongLists[token] }
     }
 }

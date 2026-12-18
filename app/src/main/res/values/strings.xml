@@ -1036,6 +1036,8 @@
     <string name="update_up_to_date">Soundnav is up to date</string>
     <string name="update_check_failed">Could not check for updates</string>
     <string name="update_open_failed">Could not open the download link</string>
+    <string name="changelog_v1460_title">Version 1.4.6</string>
+    <string name="changelog_v1460_body">- Fixed: tapping a song directly on the Music tab could fail with a playback error in large libraries, because the whole song list was too big to hand to the player.</string>
     <string name="changelog_v1450_title">Version 1.4.5</string>
     <string name="changelog_v1450_body">- New live preview of the full player under Players. It shows a music and an audiobook player side by side and follows the look, backdrop, colour, high contrast and layout settings.</string>
     <string name="changelog_v1440_title">Version 1.4.4</string>
