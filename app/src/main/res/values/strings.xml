@@ -1034,6 +1034,8 @@
     <string name="update_up_to_date">Soundnav is up to date</string>
     <string name="update_check_failed">Could not check for updates</string>
     <string name="update_open_failed">Could not open the download link</string>
+    <string name="changelog_v1310_title">Version 1.3.1</string>
+    <string name="changelog_v1310_body">- Settings → Appearance adds larger text, high contrast, Android system and custom accent colors, and separate full-screen player backgrounds and layouts for music and audiobooks. Set cover sizes separately for each library, follow Android motion settings or turn app animations off, and save appearance profiles in your backup.</string>
     <string name="changelog_v1300_title">Version 1.3.0</string>
     <string name="changelog_v1300_body">- Soundnav checks GitHub for new versions at most once a day and offers to download the APK. Turn it off or check manually in Settings → App Settings → Updates.</string>
     <string name="appearance_accent_source">Accent source</string>
