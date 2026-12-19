@@ -1215,6 +1215,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14120_title">Version 1.4.12</string>
+    <string name="changelog_v14120_body">- Layout &amp; navigation is split into pages: Common, Home layout, Bottom menu, Library look, Music, Audiobooks and Stats.\n- The soft colour backdrop now lives under Common and shows on every tab in the bottom menu.</string>
     <string name="changelog_v14110_title">Version 1.4.11</string>
     <string name="changelog_v14110_body">- Pick the bottom navigation colour and the Home backdrop colours from swatches, with six new backdrop colour sets.\n- Text on Home stays light on the dark theme when the colour backdrop is on.\n- Home layout is now first in Layout &amp; navigation, and the edit button in the Home top bar is gone.</string>
     <string name="changelog_v14100_title">Version 1.4.10</string>

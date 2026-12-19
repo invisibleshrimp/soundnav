@@ -1206,6 +1206,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14120_title">Version 1.4.12</string>
+    <string name="changelog_v14120_body">- Layout och navigering är uppdelad i sidor: Gemensamt, Hemlayout, Bottenmeny, Biblioteksutseende, Musik, Ljudböcker och Statistik.\n- Den mjuka färgbakgrunden ligger nu under Gemensamt och visas på alla flikar i bottenmenyn.</string>
     <string name="changelog_v14110_title">Version 1.4.11</string>
     <string name="changelog_v14110_body">- Välj färg på bottenmenyn och färger för bakgrunden på Hem med färgrutor, med sex nya färgvarianter.\n- Texten på Hem förblir ljus i mörkt tema när färgbakgrunden är på.\n- Home-layout ligger nu först under Layout och navigering, och redigeringsknappen i Hems toppfält är borttagen.</string>
     <string name="changelog_v14100_title">Version 1.4.10</string>
