@@ -12,6 +12,7 @@ import se.soundnav.app.data.local.FollowedAuthorsStore
 import se.soundnav.app.data.local.HomeSectionConfigStore
 import se.soundnav.app.data.local.AudiobookProgressStore
 import se.soundnav.app.data.local.LastPlayedAudiobookStore
+import se.soundnav.app.data.local.DeviceMusicLibrary
 import se.soundnav.app.data.local.LastPlayedSongsStore
 import se.soundnav.app.data.local.LocalListeningStatsStore
 import se.soundnav.app.data.local.LocalePreferenceStore
@@ -60,6 +61,7 @@ class AppContainer(context: Context) {
     val audiobookSeekUndoStore = AudiobookSeekUndoStore(context.applicationContext) {
         audiobookshelfCredentialsStore.getCredentials()?.progressScope()
     }
+    val deviceMusicLibrary = DeviceMusicLibrary(context.applicationContext)
     val lastPlayedSongsStore = LastPlayedSongsStore(context.applicationContext)
     val localListeningStatsStore = LocalListeningStatsStore(context.applicationContext)
     val homeFeedCacheStore = HomeFeedCacheStore(context.applicationContext)
@@ -104,7 +106,12 @@ class AppContainer(context: Context) {
         offlineBookStore,
         audiobookshelfRepository::authenticatedAudioPath,
     )
-    val playlistOverlayStore = PlaylistOverlayStore(context.applicationContext)
+    val playlistOverlayStore = PlaylistOverlayStore(context.applicationContext, ::homePlaylistScope)
+    internal val youtubeImportPreferences = se.soundnav.app.data.local.YouTubeImportPreferences(applicationContext)
+    internal val collectionImport = se.soundnav.app.data.export.CollectionExportImportService(
+        repository, audiobookshelfRepository, playlistOverlayStore,
+        se.soundnav.app.data.network.YouTubePlaylistClient(), youtubeImportPreferences, ::homePlaylistScope,
+    )
     val backupService = se.soundnav.app.data.backup.BackupService(context.applicationContext)
     val updatePreferenceStore = se.soundnav.app.data.local.UpdatePreferenceStore(context.applicationContext)
     val updateChecker = se.soundnav.app.data.update.UpdateChecker(

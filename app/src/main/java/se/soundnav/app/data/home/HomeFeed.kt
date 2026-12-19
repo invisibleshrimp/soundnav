@@ -11,6 +11,8 @@ import se.soundnav.app.data.local.HomeSectionId
 @kotlinx.serialization.Serializable
 data class HomeFeed(
     val liked: List<Song> = emptyList(),
+    val forgottenFavorites: List<Song> = emptyList(),
+    val genreDiscovery: List<Song> = emptyList(),
     val recentlyAddedSongs: List<Song> = emptyList(),
     val recentlyPlayedSongs: List<Song> = emptyList(),
     val favorites: List<Album> = emptyList(),
@@ -23,6 +25,7 @@ data class HomeFeed(
     val newestAuthors: List<AbsAuthor> = emptyList(),
 ) {
     fun cachePreview() = copy(
+        forgottenFavorites = forgottenFavorites.take(20), genreDiscovery = genreDiscovery.take(20),
         liked = liked.take(20), recentlyAddedSongs = recentlyAddedSongs.take(20),
         recentlyPlayedSongs = emptyList(), favorites = favorites.take(20),
         topRated = topRated.take(20), recentlyAdded = recentlyAdded.take(20),
@@ -41,6 +44,8 @@ data class HomeFeed(
     }
 
     fun retainSections(ids: Set<HomeSectionId>) = copy(
+        forgottenFavorites = if (HomeSectionId.ForgottenFavorites in ids) forgottenFavorites else emptyList(),
+        genreDiscovery = if (HomeSectionId.GenreDiscovery in ids) genreDiscovery else emptyList(),
         liked = if (HomeSectionId.Liked in ids) liked else emptyList(),
         recentlyAddedSongs = if (HomeSectionId.RecentlyAddedSongs in ids) recentlyAddedSongs else emptyList(),
         recentlyPlayedSongs = if (HomeSectionId.RecentlyPlayedSongs in ids) recentlyPlayedSongs else emptyList(),
@@ -56,6 +61,8 @@ data class HomeFeed(
 
     val isEmpty: Boolean
         get() = liked.isEmpty() &&
+            forgottenFavorites.isEmpty() &&
+            genreDiscovery.isEmpty() &&
             recentlyAddedSongs.isEmpty() &&
             recentlyPlayedSongs.isEmpty() &&
             favorites.isEmpty() &&

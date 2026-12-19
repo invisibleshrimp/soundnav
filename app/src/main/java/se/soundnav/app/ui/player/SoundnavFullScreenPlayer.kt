@@ -125,6 +125,7 @@ import kotlinx.coroutines.yield
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import se.soundnav.app.R
+import se.soundnav.app.data.local.isDeviceMusicTrack
 import se.soundnav.app.data.audiobookshelf.AbsBookmark
 import se.soundnav.app.data.audiobookshelf.AbsChapter
 import se.soundnav.app.data.local.PlayerBackdrop
@@ -230,6 +231,7 @@ internal fun SoundnavFullScreenPlayer(
     var showClearUpcomingConfirm by remember { mutableStateOf(false) }
     var showClearAllConfirm by remember { mutableStateOf(false) }
     val queueListState = rememberLazyListState()
+    val isDeviceTrack = isDeviceMusicTrack(uiState.currentTrackId)
     val isAudiobook = uiState.currentTrackId?.startsWith("abs:") == true
     val appearance = LocalAppearanceOptions.current
     val shortcuts = appearance.playerShortcuts(isAudiobook)
@@ -401,7 +403,7 @@ internal fun SoundnavFullScreenPlayer(
                 onOverflowDismiss = { showOverflowMenu = false },
                 isDownloaded = isDownloaded,
                 downloadProgress = downloadProgress,
-                canDownload = !uiState.currentTrackId.isNullOrBlank(),
+                canDownload = !isDeviceTrack && !uiState.currentTrackId.isNullOrBlank(),
                 onToggleDownload = onToggleDownload,
                 isAudiobook = isAudiobook,
                 onRestartBook = onRestartBook,
@@ -672,7 +674,7 @@ internal fun SoundnavFullScreenPlayer(
             PlayerFooterRow(
                 uiState = uiState,
                 isLiked = isLiked,
-                canLike = !uiState.currentTrackId.isNullOrBlank(),
+                canLike = !isDeviceTrack && !uiState.currentTrackId.isNullOrBlank(),
                 onToggleLike = onToggleLike,
             )
         }
@@ -1574,6 +1576,7 @@ private fun PlayerFooterRow(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
+        if (isDeviceMusicTrack(uiState.currentTrackId)) return@Row
         SoundnavCastButton(size = 40.dp)
         Spacer(modifier = Modifier.width(4.dp))
         Box(

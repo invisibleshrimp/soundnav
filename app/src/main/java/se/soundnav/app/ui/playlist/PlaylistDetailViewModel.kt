@@ -3,6 +3,8 @@ package se.soundnav.app.ui.playlist
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CancellationException
+import se.soundnav.app.data.export.SoundnavExportItem
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -20,6 +22,7 @@ sealed interface PlaylistRow {
     data class Local(
         val song: Song,
         val serverIndex: Int,
+        val overlayIndex: Int? = null,
     ) : PlaylistRow
 
     data class Missing(
@@ -27,6 +30,7 @@ sealed interface PlaylistRow {
         val artist: String,
         val album: String? = null,
         val overlayIndex: Int,
+        val sourceKey: String? = null,
     ) : PlaylistRow
 }
 
@@ -38,6 +42,7 @@ data class PlaylistDetailUiState(
     val playableSongs: List<Song> = emptyList(),
     val isLoading: Boolean = true,
     val isSaving: Boolean = false,
+    val sourceUrl: String? = null,
     val errorMessage: String? = null,
     val infoMessage: String? = null,
     val showRenameDialog: Boolean = false,
@@ -49,35 +54,40 @@ data class PlaylistDetailUiState(
     val isEmpty: Boolean get() = rows.isEmpty()
 }
 
-fun buildPlaylistRows(entry: List<Song>, overlay: PlaylistOverlay?): List<PlaylistRow> {
+fun buildPlaylistRows(
+    entry: List<Song>,
+    overlay: PlaylistOverlay?,
+    sourceTracks: Map<String, SoundnavExportItem> = emptyMap(),
+): List<PlaylistRow> {
     if (overlay == null || overlay.slots.isEmpty()) {
         return entry.mapIndexed { index, song -> PlaylistRow.Local(song, index) }
     }
-    val byId = entry.associateBy { it.id }
-    val used = mutableSetOf<String>()
+    val indexesById = entry.indices.groupBy { entry[it].id }.mapValues { ArrayDeque(it.value) }
+    val used = mutableSetOf<Int>()
     val rows = mutableListOf<PlaylistRow>()
     overlay.slots.forEachIndexed { overlayIndex, slot ->
         when (slot) {
             is PlaylistOverlaySlot.Matched -> {
-                val song = byId[slot.songId]
-                if (song != null && song.id !in used) {
-                    used += song.id
-                    val serverIndex = entry.indexOfFirst { it.id == song.id }
-                    rows += PlaylistRow.Local(song, serverIndex)
+                val serverIndex = indexesById[slot.songId]?.removeFirstOrNull()
+                if (serverIndex != null) {
+                    used += serverIndex
+                    rows += PlaylistRow.Local(entry[serverIndex], serverIndex, overlayIndex)
                 }
             }
             is PlaylistOverlaySlot.Missing -> {
+                val source = slot.sourceKey?.let(sourceTracks::get)
                 rows += PlaylistRow.Missing(
-                    title = slot.title,
-                    artist = slot.artist,
-                    album = slot.album,
+                    title = source?.title ?: slot.title,
+                    artist = source?.artist ?: slot.artist,
+                    album = source?.album ?: slot.album,
                     overlayIndex = overlayIndex,
+                    sourceKey = slot.sourceKey,
                 )
             }
         }
     }
     entry.forEachIndexed { index, song ->
-        if (song.id !in used) {
+        if (index !in used) {
             rows += PlaylistRow.Local(song, index)
         }
     }
@@ -93,6 +103,8 @@ class PlaylistDetailViewModel(
     private val repository = container.repository
     private val overlayStore = container.playlistOverlayStore
     private val appContext = container.applicationContext
+    private var sourceTracks: Map<String, SoundnavExportItem> = emptyMap()
+    private var playlistScope = container.homePlaylistScope()
 
     private val _uiState = MutableStateFlow(
         PlaylistDetailUiState(
@@ -106,31 +118,57 @@ class PlaylistDetailViewModel(
         refresh()
     }
 
-    fun refresh() {
+    fun refresh() = loadPlaylist(manualRematch = false)
+
+    fun rematch() = loadPlaylist(manualRematch = true)
+
+    private fun loadPlaylist(manualRematch: Boolean) {
+        if (_uiState.value.isSaving) return
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+            val scope = container.homePlaylistScope()
+            playlistScope = scope
+            _uiState.update { it.copy(isLoading = !manualRematch, isSaving = true, errorMessage = null) }
             try {
                 val playlist = repository.getPlaylist(playlistId)
-                applyPlaylist(playlist)
-            } catch (e: Exception) {
+                if (container.homePlaylistScope() != scope) return@launch
+                sourceTracks = emptyMap()
+                applyPlaylist(playlist, saving = true)
+                val refreshed = container.collectionImport.rematchPlaylist(playlist)
+                if (container.homePlaylistScope() != scope) return@launch
+                sourceTracks = refreshed.sourceTracks
+                applyPlaylist(refreshed.playlist, refreshed.overlay)
+                if (manualRematch) {
+                    val message = if (refreshed.retryFailed) R.string.export_import_failed
+                        else R.string.playlist_rematch_done
+                    _uiState.update { it.copy(infoMessage = appContext.getString(message)) }
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
                 _uiState.update {
                     it.copy(
                         isLoading = false,
                         errorMessage = appContext.userFacingError(R.string.error_load_playlist),
                     )
                 }
+            } finally {
+                _uiState.update { it.copy(isLoading = false, isSaving = false) }
             }
         }
     }
 
-    private fun applyPlaylist(playlist: Playlist) {
-        val overlay = overlayStore.get(playlistId)
-        val rows = buildPlaylistRows(playlist.entry, overlay)
+    private fun applyPlaylist(
+        playlist: Playlist,
+        overlay: PlaylistOverlay? = overlayStore.get(playlistId, playlistScope),
+        saving: Boolean = false,
+    ) {
+        val rows = buildPlaylistRows(playlist.entry, overlay, sourceTracks)
         val playable = rows.mapNotNull { (it as? PlaylistRow.Local)?.song }
         _uiState.update {
             it.copy(
                 isLoading = false,
-                isSaving = false,
+                isSaving = saving,
+                sourceUrl = overlay?.sourceUrl,
                 name = playlist.name.ifBlank { it.name },
                 coverArtUrl = repository.getCoverArtUrl(playlist.coverArt ?: playlist.id),
                 rows = rows,
@@ -148,12 +186,13 @@ class PlaylistDetailViewModel(
     }
 
     fun rename(newName: String) {
+        if (_uiState.value.isSaving) return
         val trimmed = newName.trim()
         if (trimmed.isBlank()) return
         viewModelScope.launch {
             _uiState.update { it.copy(isSaving = true, showRenameDialog = false) }
             try {
-                repository.updatePlaylist(playlistId = playlistId, name = trimmed)
+                repository.updatePlaylist(playlistId = playlistId, name = trimmed, expectedScope = playlistScope)
                 _uiState.update {
                     it.copy(isSaving = false, name = trimmed, infoMessage = "Playlist renamed")
                 }
@@ -201,14 +240,16 @@ class PlaylistDetailViewModel(
     }
 
     fun addSong(song: Song) {
+        if (_uiState.value.isSaving) return
         viewModelScope.launch {
             _uiState.update { it.copy(isSaving = true) }
             try {
-                repository.updatePlaylist(playlistId = playlistId, songIdsToAdd = listOf(song.id))
-                val overlay = overlayStore.get(playlistId)
+                repository.updatePlaylist(playlistId = playlistId, songIdsToAdd = listOf(song.id), expectedScope = playlistScope)
+                val overlay = overlayStore.get(playlistId, playlistScope)
                 if (overlay != null) {
                     overlayStore.save(
                         overlay.copy(slots = overlay.slots + PlaylistOverlaySlot.Matched(song.id)),
+                        playlistScope,
                     )
                 }
                 val playlist = repository.getPlaylist(playlistId)
@@ -225,6 +266,7 @@ class PlaylistDetailViewModel(
     }
 
     fun removeRowAt(rowIndex: Int) {
+        if (_uiState.value.isSaving) return
         val row = _uiState.value.rows.getOrNull(rowIndex) ?: return
         viewModelScope.launch {
             _uiState.update { it.copy(isSaving = true) }
@@ -234,15 +276,15 @@ class PlaylistDetailViewModel(
                         repository.updatePlaylist(
                             playlistId = playlistId,
                             songIndexesToRemove = listOf(row.serverIndex),
+                            expectedScope = playlistScope,
                         )
-                        val overlay = overlayStore.get(playlistId)
+                        val overlay = overlayStore.get(playlistId, playlistScope)
                         if (overlay != null) {
                             val nextSlots = overlay.slots.toMutableList()
-                            val slotIndex = nextSlots.indexOfFirst {
-                                it is PlaylistOverlaySlot.Matched && it.songId == row.song.id
-                            }
-                            if (slotIndex >= 0) nextSlots.removeAt(slotIndex)
-                            overlayStore.save(overlay.copy(slots = nextSlots))
+                            row.overlayIndex
+                                ?.takeIf { (nextSlots.getOrNull(it) as? PlaylistOverlaySlot.Matched)?.songId == row.song.id }
+                                ?.let(nextSlots::removeAt)
+                            overlayStore.save(overlay.copy(slots = nextSlots), playlistScope)
                         }
                         val playlist = repository.getPlaylist(playlistId)
                         applyPlaylist(playlist)
@@ -251,8 +293,11 @@ class PlaylistDetailViewModel(
                         }
                     }
                     is PlaylistRow.Missing -> {
-                        val overlay = overlayStore.get(playlistId)
-                            ?: return@launch
+                        val overlay = overlayStore.get(playlistId, playlistScope)
+                        if (overlay == null) {
+                            _uiState.update { it.copy(isSaving = false) }
+                            return@launch
+                        }
                         val nextSlots = overlay.slots.toMutableList()
                         if (row.overlayIndex in nextSlots.indices) {
                             nextSlots.removeAt(row.overlayIndex)
@@ -263,7 +308,7 @@ class PlaylistDetailViewModel(
                                     it.artist == row.artist
                             }
                         }
-                        overlayStore.save(overlay.copy(slots = nextSlots))
+                        overlayStore.save(overlay.copy(slots = nextSlots), playlistScope)
                         val playlist = repository.getPlaylist(playlistId)
                         applyPlaylist(playlist)
                         _uiState.update {

@@ -15,6 +15,7 @@ class LibraryViewModelFactory(
                 container.offlineLibrary,
                 container.musicPreferenceStore,
                 container.applicationContext,
+                container.playlistOverlayStore,
             ) as T
         }
         throw IllegalArgumentException("Unknown ViewModel class")

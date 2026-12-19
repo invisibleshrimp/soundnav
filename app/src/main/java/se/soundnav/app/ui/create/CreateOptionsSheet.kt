@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.Upload
 import androidx.compose.runtime.Composable
@@ -36,6 +37,7 @@ fun CreateOptionsSheet(
     showCreateCollection: Boolean = false,
     onCreateCollection: () -> Unit = {},
     onShufflePlay: () -> Unit,
+    onBuildRadio: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     BottomMenuSheet(
@@ -60,6 +62,12 @@ fun CreateOptionsSheet(
                     onClick = onShufflePlay,
                 )
                 ItemActionRow(
+                    icon = Icons.Default.Radio,
+                    label = stringResource(R.string.radio_builder_title),
+                    subtitle = stringResource(R.string.radio_builder_hint),
+                    onClick = onBuildRadio,
+                )
+                ItemActionRow(
                     icon = Icons.AutoMirrored.Filled.PlaylistAdd,
                     label = stringResource(R.string.create_option_playlist),
                     subtitle = stringResource(R.string.create_option_playlist_hint),
@@ -68,7 +76,6 @@ fun CreateOptionsSheet(
                 ItemActionRow(
                     icon = Icons.Default.Upload,
                     label = stringResource(R.string.create_option_import_playlist),
-                    subtitle = stringResource(R.string.create_option_import_playlist_hint),
                     onClick = onImportPlaylist,
                 )
             }

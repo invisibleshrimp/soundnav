@@ -1,11 +1,20 @@
 package se.soundnav.app.data.export
 
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import se.soundnav.app.data.audiobookshelf.AudiobookshelfRepository
+import se.soundnav.app.data.local.PendingPlaylistTrack
+import se.soundnav.app.data.local.YouTubeImportPreferences
+import se.soundnav.app.data.network.YouTubePlaylistClient
+import se.soundnav.app.data.network.youtubePlaylistUrl
+import se.soundnav.app.data.network.model.Playlist
 import se.soundnav.app.data.local.PlaylistOverlay
 import se.soundnav.app.data.local.PlaylistOverlaySlot
 import se.soundnav.app.data.local.PlaylistOverlayStore
 import se.soundnav.app.data.network.NavidromeRepository
-import se.soundnav.app.data.network.model.Song
 
 data class ImportResult(
     val name: String,
@@ -15,60 +24,180 @@ data class ImportResult(
     val seriesId: String? = null,
 )
 
-class CollectionExportImportService(
+internal class CollectionExportImportService(
     private val navidromeRepository: NavidromeRepository,
     private val audiobookshelfRepository: AudiobookshelfRepository,
     private val playlistOverlayStore: PlaylistOverlayStore,
+    private val youtubeClient: YouTubePlaylistClient,
+    private val youtubePreferences: YouTubeImportPreferences,
+    private val serverScope: () -> String?,
 ) {
+    private val playlistChanges = Mutex()
 
-    suspend fun importPlaylist(document: SoundnavExportDocument): ImportResult {
+    suspend fun importPlaylist(document: SoundnavExportDocument): ImportResult = playlistChanges.withLock {
         require(document.type == SoundnavExportType.Playlist) { "Not a playlist export" }
+        val scope = requireNotNull(serverScope())
+        val source = document.sourceUrl?.let(::youtubePlaylistUrl)
+        val metadata = fetchYouTubeTracks(source)
+        writePlaylist(document.name, document.items, source, metadata, scope)
+    }
 
-        val librarySongs = navidromeRepository.getLibrarySongs()
-        val songsById = librarySongs.associateBy { it.id }
-        val songsByTitleArtist = librarySongs.groupBy { titleArtistKey(it.displayTitle, it.artist) }
+    suspend fun importYouTube(name: String, link: String, apiKey: String): ImportResult =
+        playlistChanges.withLock {
+            val scope = requireNotNull(serverScope())
+            val source = youtubePlaylistUrl(link)
+            val metadata = youtubeClient.tracks(source, apiKey)
+            require(metadata.isNotEmpty()) { "No accessible YouTube items" }
+            youtubePreferences.saveApiKey(apiKey)
+            val items = metadata.keys.map { SoundnavExportItem(title = "", sourceKey = it) }
+            writePlaylist(name, items, source, metadata, scope)
+        }
 
-        val playlist = navidromeRepository.createPlaylist(document.name)
-        val overlaySlots = mutableListOf<PlaylistOverlaySlot>()
-        val matchedSongIds = mutableListOf<String>()
-
-        for (item in document.items) {
-            val song = matchSong(item, songsById, songsByTitleArtist)
-            if (song != null) {
-                matchedSongIds += song.id
-                overlaySlots += PlaylistOverlaySlot.Matched(song.id)
-            } else {
-                overlaySlots += PlaylistOverlaySlot.Missing(
-                    title = item.title,
-                    artist = item.artist.orEmpty(),
-                    album = item.album,
+    private suspend fun writePlaylist(
+        name: String,
+        items: List<SoundnavExportItem>,
+        source: String?,
+        metadata: Map<String, SoundnavExportItem>,
+        scope: String,
+    ): ImportResult {
+        val matcher = PlaylistTrackMatcher(navidromeRepository.getLibrarySongs())
+        val matches = items.map { item ->
+            val toMatch = item.sourceKey?.let(metadata::get) ?: item.takeIf { it.sourceKey == null }
+            toMatch?.let(matcher::match)
+        }
+        check(serverScope() == scope)
+        val playlist = navidromeRepository.createPlaylist(name, expectedScope = scope)
+        var overlay = PlaylistOverlay(
+            playlistId = playlist.id,
+            sourceUrl = source,
+            slots = items.map { item ->
+                PlaylistOverlaySlot.Missing(
+                    title = item.title.takeIf { item.sourceKey == null }.orEmpty(),
+                    artist = item.artist.takeIf { item.sourceKey == null }.orEmpty(),
+                    album = item.album.takeIf { item.sourceKey == null },
+                    sourceKey = item.sourceKey,
                 )
+            },
+        )
+        withContext(Dispatchers.IO) { playlistOverlayStore.save(overlay, scope) }
+        val occurrences = mutableMapOf<String, Int>()
+        val pending = matches.mapIndexedNotNull { index, song ->
+            song ?: return@mapIndexedNotNull null
+            val occurrence = occurrences.getOrDefault(song.id, 0) + 1
+            occurrences[song.id] = occurrence
+            index to PendingPlaylistTrack(song.id, occurrence)
+        }
+        val restored = try {
+            overlay = appendMatches(playlist, overlay, pending, scope)
+            overlay.slots.count { it is PlaylistOverlaySlot.Matched }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // The saved slots let the next detail refresh resume a partially imported playlist.
+            withContext(Dispatchers.IO) {
+                playlistOverlayStore.get(playlist.id, scope)?.slots
+                    ?.count { it is PlaylistOverlaySlot.Matched } ?: 0
             }
         }
+        return ImportResult(name, restored, items.size - restored, playlistId = playlist.id)
+    }
 
-        if (matchedSongIds.isNotEmpty()) {
-            navidromeRepository.updatePlaylist(
-                playlistId = playlist.id,
-                songIdsToAdd = matchedSongIds,
-            )
+    data class RefreshedPlaylist(
+        val playlist: Playlist,
+        val overlay: PlaylistOverlay?,
+        val sourceTracks: Map<String, SoundnavExportItem> = emptyMap(),
+        val retryFailed: Boolean = false,
+    )
+
+    suspend fun rematchPlaylist(playlist: Playlist): RefreshedPlaylist = playlistChanges.withLock {
+        val scope = serverScope() ?: return@withLock RefreshedPlaylist(playlist, null)
+        var overlay = withContext(Dispatchers.IO) { playlistOverlayStore.get(playlist.id, scope) }
+        if (overlay == null || overlay.slots.none { it is PlaylistOverlaySlot.Missing }) {
+            return@withLock RefreshedPlaylist(playlist, overlay)
         }
-
-        val hasMissing = overlaySlots.any { it is PlaylistOverlaySlot.Missing }
-        if (hasMissing || overlaySlots.size != matchedSongIds.size) {
-            playlistOverlayStore.save(
-                PlaylistOverlay(
-                    playlistId = playlist.id,
-                    slots = overlaySlots,
-                ),
-            )
+        var current = playlist
+        var fetched = emptyMap<String, SoundnavExportItem>()
+        var retryFailed = overlay.sourceUrl != null && youtubePreferences.apiKey().isNullOrBlank()
+        try {
+            val pending = overlay.slots.mapIndexedNotNull { index, slot ->
+                (slot as? PlaylistOverlaySlot.Missing)?.pending?.let { index to it }
+            }
+            if (pending.isNotEmpty()) {
+                overlay = appendMatches(current, overlay, pending, scope)
+                current = navidromeRepository.getPlaylist(current.id)
+            }
+            fetched = try {
+                fetchYouTubeTracks(overlay.sourceUrl)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                retryFailed = true
+                emptyMap()
+            }
+            val candidates = overlay.slots.mapIndexedNotNull { index, value ->
+                val slot = value as? PlaylistOverlaySlot.Missing ?: return@mapIndexedNotNull null
+                val item = if (slot.sourceKey != null) fetched[slot.sourceKey]
+                    else SoundnavExportItem(title = slot.title, artist = slot.artist, album = slot.album)
+                item?.let { index to it }
+            }
+            if (candidates.isNotEmpty()) {
+                val matcher = PlaylistTrackMatcher(navidromeRepository.getLibrarySongs())
+                val occurrences = current.entry.groupingBy { it.id }.eachCount().toMutableMap()
+                val matches = candidates.mapNotNull { (index, item) ->
+                    val song = matcher.match(item) ?: return@mapNotNull null
+                    val occurrence = occurrences.getOrDefault(song.id, 0) + 1
+                    occurrences[song.id] = occurrence
+                    index to PendingPlaylistTrack(song.id, occurrence)
+                }
+                if (matches.isNotEmpty()) {
+                    overlay = appendMatches(current, overlay, matches, scope)
+                    current = navidromeRepository.getPlaylist(current.id)
+                }
+            }
+            check(serverScope() == scope)
+            RefreshedPlaylist(current, overlay, fetched, retryFailed)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            RefreshedPlaylist(current, overlay, fetched, retryFailed = true)
         }
+    }
 
-        return ImportResult(
-            name = document.name,
-            restoredCount = matchedSongIds.size,
-            skippedCount = document.items.size - matchedSongIds.size,
-            playlistId = playlist.id,
-        )
+    private suspend fun fetchYouTubeTracks(sourceUrl: String?): Map<String, SoundnavExportItem> {
+        val key = youtubePreferences.apiKey()
+        return if (sourceUrl != null && !key.isNullOrBlank()) {
+            youtubeClient.tracks(sourceUrl, key)
+        } else emptyMap()
+    }
+
+    private suspend fun appendMatches(
+        playlist: Playlist,
+        initial: PlaylistOverlay,
+        matches: List<Pair<Int, PendingPlaylistTrack>>,
+        scope: String,
+    ): PlaylistOverlay {
+        val knownCounts = playlist.entry.groupingBy { it.id }.eachCount().toMutableMap()
+        var overlay = initial
+        for (batch in matches.chunked(40)) {
+            val byIndex = batch.toMap()
+            overlay = overlay.copy(slots = overlay.slots.mapIndexed { index, slot ->
+                val match = byIndex[index]
+                if (slot is PlaylistOverlaySlot.Missing && match != null) slot.copy(pending = match) else slot
+            })
+            withContext(Dispatchers.IO) { playlistOverlayStore.save(overlay, scope) }
+            val toAppend = tracksToAppend(batch.map { it.second }, knownCounts)
+            check(serverScope() == scope)
+            if (toAppend.isNotEmpty()) {
+                navidromeRepository.updatePlaylist(playlistId = playlist.id, songIdsToAdd = toAppend,
+                    expectedScope = scope)
+                toAppend.forEach { id -> knownCounts[id] = knownCounts.getOrDefault(id, 0) + 1 }
+            }
+            overlay = overlay.copy(slots = overlay.slots.mapIndexed { index, slot ->
+                byIndex[index]?.let { PlaylistOverlaySlot.Matched(it.songId) } ?: slot
+            })
+            withContext(Dispatchers.IO) { playlistOverlayStore.save(overlay, scope) }
+        }
+        return overlay
     }
 
     suspend fun importSeries(document: SoundnavExportDocument): ImportResult {
@@ -96,23 +225,6 @@ class CollectionExportImportService(
             skippedCount = document.items.size - matchedBookIds.size,
             seriesId = seriesId,
         )
-    }
-
-    private suspend fun matchSong(
-        item: SoundnavExportItem,
-        songsById: Map<String, Song>,
-        songsByTitleArtist: Map<String, List<Song>>,
-    ): Song? {
-        val id = item.id?.trim().orEmpty()
-        if (id.isNotBlank()) {
-            songsById[id]?.let { return it }
-        }
-        songsByTitleArtist[titleArtistKey(item.title, item.artist)]?.firstOrNull()?.let { return it }
-        return navidromeRepository.search(item.title)
-            .firstOrNull { song ->
-                titlesMatch(song.displayTitle, item.title) &&
-                    artistsMatch(song.artist, item.artist)
-            }
     }
 
     private fun matchBook(
@@ -146,4 +258,11 @@ class CollectionExportImportService(
         val b = normalize(right.orEmpty())
         return a == b || a.isBlank() || b.isBlank()
     }
+}
+
+internal fun tracksToAppend(
+    pending: List<PendingPlaylistTrack>,
+    serverCounts: Map<String, Int>,
+): List<String> = pending.mapNotNull { match ->
+    match.songId.takeIf { serverCounts.getOrDefault(it, 0) < match.serverOccurrence }
 }

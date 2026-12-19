@@ -4,6 +4,8 @@ import se.soundnav.app.R
 
 enum class HomeSectionId(val id: String) {
     Liked("liked"),
+    ForgottenFavorites("forgotten_favorites"),
+    GenreDiscovery("genre_discovery"),
     RecentlyAddedSongs("recently_added_songs"),
     RecentlyPlayedSongs("recently_played_songs"),
     Favorites("favorites"),
@@ -21,6 +23,8 @@ enum class HomeSectionId(val id: String) {
     val titleRes: Int
         get() = when (this) {
             Liked -> R.string.home_liked
+            ForgottenFavorites -> R.string.home_forgotten_favorites
+            GenreDiscovery -> R.string.home_genre_discovery
             RecentlyAddedSongs -> R.string.home_recently_added_songs
             RecentlyPlayedSongs -> R.string.home_recently_played_songs
             Favorites -> R.string.home_favorites

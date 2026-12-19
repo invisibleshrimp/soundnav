@@ -1,6 +1,6 @@
 # Soundnav Privacy Policy
 
-**Last updated:** 17 December 2026
+**Last updated:** 19 December 2026
 **App:** Soundnav (`se.soundnav.app`)
 **Contact:** open an issue at <https://github.com/invisibleshrimp/soundnav/issues>
 
@@ -34,6 +34,12 @@ When you add a Navidrome/Subsonic or Audiobookshelf server, Soundnav connects to
 - **Cleartext HTTP** on a local / trusted network (for example `http://192.168.x.x`), which the app allows so self-hosted LAN servers work.
 
 Credentials and media requests go to **your** infrastructure. Music playback may report plays (scrobble) to your Navidrome / Subsonic server. Lyrics may be requested from your music server when that source is selected.
+
+### External playlist imports
+
+Spotify JSON is read on your device. For YouTube and YouTube Music links, SoundNav sends the playlist ID and the API key you provide to YouTube Data API over HTTPS. SoundNav reads playlist metadata for matching and displays unmatched YouTube titles while that data is available. The saved playlist contains references to your server tracks and, for missing YouTube tracks, references used to look them up again. YouTube metadata is fetched again when needed. The API key is stored in encrypted app preferences where available and is excluded from SoundNav exports and Android backups. You can erase the saved key by clearing it in the import dialog and choosing Save with the link field empty. Deleting the imported playlist clears the saved references in SoundNav.
+
+[YouTube Terms of Service](https://www.youtube.com/t/terms) and the [Google Privacy Policy](https://policies.google.com/privacy) apply when you use YouTube imports.
 
 ### Optional missing-series lookups
 

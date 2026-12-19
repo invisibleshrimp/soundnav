@@ -35,6 +35,12 @@ class MusicPreferenceStore(context: Context) {
         prefs.edit().putBoolean(KEY_TAB_ENABLED, enabled).apply()
     }
 
+    fun isAutoplayEnabled(): Boolean = prefs.getBoolean("autoplay_enabled", false)
+
+    fun setAutoplayEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean("autoplay_enabled", enabled).apply()
+    }
+
     /** 0 = original quality (no maxBitRate param). Otherwise kbps for Subsonic stream.view. */
     fun getMaxBitRateKbps(): Int = prefs.getInt(KEY_MAX_BITRATE_KBPS, DEFAULT_MAX_BITRATE_KBPS)
 

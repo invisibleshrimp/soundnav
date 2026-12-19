@@ -1215,6 +1215,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14140_title">Version 1.4.14</string>
+    <string name="changelog_v14140_body">- Continue with similar music when the queue ends, or build a radio mix from up to five artists.\n- Rediscover forgotten favorites and explore your favorite genres in two new Home mixes.\n- Choose an Android folder to play on-device music, including its subfolders.\n- Import Spotify playlist JSON or public and unlisted YouTube and YouTube Music links. Missing tracks stay in place and can be matched again as your library grows.</string>
     <string name="changelog_v14130_title">Version 1.4.13</string>
     <string name="changelog_v14130_body">- New Menus page under Layout &amp; navigation with a live preview: choose icon backgrounds, icon colours and size, row spacing, corner rounding, background dimming, descriptions, dividers and the drag handle.\n- Home no longer shows the refresh circle when it opens; it only appears when you pull to refresh.</string>
     <string name="changelog_v14120_title">Version 1.4.12</string>
@@ -1308,4 +1310,28 @@
     <string name="menu_option_colorful">Colourful</string>
     <string name="menu_option_small">Small</string>
     <string name="menu_option_large">Large</string>
+    <string name="settings_music_autoplay">Continue with similar music</string>
+    <string name="settings_music_autoplay_hint">Play similar songs from your library when the queue ends.</string>
+    <string name="home_forgotten_favorites">Forgotten favorites</string>
+    <string name="home_genre_discovery">Discover your favorite genres</string>
+    <string name="device_music_title">On-device music</string>
+    <string name="device_music_choose_folder">Choose folder</string>
+    <string name="device_music_play_all">Play all</string>
+    <string name="device_music_no_folder">Choose a folder to play music stored on your device.</string>
+    <string name="device_music_no_audio">No supported audio files in this folder.</string>
+    <string name="device_music_folder_error">Could not open this folder. Choose it again or select another folder.</string>
+    <string name="radio_builder_title">Build a radio station</string>
+    <string name="radio_builder_hint">Pick up to five artists to start a mix.</string>
+    <string name="radio_builder_play">Start radio</string>
+    <string name="radio_builder_empty">No tracks found for these artists.</string>
+    <string name="playlist_youtube_default_name">YouTube playlist</string>
+    <string name="playlist_import_json">Choose Spotify or Soundnav JSON</string>
+    <string name="playlist_youtube_url">YouTube or YouTube Music playlist link</string>
+    <string name="playlist_youtube_api_key">YouTube Data API key</string>
+    <string name="playlist_youtube_import_error">Could not import. Check the API key and use a public or unlisted playlist link.</string>
+    <string name="playlist_import_result">%1$s imported: %2$d matched, %3$d missing</string>
+    <string name="playlist_rematch">Match missing tracks again</string>
+    <string name="playlist_rematch_done">Checked for missing tracks</string>
+    <string name="playlist_youtube_source">Open on YouTube</string>
+    <string name="playlist_youtube_unavailable">YouTube track unavailable</string>
 </resources>

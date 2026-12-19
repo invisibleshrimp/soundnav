@@ -1,6 +1,7 @@
 package se.soundnav.app.data.network
 
 import android.util.Log
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -24,6 +25,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import retrofit2.create
+import se.soundnav.app.data.local.connectionScope
 import se.soundnav.app.data.local.ServerCredentials
 import se.soundnav.app.data.local.ServerCredentialsStore
 import se.soundnav.app.data.local.MusicPreferenceStore
@@ -69,8 +71,7 @@ class NavidromeRepository(
             ?: throw IllegalStateException("Server credentials are not configured")
     }
 
-    private fun api(): SubsonicApiService {
-        val credentials = requireCredentials()
+    private fun api(credentials: ServerCredentials = requireCredentials()): SubsonicApiService {
         if (cachedApi == null || cachedBaseUrl != credentials.serverUrl) {
             val baseUrl = "${credentials.serverUrl}/rest/"
             cachedBaseUrl = credentials.serverUrl
@@ -164,10 +165,14 @@ class NavidromeRepository(
      */
     suspend fun getInstantMix(seedId: String, artistName: String?, count: Int = 50): List<Song> =
         withContext(Dispatchers.IO) {
-            val similar = runCatching {
+            val similar = try {
                 unwrap(api().getSimilarSongs2(authParams(), seedId, count).response)
                     .similarSongs2?.song.orEmpty()
-            }.getOrDefault(emptyList())
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                emptyList()
+            }
             if (similar.isNotEmpty() || artistName.isNullOrBlank()) return@withContext similar
             unwrap(api().getTopSongs(authParams(), artistName, count).response).topSongs?.song.orEmpty()
         }
@@ -233,13 +238,16 @@ class NavidromeRepository(
         name: String? = null,
         songIdsToAdd: List<String> = emptyList(),
         songIndexesToRemove: List<Int> = emptyList(),
+        expectedScope: String? = null,
     ) {
         withContext(Dispatchers.IO) {
             val credentials = requireCredentials()
+            check(expectedScope == null || expectedScope == connectionScope(credentials.serverUrl, credentials.username))
             val base = "${credentials.serverUrl}/rest/updatePlaylist.view".toHttpUrlOrNull()
                 ?: throw IllegalArgumentException("Invalid server URL")
             val builder = base.newBuilder()
-            authParams().forEach { (key, value) -> builder.addQueryParameter(key, value) }
+            NavidromeAuth.authParams(credentials.username, credentials.password)
+                .forEach { (key, value) -> builder.addQueryParameter(key, value) }
             builder.addQueryParameter("playlistId", playlistId)
             name?.let { builder.addQueryParameter("name", it) }
             songIdsToAdd.forEach { builder.addQueryParameter("songIdToAdd", it) }
@@ -480,8 +488,11 @@ class NavidromeRepository(
         return null
     }
 
-    suspend fun createPlaylist(name: String): Playlist = withContext(Dispatchers.IO) {
-        val response = unwrap(api().createPlaylist(authParams(), name).response)
+    suspend fun createPlaylist(name: String, expectedScope: String? = null): Playlist = withContext(Dispatchers.IO) {
+        val credentials = requireCredentials()
+        check(expectedScope == null || expectedScope == connectionScope(credentials.serverUrl, credentials.username))
+        val auth = NavidromeAuth.authParams(credentials.username, credentials.password)
+        val response = unwrap(api(credentials).createPlaylist(auth, name).response)
         response.playlist ?: throw SubsonicApiException("Failed to create playlist")
     }
 

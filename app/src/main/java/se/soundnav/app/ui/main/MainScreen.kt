@@ -6,6 +6,8 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
+import okio.buffer
+import okio.source
 import androidx.activity.result.contract.ActivityResultContracts
 import android.os.Build
 import androidx.core.content.ContextCompat
@@ -174,6 +176,7 @@ import se.soundnav.app.data.local.FullPlayerLookPreset
 import se.soundnav.app.data.local.HomeSectionId
 import se.soundnav.app.data.local.LibraryDensityLevel
 import se.soundnav.app.data.local.LyricsSource
+import se.soundnav.app.data.local.isDeviceMusicTrack
 import se.soundnav.app.data.local.MiniPlayerPlayButtonStyle
 import se.soundnav.app.data.local.MiniPlayerStyle
 import se.soundnav.app.data.local.MotionIntensityLevel
@@ -198,7 +201,9 @@ import se.soundnav.app.data.export.buildSeriesExport
 import se.soundnav.app.data.export.decodeSoundnavExport
 import se.soundnav.app.data.export.encodeSoundnavExport
 import se.soundnav.app.data.export.suggestedExportFilename
-import se.soundnav.app.data.export.CollectionExportImportService
+import se.soundnav.app.data.export.ImportResult
+import se.soundnav.app.data.export.SoundnavExportDocument
+import se.soundnav.app.data.export.decodePlaylistFile
 import se.soundnav.app.data.network.NetworkConnectivity
 import se.soundnav.app.data.network.model.Playlist
 import se.soundnav.app.data.network.model.Song
@@ -230,10 +235,14 @@ import se.soundnav.app.ui.collection.CollectionDetailScreen
 import se.soundnav.app.ui.collection.CollectionKind
 import se.soundnav.app.ui.create.CreateCollectionDialog
 import se.soundnav.app.ui.create.CreateOptionsContext
+import se.soundnav.app.ui.create.ChooseImportedPlaylistDialog
+import se.soundnav.app.ui.create.ExternalPlaylistImportDialog
 import se.soundnav.app.ui.create.CreateOptionsSheet
+import se.soundnav.app.ui.create.RadioBuilderDialog
 import se.soundnav.app.ui.create.CreateSeriesDialog
 import se.soundnav.app.ui.home.homeColorBackdrop
 import se.soundnav.app.ui.home.HomeScreen
+import se.soundnav.app.ui.library.DeviceMusicScreen
 import se.soundnav.app.ui.library.LibraryScreen
 import se.soundnav.app.ui.library.LibrarySourceMode
 import se.soundnav.app.ui.library.LibraryViewModel
@@ -562,6 +571,7 @@ internal fun MainScreen(
         )
     }
 
+    var showRadioBuilder by rememberSaveable { mutableStateOf(false) }
     var showCreateSheet by remember { mutableStateOf(false) }
     var showCreateSeries by remember { mutableStateOf(false) }
     var createSeriesBooks by remember {
@@ -680,7 +690,8 @@ internal fun MainScreen(
         }
         if (tab != null) container.appPreferenceStore.setLastBottomTab(tab)
     }
-    val showTopBar = currentRoute?.startsWith("playlist/") != true &&
+    val showTopBar = currentRoute != SoundnavDestination.DEVICE_MUSIC &&
+        currentRoute?.startsWith("playlist/") != true &&
         currentRoute?.startsWith("album/") != true &&
         currentRoute?.startsWith("artist/") != true &&
         currentRoute?.startsWith("genre/") != true &&
@@ -820,7 +831,8 @@ internal fun MainScreen(
             return@LaunchedEffect
         }
         val bookId = container.audiobookshelfRepository.bookIdFromTrackId(trackId)
-        playerLiked = if (bookId == null) runCatching { container.repository.isStarred(trackId) }.getOrDefault(false) else false
+        playerLiked = bookId == null && !isDeviceMusicTrack(trackId) &&
+            runCatching { container.repository.isStarred(trackId) }.getOrDefault(false)
         if (bookId == null) {
             playerAbsChapters = emptyList()
             playerAbsTracks = emptyList()
@@ -877,14 +889,53 @@ internal fun MainScreen(
         }
     }
 
-    val exportImportService = remember(container) {
-        CollectionExportImportService(
-            navidromeRepository = container.repository,
-            audiobookshelfRepository = container.audiobookshelfRepository,
-            playlistOverlayStore = container.playlistOverlayStore,
-        )
+    val exportImportService = container.collectionImport
+    var showPlaylistImport by rememberSaveable { mutableStateOf(false) }
+    var playlistChoices by remember { mutableStateOf(emptyList<SoundnavExportDocument>()) }
+    var pendingImportType by rememberSaveable { mutableStateOf<SoundnavExportType?>(null) }
+
+    fun finishImport(type: SoundnavExportType, result: ImportResult) {
+        showCreateSheet = false
+        showDoneOverlay()
+        scope.launch {
+            toastHostState.showMessage(context.getString(
+                if (type == SoundnavExportType.Playlist) R.string.playlist_import_result
+                else R.string.export_import_result,
+                result.name, result.restoredCount, result.skippedCount,
+            ))
+        }
+        when (type) {
+            SoundnavExportType.Playlist -> {
+                libraryViewModel.refresh()
+                result.playlistId?.let { playlistId ->
+                    navController.navigate(SoundnavDestination.playlistDetail(playlistId, result.name))
+                }
+            }
+            SoundnavExportType.Series -> {
+                audiobooksViewModel.refreshSeries()
+                result.seriesId?.let { seriesId ->
+                    navController.navigate(SoundnavDestination.seriesDetail(seriesId, result.name))
+                }
+            }
+        }
     }
-    var pendingImportType by remember { mutableStateOf<SoundnavExportType?>(null) }
+
+    suspend fun importDocument(document: SoundnavExportDocument, expectedType: SoundnavExportType) {
+        if (document.type != expectedType) {
+            val label = when (expectedType) {
+                SoundnavExportType.Playlist -> R.string.export_import_type_playlist
+                SoundnavExportType.Series -> R.string.export_import_type_series
+            }
+            toastHostState.showMessage(context.getString(R.string.export_import_wrong_type, context.getString(label)))
+            return
+        }
+        val result = when (expectedType) {
+            SoundnavExportType.Playlist -> exportImportService.importPlaylist(document)
+            SoundnavExportType.Series -> exportImportService.importSeries(document)
+        }
+        finishImport(expectedType, result)
+    }
+
     val importCollection = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri: Uri? ->
@@ -893,69 +944,67 @@ internal fun MainScreen(
         if (uri == null || expectedType == null) return@rememberLauncherForActivityResult
         scope.launch {
             try {
-                val json = context.contentResolver.openInputStream(uri)?.use { input ->
-                    input.readBytes().decodeToString()
-                } ?: run {
-                    toastHostState.showMessage(
-                        context.getString(R.string.export_import_invalid_file),
-                    )
-                    return@launch
-                }
-                val document = decodeSoundnavExport(json)
-                if (document.type != expectedType) {
-                    val typeLabel = context.getString(
-                        when (expectedType) {
-                            SoundnavExportType.Playlist -> R.string.export_import_type_playlist
-                            SoundnavExportType.Series -> R.string.export_import_type_series
-                        },
-                    )
-                    toastHostState.showMessage(
-                        context.getString(R.string.export_import_wrong_type, typeLabel),
-                    )
-                    return@launch
-                }
-                val result = when (expectedType) {
-                    SoundnavExportType.Playlist -> exportImportService.importPlaylist(document)
-                    SoundnavExportType.Series -> exportImportService.importSeries(document)
-                }
-                showCreateSheet = false
-                showDoneOverlay()
-                toastHostState.showMessage(
-                    context.getString(
-                        R.string.export_import_result,
-                        result.name,
-                        result.restoredCount,
-                        result.skippedCount,
-                    ),
-                )
-                when (expectedType) {
-                    SoundnavExportType.Playlist -> {
-                        libraryViewModel.refresh()
-                        result.playlistId?.let { playlistId ->
-                            navController.navigate(
-                                SoundnavDestination.playlistDetail(playlistId, result.name),
-                            )
+                val documents = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    val json = context.contentResolver.openInputStream(uri)?.use { input ->
+                        input.source().buffer().use { source ->
+                            require(!source.request(16L * 1024 * 1024 + 1)) { "Playlist file too large" }
+                            source.readUtf8()
                         }
-                    }
-                    SoundnavExportType.Series -> {
-                        audiobooksViewModel.refreshSeries()
-                        result.seriesId?.let { seriesId ->
-                            navController.navigate(
-                                SoundnavDestination.seriesDetail(seriesId, result.name),
-                            )
-                        }
-                    }
+                    } ?: throw IllegalArgumentException("Invalid import file")
+                    if (expectedType == SoundnavExportType.Playlist) decodePlaylistFile(json)
+                    else listOf(decodeSoundnavExport(json))
                 }
-            } catch (e: Exception) {
-                toastHostState.showMessage(
-                    context.getString(R.string.export_import_failed),
-                )
+                if (documents.size > 1) playlistChoices = documents
+                else importDocument(documents.single(), expectedType)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                toastHostState.showMessage(context.getString(R.string.export_import_failed))
             }
         }
     }
     fun launchImport(type: SoundnavExportType) {
         pendingImportType = type
         importCollection.launch(arrayOf("application/json", "text/plain", "*/*"))
+    }
+
+    if (showPlaylistImport) {
+        ExternalPlaylistImportDialog(
+            savedApiKey = container.youtubeImportPreferences.apiKey(),
+            onSelectFile = {
+                showPlaylistImport = false
+                launchImport(SoundnavExportType.Playlist)
+            },
+            onSaveApiKey = { key ->
+                container.youtubeImportPreferences.saveApiKey(key)
+                showPlaylistImport = false
+            },
+            onImportYouTube = exportImportService::importYouTube,
+            onImported = { result ->
+                showPlaylistImport = false
+                finishImport(SoundnavExportType.Playlist, result)
+            },
+            onDismiss = { showPlaylistImport = false },
+        )
+    }
+
+    if (playlistChoices.isNotEmpty()) {
+        ChooseImportedPlaylistDialog(
+            playlists = playlistChoices,
+            onPick = { document ->
+                playlistChoices = emptyList()
+                scope.launch {
+                    try {
+                        importDocument(document, SoundnavExportType.Playlist)
+                    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        toastHostState.showMessage(context.getString(R.string.export_import_failed))
+                    }
+                }
+            },
+            onDismiss = { playlistChoices = emptyList() },
+        )
     }
 
     var pendingExportJson by remember { mutableStateOf<String?>(null) }
@@ -988,7 +1037,7 @@ internal fun MainScreen(
                 val name = playlist.name.ifBlank { displayName }
                 val overlay = container.playlistOverlayStore.get(playlistId)
                 val rows = buildPlaylistRows(playlist.entry, overlay)
-                pendingExportJson = encodeSoundnavExport(buildPlaylistExport(name, rows))
+                pendingExportJson = encodeSoundnavExport(buildPlaylistExport(name, rows, overlay?.sourceUrl))
                 pendingExportSavedRes = R.string.playlist_export_saved
                 pendingExportFailedRes = R.string.playlist_export_failed
                 exportCollection.launch(suggestedExportFilename(name, SoundnavExportType.Playlist))
@@ -2506,6 +2555,7 @@ internal fun MainScreen(
                         scope.launch {
                             try {
                                 container.repository.deletePlaylist(playlist.id)
+                                container.playlistOverlayStore.remove(playlist.id)
                                 playlistToDelete = null
                                 playlistDeleteReturnsToLibrary = false
                                 libraryViewModel.refresh()
@@ -2678,7 +2728,7 @@ internal fun MainScreen(
             bookmarkNotes = playerBookmarkNotes,
             skipBackSeconds = container.audiobooksPreferenceStore.getSkipIntervalSeconds(forward = false).seconds,
             skipForwardSeconds = container.audiobooksPreferenceStore.getSkipIntervalSeconds(forward = true).seconds,
-            lyricsEnabled = container.musicPreferenceStore.isLyricsEnabled(),
+            lyricsEnabled = !isDeviceMusicTrack(trackId) && container.musicPreferenceStore.isLyricsEnabled(),
             onFetchLyrics = { songId, artist, title, durationSeconds ->
                 when (container.musicPreferenceStore.getLyricsSource()) {
                     LyricsSource.SERVER -> {
@@ -3279,7 +3329,7 @@ internal fun MainScreen(
                                         onImportPlaylist = {
                                             drawerSettingsCategory = null
                                             scope.launch { drawerState.close() }
-                                            launchImport(SoundnavExportType.Playlist)
+                                            showPlaylistImport = true
                                         },
                                         onImportSeries = {
                                             drawerSettingsCategory = null
@@ -3775,11 +3825,21 @@ internal fun MainScreen(
                                             }
                                         },
                                         actions = {
-                                            if (playbackState.hasActiveTrack) {
+                                            if (playbackState.hasActiveTrack && !isDeviceMusicTrack(playbackState.currentTrackId)) {
                                                 SoundnavCastButton(
                                                     modifier = Modifier.padding(end = 4.dp),
                                                     size = 40.dp,
                                                 )
+                                            }
+                                            if (currentRoute == SoundnavDestination.Music.route ||
+                                                currentRoute == SoundnavDestination.Home.route && !musicTabVisible
+                                            ) {
+                                                IconButton(onClick = { navController.navigate(SoundnavDestination.DEVICE_MUSIC) }) {
+                                                    Icon(
+                                                        imageVector = Icons.Outlined.LibraryMusic,
+                                                        contentDescription = stringResource(R.string.device_music_title),
+                                                    )
+                                                }
                                             }
                                             if (currentRoute == SoundnavDestination.Home.route) {
                                                 IconButton(onClick = { homeRefreshToken++ }) {
@@ -4023,6 +4083,15 @@ internal fun MainScreen(
                                             onSongOverflow = { song ->
                                                 overflowTarget = OverflowTarget.SongItem(song)
                                             },
+                                        )
+                                    }
+                                    composable(SoundnavDestination.DEVICE_MUSIC) {
+                                        DeviceMusicScreen(
+                                            library = container.deviceMusicLibrary,
+                                            onBack = { navController.popBackStack() },
+                                            onPlaySongs = startPlayback,
+                                            currentTrackId = playbackState.currentTrackId,
+                                            isPlaying = playbackState.isPlaying,
                                         )
                                     }
                                     composable(SoundnavDestination.Music.route) {
@@ -4480,6 +4549,18 @@ internal fun MainScreen(
                                     }
                                 }
 
+                                if (showRadioBuilder) {
+                                    val radioTitle = stringResource(R.string.radio_builder_title)
+                                    RadioBuilderDialog(
+                                        repository = container.repository,
+                                        onDismiss = { showRadioBuilder = false },
+                                        onStart = { songs ->
+                                            showRadioBuilder = false
+                                            startPlayback(songs, 0, radioTitle)
+                                        },
+                                    )
+                                }
+
                                 if (showCreateSheet && createOptionsContext != null) {
                                     CreateOptionsSheet(
                                         title = stringResource(
@@ -4515,7 +4596,7 @@ internal fun MainScreen(
                                         },
                                         onImportPlaylist = {
                                             showCreateSheet = false
-                                            launchImport(SoundnavExportType.Playlist)
+                                            showPlaylistImport = true
                                         },
                                         showCreateSeries = audiobooksState.backendConfigured,
                                         onCreateSeries = {
@@ -4564,6 +4645,10 @@ internal fun MainScreen(
                                                     createCollectionLoading = false
                                                 }
                                             }
+                                        },
+                                        onBuildRadio = {
+                                            showCreateSheet = false
+                                            showRadioBuilder = true
                                         },
                                         onShufflePlay = {
                                             scope.launch {

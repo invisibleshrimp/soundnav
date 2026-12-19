@@ -209,6 +209,7 @@ object SongSerializer : KSerializer<Song> {
                 value.coverArt?.let { put("coverArt", it) }
                 value.created?.let { put("created", it) }
                 value.userRating?.let { put("userRating", it) }
+                value.playCount?.let { put("playCount", it) }
                 if (value.replayTrackGain != null || value.replayAlbumGain != null) {
                     put(
                         "replayGain",
@@ -247,6 +248,7 @@ internal fun parseSong(element: JsonElement): Song? {
         size = softLong(obj["size"]),
         path = softString(obj["path"]).ifBlank { null },
         created = softString(obj["created"]).ifBlank { null },
+        playCount = softInt(obj["playCount"]),
         userRating = softInt(obj["userRating"])?.takeIf { it in 1..5 },
         replayTrackGain = softFloat((obj["replayGain"] as? JsonObject)?.get("trackGain")),
         replayAlbumGain = softFloat((obj["replayGain"] as? JsonObject)?.get("albumGain")),
@@ -478,6 +480,7 @@ data class Song(
     val size: Long? = null,
     val path: String? = null,
     val created: String? = null,
+    val playCount: Int? = null,
     /** User rating 1–5 (0 or null = unrated). */
     val userRating: Int? = null,
     /** ReplayGain values in dB / linear peak, from the OpenSubsonic `replayGain` object. */

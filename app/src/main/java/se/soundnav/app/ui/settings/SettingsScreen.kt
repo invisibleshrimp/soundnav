@@ -355,6 +355,7 @@ fun SettingsScreen(
     var onlineCoverFallbackEnabled by remember { mutableStateOf(musicPrefs.isOnlineCoverFallbackEnabled()) }
     var lyricsEnabled by remember { mutableStateOf(musicPrefs.isLyricsEnabled()) }
     var lyricsSource by remember { mutableStateOf(musicPrefs.getLyricsSource()) }
+    var autoplayEnabled by remember { mutableStateOf(musicPrefs.isAutoplayEnabled()) }
     var crossfadeSeconds by remember { mutableStateOf(musicPrefs.getCrossfadeDurationSeconds()) }
     var followedArtistNotificationsEnabled by remember {
         mutableStateOf(musicPrefs.isFollowedArtistNotificationsEnabled())
@@ -566,6 +567,7 @@ fun SettingsScreen(
                 onlineCoverFallbackEnabled = musicPrefs.isOnlineCoverFallbackEnabled()
                 lyricsEnabled = musicPrefs.isLyricsEnabled()
                 lyricsSource = musicPrefs.getLyricsSource()
+                autoplayEnabled = musicPrefs.isAutoplayEnabled()
                 crossfadeSeconds = musicPrefs.getCrossfadeDurationSeconds()
                 defaultMusicFilter = musicPrefs.getDefaultLibraryFilter()
                 hiddenGenres = musicPrefs.getHiddenGenres()
@@ -1878,6 +1880,17 @@ fun SettingsScreen(
                                 },
                             )
                         }
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_music_autoplay),
+                            subtitle = stringResource(R.string.settings_music_autoplay_hint),
+                            icon = Icons.Default.GraphicEq,
+                            checked = autoplayEnabled,
+                            onCheckedChange = { enabled ->
+                                autoplayEnabled = enabled
+                                musicPrefs.setAutoplayEnabled(enabled)
+                            },
+                            showDivider = true,
+                        )
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_crossfade),
                             subtitle = stringResource(R.string.settings_crossfade_hint),
@@ -2318,6 +2331,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v14140_title to R.string.changelog_v14140_body,
                             R.string.changelog_v14130_title to R.string.changelog_v14130_body,
                             R.string.changelog_v14120_title to R.string.changelog_v14120_body,
                             R.string.changelog_v14110_title to R.string.changelog_v14110_body,

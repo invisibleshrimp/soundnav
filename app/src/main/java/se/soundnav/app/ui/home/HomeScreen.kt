@@ -540,6 +540,44 @@ private fun LazyListScope.homeFeedSections(
             }
         }
         when (entry.id) {
+            HomeSectionId.ForgottenFavorites, HomeSectionId.GenreDiscovery -> {
+                val songs = if (entry.id == HomeSectionId.ForgottenFavorites) {
+                    feed.forgottenFavorites
+                } else {
+                    feed.genreDiscovery
+                }
+                if (isEditMode || songs.isNotEmpty()) {
+                    homeSectionItem(
+                        entry = entry,
+                        isEditMode = isEditMode,
+                        editCallbacks = editCallbacks,
+                        showContent = !isEditMode || entry.visible,
+                    ) {
+                        val title = stringResource(entry.id.titleRes)
+                        HomeSection(
+                            title = title,
+                            layout = entry.layout,
+                            items = songs,
+                            itemLimit = entry.displayedItemLimit,
+                            itemKey = { _, song -> "${entry.id.id}-${song.id}" },
+                        ) { index, song ->
+                            MediaCard(
+                                title = song.displayTitle,
+                                subtitle = song.artist.orEmpty(),
+                                imageUrl = repository.getCoverArtUrl(song.coverArt ?: song.id),
+                                isCurrent = song.id == currentTrackId,
+                                isPlaying = isPlaying,
+                                enabled = !isEditMode,
+                                onClick = {
+                                    dismissKeyboard()
+                                    onSongSelected(songs, index, title)
+                                },
+                            )
+                        }
+                    }
+                }
+            }
+
             HomeSectionId.Liked -> {
                 val hasContent = feed.liked.isNotEmpty()
                 if (isEditMode || hasContent) {

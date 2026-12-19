@@ -81,6 +81,11 @@ class LocalListeningStatsStore(context: Context) {
         }
     }
 
+    fun musicLastPlayedAt(): Map<String, Long> = synchronized(lock) {
+        loadState().items.values.filter { it.kind == LocalListeningKind.Music }
+            .associate { it.id to it.lastPlayedAt }
+    }
+
     fun hasAnyData(): Boolean {
         synchronized(lock) {
             val state = loadState()

@@ -40,6 +40,9 @@ Get the latest signed APK from [Releases](https://github.com/invisibleshrimp/sou
 ## Features
 
 - **Music (Navidrome / Subsonic API 1.16.0):** browse and search playlists, songs, albums, artists and genres; like and rate songs (1–5 stars); manage playlists; queue, shuffle and repeat; instant mixes of similar songs from a song or artist; optional lyrics, crossfade and online cover fallback. Choose whether tapping a song plays from it, plays it alone or adds it to the end of the queue.
+- **Autoplay and radio:** enable Continue with similar music in Settings → Music to extend a finished music queue using your server library. In Music, open the Create menu to start a radio mix from up to five artists.
+- **Personal Home mixes:** Forgotten favorites and Discover your favorite genres refresh on Home and can be reordered or hidden under Home layout. The mixes use starred tracks, listening history on this device, and server play counts when available.
+- **On-device music:** open On-device music in the Music toolbar (or on Home when Music is hidden). Choose an Android folder to browse and play audio files in it and its subfolders. The app remembers read access to that folder. Playback works with no music server.
 - **Sound:** ReplayGain (track, album or automatic, with pre-amp) and a five-band equalizer with presets.
 - **Home-screen widget** with cover, title and playback controls.
 - **Audiobooks (Audiobookshelf):** browse, search and filter books, series, collections and authors. Includes per-book speed, chapters, bookmarks with notes, and Undo after accidental timeline jumps. Set the skip-back and skip-forward intervals separately. Choose a timed sleep timer with fade-out or stop at the current chapter boundary when chapter information is available.
@@ -50,6 +53,7 @@ Get the latest signed APK from [Releases](https://github.com/invisibleshrimp/sou
 - **Stats:** local listening history plus Audiobookshelf and Navidrome statistics.
 - **Android Auto and Chromecast.**
 - **Update check:** optionally looks for a new GitHub release once a day and offers to download it.
+- **Playlist import:** in Music, open Create → Import playlist. Choose a SoundNav export or the Spotify playlist JSON from [Download your data](https://support.spotify.com/article/understanding-your-data/). To import a public or unlisted YouTube or YouTube Music playlist, paste its link and provide your own [YouTube Data API v3 key](https://developers.google.com/youtube/data/getting-started). Missing tracks stay in their original positions in SoundNav. The app searches your connected music library when you open the playlist or choose Match missing tracks again.
 - **Backup:** export settings, local stats, bookmark notes and followed artists/authors to a JSON file and restore them on another install (no passwords included).
 - **Appearance:** extensive customization, see below.
 - **Languages:** English, Swedish and the other Nordic and EU official languages, Simplified Chinese and Hindi.

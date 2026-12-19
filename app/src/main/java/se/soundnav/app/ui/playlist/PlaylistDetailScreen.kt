@@ -151,7 +151,7 @@ fun PlaylistDetailScreen(
     }
 
     fun launchExport() {
-        val document = buildPlaylistExport(uiState.name, uiState.rows)
+        val document = buildPlaylistExport(uiState.name, uiState.rows, uiState.sourceUrl)
         pendingExportJson = encodeSoundnavExport(document)
         exportPlaylist.launch(suggestedExportFilename(uiState.name, SoundnavExportType.Playlist))
     }
@@ -183,6 +183,12 @@ fun PlaylistDetailScreen(
                         uiState.playableSongs.filter { it.id in offlineState.songIds }
                     } else {
                         uiState.playableSongs
+                    }
+                    val playIndexByServerIndex = remember(uiState.rows, offlineOnly, offlineState.songIds) {
+                        uiState.rows.filterIsInstance<PlaylistRow.Local>()
+                            .filter { !offlineOnly || it.song.id in offlineState.songIds }
+                            .mapIndexed { index, row -> row.serverIndex to index }
+                            .toMap()
                     }
                     val missingCount = uiState.rows.count { it is PlaylistRow.Missing }
                     CollapsingCollectionHeroScaffold(
@@ -254,6 +260,32 @@ fun PlaylistDetailScreen(
                                             viewModel.openAddSongs()
                                         },
                                     )
+                                    if (missingCount > 0) {
+                                        DropdownMenuItem(
+                                            text = { Text(stringResource(R.string.playlist_rematch)) },
+                                            enabled = !uiState.isSaving,
+                                            onClick = {
+                                                menuExpanded = false
+                                                viewModel.rematch()
+                                            },
+                                        )
+                                    }
+                                    uiState.sourceUrl?.let { source ->
+                                        DropdownMenuItem(
+                                            text = { Text(stringResource(R.string.playlist_youtube_source)) },
+                                            onClick = {
+                                                menuExpanded = false
+                                                val link = runCatching {
+                                                    se.soundnav.app.data.network.youtubePlaylistUrl(source)
+                                                }.getOrNull()
+                                                if (link != null) runCatching {
+                                                    context.startActivity(android.content.Intent(
+                                                        android.content.Intent.ACTION_VIEW, Uri.parse(link),
+                                                    ))
+                                                }
+                                            },
+                                        )
+                                    }
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.playlist_export)) },
                                         onClick = {
@@ -332,7 +364,7 @@ fun PlaylistDetailScreen(
                                             isCurrent -> SoundnavPurpleLight.copy(alpha = 0.75f)
                                             else -> MaterialTheme.colorScheme.onSurfaceVariant
                                         }
-                                        val playIndex = playableSongs.indexOfFirst { it.id == song.id }
+                                        val playIndex = playIndexByServerIndex[row.serverIndex] ?: -1
                                         SoundnavMediaListRow(
                                             title = song.displayTitle,
                                             subtitle = song.artist.orEmpty(),
@@ -394,7 +426,9 @@ fun PlaylistDetailScreen(
                                         ) {
                                             Column(modifier = Modifier.weight(1f).padding(vertical = 6.dp)) {
                                                 Text(
-                                                    text = row.title,
+                                                    text = row.title.ifBlank {
+                                                        stringResource(R.string.playlist_youtube_unavailable)
+                                                    },
                                                     style = MaterialTheme.typography.bodyLarge,
                                                     color = muted,
                                                     maxLines = 1,

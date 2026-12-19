@@ -1,11 +1,22 @@
 package se.soundnav.app.ui.home
 
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import se.soundnav.app.data.home.favoriteGenres
+import se.soundnav.app.data.home.forgottenFavorites
+import se.soundnav.app.data.home.genreDiscovery
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import se.soundnav.app.AppContainer
 import se.soundnav.app.data.home.HomeFeed
 import se.soundnav.app.data.local.HomeSectionId
+import se.soundnav.app.data.network.model.Song
 
 typealias HomeFeedUpdate = (HomeFeed) -> HomeFeed
 
@@ -33,6 +44,11 @@ internal fun homeSectionRequests(
     val repository = container.repository
     val books = container.audiobookshelfRepository
     val requests = linkedMapOf<HomeSectionId, suspend () -> HomeFeedUpdate>()
+    val favoritesMutex = Mutex()
+    var favorites: List<Song>? = null
+    suspend fun loadFavorites(): List<Song> = favoritesMutex.withLock {
+        favorites ?: repository.getStarred().also { favorites = it }
+    }
     fun add(id: HomeSectionId, enabled: Boolean, request: suspend () -> HomeFeedUpdate) {
         if (enabled && id in visible) requests[id] = request
     }
@@ -50,8 +66,25 @@ internal fun homeSectionRequests(
         val update: HomeFeedUpdate = { it.copy(recentlyPlayedSongs = songs) }; update
     }
     add(HomeSectionId.Liked, music) {
-        val songs = repository.getStarred()
+        val songs = loadFavorites()
         val update: HomeFeedUpdate = { it.copy(liked = songs) }; update
+    }
+    add(HomeSectionId.ForgottenFavorites, music) {
+        val favorites = loadFavorites()
+        val history = homeMusicHistory(container)
+        val mix = withContext(Dispatchers.Default) { forgottenFavorites(favorites, history) }
+        val update: HomeFeedUpdate = { it.copy(forgottenFavorites = mix) }; update
+    }
+    add(HomeSectionId.GenreDiscovery, music) {
+        val favorites = loadFavorites()
+        val history = homeMusicHistory(container)
+        val genres = favoriteGenres(favorites, container.musicPreferenceStore.getHiddenGenres())
+        val candidates = coroutineScope {
+            genres.map { genre -> async { repository.getSongsByGenre(genre, count = 120) } }
+                .awaitAll().flatten()
+        }
+        val mix = genreDiscovery(candidates, favorites.mapTo(mutableSetOf()) { it.id }, history.keys)
+        val update: HomeFeedUpdate = { it.copy(genreDiscovery = mix) }; update
     }
     add(HomeSectionId.RecentlyAddedSongs, music) {
         val songs = repository.getRecentlyAddedSongs(20, 20)
@@ -87,3 +120,12 @@ internal fun homeSectionRequests(
     }
     return requests
 }
+
+private suspend fun homeMusicHistory(container: AppContainer): Map<String, Long> =
+    withContext(Dispatchers.IO) {
+        val history = container.localListeningStatsStore.musicLastPlayedAt().toMutableMap()
+        container.lastPlayedSongsStore.recentSongs().forEach { entry ->
+            history[entry.id] = maxOf(history[entry.id] ?: 0L, entry.playedAt)
+        }
+        history
+    }

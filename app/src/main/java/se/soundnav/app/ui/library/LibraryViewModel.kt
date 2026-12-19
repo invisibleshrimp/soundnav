@@ -120,6 +120,7 @@ class LibraryViewModel(
     private val offlineLibrary: OfflineLibrary,
     private val musicPrefs: MusicPreferenceStore,
     private val appContext: Context,
+    private val playlistOverlayStore: se.soundnav.app.data.local.PlaylistOverlayStore? = null,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -428,6 +429,7 @@ class LibraryViewModel(
             try {
                 ids.forEach { id ->
                     repository.deletePlaylist(id)
+                    playlistOverlayStore?.remove(id)
                 }
                 _uiState.update { state ->
                     state.copy(

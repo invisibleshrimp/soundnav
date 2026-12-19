@@ -30,6 +30,7 @@ val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.settings_cast_server_url, SettingsCategory.Servers),
     // Music
     SettingsSearchEntry(R.string.settings_stream_bitrate, SettingsCategory.Music),
+    SettingsSearchEntry(R.string.settings_music_autoplay, SettingsCategory.Music),
     SettingsSearchEntry(R.string.settings_crossfade, SettingsCategory.Music),
     SettingsSearchEntry(R.string.settings_replay_gain, SettingsCategory.Music),
     SettingsSearchEntry(R.string.settings_equalizer, SettingsCategory.Music),

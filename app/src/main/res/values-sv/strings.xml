@@ -1206,6 +1206,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14140_title">Version 1.4.14</string>
+    <string name="changelog_v14140_body">- Fortsätt med liknande musik när kön tar slut, eller bygg en radiomix från upp till fem artister.\n- Återupptäck glömda favoriter och utforska dina favoritgenrer i två nya mixar på Hem.\n- Välj en Android-mapp för att spela musik från enheten, även från undermappar.\n- Importera spellistor från Spotify-JSON eller offentliga och olistade YouTube- och YouTube Music-länkar. Saknade låtar ligger kvar på sin plats och kan matchas när biblioteket växer.</string>
     <string name="changelog_v14130_title">Version 1.4.13</string>
     <string name="changelog_v14130_body">- Ny sida Menyer under Layout och navigering med förhandsvisning: välj ikonbakgrund, ikonfärger och storlek, radavstånd, hörnrundning, bakgrundsdämpning, beskrivningar, linjer och draghandtag.\n- Hem visar inte längre uppdateringscirkeln när sidan öppnas, bara när du drar för att uppdatera.</string>
     <string name="changelog_v14120_title">Version 1.4.12</string>
@@ -1299,4 +1301,28 @@
     <string name="menu_option_colorful">Färgglad</string>
     <string name="menu_option_small">Liten</string>
     <string name="menu_option_large">Stor</string>
+    <string name="settings_music_autoplay">Fortsätt med liknande musik</string>
+    <string name="settings_music_autoplay_hint">Spela liknande låtar från ditt bibliotek när kön tar slut.</string>
+    <string name="home_forgotten_favorites">Glömda favoriter</string>
+    <string name="home_genre_discovery">Upptäck dina favoritgenrer</string>
+    <string name="device_music_title">Musik på enheten</string>
+    <string name="device_music_choose_folder">Välj mapp</string>
+    <string name="device_music_play_all">Spela alla</string>
+    <string name="device_music_no_folder">Välj en mapp för att spela musik som finns på enheten.</string>
+    <string name="device_music_no_audio">Mappen innehåller inga ljudfiler som stöds.</string>
+    <string name="device_music_folder_error">Mappen kunde inte öppnas. Välj den igen eller välj en annan mapp.</string>
+    <string name="radio_builder_title">Skapa en radiostation</string>
+    <string name="radio_builder_hint">Välj upp till fem artister för att starta en mix.</string>
+    <string name="radio_builder_play">Starta radio</string>
+    <string name="radio_builder_empty">Inga låtar hittades för de här artisterna.</string>
+    <string name="playlist_youtube_default_name">YouTube-spellista</string>
+    <string name="playlist_import_json">Välj Spotify- eller SoundNav-JSON</string>
+    <string name="playlist_youtube_url">Spellistlänk från YouTube eller YouTube Music</string>
+    <string name="playlist_youtube_api_key">API-nyckel för YouTube Data API</string>
+    <string name="playlist_youtube_import_error">Importen misslyckades. Kontrollera API-nyckeln och välj en offentlig eller olistad spellista.</string>
+    <string name="playlist_import_result">%1$s importerad: %2$d matchade, %3$d saknas</string>
+    <string name="playlist_rematch">Matcha saknade låtar igen</string>
+    <string name="playlist_rematch_done">Kontrollerade om saknade låtar finns</string>
+    <string name="playlist_youtube_source">Öppna på YouTube</string>
+    <string name="playlist_youtube_unavailable">YouTube-spåret är otillgängligt</string>
 </resources>

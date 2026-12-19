@@ -1,6 +1,7 @@
 package se.soundnav.app.data.local
 
 import android.content.Context
+import android.util.AtomicFile
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
@@ -16,11 +17,16 @@ sealed class PlaylistOverlaySlot {
     @Serializable
     @SerialName("missing")
     data class Missing(
-        val title: String,
-        val artist: String,
+        val title: String = "",
+        val artist: String = "",
         val album: String? = null,
+        val sourceKey: String? = null,
+        val pending: PendingPlaylistTrack? = null,
     ) : PlaylistOverlaySlot()
 }
+
+@Serializable
+data class PendingPlaylistTrack(val songId: String, val serverOccurrence: Int)
 
 @Serializable
 data class PlaylistOverlay(
@@ -29,7 +35,10 @@ data class PlaylistOverlay(
     val sourceUrl: String? = null,
 )
 
-class PlaylistOverlayStore(context: Context) {
+class PlaylistOverlayStore(
+    context: Context,
+    private val serverScope: () -> String? = { null },
+) {
 
     private val dir = File(context.applicationContext.filesDir, "playlist_overlays").apply { mkdirs() }
     private val json = Json {
@@ -38,26 +47,36 @@ class PlaylistOverlayStore(context: Context) {
         classDiscriminator = "type"
     }
 
-    fun get(playlistId: String): PlaylistOverlay? {
-        val file = fileFor(playlistId)
-        if (!file.exists()) return null
+    fun get(playlistId: String, scope: String? = serverScope()): PlaylistOverlay? {
+        val scoped = fileFor(playlistId, scope)
+        val file = if (scoped.exists()) scoped else fileFor(playlistId, null)
         return runCatching {
-            json.decodeFromString(PlaylistOverlay.serializer(), file.readText())
+            val bytes = AtomicFile(file).readFully()
+            json.decodeFromString(PlaylistOverlay.serializer(), bytes.decodeToString())
         }.getOrNull()
     }
 
-    fun save(overlay: PlaylistOverlay) {
-        fileFor(overlay.playlistId).writeText(
-            json.encodeToString(PlaylistOverlay.serializer(), overlay),
-        )
+    fun save(overlay: PlaylistOverlay, scope: String? = serverScope()) {
+        val file = AtomicFile(fileFor(overlay.playlistId, scope))
+        val bytes = json.encodeToString(PlaylistOverlay.serializer(), overlay).encodeToByteArray()
+        val out = file.startWrite()
+        try {
+            out.write(bytes)
+            file.finishWrite(out)
+        } catch (error: Exception) {
+            file.failWrite(out)
+            throw error
+        }
     }
 
-    fun remove(playlistId: String) {
-        fileFor(playlistId).delete()
+    fun remove(playlistId: String, scope: String? = serverScope()) {
+        AtomicFile(fileFor(playlistId, scope)).delete()
+        AtomicFile(fileFor(playlistId, null)).delete()
     }
 
-    private fun fileFor(playlistId: String): File {
+    private fun fileFor(playlistId: String, scope: String?): File {
         val safe = playlistId.replace(Regex("[^a-zA-Z0-9._-]"), "_")
-        return File(dir, "$safe.json")
+        val prefix = scope?.let { "$it-" }.orEmpty()
+        return File(dir, "$prefix$safe.json")
     }
 }

@@ -27,6 +27,7 @@ data class SoundnavExportItem(
     val album: String? = null,
     val author: String? = null,
     val sequence: String? = null,
+    val sourceKey: String? = null,
 )
 
 @Serializable
@@ -36,6 +37,7 @@ data class SoundnavExportDocument(
     val name: String,
     val exportedAt: String,
     val items: List<SoundnavExportItem> = emptyList(),
+    val sourceUrl: String? = null,
 )
 
 private val exportJson = Json {
@@ -56,7 +58,11 @@ fun decodeSoundnavExport(json: String): SoundnavExportDocument {
     return document
 }
 
-fun buildPlaylistExport(name: String, rows: List<PlaylistRow>): SoundnavExportDocument {
+fun buildPlaylistExport(
+    name: String,
+    rows: List<PlaylistRow>,
+    sourceUrl: String? = null,
+): SoundnavExportDocument {
     val items = rows.map { row ->
         when (row) {
             is PlaylistRow.Local -> SoundnavExportItem(
@@ -66,9 +72,10 @@ fun buildPlaylistExport(name: String, rows: List<PlaylistRow>): SoundnavExportDo
                 album = row.song.album,
             )
             is PlaylistRow.Missing -> SoundnavExportItem(
-                title = row.title,
-                artist = row.artist,
-                album = row.album,
+                title = if (row.sourceKey == null) row.title else "",
+                artist = row.artist.takeIf { row.sourceKey == null },
+                album = row.album.takeIf { row.sourceKey == null },
+                sourceKey = row.sourceKey,
             )
         }
     }
@@ -77,6 +84,7 @@ fun buildPlaylistExport(name: String, rows: List<PlaylistRow>): SoundnavExportDo
         name = name.trim(),
         exportedAt = Instant.now().toString(),
         items = items,
+        sourceUrl = sourceUrl,
     )
 }
 

@@ -84,6 +84,7 @@ import se.soundnav.app.data.local.AudiobookProgressStore
 import se.soundnav.app.data.local.AudiobooksPreferenceStore
 import se.soundnav.app.data.local.LastPlayedAudiobookStore
 import se.soundnav.app.data.local.LastPlayedSongsStore
+import se.soundnav.app.data.local.isDeviceMusicTrack
 import se.soundnav.app.data.local.LocalListeningKind
 import se.soundnav.app.data.local.LocalListeningStatsStore
 import se.soundnav.app.data.local.MusicPreferenceStore
@@ -125,6 +126,7 @@ class SoundnavMusicService : MediaLibraryService() {
     private var castPlayer: CastPlayer? = null
     private var mediaLibrarySession: MediaLibrarySession? = null
     private var usingCastPlayer = false
+    private var autoplayJob: Job? = null
     private var castTransferJob: Job? = null
     private var castWatchdogJob: Job? = null
     private var castPlayerListener: Player.Listener? = null
@@ -266,6 +268,10 @@ class SoundnavMusicService : MediaLibraryService() {
                             onPlaybackBecameActive()
                         }
                     }
+                }
+
+                override fun onPlaybackStateChanged(playbackState: Int) {
+                    if (playbackState == Player.STATE_ENDED) continueWithSimilarMusic(exoPlayer)
                 }
 
                 override fun onPlayerError(error: PlaybackException) {
@@ -571,6 +577,11 @@ class SoundnavMusicService : MediaLibraryService() {
     ) {
         if (songs.isEmpty() || !::exoPlayer.isInitialized) return
         serviceScope.launch {
+            autoplayJob?.cancel()
+            if (songs.any { isDeviceMusicTrack(it.id) } && (usingCastPlayer || castTransferJob?.isActive == true)) {
+                castTransferJob?.cancel()
+                disconnectCast()
+            }
             crossfadeController?.onQueueReplaced()
             val playback = syncQueue(songs, startIndex, startPositionMs)
             if (playback.mediaItems.isEmpty()) return@launch
@@ -596,6 +607,69 @@ class SoundnavMusicService : MediaLibraryService() {
                 scheduleArtworkEmbedding(playback.startIndex)
             }
             scheduleSleepTimer()
+        }
+    }
+
+    private fun continueWithSimilarMusic(player: Player) {
+        if (player !== activePlayer() || !musicPreferenceStore.isAutoplayEnabled() ||
+            !player.playWhenReady || player.repeatMode != Player.REPEAT_MODE_OFF || sleepFadeInProgress ||
+            sleepPauseInProgress || autoplayJob?.isActive == true
+        ) return
+        val credentials = credentialsStore.getCredentials() ?: return
+        val finished = player.currentMediaItem ?: return
+        val seed = songCache[finished.mediaId] ?: songFromMediaItem(finished)
+        if (isDeviceMusicTrack(seed.id) || audiobookshelfRepository.isAbsTrackId(seed.id)) return
+
+        val timeline = player.currentTimeline
+        val queuedIds = (0 until player.mediaItemCount).mapTo(mutableSetOf()) { player.getMediaItemAt(it).mediaId }
+        val recentlyPlayed = lastPlayedSongsStore.recentSongs().mapTo(mutableSetOf()) { it.id }
+        autoplayJob = serviceScope.launch {
+            val recommendations = try {
+                repository.getInstantMix(seed.id, seed.artist).filterNot { it.id in queuedIds || it.id in recentlyPlayed }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Log.w(TAG, "Could not load autoplay recommendations", error)
+                emptyList()
+            }
+            val candidates = if (recommendations.isEmpty() && !seed.genre.isNullOrBlank()) {
+                try {
+                    repository.getSongsByGenre(seed.genre, count = 80)
+                        .filterNot { it.id in queuedIds || it.id in recentlyPlayed }
+                        .shuffled()
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    Log.w(TAG, "Could not load autoplay genre", error)
+                    emptyList()
+                }
+            } else recommendations
+
+            if (player !== activePlayer() || player.currentTimeline != timeline ||
+                player.currentMediaItem?.mediaId != finished.mediaId || player.playbackState != Player.STATE_ENDED ||
+                !player.playWhenReady || player.repeatMode != Player.REPEAT_MODE_OFF ||
+                !musicPreferenceStore.isAutoplayEnabled() || credentialsStore.getCredentials() != credentials ||
+                sleepFadeInProgress || sleepPauseInProgress
+            ) return@launch
+            val songs = candidates.distinctBy(Song::id).take(12)
+            val items = buildMediaItems(songs, preferRemote = usingCastPlayer, forCast = usingCastPlayer)
+            if (items.isEmpty()) return@launch
+            val playableIds = items.mapTo(mutableSetOf()) { it.mediaId }
+            val playableSongs = songs.filter { it.id in playableIds }
+            playableSongs.forEach { cacheSong(it) }
+            if (player.shuffleModeEnabled) {
+                // A shuffled timeline can otherwise revisit finished tracks after an append.
+                queue.clear()
+                queue.addAll(playableSongs)
+                player.setMediaItems(items)
+            } else {
+                val firstNewIndex = player.mediaItemCount
+                queue.addAll(playableSongs)
+                player.addMediaItems(items)
+                player.seekToDefaultPosition(firstNewIndex)
+            }
+            player.prepare()
+            player.play()
         }
     }
 
@@ -1012,6 +1086,8 @@ class SoundnavMusicService : MediaLibraryService() {
                                     queue.isNotEmpty()
                                 ) {
                                     forceRestoreLocalPlayer(resumeLocal = false)
+                                } else if (playbackState == Player.STATE_ENDED) {
+                                    continueWithSimilarMusic(player)
                                 }
                             }
 
@@ -1093,6 +1169,10 @@ class SoundnavMusicService : MediaLibraryService() {
     }
 
     private fun transferPlaybackToCast(player: CastPlayer) {
+        if (queue.any { isDeviceMusicTrack(it.id) }) {
+            disconnectCast()
+            return
+        }
         if (usingCastPlayer || !::exoPlayer.isInitialized) return
         if (hasAutoController()) {
             Log.i(TAG, "Skipping Cast transfer while Android Auto is connected")
@@ -1689,6 +1769,7 @@ class SoundnavMusicService : MediaLibraryService() {
         localListeningSubtitle = song.artist
         localListeningKind = when {
             isAbs -> LocalListeningKind.Audiobook
+            isDeviceMusicTrack(song.id) -> LocalListeningKind.Local
             else -> LocalListeningKind.Music
         }
         localListeningSegmentStartMs = System.currentTimeMillis()
@@ -2108,6 +2189,16 @@ class SoundnavMusicService : MediaLibraryService() {
         preferRemote: Boolean = false,
         forCast: Boolean = false,
     ): MediaItem {
+        if (isDeviceMusicTrack(song.id)) {
+            require(!forCast)
+            val uri = android.net.Uri.parse(requireNotNull(song.path))
+            require(uri.scheme == android.content.ContentResolver.SCHEME_CONTENT)
+            return MediaItem.Builder()
+                .setMediaId(song.id)
+                .setUri(uri)
+                .setMediaMetadata(MediaMetadata.Builder().setTitle(song.displayTitle).build())
+                .build()
+        }
         val artworkUri = coverArtUrlForSong(song, forCast = forCast)
         val musicCastBase = if (forCast) musicCastBaseUrl() else null
         val absCastBase = if (forCast) absCastBaseUrl() else null
@@ -2250,7 +2341,7 @@ class SoundnavMusicService : MediaLibraryService() {
 
     private fun recordLastPlayedMusicSong(song: Song?) {
         if (song == null || !::lastPlayedSongsStore.isInitialized) return
-        if (audiobookshelfRepository.isAbsTrackId(song.id)) return
+        if (audiobookshelfRepository.isAbsTrackId(song.id) || isDeviceMusicTrack(song.id)) return
         lastPlayedSongsStore.recordPlay(song)
     }
 
@@ -2258,7 +2349,7 @@ class SoundnavMusicService : MediaLibraryService() {
         if (song == null ||
             !::repository.isInitialized ||
             !::audiobookshelfRepository.isInitialized ||
-            audiobookshelfRepository.isAbsTrackId(song.id)
+            (audiobookshelfRepository.isAbsTrackId(song.id) || isDeviceMusicTrack(song.id))
         ) {
             musicScrobbleSongId = null
             return
@@ -2513,6 +2604,7 @@ class SoundnavMusicService : MediaLibraryService() {
     }
 
     private fun coverArtUrlForSong(song: Song, forCast: Boolean = false): String? {
+        if (isDeviceMusicTrack(song.id)) return null
         val musicCastBase = if (forCast) musicCastBaseUrl() else null
         val absCastBase = if (forCast) absCastBaseUrl() else null
         val musicPrimary = credentialsStore.getCredentials()?.serverUrl
