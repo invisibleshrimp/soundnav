@@ -1169,4 +1169,13 @@
     <string name="home_section_unpin">Atsegti nuo pradžios</string>
     <string name="home_section_nothing_to_pin">Daugiau nėra ką prisegti</string>
     <string name="home_section_open_pin">Atidaryti</string>
+    <string name="settings_startup_tab">Pradinis skirtukas</string>
+    <string name="settings_startup_last_tab">Paskutinis naudotas skirtukas</string>
+    <string name="settings_default_home_filter">Numatytasis pradžios filtras</string>
+    <string name="home_section_item_limit">Rodomų elementų skaičius</string>
+    <string name="settings_player_time_display">Laiko rodymas</string>
+    <string name="player_time_track_remaining">Likęs įrašo laikas</string>
+    <string name="player_time_elapsed_total">Praėjęs laikas ir visa trukmė</string>
+    <string name="player_time_chapter_remaining">Likęs skyriaus laikas</string>
+    <string name="player_time_book_remaining">Likęs knygos laikas</string>
 </resources>

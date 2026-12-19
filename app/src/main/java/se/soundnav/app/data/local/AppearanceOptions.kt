@@ -11,6 +11,19 @@ enum class PlayerBackdrop { PRESET, SOLID, COVER_TINT, BLURRED_COVER }
 
 enum class PlayerLayout { STANDARD, LARGE_ARTWORK, CHAPTER_FOCUS }
 
+enum class PlayerTimeDisplay(val labelRes: Int) {
+    TRACK_REMAINING(R.string.player_time_track_remaining),
+    ELAPSED_AND_TOTAL(R.string.player_time_elapsed_total),
+    CHAPTER_REMAINING(R.string.player_time_chapter_remaining),
+    BOOK_REMAINING(R.string.player_time_book_remaining),
+    ;
+
+    companion object {
+        fun options(isAudiobook: Boolean): List<PlayerTimeDisplay> =
+            if (isAudiobook) entries else listOf(TRACK_REMAINING, ELAPSED_AND_TOTAL)
+    }
+}
+
 enum class PlayerShortcut(val labelRes: Int) {
     SPEED(R.string.player_speed),
     SLEEP(R.string.player_sleep),
@@ -62,7 +75,17 @@ data class AppearanceOptions(
     val nowPlayingIndicatorBackground: Boolean = true,
     val musicPlayerShortcuts: List<String>? = null,
     val audiobookPlayerShortcuts: List<String>? = null,
+    val musicPlayerTimeDisplay: PlayerTimeDisplay = PlayerTimeDisplay.TRACK_REMAINING,
+    val audiobookPlayerTimeDisplay: PlayerTimeDisplay = PlayerTimeDisplay.TRACK_REMAINING,
 ) {
+    fun playerTimeDisplay(isAudiobook: Boolean): PlayerTimeDisplay {
+        val saved = if (isAudiobook) audiobookPlayerTimeDisplay else musicPlayerTimeDisplay
+        return saved.takeIf { it in PlayerTimeDisplay.options(isAudiobook) } ?: PlayerTimeDisplay.TRACK_REMAINING
+    }
+
+    fun withPlayerTimeDisplay(isAudiobook: Boolean, display: PlayerTimeDisplay): AppearanceOptions =
+        if (isAudiobook) copy(audiobookPlayerTimeDisplay = display) else copy(musicPlayerTimeDisplay = display)
+
     fun playerShortcuts(isAudiobook: Boolean): List<PlayerShortcut> {
         val saved = if (isAudiobook) audiobookPlayerShortcuts else musicPlayerShortcuts
         val available = PlayerShortcut.defaults(isAudiobook)

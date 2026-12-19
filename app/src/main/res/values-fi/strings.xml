@@ -1169,4 +1169,13 @@
     <string name="home_section_unpin">Irrota etusivulta</string>
     <string name="home_section_nothing_to_pin">Ei muuta kiinnitettävää</string>
     <string name="home_section_open_pin">Avaa</string>
+    <string name="settings_startup_tab">Aloitusvälilehti</string>
+    <string name="settings_startup_last_tab">Viimeksi käytetty välilehti</string>
+    <string name="settings_default_home_filter">Etusivun oletussuodatin</string>
+    <string name="home_section_item_limit">Näytettävien kohteiden määrä</string>
+    <string name="settings_player_time_display">Ajan näyttö</string>
+    <string name="player_time_track_remaining">Raidan jäljellä oleva aika</string>
+    <string name="player_time_elapsed_total">Kulunut aika ja kokonaiskesto</string>
+    <string name="player_time_chapter_remaining">Luvun jäljellä oleva aika</string>
+    <string name="player_time_book_remaining">Kirjan jäljellä oleva aika</string>
 </resources>

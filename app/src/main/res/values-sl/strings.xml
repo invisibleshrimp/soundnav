@@ -1169,4 +1169,13 @@
     <string name="home_section_unpin">Odpni z začetne strani</string>
     <string name="home_section_nothing_to_pin">Ni več elementov za pripenjanje</string>
     <string name="home_section_open_pin">Odpri</string>
+    <string name="settings_startup_tab">Začetni zavihek</string>
+    <string name="settings_startup_last_tab">Nazadnje uporabljeni zavihek</string>
+    <string name="settings_default_home_filter">Privzeti filter začetne strani</string>
+    <string name="home_section_item_limit">Število prikazanih elementov</string>
+    <string name="settings_player_time_display">Prikaz časa</string>
+    <string name="player_time_track_remaining">Preostali čas posnetka</string>
+    <string name="player_time_elapsed_total">Pretečeni čas in skupno trajanje</string>
+    <string name="player_time_chapter_remaining">Preostali čas poglavja</string>
+    <string name="player_time_book_remaining">Preostali čas knjige</string>
 </resources>

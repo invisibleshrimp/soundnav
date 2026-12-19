@@ -33,8 +33,6 @@ import se.soundnav.app.ui.common.CoverArtKind
 import se.soundnav.app.ui.common.isAudiobookTrackForBook
 import se.soundnav.app.ui.theme.SoundnavSpacing
 
-private const val PinPreviewLimit = 12
-
 private sealed interface PinnedContent {
     data class Playlist(val name: String, val songs: List<Song>) : PinnedContent
     data class Series(val books: List<AbsBook>) : PinnedContent
@@ -75,7 +73,8 @@ internal fun PinnedHomeSection(
         is PinnedContent.Playlist -> HomeSection(
             title = loaded.name,
             layout = entry.layout,
-            items = loaded.songs.take(PinPreviewLimit),
+            items = loaded.songs,
+            itemLimit = entry.displayedItemLimit,
             itemKey = { index, song -> "$index:${song.id}" },
             onOpen = onOpen,
         ) { index, song ->
@@ -91,7 +90,8 @@ internal fun PinnedHomeSection(
         is PinnedContent.Series -> HomeSection(
             title = pin.title,
             layout = entry.layout,
-            items = loaded.books.take(PinPreviewLimit),
+            items = loaded.books,
+            itemLimit = entry.displayedItemLimit,
             itemKey = { _, book -> book.id },
             onOpen = onOpen,
         ) { _, book ->

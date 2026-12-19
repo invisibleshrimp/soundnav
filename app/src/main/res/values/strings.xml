@@ -1215,6 +1215,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v1490_title">Version 1.4.9</string>
+    <string name="changelog_v1490_body">- Choose which tab opens at startup and which filter is selected on Home.\n- Set how many items each Home section displays.\n- Choose the time display independently for music and audiobooks with a live preview.</string>
     <string name="changelog_v1480_title">Version 1.4.8</string>
     <string name="changelog_v1480_body">- Choose and reorder full player shortcuts separately for music and audiobooks, with a live preview.\n- Choose carousel, grid, or compact list for each Home section. Pin playlists and audiobook series as sections.</string>
     <string name="changelog_v1470_title">Version 1.4.7</string>
@@ -1235,4 +1237,13 @@
     <string name="home_section_unpin">Unpin from Home</string>
     <string name="home_section_nothing_to_pin">Nothing else to pin</string>
     <string name="home_section_open_pin">Open</string>
+    <string name="settings_startup_tab">Startup tab</string>
+    <string name="settings_startup_last_tab">Last used tab</string>
+    <string name="settings_default_home_filter">Default Home filter</string>
+    <string name="home_section_item_limit">Items to show</string>
+    <string name="settings_player_time_display">Time display</string>
+    <string name="player_time_track_remaining">Track time remaining</string>
+    <string name="player_time_elapsed_total">Elapsed time and total duration</string>
+    <string name="player_time_chapter_remaining">Chapter time remaining</string>
+    <string name="player_time_book_remaining">Book time remaining</string>
 </resources>

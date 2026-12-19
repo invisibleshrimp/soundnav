@@ -1170,4 +1170,13 @@
     <string name="home_section_unpin">Fjern fra Hjem</string>
     <string name="home_section_nothing_to_pin">Ikke mere at fastgøre</string>
     <string name="home_section_open_pin">Åbn</string>
+    <string name="settings_startup_tab">Startfane</string>
+    <string name="settings_startup_last_tab">Senest brugte fane</string>
+    <string name="settings_default_home_filter">Standardfilter på Hjem</string>
+    <string name="home_section_item_limit">Antal viste elementer</string>
+    <string name="settings_player_time_display">Tidsvisning</string>
+    <string name="player_time_track_remaining">Resterende tid af nummeret</string>
+    <string name="player_time_elapsed_total">Forløbet tid og samlet varighed</string>
+    <string name="player_time_chapter_remaining">Resterende tid af kapitlet</string>
+    <string name="player_time_book_remaining">Resterende tid af bogen</string>
 </resources>

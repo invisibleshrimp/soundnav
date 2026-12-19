@@ -59,6 +59,15 @@ data class HomeSectionEntry(
     val visible: Boolean,
     val layout: HomeSectionLayout = HomeSectionLayout.Carousel,
     val pin: HomePin? = null,
+    val itemLimit: Int? = null,
 ) {
+    val displayedItemLimit: Int?
+        get() = itemLimit ?: if (id.isPin) DEFAULT_PIN_ITEM_LIMIT else null
+
     val key: String get() = pin?.let { "${id.id}:${it.serverScope}:${it.mediaId}" } ?: id.id
+
+    companion object {
+        val itemLimits = listOf(4, 8, 12)
+        private const val DEFAULT_PIN_ITEM_LIMIT = 12
+    }
 }

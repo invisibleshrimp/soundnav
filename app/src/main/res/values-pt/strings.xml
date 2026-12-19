@@ -1169,4 +1169,13 @@
     <string name="home_section_unpin">Remover do início</string>
     <string name="home_section_nothing_to_pin">Não há mais itens para fixar</string>
     <string name="home_section_open_pin">Abrir</string>
+    <string name="settings_startup_tab">Separador de arranque</string>
+    <string name="settings_startup_last_tab">Último separador utilizado</string>
+    <string name="settings_default_home_filter">Filtro predefinido do início</string>
+    <string name="home_section_item_limit">Número de itens a mostrar</string>
+    <string name="settings_player_time_display">Apresentação do tempo</string>
+    <string name="player_time_track_remaining">Tempo restante da faixa</string>
+    <string name="player_time_elapsed_total">Tempo decorrido e duração total</string>
+    <string name="player_time_chapter_remaining">Tempo restante do capítulo</string>
+    <string name="player_time_book_remaining">Tempo restante do livro</string>
 </resources>

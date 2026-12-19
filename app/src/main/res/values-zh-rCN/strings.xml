@@ -1185,4 +1185,13 @@
     <string name="home_section_unpin">从首页取消固定</string>
     <string name="home_section_nothing_to_pin">没有其他可固定的内容</string>
     <string name="home_section_open_pin">打开</string>
+    <string name="settings_startup_tab">启动标签页</string>
+    <string name="settings_startup_last_tab">上次使用的标签页</string>
+    <string name="settings_default_home_filter">首页默认筛选</string>
+    <string name="home_section_item_limit">显示项目数</string>
+    <string name="settings_player_time_display">时间显示</string>
+    <string name="player_time_track_remaining">音轨剩余时间</string>
+    <string name="player_time_elapsed_total">已播放时间和总时长</string>
+    <string name="player_time_chapter_remaining">章节剩余时间</string>
+    <string name="player_time_book_remaining">全书剩余时间</string>
 </resources>

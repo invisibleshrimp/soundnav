@@ -39,13 +39,17 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import se.soundnav.app.R
 import se.soundnav.app.data.local.AppearanceOptions
 import se.soundnav.app.data.local.FullPlayerLookPreset
 import se.soundnav.app.data.local.PlayerBackdrop
 import se.soundnav.app.data.local.PlayerColorMode
 import se.soundnav.app.data.local.PlayerLayout
+import se.soundnav.app.data.audiobookshelf.AbsChapter
 import se.soundnav.app.data.local.PlayerShortcut
+import se.soundnav.app.ui.player.BookTrackTiming
+import se.soundnav.app.ui.player.playerTimeLabels
 import se.soundnav.app.ui.player.icon
 import se.soundnav.app.data.local.SoundnavAccentColor
 import se.soundnav.app.ui.theme.LocalSoundnavColors
@@ -250,7 +254,19 @@ private fun FullPlayerPreviewPhone(
                         .background(primary),
                 )
             }
-            Spacer(modifier = Modifier.height(8.dp))
+            val durationMs = if (sample.isAudiobook) 38 * 60_000L else 4 * 60_000L
+            val time = playerTimeLabels(
+                display = appearance.playerTimeDisplay(sample.isAudiobook),
+                trackPositionMs = (durationMs * 0.38).toLong(),
+                trackDurationMs = durationMs,
+                bookTiming = if (sample.isAudiobook) BookTrackTiming(2_400_000L, 19_200_000L) else null,
+                chapters = if (sample.isAudiobook) listOf(AbsChapter("", 2_400.0, 3_600.0)) else emptyList(),
+            )
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(time.elapsed, color = secondary, fontSize = 9.sp, maxLines = 1)
+                Text(time.end, color = secondary, fontSize = 9.sp, maxLines = 1)
+            }
+            Spacer(modifier = Modifier.height(6.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly,

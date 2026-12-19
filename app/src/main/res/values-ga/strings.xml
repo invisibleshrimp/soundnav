@@ -1169,4 +1169,13 @@
     <string name="home_section_unpin">Díphionnáil ó Baile</string>
     <string name="home_section_nothing_to_pin">Níl aon rud eile le pionnáil</string>
     <string name="home_section_open_pin">Oscail</string>
+    <string name="settings_startup_tab">Cluaisín tosaithe</string>
+    <string name="settings_startup_last_tab">An cluaisín is déanaí</string>
+    <string name="settings_default_home_filter">Scagaire réamhshocraithe don leathanach baile</string>
+    <string name="home_section_item_limit">Líon na míreanna le taispeáint</string>
+    <string name="settings_player_time_display">Taispeáint ama</string>
+    <string name="player_time_track_remaining">Am fágtha sa rian</string>
+    <string name="player_time_elapsed_total">Am caite agus fad iomlán</string>
+    <string name="player_time_chapter_remaining">Am fágtha sa chaibidil</string>
+    <string name="player_time_book_remaining">Am fágtha sa leabhar</string>
 </resources>

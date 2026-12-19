@@ -1169,4 +1169,13 @@
     <string name="home_section_unpin">Rimuovi dalla Home</string>
     <string name="home_section_nothing_to_pin">Non ci sono altri elementi da fissare</string>
     <string name="home_section_open_pin">Apri</string>
+    <string name="settings_startup_tab">Scheda di avvio</string>
+    <string name="settings_startup_last_tab">Ultima scheda usata</string>
+    <string name="settings_default_home_filter">Filtro predefinito della Home</string>
+    <string name="home_section_item_limit">Numero di elementi visualizzati</string>
+    <string name="settings_player_time_display">Visualizzazione del tempo</string>
+    <string name="player_time_track_remaining">Tempo rimanente del brano</string>
+    <string name="player_time_elapsed_total">Tempo trascorso e durata totale</string>
+    <string name="player_time_chapter_remaining">Tempo rimanente del capitolo</string>
+    <string name="player_time_book_remaining">Tempo rimanente del libro</string>
 </resources>

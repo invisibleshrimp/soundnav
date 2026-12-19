@@ -200,7 +200,7 @@ class BackupService(
                 "expires_at_millis",
                 "auto_sleep_schedule_active",
             ),
-            "soundnav_app_prefs" to setOf("notifications_permission_prompted"),
+            "soundnav_app_prefs" to setOf("notifications_permission_prompted", "last_bottom_tab"),
             "soundnav_update_prefs" to setOf("last_check_millis"),
         )
 

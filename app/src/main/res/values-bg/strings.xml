@@ -1170,4 +1170,13 @@
     <string name="home_section_unpin">Откачане от началния екран</string>
     <string name="home_section_nothing_to_pin">Няма какво друго да закачите</string>
     <string name="home_section_open_pin">Отваряне</string>
+    <string name="settings_startup_tab">Начален раздел</string>
+    <string name="settings_startup_last_tab">Последно използван раздел</string>
+    <string name="settings_default_home_filter">Филтър по подразбиране за началния екран</string>
+    <string name="home_section_item_limit">Брой показвани елементи</string>
+    <string name="settings_player_time_display">Показване на времето</string>
+    <string name="player_time_track_remaining">Оставащо време от записа</string>
+    <string name="player_time_elapsed_total">Изминало време и обща продължителност</string>
+    <string name="player_time_chapter_remaining">Оставащо време от главата</string>
+    <string name="player_time_book_remaining">Оставащо време от книгата</string>
 </resources>

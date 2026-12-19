@@ -1169,4 +1169,13 @@
     <string name="home_section_unpin">Neħħi mill-paġna ewlenija</string>
     <string name="home_section_nothing_to_pin">M’hemm xejn aktar x’twaħħal</string>
     <string name="home_section_open_pin">Iftaħ</string>
+    <string name="settings_startup_tab">Tab tal-bidu</string>
+    <string name="settings_startup_last_tab">L-aħħar tab użata</string>
+    <string name="settings_default_home_filter">Filtru awtomatiku tal-paġna ewlenija</string>
+    <string name="home_section_item_limit">Numru ta’ elementi li jintwerew</string>
+    <string name="settings_player_time_display">Wiri tal-ħin</string>
+    <string name="player_time_track_remaining">Ħin li fadal fis-silta</string>
+    <string name="player_time_elapsed_total">Ħin li għadda u tul totali</string>
+    <string name="player_time_chapter_remaining">Ħin li fadal fil-kapitlu</string>
+    <string name="player_time_book_remaining">Ħin li fadal fil-ktieb</string>
 </resources>

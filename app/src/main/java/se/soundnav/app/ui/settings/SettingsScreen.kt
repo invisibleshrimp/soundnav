@@ -127,6 +127,8 @@ import se.soundnav.app.data.local.SleepTimerMode
 import se.soundnav.app.data.local.SoundnavAccentColor
 import se.soundnav.app.data.local.SoundnavOnAccentColor
 import se.soundnav.app.data.local.SoundnavThemeMode
+import se.soundnav.app.data.local.HomeContentFilter
+import se.soundnav.app.data.local.StartupTab
 import se.soundnav.app.data.local.StatsChartTheme
 import se.soundnav.app.data.local.SavedNotification
 import se.soundnav.app.data.local.SavedNotificationKind
@@ -1262,6 +1264,35 @@ fun SettingsScreen(
                         )
                     }
                     SettingsHubSection(title = stringResource(R.string.settings_section_navigation)) {
+                        var startupTab by remember { mutableStateOf(appPrefs.getStartupTab()) }
+                        var homeFilter by remember { mutableStateOf(appPrefs.getDefaultHomeFilter()) }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_startup_tab),
+                            showDivider = true,
+                        ) {
+                            SettingsDropdown(
+                                selectedLabel = stringResource(startupTab.labelRes),
+                                options = StartupTab.entries.map { it.name to stringResource(it.labelRes) },
+                                onOptionSelected = {
+                                    startupTab = StartupTab.valueOf(it)
+                                    appPrefs.setStartupTab(startupTab)
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_default_home_filter),
+                            showDivider = true,
+                        ) {
+                            SettingsDropdown(
+                                selectedLabel = stringResource(homeFilter.labelRes),
+                                options = HomeContentFilter.entries.map { it.name to stringResource(it.labelRes) },
+                                onOptionSelected = {
+                                    homeFilter = HomeContentFilter.valueOf(it)
+                                    appPrefs.setDefaultHomeFilter(homeFilter)
+                                    onHomeLayoutChanged()
+                                },
+                            )
+                        }
                         BottomNavHeightSetting(appearance, appPrefs::setAppearanceOptions)
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_bottom_nav_icons),
@@ -2111,6 +2142,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v1490_title to R.string.changelog_v1490_body,
                             R.string.changelog_v1480_title to R.string.changelog_v1480_body,
                             R.string.changelog_v1470_title to R.string.changelog_v1470_body,
                             R.string.changelog_v1460_title to R.string.changelog_v1460_body,

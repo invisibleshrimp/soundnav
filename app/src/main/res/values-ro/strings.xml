@@ -1169,4 +1169,13 @@
     <string name="home_section_unpin">Elimină de pe pagina principală</string>
     <string name="home_section_nothing_to_pin">Nu mai sunt elemente de fixat</string>
     <string name="home_section_open_pin">Deschide</string>
+    <string name="settings_startup_tab">Filă de pornire</string>
+    <string name="settings_startup_last_tab">Ultima filă folosită</string>
+    <string name="settings_default_home_filter">Filtrul implicit al paginii principale</string>
+    <string name="home_section_item_limit">Numărul de elemente afișate</string>
+    <string name="settings_player_time_display">Afișarea timpului</string>
+    <string name="player_time_track_remaining">Timp rămas din piesă</string>
+    <string name="player_time_elapsed_total">Timp scurs și durată totală</string>
+    <string name="player_time_chapter_remaining">Timp rămas din capitol</string>
+    <string name="player_time_book_remaining">Timp rămas din carte</string>
 </resources>

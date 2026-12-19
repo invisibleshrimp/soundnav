@@ -1170,4 +1170,13 @@
     <string name="home_section_unpin">Odepnout z úvodní stránky</string>
     <string name="home_section_nothing_to_pin">Není co dalšího připnout</string>
     <string name="home_section_open_pin">Otevřít</string>
+    <string name="settings_startup_tab">Úvodní karta</string>
+    <string name="settings_startup_last_tab">Naposledy použitá karta</string>
+    <string name="settings_default_home_filter">Výchozí filtr úvodní stránky</string>
+    <string name="home_section_item_limit">Počet zobrazených položek</string>
+    <string name="settings_player_time_display">Zobrazení času</string>
+    <string name="player_time_track_remaining">Zbývající čas skladby</string>
+    <string name="player_time_elapsed_total">Uplynulý čas a celková délka</string>
+    <string name="player_time_chapter_remaining">Zbývající čas kapitoly</string>
+    <string name="player_time_book_remaining">Zbývající čas knihy</string>
 </resources>

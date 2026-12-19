@@ -1185,4 +1185,13 @@
     <string name="home_section_unpin">होम से हटाएँ</string>
     <string name="home_section_nothing_to_pin">पिन करने के लिए और कुछ नहीं</string>
     <string name="home_section_open_pin">खोलें</string>
+    <string name="settings_startup_tab">शुरुआती टैब</string>
+    <string name="settings_startup_last_tab">पिछली बार इस्तेमाल किया गया टैब</string>
+    <string name="settings_default_home_filter">होम का डिफ़ॉल्ट फ़िल्टर</string>
+    <string name="home_section_item_limit">दिखाए जाने वाले आइटम</string>
+    <string name="settings_player_time_display">समय का प्रदर्शन</string>
+    <string name="player_time_track_remaining">ट्रैक का शेष समय</string>
+    <string name="player_time_elapsed_total">बीता समय और कुल अवधि</string>
+    <string name="player_time_chapter_remaining">अध्याय का शेष समय</string>
+    <string name="player_time_book_remaining">किताब का शेष समय</string>
 </resources>

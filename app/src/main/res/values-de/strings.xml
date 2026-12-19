@@ -1170,4 +1170,13 @@
     <string name="home_section_unpin">Von Start lösen</string>
     <string name="home_section_nothing_to_pin">Nichts Weiteres zum Anheften</string>
     <string name="home_section_open_pin">Öffnen</string>
+    <string name="settings_startup_tab">Starttab</string>
+    <string name="settings_startup_last_tab">Zuletzt verwendeter Tab</string>
+    <string name="settings_default_home_filter">Standardfilter auf der Startseite</string>
+    <string name="home_section_item_limit">Anzahl angezeigter Einträge</string>
+    <string name="settings_player_time_display">Zeitanzeige</string>
+    <string name="player_time_track_remaining">Restzeit des Titels</string>
+    <string name="player_time_elapsed_total">Vergangene Zeit und Gesamtdauer</string>
+    <string name="player_time_chapter_remaining">Restzeit des Kapitels</string>
+    <string name="player_time_book_remaining">Restzeit des Buchs</string>
 </resources>

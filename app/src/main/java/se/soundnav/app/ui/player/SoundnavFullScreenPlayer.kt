@@ -133,6 +133,7 @@ import se.soundnav.app.data.local.PlayerBackdrop
 import se.soundnav.app.data.local.PlayerColorMode
 import se.soundnav.app.data.local.PlayerLayout
 import se.soundnav.app.data.local.PlayerShortcut
+import se.soundnav.app.data.local.PlayerTimeDisplay
 import se.soundnav.app.ui.audiobooks.currentChapterAt
 import se.soundnav.app.ui.common.LocalSoundnavHaptics
 import se.soundnav.app.ui.theme.LocalAnimationsEnabled
@@ -163,7 +164,7 @@ private fun skipForwardIcon(seconds: Int) = when (seconds) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SoundnavFullScreenPlayer(
+internal fun SoundnavFullScreenPlayer(
     uiState: PlaybackUiState,
     isLiked: Boolean,
     isDownloaded: Boolean,
@@ -171,6 +172,7 @@ fun SoundnavFullScreenPlayer(
     sleepTimerMinutes: Int?,
     chapters: List<AbsChapter> = emptyList(),
     bookPositionSeconds: Double? = null,
+    bookTiming: BookTrackTiming? = null,
     bookmarks: List<AbsBookmark> = emptyList(),
     bookmarkNotes: Map<Long, String> = emptyMap(),
     skipIntervalSeconds: Int = 10,
@@ -493,6 +495,9 @@ fun SoundnavFullScreenPlayer(
                     positionMs = uiState.positionMs,
                     durationMs = uiState.durationMs,
                     isAudiobook = isAudiobook,
+                    timeDisplay = appearance.playerTimeDisplay(isAudiobook),
+                    bookTiming = bookTiming,
+                    chapters = chapters,
                     emphasizeTime = chapterFocus,
                     textColor = secondaryText,
                     onSeek = onSeek,
@@ -1298,6 +1303,9 @@ private fun PlayerSeekBar(
     positionMs: Long,
     durationMs: Long,
     isAudiobook: Boolean,
+    timeDisplay: PlayerTimeDisplay,
+    bookTiming: BookTrackTiming?,
+    chapters: List<AbsChapter>,
     emphasizeTime: Boolean,
     textColor: Color,
     onSeek: (String, Long) -> Unit,
@@ -1337,8 +1345,9 @@ private fun PlayerSeekBar(
                 inactiveTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.18f),
             ),
         )
+        val labels = playerTimeLabels(timeDisplay, displayedPositionMs, durationMs, bookTiming, chapters)
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(formatPlaybackTime(displayedPositionMs), style = MaterialTheme.typography.labelMedium,
+            Text(labels.elapsed, style = MaterialTheme.typography.labelMedium,
                 color = textColor)
             if (isAudiobook) {
                 // Reuse the time-label row: no extra height or movement underneath the finger.
@@ -1350,7 +1359,7 @@ private fun PlayerSeekBar(
                     color = textColor,
                     textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Text(formatRemainingTime(displayedPositionMs, durationMs),
+            Text(labels.end,
                 style = if (emphasizeTime) MaterialTheme.typography.titleMedium else MaterialTheme.typography.labelMedium,
                 color = textColor)
         }
@@ -1729,26 +1738,8 @@ private fun SleepTimerOption(
     }
 }
 
-private fun formatPlaybackTime(durationMs: Long): String {
-    if (durationMs <= 0L) return "0:00"
-    val totalSeconds = durationMs / 1000L
-    val hours = totalSeconds / 3600L
-    val minutes = (totalSeconds % 3600L) / 60L
-    val seconds = totalSeconds % 60L
-    return if (hours > 0L) {
-        "%d:%02d:%02d".format(hours, minutes, seconds)
-    } else {
-        "%d:%02d".format(minutes, seconds)
-    }
-}
-
 private fun formatChapterClock(startSeconds: Double): String {
     return formatPlaybackTime((startSeconds.coerceAtLeast(0.0) * 1000.0).toLong())
-}
-
-private fun formatRemainingTime(positionMs: Long, durationMs: Long): String {
-    val remaining = (durationMs - positionMs).coerceAtLeast(0L)
-    return "-${formatPlaybackTime(remaining)}"
 }
 
 private fun formatPlaybackSpeed(speed: Float): String {

@@ -90,6 +90,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.TextButton
 import kotlinx.coroutines.launch
 import se.soundnav.app.AppContainer
+import se.soundnav.app.data.local.HomeContentFilter
 import se.soundnav.app.data.local.HomeSectionId
 import se.soundnav.app.data.local.HomeSectionEntry
 import se.soundnav.app.data.local.HomeSectionLayout
@@ -138,9 +139,6 @@ import se.soundnav.app.ui.theme.resolvedHomeMediaCorner
 import kotlin.math.roundToInt
 
 private const val CompletedProgressThreshold = 0.995f
-
-/** Content filter shown as pills at the top of the home screen. */
-private enum class HomeContentFilter { All, Music, Audiobooks }
 
 private val HomeSectionId.isAudiobookSection: Boolean
     get() = when (this) {
@@ -202,7 +200,8 @@ fun HomeScreen(
         }
     }
     val hasVisiblePins = sectionsForConnection.any { it.visible && it.pin != null }
-    var contentFilter by rememberSaveable { mutableStateOf(HomeContentFilter.All) }
+    val defaultFilter = remember(refreshToken) { container.appPreferenceStore.getDefaultHomeFilter() }
+    var contentFilter by rememberSaveable(defaultFilter) { mutableStateOf(defaultFilter) }
     // Pills only make sense when both music and audiobooks are connected.
     val showContentFilter = container.credentialsStore.hasCredentials() &&
         container.audiobookshelfRepository.hasConfiguredBackend()
@@ -474,20 +473,16 @@ private fun HomeContentFilterPills(
     selected: HomeContentFilter,
     onSelected: (HomeContentFilter) -> Unit,
 ) {
-    val options = listOf(
-        HomeContentFilter.All to stringResource(R.string.library_source_all),
-        HomeContentFilter.Music to stringResource(R.string.settings_title_music),
-        HomeContentFilter.Audiobooks to stringResource(R.string.settings_title_audiobooks),
-    )
+    val options = HomeContentFilter.entries
     LazyRow(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(options.size) { index ->
-            val (filter, label) = options[index]
+            val filter = options[index]
             se.soundnav.app.ui.common.FilterSelectionPill(
-                label = label,
+                label = stringResource(filter.labelRes),
                 selected = filter == selected,
                 onClick = { onSelected(filter) },
             )
@@ -557,6 +552,7 @@ private fun LazyListScope.homeFeedSections(
                             title = stringResource(R.string.home_liked),
                             layout = entry.layout,
                             items = feed.liked,
+                            itemLimit = entry.displayedItemLimit,
                             itemKey = { _, song -> "liked-${song.id}" },
                         ) { index, song ->
                             MediaCard(
@@ -593,6 +589,7 @@ private fun LazyListScope.homeFeedSections(
                             title = stringResource(R.string.home_recently_added_songs),
                             layout = entry.layout,
                             items = feed.recentlyAddedSongs,
+                            itemLimit = entry.displayedItemLimit,
                             itemKey = { _, song -> "added-song-${song.id}" },
                         ) { index, song ->
                             MediaCard(
@@ -629,6 +626,7 @@ private fun LazyListScope.homeFeedSections(
                             title = stringResource(R.string.home_recently_played_songs),
                             layout = entry.layout,
                             items = feed.recentlyPlayedSongs,
+                            itemLimit = entry.displayedItemLimit,
                             itemKey = { _, song -> "played-song-${song.id}" },
                         ) { index, song ->
                             MediaCard(
@@ -665,6 +663,7 @@ private fun LazyListScope.homeFeedSections(
                             title = stringResource(R.string.home_favorites),
                             layout = entry.layout,
                             items = feed.favorites,
+                            itemLimit = entry.displayedItemLimit,
                             itemKey = { _, item -> "fav-${item.id}" },
                         ) { _, album ->
                             MediaCard(
@@ -692,6 +691,7 @@ private fun LazyListScope.homeFeedSections(
                             title = stringResource(R.string.home_top_rated),
                             layout = entry.layout,
                             items = feed.topRated,
+                            itemLimit = entry.displayedItemLimit,
                             itemKey = { _, item -> "top-${item.id}" },
                         ) { _, album ->
                             MediaCard(
@@ -719,6 +719,7 @@ private fun LazyListScope.homeFeedSections(
                             title = stringResource(R.string.home_recently_added),
                             layout = entry.layout,
                             items = feed.recentlyAdded,
+                            itemLimit = entry.displayedItemLimit,
                             itemKey = { _, item -> "added-${item.id}" },
                         ) { _, album ->
                             MediaCard(
@@ -746,6 +747,7 @@ private fun LazyListScope.homeFeedSections(
                             title = stringResource(R.string.home_recently_played),
                             layout = entry.layout,
                             items = feed.recentlyPlayed,
+                            itemLimit = entry.displayedItemLimit,
                             itemKey = { _, item -> "played-${item.id}" },
                         ) { _, album ->
                             MediaCard(
@@ -830,6 +832,7 @@ private fun LazyListScope.homeFeedSections(
                             title = stringResource(R.string.home_recently_added_audiobooks),
                             layout = entry.layout,
                             items = feed.recentlyAddedAudiobooks,
+                            itemLimit = entry.displayedItemLimit,
                             itemKey = { _, item -> "audiobook-${item.id}" },
                         ) { _, book ->
                             MediaCard(
@@ -867,6 +870,7 @@ private fun LazyListScope.homeFeedSections(
                             title = stringResource(R.string.home_recently_added_series),
                             layout = entry.layout,
                             items = feed.recentlyAddedSeries,
+                            itemLimit = entry.displayedItemLimit,
                             itemKey = { _, item -> "series-${item.id}" },
                         ) { _, series ->
                             MediaCard(
@@ -900,6 +904,7 @@ private fun LazyListScope.homeFeedSections(
                             title = stringResource(R.string.home_newest_authors),
                             layout = entry.layout,
                             items = feed.newestAuthors,
+                            itemLimit = entry.displayedItemLimit,
                             itemKey = { _, item -> "author-${item.id}" },
                         ) { _, author ->
                             MediaCard(
@@ -1102,9 +1107,11 @@ internal fun <T> HomeSection(
     layout: HomeSectionLayout,
     items: List<T>,
     itemKey: (Int, T) -> String,
+    itemLimit: Int? = null,
     onOpen: (() -> Unit)? = null,
     content: @Composable (Int, T) -> Unit,
 ) {
+    val displayedItems = if (itemLimit == null) items else items.take(itemLimit)
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = SoundnavSpacing.Md, vertical = SoundnavSpacing.Sm),
@@ -1122,7 +1129,7 @@ internal fun <T> HomeSection(
                         contentPadding = CarouselLayout.lazyRowContentPadding,
                         horizontalArrangement = Arrangement.spacedBy(CarouselLayout.ItemSpacing),
                     ) {
-                        itemsIndexed(items, key = itemKey) { index, item -> content(index, item) }
+                        itemsIndexed(displayedItems, key = itemKey) { index, item -> content(index, item) }
                     }
                 }
                 HomeSectionLayout.Grid -> BoxWithConstraints(
@@ -1133,10 +1140,10 @@ internal fun <T> HomeSection(
                     val cardWidth = ((maxWidth - spacing * (columns - 1)) / columns).coerceAtLeast(1.dp)
                     CompositionLocalProvider(LocalCarouselCardWidth provides cardWidth) {
                         Column(verticalArrangement = Arrangement.spacedBy(spacing)) {
-                            items.indices.chunked(columns).forEach { row ->
+                            displayedItems.indices.chunked(columns).forEach { row ->
                                 Row(horizontalArrangement = Arrangement.spacedBy(spacing)) {
                                     row.forEach { index ->
-                                        val item = items[index]
+                                        val item = displayedItems[index]
                                         key(itemKey(index, item)) { content(index, item) }
                                     }
                                 }
@@ -1144,7 +1151,7 @@ internal fun <T> HomeSection(
                         }
                     }
                 }
-                HomeSectionLayout.CompactList -> items.forEachIndexed { index, item ->
+                HomeSectionLayout.CompactList -> displayedItems.forEachIndexed { index, item ->
                     key(itemKey(index, item)) { content(index, item) }
                 }
             }

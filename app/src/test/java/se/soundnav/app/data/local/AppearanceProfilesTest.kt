@@ -79,6 +79,26 @@ class AppearanceProfilesTest {
     }
 
     @Test
+    fun timeDisplayIsSavedSeparatelyAndIncludesSafeDefaults() {
+        val prefs = MemoryPreferences()
+        val store = AppPreferenceStore(prefs)
+        store.setAppearanceOptions(
+            AppearanceOptions()
+                .withPlayerTimeDisplay(false, PlayerTimeDisplay.ELAPSED_AND_TOTAL)
+                .withPlayerTimeDisplay(true, PlayerTimeDisplay.BOOK_REMAINING),
+        )
+        store.saveAppearanceProfile("Timing")
+        val restored = AppPreferenceStore(prefs)
+        restored.setAppearanceOptions(AppearanceOptions())
+        assertTrue(restored.applyAppearanceProfile("Timing"))
+        assertEquals(PlayerTimeDisplay.ELAPSED_AND_TOTAL, restored.appearanceOptions.value.playerTimeDisplay(false))
+        assertEquals(PlayerTimeDisplay.BOOK_REMAINING, restored.appearanceOptions.value.playerTimeDisplay(true))
+        assertEquals(PlayerTimeDisplay.TRACK_REMAINING, AppearanceOptions.decode("{}").playerTimeDisplay(true))
+        assertEquals(PlayerTimeDisplay.TRACK_REMAINING,
+            AppearanceOptions(musicPlayerTimeDisplay = PlayerTimeDisplay.CHAPTER_REMAINING).playerTimeDisplay(false))
+    }
+
+    @Test
     fun olderAndUnsupportedValuesKeepSafeDefaults() {
         assertEquals(AppearanceOptions(), AppearanceOptions.decode(null))
         val decoded = AppearanceOptions.decode(

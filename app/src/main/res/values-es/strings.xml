@@ -1185,4 +1185,13 @@
     <string name="home_section_unpin">Quitar de Inicio</string>
     <string name="home_section_nothing_to_pin">No hay más elementos para fijar</string>
     <string name="home_section_open_pin">Abrir</string>
+    <string name="settings_startup_tab">Pestaña de inicio</string>
+    <string name="settings_startup_last_tab">Última pestaña usada</string>
+    <string name="settings_default_home_filter">Filtro predeterminado de Inicio</string>
+    <string name="home_section_item_limit">Número de elementos visibles</string>
+    <string name="settings_player_time_display">Visualización del tiempo</string>
+    <string name="player_time_track_remaining">Tiempo restante de la pista</string>
+    <string name="player_time_elapsed_total">Tiempo transcurrido y duración total</string>
+    <string name="player_time_chapter_remaining">Tiempo restante del capítulo</string>
+    <string name="player_time_book_remaining">Tiempo restante del libro</string>
 </resources>

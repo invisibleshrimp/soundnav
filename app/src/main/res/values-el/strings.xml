@@ -1169,4 +1169,13 @@
     <string name="home_section_unpin">Ξεκαρφίτσωμα από την αρχική</string>
     <string name="home_section_nothing_to_pin">Δεν υπάρχει άλλο στοιχείο για καρφίτσωμα</string>
     <string name="home_section_open_pin">Άνοιγμα</string>
+    <string name="settings_startup_tab">Καρτέλα εκκίνησης</string>
+    <string name="settings_startup_last_tab">Τελευταία καρτέλα</string>
+    <string name="settings_default_home_filter">Προεπιλεγμένο φίλτρο αρχικής</string>
+    <string name="home_section_item_limit">Αριθμός εμφανιζόμενων στοιχείων</string>
+    <string name="settings_player_time_display">Εμφάνιση χρόνου</string>
+    <string name="player_time_track_remaining">Χρόνος που απομένει στο κομμάτι</string>
+    <string name="player_time_elapsed_total">Χρόνος που πέρασε και συνολική διάρκεια</string>
+    <string name="player_time_chapter_remaining">Χρόνος που απομένει στο κεφάλαιο</string>
+    <string name="player_time_book_remaining">Χρόνος που απομένει στο βιβλίο</string>
 </resources>

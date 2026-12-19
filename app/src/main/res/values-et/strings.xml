@@ -1169,4 +1169,13 @@
     <string name="home_section_unpin">Eemalda avalehelt</string>
     <string name="home_section_nothing_to_pin">Rohkem pole midagi kinnitada</string>
     <string name="home_section_open_pin">Ava</string>
+    <string name="settings_startup_tab">Avavahekaart</string>
+    <string name="settings_startup_last_tab">Viimati kasutatud vahekaart</string>
+    <string name="settings_default_home_filter">Avalehe vaikefilter</string>
+    <string name="home_section_item_limit">Kuvatavate üksuste arv</string>
+    <string name="settings_player_time_display">Aja kuvamine</string>
+    <string name="player_time_track_remaining">Loo lõpuni jäänud aeg</string>
+    <string name="player_time_elapsed_total">Kulunud aeg ja kogukestus</string>
+    <string name="player_time_chapter_remaining">Peatüki lõpuni jäänud aeg</string>
+    <string name="player_time_book_remaining">Raamatu lõpuni jäänud aeg</string>
 </resources>

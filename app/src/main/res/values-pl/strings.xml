@@ -1169,4 +1169,13 @@
     <string name="home_section_unpin">Odepnij ze strony głównej</string>
     <string name="home_section_nothing_to_pin">Nie ma więcej elementów do przypięcia</string>
     <string name="home_section_open_pin">Otwórz</string>
+    <string name="settings_startup_tab">Karta startowa</string>
+    <string name="settings_startup_last_tab">Ostatnio używana karta</string>
+    <string name="settings_default_home_filter">Domyślny filtr strony głównej</string>
+    <string name="home_section_item_limit">Liczba wyświetlanych pozycji</string>
+    <string name="settings_player_time_display">Wyświetlanie czasu</string>
+    <string name="player_time_track_remaining">Pozostały czas utworu</string>
+    <string name="player_time_elapsed_total">Czas odtwarzania i pełny czas trwania</string>
+    <string name="player_time_chapter_remaining">Pozostały czas rozdziału</string>
+    <string name="player_time_book_remaining">Pozostały czas książki</string>
 </resources>

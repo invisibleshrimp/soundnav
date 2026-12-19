@@ -330,6 +330,27 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
         prefs.edit().putString(KEY_HAPTIC_LEVEL, level.storageValue).apply()
     }
 
+    fun getStartupTab(): StartupTab =
+        StartupTab.entries.firstOrNull { it.name == prefs.getString(KEY_STARTUP_TAB, null) } ?: StartupTab.Home
+
+    fun setStartupTab(tab: StartupTab) {
+        prefs.edit().putString(KEY_STARTUP_TAB, tab.name).apply()
+    }
+
+    fun getLastBottomTab(): BottomNavTabId? = BottomNavTabId.fromStorage(prefs.getString(KEY_LAST_TAB, null))
+
+    fun setLastBottomTab(tab: BottomNavTabId) {
+        prefs.edit().putString(KEY_LAST_TAB, tab.storageValue).apply()
+    }
+
+    fun getDefaultHomeFilter(): HomeContentFilter =
+        HomeContentFilter.entries.firstOrNull { it.name == prefs.getString(KEY_DEFAULT_HOME_FILTER, null) }
+            ?: HomeContentFilter.All
+
+    fun setDefaultHomeFilter(filter: HomeContentFilter) {
+        prefs.edit().putString(KEY_DEFAULT_HOME_FILTER, filter.name).apply()
+    }
+
     fun getBottomNavIconPreferences(): BottomNavIconPreferences {
         return BottomNavIconPreferences(
             home = HomeBottomNavIcon.fromStorage(prefs.getString(KEY_NAV_ICON_HOME, null)),
@@ -528,6 +549,9 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
         const val KEY_NAV_ICON_MUSIC = "bottom_nav_icon_music"
         const val KEY_NAV_ICON_AUDIOBOOKS = "bottom_nav_icon_audiobooks"
         const val KEY_NAV_ICON_STATS = "bottom_nav_icon_stats"
+        const val KEY_STARTUP_TAB = "startup_tab"
+        const val KEY_LAST_TAB = "last_bottom_tab"
+        const val KEY_DEFAULT_HOME_FILTER = "default_home_filter"
         const val KEY_NAV_TAB_ORDER = "bottom_nav_tab_order"
         const val KEY_COMPACT_GENRE_GRID = "compact_genre_grid_enabled"
         const val KEY_TRANSPARENT_BOTTOM_NAV = "transparent_bottom_nav_enabled"

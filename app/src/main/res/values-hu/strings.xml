@@ -1169,4 +1169,13 @@
     <string name="home_section_unpin">Eltávolítás a kezdőlapról</string>
     <string name="home_section_nothing_to_pin">Nincs több rögzíthető elem</string>
     <string name="home_section_open_pin">Megnyitás</string>
+    <string name="settings_startup_tab">Induló lap</string>
+    <string name="settings_startup_last_tab">Legutóbb használt lap</string>
+    <string name="settings_default_home_filter">A kezdőlap alapértelmezett szűrője</string>
+    <string name="home_section_item_limit">Megjelenített elemek száma</string>
+    <string name="settings_player_time_display">Időkijelzés</string>
+    <string name="player_time_track_remaining">A szám hátralévő ideje</string>
+    <string name="player_time_elapsed_total">Eltelt idő és teljes hossz</string>
+    <string name="player_time_chapter_remaining">A fejezet hátralévő ideje</string>
+    <string name="player_time_book_remaining">A könyv hátralévő ideje</string>
 </resources>

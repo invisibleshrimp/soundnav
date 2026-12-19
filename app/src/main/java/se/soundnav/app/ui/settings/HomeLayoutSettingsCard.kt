@@ -103,6 +103,9 @@ fun HomeLayoutSettingsCard(
                     onChangeLayout = { layout ->
                         persist(sections.map { if (it.key == entry.key) it.copy(layout = layout) else it })
                     },
+                    onChangeItemLimit = { limit ->
+                        persist(sections.map { if (it.key == entry.key) it.copy(itemLimit = limit) else it })
+                    },
                     onUnpin = entry.pin?.let { { persist(sections.filterNot { it.key == entry.key }) } },
                     showDivider = true,
                 )
@@ -112,7 +115,7 @@ fun HomeLayoutSettingsCard(
             SettingsOutlineButton(
                 onClick = {
                     persist(HomeSectionId.defaultConfig() + sections.filter { it.pin != null }
-                        .map { it.copy(layout = HomeSectionLayout.Carousel) })
+                        .map { it.copy(layout = HomeSectionLayout.Carousel, itemLimit = null) })
                 },
             ) {
                 Text(stringResource(R.string.settings_home_layout_reset))
@@ -145,6 +148,7 @@ private fun HomeLayoutSectionRow(
     onMoveDown: () -> Unit,
     onToggleVisibility: () -> Unit,
     onChangeLayout: (HomeSectionLayout) -> Unit,
+    onChangeItemLimit: (Int?) -> Unit,
     onUnpin: (() -> Unit)?,
     showDivider: Boolean,
 ) {
@@ -211,6 +215,17 @@ private fun HomeLayoutSectionRow(
                 options = HomeSectionLayout.entries.map { it.name to stringResource(it.labelRes) },
                 onOptionSelected = { onChangeLayout(HomeSectionLayout.valueOf(it)) },
             )
+        }
+        if (entry.id != HomeSectionId.ContinueListening) {
+            SettingsFieldBlock(title = stringResource(R.string.home_section_item_limit)) {
+                val defaultLabel = stringResource(R.string.settings_library_density_default)
+                SettingsDropdown(
+                    selectedLabel = entry.itemLimit?.toString() ?: defaultLabel,
+                    options = listOf("" to defaultLabel) +
+                        HomeSectionEntry.itemLimits.map { it.toString() to it.toString() },
+                    onOptionSelected = { onChangeItemLimit(it.toIntOrNull()) },
+                )
+            }
         }
         if (showDivider) {
             SettingsItemDivider()

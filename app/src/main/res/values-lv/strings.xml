@@ -1169,4 +1169,13 @@
     <string name="home_section_unpin">Atspraust no sākumlapas</string>
     <string name="home_section_nothing_to_pin">Nav citu piespraužamu vienumu</string>
     <string name="home_section_open_pin">Atvērt</string>
+    <string name="settings_startup_tab">Sākuma cilne</string>
+    <string name="settings_startup_last_tab">Pēdējā izmantotā cilne</string>
+    <string name="settings_default_home_filter">Sākumlapas noklusējuma filtrs</string>
+    <string name="home_section_item_limit">Rādāmo vienumu skaits</string>
+    <string name="settings_player_time_display">Laika rādījums</string>
+    <string name="player_time_track_remaining">Ieraksta atlikušais laiks</string>
+    <string name="player_time_elapsed_total">Pagājušais laiks un kopējais ilgums</string>
+    <string name="player_time_chapter_remaining">Nodaļas atlikušais laiks</string>
+    <string name="player_time_book_remaining">Grāmatas atlikušais laiks</string>
 </resources>

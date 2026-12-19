@@ -1169,4 +1169,13 @@
     <string name="home_section_unpin">Ukloni s početne</string>
     <string name="home_section_nothing_to_pin">Nema više stavki za prikvačiti</string>
     <string name="home_section_open_pin">Otvori</string>
+    <string name="settings_startup_tab">Početna kartica</string>
+    <string name="settings_startup_last_tab">Zadnje korištena kartica</string>
+    <string name="settings_default_home_filter">Zadani filtar početne stranice</string>
+    <string name="home_section_item_limit">Broj prikazanih stavki</string>
+    <string name="settings_player_time_display">Prikaz vremena</string>
+    <string name="player_time_track_remaining">Preostalo vrijeme zapisa</string>
+    <string name="player_time_elapsed_total">Proteklo vrijeme i ukupno trajanje</string>
+    <string name="player_time_chapter_remaining">Preostalo vrijeme poglavlja</string>
+    <string name="player_time_book_remaining">Preostalo vrijeme knjige</string>
 </resources>

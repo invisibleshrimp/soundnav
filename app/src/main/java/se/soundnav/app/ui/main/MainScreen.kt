@@ -116,6 +116,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -149,6 +150,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import se.soundnav.app.AppContainer
 import se.soundnav.app.BuildConfig
@@ -242,6 +245,7 @@ import se.soundnav.app.ui.player.MiniPlayerCompactHeight
 import se.soundnav.app.ui.player.LocalMiniPlayerHeight
 import se.soundnav.app.ui.player.SoundnavCastButton
 import se.soundnav.app.ui.player.SoundnavFullScreenPlayer
+import se.soundnav.app.ui.player.bookTrackTiming
 import se.soundnav.app.ui.player.SoundnavMiniPlayer
 import se.soundnav.app.data.local.SavedAudiobookSeek
 import se.soundnav.app.ui.player.ProgressConflictNotice
@@ -577,6 +581,7 @@ fun MainScreen(
     var audiobookPlayJob by remember { mutableStateOf<Job?>(null) }
     var retryPlaybackRequest by remember { mutableStateOf<(() -> Unit)?>(null) }
     var playerAbsTracks by remember { mutableStateOf<List<Song>>(emptyList()) }
+    var playerBookDurationSeconds by remember { mutableStateOf<Double?>(null) }
     var playerAbsBookId by remember { mutableStateOf<String?>(null) }
     var playerAbsBookmarks by remember { mutableStateOf<List<AbsBookmark>>(emptyList()) }
     var playerBookmarkNotes by remember { mutableStateOf<Map<Long, String>>(emptyMap()) }
@@ -608,6 +613,27 @@ fun MainScreen(
     }
     var statsTabVisible by remember {
         mutableStateOf(container.isStatsTabVisible())
+    }
+    var startupTabOpened by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(currentRoute) {
+        val tab = BottomNavTabId.fromStorage(currentRoute)
+        if (!startupTabOpened && currentRoute != null) {
+            startupTabOpened = true
+            if (tab == BottomNavTabId.Home) {
+                val prefs = container.appPreferenceStore
+                val initialTab = prefs.getStartupTab().resolve(
+                    lastTab = prefs.getLastBottomTab(),
+                    musicVisible = musicTabVisible,
+                    audiobooksVisible = audiobooksTabVisible,
+                    statsVisible = statsTabVisible,
+                )
+                if (initialTab != BottomNavTabId.Home) {
+                    navController.navigate(initialTab.storageValue) { launchSingleTop = true }
+                    return@LaunchedEffect
+                }
+            }
+        }
+        if (tab != null) container.appPreferenceStore.setLastBottomTab(tab)
     }
     val showTopBar = currentRoute?.startsWith("playlist/") != true &&
         currentRoute?.startsWith("album/") != true &&
@@ -743,6 +769,7 @@ fun MainScreen(
             playerAbsChapters = emptyList()
             playerAbsTracks = emptyList()
             playerAbsBookId = null
+            playerBookDurationSeconds = null
             playerAbsBookmarks = emptyList()
             playerBookmarkNotes = emptyMap()
             return@LaunchedEffect
@@ -753,9 +780,14 @@ fun MainScreen(
             playerAbsChapters = emptyList()
             playerAbsTracks = emptyList()
             playerAbsBookId = null
+            playerBookDurationSeconds = null
             playerAbsBookmarks = emptyList()
             playerBookmarkNotes = emptyMap()
         } else {
+            if (playerAbsBookId != bookId) {
+                playerAbsChapters = emptyList()
+                playerBookDurationSeconds = null
+            }
             playerAbsBookId = bookId
             playerAbsTracks = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 container.offlineLibrary.offlineBookTracks(bookId)
@@ -766,9 +798,12 @@ fun MainScreen(
                 playerBookmarkNotes = emptyMap()
                 return@LaunchedEffect
             }
-            playerAbsChapters = runCatching {
-                container.audiobookshelfRepository.getBookDetail(bookId).chapters
-            }.getOrDefault(emptyList())
+            val detail = runCatching {
+                container.audiobookshelfRepository.getBookDetail(bookId)
+            }.getOrNull()
+            currentCoroutineContext().ensureActive()
+            playerAbsChapters = detail?.chapters.orEmpty()
+            playerBookDurationSeconds = detail?.book?.durationSeconds
             playerAbsBookmarks = runCatching {
                 container.audiobookshelfRepository.getBookmarksForBook(bookId)
             }.getOrDefault(emptyList())
@@ -2531,6 +2566,9 @@ fun MainScreen(
                 audiobookSkipIntervalSeconds = container.audiobooksPreferenceStore.getSkipIntervalSeconds().seconds
             }
         }
+        val bookTiming = remember(playerAbsTracks, trackId, playbackState.durationMs, playerBookDurationSeconds) {
+            bookTrackTiming(playerAbsTracks, trackId, playbackState.durationMs, playerBookDurationSeconds)
+        }
         val bookPositionSeconds = remember(
             playerAbsTracks,
             playbackState.currentQueueIndex,
@@ -2553,6 +2591,7 @@ fun MainScreen(
             sleepTimerMinutes = sleepTimerMinutes,
             chapters = playerAbsChapters,
             bookPositionSeconds = bookPositionSeconds,
+            bookTiming = bookTiming,
             bookmarks = playerAbsBookmarks,
             bookmarkNotes = playerBookmarkNotes,
             skipIntervalSeconds = audiobookSkipIntervalSeconds,

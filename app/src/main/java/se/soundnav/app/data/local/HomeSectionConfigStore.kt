@@ -24,6 +24,7 @@ class HomeSectionConfigStore(context: Context) {
                         put(KEY_ID, entry.id.id)
                         put(KEY_VISIBLE, entry.visible)
                         put(KEY_LAYOUT, entry.layout.name)
+                        entry.itemLimit?.let { put(KEY_ITEM_LIMIT, it) }
                         entry.pin?.let {
                             put(KEY_MEDIA_ID, it.mediaId)
                             put(KEY_TITLE, it.title)
@@ -49,7 +50,8 @@ class HomeSectionConfigStore(context: Context) {
                     val serverScope = obj.optString(KEY_SERVER_SCOPE).takeIf { it.isNotBlank() } ?: continue
                     HomePin(mediaId, obj.optString(KEY_TITLE), serverScope)
                 } else null
-                add(HomeSectionEntry(id, obj.optBoolean(KEY_VISIBLE, true), layout, pin))
+                val itemLimit = obj.optInt(KEY_ITEM_LIMIT).takeIf { it in HomeSectionEntry.itemLimits }
+                add(HomeSectionEntry(id, obj.optBoolean(KEY_VISIBLE, true), layout, pin, itemLimit))
             }
         }
         return mergeWithDefaults(parsed.distinctBy { it.key })
@@ -67,6 +69,7 @@ class HomeSectionConfigStore(context: Context) {
         const val KEY_ID = "id"
         const val KEY_VISIBLE = "visible"
         const val KEY_LAYOUT = "layout"
+        const val KEY_ITEM_LIMIT = "itemLimit"
         const val KEY_MEDIA_ID = "mediaId"
         const val KEY_TITLE = "title"
         const val KEY_SERVER_SCOPE = "serverScope"
