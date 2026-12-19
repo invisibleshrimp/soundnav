@@ -1215,4 +1215,21 @@
     <string name="settings_layout_audiobooks_hint">Omslagsstørrelse og lytteframdrift for lydbøker.</string>
     <string name="settings_layout_stats">Statistikkoppsett</string>
     <string name="settings_layout_stats_hint">Diagramfarger på Statistikk-fanen.</string>
+    <string name="settings_layout_menus">Menyer</string>
+    <string name="settings_layout_menus_hint">Ikoner, ikonbakgrunner, avstand og avrunding i menyer som glir opp nedenfra.</string>
+    <string name="settings_menu_icon_shape">Ikonbakgrunn</string>
+    <string name="settings_menu_icon_color">Ikonfarger</string>
+    <string name="settings_menu_icon_size">Ikonstørrelse</string>
+    <string name="settings_menu_row_spacing">Radavstand</string>
+    <string name="settings_menu_corners">Hjørneavrunding</string>
+    <string name="settings_menu_scrim">Bakgrunnsdemping</string>
+    <string name="settings_menu_subtitles">Vis beskrivelser</string>
+    <string name="settings_menu_dividers">Linjer mellom rader</string>
+    <string name="settings_menu_drag_handle">Vis drahåndtak</string>
+    <string name="settings_menu_preview_title">Sangtittel</string>
+    <string name="menu_option_circle">Sirkel</string>
+    <string name="menu_option_accent_tint">Aksenttone</string>
+    <string name="menu_option_colorful">Fargerik</string>
+    <string name="menu_option_small">Liten</string>
+    <string name="menu_option_large">Stor</string>
 </resources>

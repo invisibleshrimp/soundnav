@@ -1231,4 +1231,21 @@
     <string name="settings_layout_audiobooks_hint">Tamaño de portada y progreso de escucha para audiolibros.</string>
     <string name="settings_layout_stats">Diseño de estadísticas</string>
     <string name="settings_layout_stats_hint">Colores de los gráficos en la pestaña Estadísticas.</string>
+    <string name="settings_layout_menus">Menús</string>
+    <string name="settings_layout_menus_hint">Iconos, fondos de iconos, espaciado y redondeo de los menús que se deslizan desde abajo.</string>
+    <string name="settings_menu_icon_shape">Fondo de iconos</string>
+    <string name="settings_menu_icon_color">Colores de iconos</string>
+    <string name="settings_menu_icon_size">Tamaño de iconos</string>
+    <string name="settings_menu_row_spacing">Espaciado de filas</string>
+    <string name="settings_menu_corners">Redondeo de esquinas</string>
+    <string name="settings_menu_scrim">Oscurecimiento del fondo</string>
+    <string name="settings_menu_subtitles">Mostrar descripciones</string>
+    <string name="settings_menu_dividers">Líneas entre filas</string>
+    <string name="settings_menu_drag_handle">Mostrar tirador</string>
+    <string name="settings_menu_preview_title">Título de la canción</string>
+    <string name="menu_option_circle">Círculo</string>
+    <string name="menu_option_accent_tint">Tono de acento</string>
+    <string name="menu_option_colorful">Colorido</string>
+    <string name="menu_option_small">Pequeño</string>
+    <string name="menu_option_large">Grande</string>
 </resources>

@@ -1215,4 +1215,21 @@
     <string name="settings_layout_audiobooks_hint">Kaane suurus ja kuulamise edenemine audioraamatutele.</string>
     <string name="settings_layout_stats">Statistika paigutus</string>
     <string name="settings_layout_stats_hint">Diagrammide värvid statistika vahekaardil.</string>
+    <string name="settings_layout_menus">Menüüd</string>
+    <string name="settings_layout_menus_hint">Ikoonid, ikoonide taustad, vahed ja ümardus alt üles libisevates menüüdes.</string>
+    <string name="settings_menu_icon_shape">Ikooni taust</string>
+    <string name="settings_menu_icon_color">Ikoonide värvid</string>
+    <string name="settings_menu_icon_size">Ikooni suurus</string>
+    <string name="settings_menu_row_spacing">Ridade vahe</string>
+    <string name="settings_menu_corners">Nurkade ümardus</string>
+    <string name="settings_menu_scrim">Tausta tumendus</string>
+    <string name="settings_menu_subtitles">Kuva kirjeldused</string>
+    <string name="settings_menu_dividers">Jooned ridade vahel</string>
+    <string name="settings_menu_drag_handle">Kuva lohistuspide</string>
+    <string name="settings_menu_preview_title">Loo pealkiri</string>
+    <string name="menu_option_circle">Ring</string>
+    <string name="menu_option_accent_tint">Rõhutooni varjund</string>
+    <string name="menu_option_colorful">Värviline</string>
+    <string name="menu_option_small">Väike</string>
+    <string name="menu_option_large">Suur</string>
 </resources>

@@ -1216,4 +1216,21 @@
     <string name="settings_layout_audiobooks_hint">Размер на обложките и напредък на слушането за аудиокнигите.</string>
     <string name="settings_layout_stats">Оформление на статистиката</string>
     <string name="settings_layout_stats_hint">Цветове на графиките в раздела Статистика.</string>
+    <string name="settings_layout_menus">Менюта</string>
+    <string name="settings_layout_menus_hint">Икони, фонове на иконите, разстояния и заобляне в менютата, които се плъзгат отдолу.</string>
+    <string name="settings_menu_icon_shape">Фон на иконите</string>
+    <string name="settings_menu_icon_color">Цветове на иконите</string>
+    <string name="settings_menu_icon_size">Размер на иконите</string>
+    <string name="settings_menu_row_spacing">Разстояние между редовете</string>
+    <string name="settings_menu_corners">Заобляне на ъглите</string>
+    <string name="settings_menu_scrim">Затъмняване на фона</string>
+    <string name="settings_menu_subtitles">Показване на описания</string>
+    <string name="settings_menu_dividers">Линии между редовете</string>
+    <string name="settings_menu_drag_handle">Показване на дръжка</string>
+    <string name="settings_menu_preview_title">Заглавие на песента</string>
+    <string name="menu_option_circle">Кръг</string>
+    <string name="menu_option_accent_tint">Оттенък на акцента</string>
+    <string name="menu_option_colorful">Цветно</string>
+    <string name="menu_option_small">Малък</string>
+    <string name="menu_option_large">Голям</string>
 </resources>

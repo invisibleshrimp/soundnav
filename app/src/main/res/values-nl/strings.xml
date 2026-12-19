@@ -1215,4 +1215,21 @@
     <string name="settings_layout_audiobooks_hint">Hoesgrootte en luistervoortgang voor luisterboeken.</string>
     <string name="settings_layout_stats">Statistiekindeling</string>
     <string name="settings_layout_stats_hint">Grafiekkleuren op het tabblad Statistieken.</string>
+    <string name="settings_layout_menus">Menu’s</string>
+    <string name="settings_layout_menus_hint">Pictogrammen, pictogramachtergronden, afstand en afronding in menu’s die van onderen omhoog schuiven.</string>
+    <string name="settings_menu_icon_shape">Pictogramachtergrond</string>
+    <string name="settings_menu_icon_color">Pictogramkleuren</string>
+    <string name="settings_menu_icon_size">Pictogramgrootte</string>
+    <string name="settings_menu_row_spacing">Regelafstand</string>
+    <string name="settings_menu_corners">Afronding van hoeken</string>
+    <string name="settings_menu_scrim">Dimmen van achtergrond</string>
+    <string name="settings_menu_subtitles">Beschrijvingen tonen</string>
+    <string name="settings_menu_dividers">Lijnen tussen regels</string>
+    <string name="settings_menu_drag_handle">Sleepgreep tonen</string>
+    <string name="settings_menu_preview_title">Nummertitel</string>
+    <string name="menu_option_circle">Cirkel</string>
+    <string name="menu_option_accent_tint">Accenttint</string>
+    <string name="menu_option_colorful">Kleurrijk</string>
+    <string name="menu_option_small">Klein</string>
+    <string name="menu_option_large">Groot</string>
 </resources>

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -38,6 +39,7 @@ import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -70,7 +72,10 @@ import se.soundnav.app.data.network.model.Album
 import se.soundnav.app.data.network.model.Artist
 import se.soundnav.app.data.network.model.Playlist
 import se.soundnav.app.data.network.model.Song
+import se.soundnav.app.data.local.MenuIconColor
+import se.soundnav.app.data.local.MenuIconShape
 import se.soundnav.app.ui.theme.DownloadedGreen
+import se.soundnav.app.ui.theme.LocalAppearanceOptions
 import se.soundnav.app.ui.theme.OnSoundnavPurple
 import se.soundnav.app.ui.theme.SoundnavPurple
 import se.soundnav.app.ui.theme.SoundnavPurpleLight
@@ -196,6 +201,7 @@ fun ItemActionsSheet(
                     successIcon = action.successIcon,
                     successTint = action.successTint,
                     enabled = !isProcessing && confirmingIndex < 0,
+                    firstInList = index == 0,
                     onClick = {
                         if (action.animateSuccess && action.onClickAsync != null) {
                             isProcessing = true
@@ -265,16 +271,18 @@ fun PlaylistPickerSheet(
                             icon = Icons.Default.Add,
                             label = stringResource(R.string.item_action_create_playlist),
                             subtitle = stringResource(R.string.item_action_create_playlist_hint),
+                            firstInList = true,
                             onClick = {
                                 createPlaylist()
                                 onDismiss()
                             },
                         )
                     }
-                    playlists.forEach { playlist ->
+                    playlists.forEachIndexed { index, playlist ->
                         ItemActionRow(
                             icon = Icons.AutoMirrored.Filled.PlaylistAdd,
                             label = playlist.name,
+                            firstInList = index == 0 && onCreatePlaylist == null,
                             subtitle = stringResource(
                                 R.string.playlist_song_count,
                                 playlist.songCount,
@@ -319,6 +327,18 @@ fun AnimatedActionIcon(
     }
 }
 
+/** Hues used by [MenuIconColor.COLORFUL]; each action keeps the same hue via its label. */
+private val ColorfulMenuIconHues = listOf(
+    Color(0xFF7E8CF0),
+    Color(0xFFE5739A),
+    Color(0xFF4DB6AC),
+    Color(0xFFF0A453),
+    Color(0xFF9C7BE0),
+    Color(0xFF5DA9E9),
+    Color(0xFF8BC34A),
+    Color(0xFFE57C5B),
+)
+
 @Composable
 fun BottomMenuActionIconBox(
     icon: ImageVector,
@@ -328,31 +348,48 @@ fun BottomMenuActionIconBox(
     showSuccess: Boolean = false,
     successIcon: ImageVector = Icons.Default.CheckCircle,
     successTint: Color = DownloadedGreen,
+    colorKey: String? = null,
 ) {
-    val containerColor = when {
-        destructive -> MaterialTheme.colorScheme.error.copy(alpha = 0.15f)
-        highlighted -> OnSoundnavPurple
-        else -> BottomMenuActionIconContainerMuted
+    val appearance = LocalAppearanceOptions.current
+    val size = appearance.menuIconSize
+    val accent = SoundnavPurple
+    val hue = ColorfulMenuIconHues[((colorKey ?: icon.name).hashCode() and Int.MAX_VALUE) % ColorfulMenuIconHues.size]
+    val (containerColor, iconTint) = when {
+        destructive -> MaterialTheme.colorScheme.error.copy(alpha = 0.15f) to MaterialTheme.colorScheme.error
+        highlighted -> OnSoundnavPurple to SoundnavPurple
+        else -> when (appearance.menuIconColor) {
+            MenuIconColor.MUTED -> BottomMenuActionIconContainerMuted to MaterialTheme.colorScheme.onSurface
+            MenuIconColor.ACCENT_TINT -> accent.copy(alpha = 0.18f) to accent
+            MenuIconColor.ACCENT -> accent to OnSoundnavPurple
+            MenuIconColor.COLORFUL -> hue.copy(alpha = 0.2f) to hue
+        }
     }
-    val iconTint = when {
-        destructive -> MaterialTheme.colorScheme.error
-        highlighted -> SoundnavPurple
-        else -> MaterialTheme.colorScheme.onSurface
+    val shape = when (appearance.menuIconShape) {
+        MenuIconShape.ROUNDED, MenuIconShape.NONE -> RoundedCornerShape(BottomMenuActionIconContainerRadius * size.boxDp / 48)
+        MenuIconShape.CIRCLE -> CircleShape
+        MenuIconShape.SQUARE -> RoundedCornerShape(4.dp)
+    }
+    val bareIcon = appearance.menuIconShape == MenuIconShape.NONE
+    // A bare icon on a solid accent box would be invisible, so it takes the box colour instead.
+    val tint = if (bareIcon && !destructive && !highlighted && appearance.menuIconColor == MenuIconColor.ACCENT) {
+        accent
+    } else {
+        iconTint
     }
     Box(
         modifier = modifier
-            .size(BottomMenuActionIconContainerSize)
-            .clip(RoundedCornerShape(BottomMenuActionIconContainerRadius))
-            .background(containerColor),
+            .size(if (bareIcon) size.iconDp.dp + 8.dp else size.boxDp.dp)
+            .clip(shape)
+            .then(if (bareIcon) Modifier else Modifier.background(containerColor)),
         contentAlignment = Alignment.Center,
     ) {
         AnimatedActionIcon(
             showSuccess = showSuccess,
             icon = icon,
             successIcon = successIcon,
-            iconTint = iconTint,
+            iconTint = tint,
             successTint = successTint,
-            size = BottomMenuActionRowIconSize,
+            size = size.iconDp.dp,
         )
     }
 }
@@ -369,11 +406,17 @@ fun ItemActionRow(
     successIcon: ImageVector = Icons.Default.CheckCircle,
     successTint: Color = DownloadedGreen,
     enabled: Boolean = true,
+    /** The first row in a menu gets no divider above it when menu dividers are on. */
+    firstInList: Boolean = false,
 ) {
     val textColor = if (destructive) {
         MaterialTheme.colorScheme.error
     } else {
         MaterialTheme.colorScheme.onSurface
+    }
+    val appearance = LocalAppearanceOptions.current
+    if (appearance.menuDividers && !firstInList) {
+        HorizontalDivider(color = BottomMenuSheetDividerColor)
     }
     Row(
         modifier = Modifier
@@ -387,7 +430,7 @@ fun ItemActionRow(
             )
             .padding(
                 horizontal = BottomMenuActionRowHorizontalPadding,
-                vertical = BottomMenuActionRowVerticalPadding,
+                vertical = appearance.menuRowSpacing.verticalDp.dp,
             ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(BottomMenuActionRowIconSpacing),
@@ -399,6 +442,7 @@ fun ItemActionRow(
             showSuccess = showSuccess,
             successIcon = successIcon,
             successTint = successTint,
+            colorKey = label,
         )
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -410,7 +454,7 @@ fun ItemActionRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (!subtitle.isNullOrBlank()) {
+            if (!subtitle.isNullOrBlank() && appearance.menuShowSubtitles) {
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,

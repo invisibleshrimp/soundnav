@@ -1280,4 +1280,21 @@
     <string name="settings_layout_audiobooks_hint">Omslagsstorlek och lyssningsförlopp för ljudböcker.</string>
     <string name="settings_layout_stats">Statistiklayout</string>
     <string name="settings_layout_stats_hint">Diagramfärger på fliken Statistik.</string>
+    <string name="settings_layout_menus">Menyer</string>
+    <string name="settings_layout_menus_hint">Ikoner, ikonbakgrunder, avstånd och rundning i menyer som glider upp nerifrån.</string>
+    <string name="settings_menu_icon_shape">Ikonbakgrund</string>
+    <string name="settings_menu_icon_color">Ikonfärger</string>
+    <string name="settings_menu_icon_size">Ikonstorlek</string>
+    <string name="settings_menu_row_spacing">Radavstånd</string>
+    <string name="settings_menu_corners">Hörnrundning</string>
+    <string name="settings_menu_scrim">Bakgrundsdämpning</string>
+    <string name="settings_menu_subtitles">Visa beskrivningar</string>
+    <string name="settings_menu_dividers">Linjer mellan rader</string>
+    <string name="settings_menu_drag_handle">Visa draghandtag</string>
+    <string name="settings_menu_preview_title">Låttitel</string>
+    <string name="menu_option_circle">Cirkel</string>
+    <string name="menu_option_accent_tint">Accentton</string>
+    <string name="menu_option_colorful">Färgglad</string>
+    <string name="menu_option_small">Liten</string>
+    <string name="menu_option_large">Stor</string>
 </resources>

@@ -1215,4 +1215,21 @@
     <string name="settings_layout_audiobooks_hint">Vāciņu izmērs un klausīšanās progress audiogrāmatām.</string>
     <string name="settings_layout_stats">Statistikas izkārtojums</string>
     <string name="settings_layout_stats_hint">Diagrammu krāsas cilnē Statistika.</string>
+    <string name="settings_layout_menus">Izvēlnes</string>
+    <string name="settings_layout_menus_hint">Ikonas, ikonu fons, atstarpes un noapaļojums izvēlnēs, kas izslīd no apakšas.</string>
+    <string name="settings_menu_icon_shape">Ikonu fons</string>
+    <string name="settings_menu_icon_color">Ikonu krāsas</string>
+    <string name="settings_menu_icon_size">Ikonu izmērs</string>
+    <string name="settings_menu_row_spacing">Rindu atstarpe</string>
+    <string name="settings_menu_corners">Stūru noapaļojums</string>
+    <string name="settings_menu_scrim">Fona aptumšojums</string>
+    <string name="settings_menu_subtitles">Rādīt aprakstus</string>
+    <string name="settings_menu_dividers">Līnijas starp rindām</string>
+    <string name="settings_menu_drag_handle">Rādīt vilkšanas rokturi</string>
+    <string name="settings_menu_preview_title">Dziesmas nosaukums</string>
+    <string name="menu_option_circle">Aplis</string>
+    <string name="menu_option_accent_tint">Akcenta tonis</string>
+    <string name="menu_option_colorful">Krāsains</string>
+    <string name="menu_option_small">Mazs</string>
+    <string name="menu_option_large">Liels</string>
 </resources>

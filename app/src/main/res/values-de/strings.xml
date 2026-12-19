@@ -1216,4 +1216,21 @@
     <string name="settings_layout_audiobooks_hint">Covergröße und Hörfortschritt für Hörbücher.</string>
     <string name="settings_layout_stats">Statistik-Layout</string>
     <string name="settings_layout_stats_hint">Diagrammfarben im Statistik-Tab.</string>
+    <string name="settings_layout_menus">Menüs</string>
+    <string name="settings_layout_menus_hint">Symbole, Symbolhintergründe, Abstände und Rundungen in Menüs, die von unten hereingleiten.</string>
+    <string name="settings_menu_icon_shape">Symbolhintergrund</string>
+    <string name="settings_menu_icon_color">Symbolfarben</string>
+    <string name="settings_menu_icon_size">Symbolgröße</string>
+    <string name="settings_menu_row_spacing">Zeilenabstand</string>
+    <string name="settings_menu_corners">Eckenrundung</string>
+    <string name="settings_menu_scrim">Abdunkelung des Hintergrunds</string>
+    <string name="settings_menu_subtitles">Beschreibungen anzeigen</string>
+    <string name="settings_menu_dividers">Linien zwischen Zeilen</string>
+    <string name="settings_menu_drag_handle">Ziehgriff anzeigen</string>
+    <string name="settings_menu_preview_title">Songtitel</string>
+    <string name="menu_option_circle">Kreis</string>
+    <string name="menu_option_accent_tint">Akzentton</string>
+    <string name="menu_option_colorful">Bunt</string>
+    <string name="menu_option_small">Klein</string>
+    <string name="menu_option_large">Groß</string>
 </resources>

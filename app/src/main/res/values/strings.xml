@@ -1289,4 +1289,21 @@
     <string name="settings_layout_audiobooks_hint">Cover size and listening progress for audiobooks.</string>
     <string name="settings_layout_stats">Stats layout</string>
     <string name="settings_layout_stats_hint">Chart colours on the Stats tab.</string>
+    <string name="settings_layout_menus">Menus</string>
+    <string name="settings_layout_menus_hint">Icons, icon backgrounds, spacing and rounding in menus that slide up from the bottom.</string>
+    <string name="settings_menu_icon_shape">Icon background</string>
+    <string name="settings_menu_icon_color">Icon colours</string>
+    <string name="settings_menu_icon_size">Icon size</string>
+    <string name="settings_menu_row_spacing">Row spacing</string>
+    <string name="settings_menu_corners">Corner rounding</string>
+    <string name="settings_menu_scrim">Background dimming</string>
+    <string name="settings_menu_subtitles">Show descriptions</string>
+    <string name="settings_menu_dividers">Lines between rows</string>
+    <string name="settings_menu_drag_handle">Show drag handle</string>
+    <string name="settings_menu_preview_title">Song title</string>
+    <string name="menu_option_circle">Circle</string>
+    <string name="menu_option_accent_tint">Accent tint</string>
+    <string name="menu_option_colorful">Colourful</string>
+    <string name="menu_option_small">Small</string>
+    <string name="menu_option_large">Large</string>
 </resources>

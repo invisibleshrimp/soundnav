@@ -1215,4 +1215,21 @@
     <string name="settings_layout_audiobooks_hint">Viršelių dydis ir klausymo eiga garsinėms knygoms.</string>
     <string name="settings_layout_stats">Statistikos išdėstymas</string>
     <string name="settings_layout_stats_hint">Diagramų spalvos skirtuke Statistika.</string>
+    <string name="settings_layout_menus">Meniu</string>
+    <string name="settings_layout_menus_hint">Piktogramos, piktogramų fonai, tarpai ir apvalinimas iš apačios iššokančiuose meniu.</string>
+    <string name="settings_menu_icon_shape">Piktogramų fonas</string>
+    <string name="settings_menu_icon_color">Piktogramų spalvos</string>
+    <string name="settings_menu_icon_size">Piktogramų dydis</string>
+    <string name="settings_menu_row_spacing">Eilučių tarpai</string>
+    <string name="settings_menu_corners">Kampų apvalinimas</string>
+    <string name="settings_menu_scrim">Fono patamsinimas</string>
+    <string name="settings_menu_subtitles">Rodyti aprašymus</string>
+    <string name="settings_menu_dividers">Linijos tarp eilučių</string>
+    <string name="settings_menu_drag_handle">Rodyti tempimo rankenėlę</string>
+    <string name="settings_menu_preview_title">Dainos pavadinimas</string>
+    <string name="menu_option_circle">Apskritimas</string>
+    <string name="menu_option_accent_tint">Akcento atspalvis</string>
+    <string name="menu_option_colorful">Spalvinga</string>
+    <string name="menu_option_small">Mažas</string>
+    <string name="menu_option_large">Didelis</string>
 </resources>

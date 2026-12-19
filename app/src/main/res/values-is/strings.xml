@@ -1215,4 +1215,21 @@
     <string name="settings_layout_audiobooks_hint">Umslagsstærð og hlustunarframvinda fyrir hljóðbækur.</string>
     <string name="settings_layout_stats">Útlit tölfræði</string>
     <string name="settings_layout_stats_hint">Litir grafa á tölfræðiflipanum.</string>
+    <string name="settings_layout_menus">Valmyndir</string>
+    <string name="settings_layout_menus_hint">Tákn, bakgrunnur tákna, bil og rúnnun í valmyndum sem renna upp að neðan.</string>
+    <string name="settings_menu_icon_shape">Bakgrunnur tákna</string>
+    <string name="settings_menu_icon_color">Litir tákna</string>
+    <string name="settings_menu_icon_size">Stærð tákna</string>
+    <string name="settings_menu_row_spacing">Línubil</string>
+    <string name="settings_menu_corners">Rúnnun horna</string>
+    <string name="settings_menu_scrim">Deyfing bakgrunns</string>
+    <string name="settings_menu_subtitles">Sýna lýsingar</string>
+    <string name="settings_menu_dividers">Línur milli raða</string>
+    <string name="settings_menu_drag_handle">Sýna dráttarhandfang</string>
+    <string name="settings_menu_preview_title">Heiti lags</string>
+    <string name="menu_option_circle">Hringur</string>
+    <string name="menu_option_accent_tint">Áherslublær</string>
+    <string name="menu_option_colorful">Litríkt</string>
+    <string name="menu_option_small">Lítið</string>
+    <string name="menu_option_large">Stórt</string>
 </resources>

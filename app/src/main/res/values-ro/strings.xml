@@ -1215,4 +1215,21 @@
     <string name="settings_layout_audiobooks_hint">Dimensiunea copertelor și progresul ascultării pentru cărțile audio.</string>
     <string name="settings_layout_stats">Aspect statistici</string>
     <string name="settings_layout_stats_hint">Culorile graficelor din fila Statistici.</string>
+    <string name="settings_layout_menus">Meniuri</string>
+    <string name="settings_layout_menus_hint">Pictograme, fundaluri de pictograme, spațiere și rotunjire în meniurile care glisează de jos.</string>
+    <string name="settings_menu_icon_shape">Fundalul pictogramelor</string>
+    <string name="settings_menu_icon_color">Culorile pictogramelor</string>
+    <string name="settings_menu_icon_size">Dimensiunea pictogramelor</string>
+    <string name="settings_menu_row_spacing">Spațierea rândurilor</string>
+    <string name="settings_menu_corners">Rotunjirea colțurilor</string>
+    <string name="settings_menu_scrim">Întunecarea fundalului</string>
+    <string name="settings_menu_subtitles">Afișează descrierile</string>
+    <string name="settings_menu_dividers">Linii între rânduri</string>
+    <string name="settings_menu_drag_handle">Afișează mânerul</string>
+    <string name="settings_menu_preview_title">Titlul melodiei</string>
+    <string name="menu_option_circle">Cerc</string>
+    <string name="menu_option_accent_tint">Nuanță de accent</string>
+    <string name="menu_option_colorful">Colorat</string>
+    <string name="menu_option_small">Mic</string>
+    <string name="menu_option_large">Mare</string>
 </resources>

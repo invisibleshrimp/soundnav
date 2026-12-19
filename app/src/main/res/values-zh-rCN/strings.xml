@@ -1231,4 +1231,21 @@
     <string name="settings_layout_audiobooks_hint">有声书的封面大小和收听进度。</string>
     <string name="settings_layout_stats">统计布局</string>
     <string name="settings_layout_stats_hint">统计标签页上的图表颜色。</string>
+    <string name="settings_layout_menus">菜单</string>
+    <string name="settings_layout_menus_hint">从底部滑出的菜单中的图标、图标背景、间距和圆角。</string>
+    <string name="settings_menu_icon_shape">图标背景</string>
+    <string name="settings_menu_icon_color">图标颜色</string>
+    <string name="settings_menu_icon_size">图标大小</string>
+    <string name="settings_menu_row_spacing">行间距</string>
+    <string name="settings_menu_corners">圆角</string>
+    <string name="settings_menu_scrim">背景变暗</string>
+    <string name="settings_menu_subtitles">显示说明</string>
+    <string name="settings_menu_dividers">行间分隔线</string>
+    <string name="settings_menu_drag_handle">显示拖动手柄</string>
+    <string name="settings_menu_preview_title">歌曲标题</string>
+    <string name="menu_option_circle">圆形</string>
+    <string name="menu_option_accent_tint">强调色调</string>
+    <string name="menu_option_colorful">多彩</string>
+    <string name="menu_option_small">小</string>
+    <string name="menu_option_large">大</string>
 </resources>

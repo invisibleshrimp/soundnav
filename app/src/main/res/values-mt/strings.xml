@@ -1215,4 +1215,21 @@
     <string name="settings_layout_audiobooks_hint">Daqs tal-qoxra u progress tas-smigħ għall-awdjokotba.</string>
     <string name="settings_layout_stats">Tqassim tal-istatistika</string>
     <string name="settings_layout_stats_hint">Kuluri tal-graffs fit-tab tal-Istatistika.</string>
+    <string name="settings_layout_menus">Menus</string>
+    <string name="settings_layout_menus_hint">Ikoni, sfondi tal-ikoni, spazjar u tondjar fil-menus li jiżżerżqu ’l fuq minn isfel.</string>
+    <string name="settings_menu_icon_shape">Sfond tal-ikoni</string>
+    <string name="settings_menu_icon_color">Kuluri tal-ikoni</string>
+    <string name="settings_menu_icon_size">Daqs tal-ikoni</string>
+    <string name="settings_menu_row_spacing">Spazju bejn ir-ringieli</string>
+    <string name="settings_menu_corners">Tondjar tal-kantunieri</string>
+    <string name="settings_menu_scrim">Dlam tal-isfond</string>
+    <string name="settings_menu_subtitles">Uri d-deskrizzjonijiet</string>
+    <string name="settings_menu_dividers">Linji bejn ir-ringieli</string>
+    <string name="settings_menu_drag_handle">Uri l-manku</string>
+    <string name="settings_menu_preview_title">Titlu tal-kanzunetta</string>
+    <string name="menu_option_circle">Ċirku</string>
+    <string name="menu_option_accent_tint">Sfumatura tal-aċċent</string>
+    <string name="menu_option_colorful">Ikkulurit</string>
+    <string name="menu_option_small">Żgħir</string>
+    <string name="menu_option_large">Kbir</string>
 </resources>

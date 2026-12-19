@@ -1215,4 +1215,21 @@
     <string name="settings_layout_audiobooks_hint">Méid clúdach agus dul chun cinn éisteachta do chloisleabhair.</string>
     <string name="settings_layout_stats">Leagan amach staitisticí</string>
     <string name="settings_layout_stats_hint">Dathanna cairteacha ar an gcluaisín Staitisticí.</string>
+    <string name="settings_layout_menus">Roghchláir</string>
+    <string name="settings_layout_menus_hint">Deilbhíní, cúlraí deilbhíní, spásáil agus cruinniú sna roghchláir a shleamhnaíonn aníos ón mbun.</string>
+    <string name="settings_menu_icon_shape">Cúlra deilbhíní</string>
+    <string name="settings_menu_icon_color">Dathanna deilbhíní</string>
+    <string name="settings_menu_icon_size">Méid deilbhíní</string>
+    <string name="settings_menu_row_spacing">Spásáil sraitheanna</string>
+    <string name="settings_menu_corners">Cruinniú coirnéal</string>
+    <string name="settings_menu_scrim">Dorchú an chúlra</string>
+    <string name="settings_menu_subtitles">Taispeáin cur síos</string>
+    <string name="settings_menu_dividers">Línte idir sraitheanna</string>
+    <string name="settings_menu_drag_handle">Taispeáin hanla tarraingthe</string>
+    <string name="settings_menu_preview_title">Teideal an amhráin</string>
+    <string name="menu_option_circle">Ciorcal</string>
+    <string name="menu_option_accent_tint">Imir aiceanta</string>
+    <string name="menu_option_colorful">Ildaite</string>
+    <string name="menu_option_small">Beag</string>
+    <string name="menu_option_large">Mór</string>
 </resources>

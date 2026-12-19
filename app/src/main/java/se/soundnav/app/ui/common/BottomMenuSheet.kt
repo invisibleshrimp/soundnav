@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
@@ -56,6 +57,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.launch
 import se.soundnav.app.R
+import se.soundnav.app.ui.theme.LocalAppearanceOptions
 import se.soundnav.app.ui.theme.LocalSoundnavColors
 import se.soundnav.app.ui.theme.motionTween
 import androidx.compose.runtime.ReadOnlyComposable
@@ -77,8 +79,6 @@ val BottomMenuBarContainer: Color
     @Composable
     @ReadOnlyComposable
     get() = LocalSoundnavColors.current.bottomBar
-
-private val BottomMenuSheetShape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
 
 private val BottomMenuSheetGlassBorder: Color
     @Composable
@@ -152,14 +152,18 @@ fun BottomMenuSheet(
         Column(
             modifier = modifier.fillMaxWidth(),
         ) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .padding(top = 12.dp, bottom = 4.dp)
-                    .size(width = 40.dp, height = 4.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.18f)),
-            )
+            if (LocalAppearanceOptions.current.menuDragHandle) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .padding(top = 12.dp, bottom = 4.dp)
+                        .size(width = 40.dp, height = 4.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.18f)),
+                )
+            } else {
+                Spacer(modifier = Modifier.height(12.dp))
+            }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -227,6 +231,13 @@ fun SoundnavModalBottomSheet(
     val sheetExit = motionTween<Float>(SheetExitDurationMs)
     val scrimEnter = motionTween<Float>(ScrimEnterDurationMs)
     val scrimExit = motionTween<Float>(ScrimExitDurationMs)
+    val appearance = LocalAppearanceOptions.current
+    val sheetShape = RoundedCornerShape(
+        topStart = appearance.menuCorners.radiusDp.dp,
+        topEnd = appearance.menuCorners.radiusDp.dp,
+    )
+    val baseScrim = BottomMenuSheetScrim
+    val scrimColor = baseScrim.copy(alpha = (baseScrim.alpha * appearance.menuScrim.alpha).coerceIn(0f, 1f))
 
     fun dismissAnimated() {
         scope.launch {
@@ -271,7 +282,7 @@ fun SoundnavModalBottomSheet(
                     .fillMaxSize()
                     .padding(bottom = bottomChromeInset)
                     .graphicsLayer { alpha = scrimAlpha.value }
-                    .background(BottomMenuSheetScrim)
+                    .background(scrimColor)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -290,12 +301,12 @@ fun SoundnavModalBottomSheet(
                             y = (sheetOffsetY.value + dragOffset.coerceAtLeast(0f)).roundToInt(),
                         )
                     }
-                    .clip(BottomMenuSheetShape)
+                    .clip(sheetShape)
                     .background(BottomMenuSheetContainer)
                     .border(
                         width = 1.dp,
                         color = BottomMenuSheetGlassBorder,
-                        shape = BottomMenuSheetShape,
+                        shape = sheetShape,
                     )
                     .pointerInput(Unit) {
                         detectVerticalDragGestures(

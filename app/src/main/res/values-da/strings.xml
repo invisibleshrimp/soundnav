@@ -1216,4 +1216,21 @@
     <string name="settings_layout_audiobooks_hint">Coverstørrelse og lytteforløb for lydbøger.</string>
     <string name="settings_layout_stats">Statistiklayout</string>
     <string name="settings_layout_stats_hint">Diagramfarver på fanen Statistik.</string>
+    <string name="settings_layout_menus">Menuer</string>
+    <string name="settings_layout_menus_hint">Ikoner, ikonbaggrunde, afstand og afrunding i menuer, der glider op nedefra.</string>
+    <string name="settings_menu_icon_shape">Ikonbaggrund</string>
+    <string name="settings_menu_icon_color">Ikonfarver</string>
+    <string name="settings_menu_icon_size">Ikonstørrelse</string>
+    <string name="settings_menu_row_spacing">Rækkeafstand</string>
+    <string name="settings_menu_corners">Afrunding af hjørner</string>
+    <string name="settings_menu_scrim">Dæmpning af baggrund</string>
+    <string name="settings_menu_subtitles">Vis beskrivelser</string>
+    <string name="settings_menu_dividers">Linjer mellem rækker</string>
+    <string name="settings_menu_drag_handle">Vis trækhåndtag</string>
+    <string name="settings_menu_preview_title">Sangtitel</string>
+    <string name="menu_option_circle">Cirkel</string>
+    <string name="menu_option_accent_tint">Accenttone</string>
+    <string name="menu_option_colorful">Farverig</string>
+    <string name="menu_option_small">Lille</string>
+    <string name="menu_option_large">Stor</string>
 </resources>

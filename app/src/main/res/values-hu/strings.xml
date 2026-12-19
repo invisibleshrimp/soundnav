@@ -1215,4 +1215,21 @@
     <string name="settings_layout_audiobooks_hint">Borítóméret és hallgatási előrehaladás a hangoskönyvekhez.</string>
     <string name="settings_layout_stats">Statisztika elrendezése</string>
     <string name="settings_layout_stats_hint">Diagramszínek a Statisztika lapon.</string>
+    <string name="settings_layout_menus">Menük</string>
+    <string name="settings_layout_menus_hint">Ikonok, ikonhátterek, térköz és lekerekítés az alulról felcsúszó menükben.</string>
+    <string name="settings_menu_icon_shape">Ikonháttér</string>
+    <string name="settings_menu_icon_color">Ikonszínek</string>
+    <string name="settings_menu_icon_size">Ikonméret</string>
+    <string name="settings_menu_row_spacing">Sortávolság</string>
+    <string name="settings_menu_corners">Sarkok lekerekítése</string>
+    <string name="settings_menu_scrim">Háttér sötétítése</string>
+    <string name="settings_menu_subtitles">Leírások megjelenítése</string>
+    <string name="settings_menu_dividers">Vonalak a sorok között</string>
+    <string name="settings_menu_drag_handle">Húzófogantyú megjelenítése</string>
+    <string name="settings_menu_preview_title">Dal címe</string>
+    <string name="menu_option_circle">Kör</string>
+    <string name="menu_option_accent_tint">Kiemelőszín-árnyalat</string>
+    <string name="menu_option_colorful">Színes</string>
+    <string name="menu_option_small">Kicsi</string>
+    <string name="menu_option_large">Nagy</string>
 </resources>

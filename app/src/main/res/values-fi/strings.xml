@@ -1215,4 +1215,21 @@
     <string name="settings_layout_audiobooks_hint">Kansikoko ja kuunteluedistyminen äänikirjoille.</string>
     <string name="settings_layout_stats">Tilastojen asettelu</string>
     <string name="settings_layout_stats_hint">Kaavioiden värit Tilastot-välilehdellä.</string>
+    <string name="settings_layout_menus">Valikot</string>
+    <string name="settings_layout_menus_hint">Kuvakkeet, kuvakkeiden taustat, välit ja pyöristys alhaalta liukuvissa valikoissa.</string>
+    <string name="settings_menu_icon_shape">Kuvakkeen tausta</string>
+    <string name="settings_menu_icon_color">Kuvakkeiden värit</string>
+    <string name="settings_menu_icon_size">Kuvakkeen koko</string>
+    <string name="settings_menu_row_spacing">Rivien väli</string>
+    <string name="settings_menu_corners">Kulmien pyöristys</string>
+    <string name="settings_menu_scrim">Taustan himmennys</string>
+    <string name="settings_menu_subtitles">Näytä kuvaukset</string>
+    <string name="settings_menu_dividers">Viivat rivien välissä</string>
+    <string name="settings_menu_drag_handle">Näytä vetokahva</string>
+    <string name="settings_menu_preview_title">Kappaleen nimi</string>
+    <string name="menu_option_circle">Ympyrä</string>
+    <string name="menu_option_accent_tint">Korostesävy</string>
+    <string name="menu_option_colorful">Värikäs</string>
+    <string name="menu_option_small">Pieni</string>
+    <string name="menu_option_large">Suuri</string>
 </resources>

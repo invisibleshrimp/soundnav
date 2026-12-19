@@ -219,7 +219,8 @@ fun HomeScreen(
     val listState = rememberLazyListState()
     ReportScrollToTop(listState = listState)
 
-    suspend fun loadHome(fullScreenSpinner: Boolean, only: HomeSectionId? = null) {
+    // The pull indicator only shows for a pull gesture; opening Home or other reloads refresh quietly.
+    suspend fun loadHome(fullScreenSpinner: Boolean, only: HomeSectionId? = null, fromPull: Boolean = false) {
         // Refresh gestures and settings changes share one load; stale results cannot overwrite it.
         loadMutex.withLock {
             val visible = sectionConfig.filter { it.visible }.map { it.id }.toSet()
@@ -234,7 +235,7 @@ fun HomeScreen(
                 return@withLock
             }
             isLoading = fullScreenSpinner && feed.isEmpty
-            isRefreshing = true
+            isRefreshing = fromPull
             loadingSections = requests.keys
             failedSections = failedSections - requests.keys
             errorMessage = null
@@ -330,7 +331,7 @@ fun HomeScreen(
         onRefresh = {
             if (!isEditMode) {
                 pinRefresh++
-                scope.launch { loadHome(fullScreenSpinner = false) }
+                scope.launch { loadHome(fullScreenSpinner = false, fromPull = true) }
             }
         },
         modifier = Modifier.fillMaxSize(),

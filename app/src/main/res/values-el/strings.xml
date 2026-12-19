@@ -1215,4 +1215,21 @@
     <string name="settings_layout_audiobooks_hint">Μέγεθος εξωφύλλων και πρόοδος ακρόασης για τα ηχοβιβλία.</string>
     <string name="settings_layout_stats">Διάταξη στατιστικών</string>
     <string name="settings_layout_stats_hint">Χρώματα γραφημάτων στην καρτέλα Στατιστικά.</string>
+    <string name="settings_layout_menus">Μενού</string>
+    <string name="settings_layout_menus_hint">Εικονίδια, φόντα εικονιδίων, αποστάσεις και στρογγύλεμα στα μενού που ανεβαίνουν από κάτω.</string>
+    <string name="settings_menu_icon_shape">Φόντο εικονιδίων</string>
+    <string name="settings_menu_icon_color">Χρώματα εικονιδίων</string>
+    <string name="settings_menu_icon_size">Μέγεθος εικονιδίων</string>
+    <string name="settings_menu_row_spacing">Απόσταση γραμμών</string>
+    <string name="settings_menu_corners">Στρογγύλεμα γωνιών</string>
+    <string name="settings_menu_scrim">Σκίαση φόντου</string>
+    <string name="settings_menu_subtitles">Εμφάνιση περιγραφών</string>
+    <string name="settings_menu_dividers">Γραμμές μεταξύ σειρών</string>
+    <string name="settings_menu_drag_handle">Εμφάνιση λαβής</string>
+    <string name="settings_menu_preview_title">Τίτλος τραγουδιού</string>
+    <string name="menu_option_circle">Κύκλος</string>
+    <string name="menu_option_accent_tint">Απόχρωση έμφασης</string>
+    <string name="menu_option_colorful">Πολύχρωμο</string>
+    <string name="menu_option_small">Μικρό</string>
+    <string name="menu_option_large">Μεγάλο</string>
 </resources>

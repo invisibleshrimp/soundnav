@@ -1231,4 +1231,21 @@
     <string name="settings_layout_audiobooks_hint">ऑडियोबुक के लिए कवर का आकार और सुनने की प्रगति।</string>
     <string name="settings_layout_stats">आँकड़ों का लेआउट</string>
     <string name="settings_layout_stats_hint">आँकड़े टैब पर चार्ट के रंग।</string>
+    <string name="settings_layout_menus">मेनू</string>
+    <string name="settings_layout_menus_hint">नीचे से ऊपर आने वाले मेनू में आइकन, आइकन पृष्ठभूमि, दूरी और गोलाई।</string>
+    <string name="settings_menu_icon_shape">आइकन पृष्ठभूमि</string>
+    <string name="settings_menu_icon_color">आइकन के रंग</string>
+    <string name="settings_menu_icon_size">आइकन का आकार</string>
+    <string name="settings_menu_row_spacing">पंक्तियों के बीच दूरी</string>
+    <string name="settings_menu_corners">कोनों की गोलाई</string>
+    <string name="settings_menu_scrim">पृष्ठभूमि को धुंधला करना</string>
+    <string name="settings_menu_subtitles">विवरण दिखाएँ</string>
+    <string name="settings_menu_dividers">पंक्तियों के बीच रेखाएँ</string>
+    <string name="settings_menu_drag_handle">खींचने का हैंडल दिखाएँ</string>
+    <string name="settings_menu_preview_title">गाने का शीर्षक</string>
+    <string name="menu_option_circle">वृत्त</string>
+    <string name="menu_option_accent_tint">एक्सेंट रंगत</string>
+    <string name="menu_option_colorful">रंगीन</string>
+    <string name="menu_option_small">छोटा</string>
+    <string name="menu_option_large">बड़ा</string>
 </resources>

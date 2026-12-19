@@ -1215,4 +1215,21 @@
     <string name="settings_layout_audiobooks_hint">Velikost naslovnic in napredek poslušanja za zvočne knjige.</string>
     <string name="settings_layout_stats">Postavitev statistike</string>
     <string name="settings_layout_stats_hint">Barve grafikonov na zavihku Statistika.</string>
+    <string name="settings_layout_menus">Meniji</string>
+    <string name="settings_layout_menus_hint">Ikone, ozadja ikon, razmiki in zaobljenost menijev, ki zdrsnejo od spodaj.</string>
+    <string name="settings_menu_icon_shape">Ozadje ikon</string>
+    <string name="settings_menu_icon_color">Barve ikon</string>
+    <string name="settings_menu_icon_size">Velikost ikon</string>
+    <string name="settings_menu_row_spacing">Razmik vrstic</string>
+    <string name="settings_menu_corners">Zaobljenost vogalov</string>
+    <string name="settings_menu_scrim">Zatemnitev ozadja</string>
+    <string name="settings_menu_subtitles">Prikaži opise</string>
+    <string name="settings_menu_dividers">Črte med vrsticami</string>
+    <string name="settings_menu_drag_handle">Prikaži ročico</string>
+    <string name="settings_menu_preview_title">Naslov skladbe</string>
+    <string name="menu_option_circle">Krog</string>
+    <string name="menu_option_accent_tint">Odtenek poudarka</string>
+    <string name="menu_option_colorful">Pisano</string>
+    <string name="menu_option_small">Majhno</string>
+    <string name="menu_option_large">Veliko</string>
 </resources>

@@ -56,6 +56,24 @@ enum class AudiobookProgressColor { ACCENT, WHITE, GREEN }
 /** Colour set of the soft colour backdrop on Home. ACCENT follows the app's accent colour. */
 enum class HomeBackdropStyle { AURORA, SUNSET, OCEAN, FOREST, BERRY, EMBER, ACCENT }
 
+/** Bottom menus (item actions, pickers): shape behind each row icon. NONE draws the bare icon. */
+enum class MenuIconShape { ROUNDED, CIRCLE, SQUARE, NONE }
+
+/** Bottom menus: colour of row icons and their backgrounds. COLORFUL gives each action its own hue. */
+enum class MenuIconColor { MUTED, ACCENT_TINT, ACCENT, COLORFUL }
+
+/** Bottom menus: icon size and its background box, in dp. */
+enum class MenuIconSize(val iconDp: Int, val boxDp: Int) { SMALL(20, 40), MEDIUM(24, 48), LARGE(28, 56) }
+
+/** Bottom menus: vertical padding of each row, in dp. */
+enum class MenuRowSpacing(val verticalDp: Int) { COMPACT(6), DEFAULT(12), SPACIOUS(18) }
+
+/** Bottom menus: top corner radius of the sheet, in dp. */
+enum class MenuCorners(val radiusDp: Int) { SMALL(16), MEDIUM(32), LARGE(44) }
+
+/** Bottom menus: strength of the dimmed backdrop behind the sheet. */
+enum class MenuScrim(val alpha: Float) { LIGHT(0.55f), DEFAULT(1f), DARK(1.25f) }
+
 /** Height of the bottom navigation bar, in dp. */
 enum class BottomNavHeight(val heightDp: Int) { LOW(48), MEDIUM(56), HIGH(68) }
 
@@ -75,6 +93,15 @@ data class AppearanceOptions(
     val bottomNavColor: SoundnavAccentColor? = null,
     val homeColorBackdrop: Boolean = false,
     val homeBackdropStyle: HomeBackdropStyle = HomeBackdropStyle.AURORA,
+    val menuIconShape: MenuIconShape = MenuIconShape.ROUNDED,
+    val menuIconColor: MenuIconColor = MenuIconColor.MUTED,
+    val menuIconSize: MenuIconSize = MenuIconSize.MEDIUM,
+    val menuRowSpacing: MenuRowSpacing = MenuRowSpacing.DEFAULT,
+    val menuCorners: MenuCorners = MenuCorners.MEDIUM,
+    val menuShowSubtitles: Boolean = true,
+    val menuDividers: Boolean = false,
+    val menuDragHandle: Boolean = true,
+    val menuScrim: MenuScrim = MenuScrim.DEFAULT,
     val audiobookProgressStyle: AudiobookProgressStyle = AudiobookProgressStyle.LABELED_BAR,
     val audiobookProgressColor: AudiobookProgressColor = AudiobookProgressColor.ACCENT,
     /** Draw the white rounded box behind the now-playing indicator (bars, dots, paused icon). */

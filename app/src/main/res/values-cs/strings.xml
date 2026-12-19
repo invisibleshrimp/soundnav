@@ -1216,4 +1216,21 @@
     <string name="settings_layout_audiobooks_hint">Velikost obalů a průběh poslechu pro audioknihy.</string>
     <string name="settings_layout_stats">Rozvržení statistik</string>
     <string name="settings_layout_stats_hint">Barvy grafů na kartě Statistiky.</string>
+    <string name="settings_layout_menus">Nabídky</string>
+    <string name="settings_layout_menus_hint">Ikony, pozadí ikon, rozestupy a zaoblení v nabídkách vysouvaných zespodu.</string>
+    <string name="settings_menu_icon_shape">Pozadí ikon</string>
+    <string name="settings_menu_icon_color">Barvy ikon</string>
+    <string name="settings_menu_icon_size">Velikost ikon</string>
+    <string name="settings_menu_row_spacing">Rozestup řádků</string>
+    <string name="settings_menu_corners">Zaoblení rohů</string>
+    <string name="settings_menu_scrim">Ztmavení pozadí</string>
+    <string name="settings_menu_subtitles">Zobrazit popisy</string>
+    <string name="settings_menu_dividers">Čáry mezi řádky</string>
+    <string name="settings_menu_drag_handle">Zobrazit úchyt</string>
+    <string name="settings_menu_preview_title">Název skladby</string>
+    <string name="menu_option_circle">Kruh</string>
+    <string name="menu_option_accent_tint">Odstín zvýraznění</string>
+    <string name="menu_option_colorful">Barevné</string>
+    <string name="menu_option_small">Malé</string>
+    <string name="menu_option_large">Velké</string>
 </resources>

@@ -162,6 +162,7 @@ enum class SettingsCategory {
     MusicLayout,
     AudiobookLayout,
     StatsLayout,
+    MenuLayout,
     App,
     Notifications,
     NotificationHistory,
@@ -189,6 +190,7 @@ val SettingsCategory.titleRes: Int
         SettingsCategory.MusicLayout -> R.string.settings_layout_music
         SettingsCategory.AudiobookLayout -> R.string.settings_layout_audiobooks
         SettingsCategory.StatsLayout -> R.string.settings_layout_stats
+        SettingsCategory.MenuLayout -> R.string.settings_layout_menus
         SettingsCategory.App -> R.string.settings_title_app
         SettingsCategory.Notifications -> R.string.settings_title_notifications
         SettingsCategory.NotificationHistory -> R.string.settings_notifications_history
@@ -208,6 +210,7 @@ val SettingsCategory.parent: SettingsCategory?
         SettingsCategory.MusicLayout,
         SettingsCategory.AudiobookLayout,
         SettingsCategory.StatsLayout,
+        SettingsCategory.MenuLayout,
         -> SettingsCategory.Layout
         SettingsCategory.NotificationHistory -> SettingsCategory.Notifications
         else -> null
@@ -545,6 +548,7 @@ fun SettingsScreen(
             SettingsCategory.MusicLayout,
             SettingsCategory.AudiobookLayout,
             SettingsCategory.StatsLayout,
+            SettingsCategory.MenuLayout,
             -> {
                 readAppearancePreferences()
                 credentials = credentialsStore.getCredentials()
@@ -1271,6 +1275,12 @@ fun SettingsScreen(
                             showDivider = true,
                         )
                         SettingsClickRow(
+                            title = stringResource(R.string.settings_layout_menus),
+                            subtitle = stringResource(R.string.settings_layout_menus_hint),
+                            onClick = { onOpenCategory(SettingsCategory.MenuLayout) },
+                            showDivider = true,
+                        )
+                        SettingsClickRow(
                             title = stringResource(R.string.settings_layout_library),
                             subtitle = stringResource(R.string.settings_layout_library_hint),
                             onClick = { onOpenCategory(SettingsCategory.LibraryLayout) },
@@ -1625,6 +1635,8 @@ fun SettingsScreen(
                         AudiobookProgressSettings(appearance, appPrefs::setAppearanceOptions)
                     }
                 }
+
+                SettingsCategory.MenuLayout -> MenuSheetSettings(appearance, appPrefs::setAppearanceOptions)
 
                 SettingsCategory.StatsLayout -> {
                     SettingsHubSection(title = stringResource(R.string.settings_section_appearance_stats)) {
