@@ -1314,13 +1314,9 @@ fun SettingsScreen(
                             title = stringResource(R.string.settings_bottom_nav_color),
                             showDivider = true,
                         ) {
-                            val themeColor = stringResource(R.string.settings_library_density_default)
-                            SettingsDropdown(
-                                selectedLabel = appearance.bottomNavColor?.let { accentColorLabel(it) } ?: themeColor,
-                                options = listOf("" to themeColor) +
-                                    SoundnavAccentColor.entries.map { it.name to accentColorLabel(it) },
-                                onOptionSelected = { value ->
-                                    val color = SoundnavAccentColor.entries.firstOrNull { it.name == value }
+                            BottomNavColorPicker(
+                                selectedColor = appearance.bottomNavColor,
+                                onSelected = { color ->
                                     appPrefs.setAppearanceOptions(appearance.copy(bottomNavColor = color))
                                 },
                             )

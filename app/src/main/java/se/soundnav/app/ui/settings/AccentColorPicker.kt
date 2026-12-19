@@ -10,8 +10,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import se.soundnav.app.R
 import se.soundnav.app.data.local.SoundnavAccentColor
 import se.soundnav.app.data.local.SoundnavOnAccentColor
+import se.soundnav.app.ui.theme.LocalSoundnavColors
 import se.soundnav.app.ui.theme.palette
 import se.soundnav.app.ui.theme.swatchColor
 
@@ -56,6 +63,84 @@ fun AccentColorPicker(
                         color = color,
                         onAccentOverride = onAccentOverride,
                         selected = color == selectedAccent,
+                        onClick = { onSelected(color) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Swatch grid for the bottom navigation colour. `null` means "follow the theme",
+ * shown as a separate row above the accent swatches.
+ */
+@Composable
+fun BottomNavColorPicker(
+    selectedColor: SoundnavAccentColor?,
+    onSelected: (SoundnavAccentColor?) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val themeLabel = stringResource(R.string.settings_library_density_default)
+    val themeSelected = selectedColor == null
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .clickable { onSelected(null) }
+                .semantics {
+                    role = Role.RadioButton
+                    selected = themeSelected
+                    contentDescription = themeLabel
+                }
+                .padding(horizontal = 8.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(CircleShape)
+                    .background(LocalSoundnavColors.current.bottomBar)
+                    .border(
+                        width = if (themeSelected) 2.dp else 1.dp,
+                        color = if (themeSelected) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.outlineVariant
+                        },
+                        shape = CircleShape,
+                    ),
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(
+                text = themeLabel,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
+            )
+            if (themeSelected) {
+                Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+        SoundnavAccentColor.entries.chunked(4).forEach { rowColors ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                rowColors.forEach { color ->
+                    AccentColorSwatch(
+                        color = color,
+                        onAccentOverride = SoundnavOnAccentColor.AUTO,
+                        selected = color == selectedColor,
                         onClick = { onSelected(color) },
                     )
                 }
