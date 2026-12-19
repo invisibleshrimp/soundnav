@@ -9,14 +9,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 import se.soundnav.app.data.local.HomeBackdropStyle
-import se.soundnav.app.ui.theme.SoundnavPurple
 
 /** The three glow colours (top right, top left, lower left) of a backdrop style. */
 internal fun HomeBackdropStyle.glowColors(accent: Color): List<Color> = when (this) {
     HomeBackdropStyle.AURORA -> listOf(
-        lerp(Color(0xFF7D6EAF), SoundnavPurple, 0.24f),
+        lerp(Color(0xFF7D6EAF), accent, 0.24f),
         Color(0xFFC17A69),
-        lerp(Color(0xFF2E8691), SoundnavPurple, 0.22f),
+        lerp(Color(0xFF2E8691), accent, 0.22f),
     )
     HomeBackdropStyle.SUNSET -> listOf(Color(0xFFC0577A), Color(0xFFE0955A), Color(0xFF8E5BB0))
     HomeBackdropStyle.OCEAN -> listOf(Color(0xFF3A6FC4), Color(0xFF5B4FB0), Color(0xFF2FA3B5))
@@ -34,8 +33,8 @@ internal fun HomeBackdropStyle.glowColors(accent: Color): List<Color> = when (th
 internal fun Modifier.homeColorBackdrop(
     background: Color,
     isDark: Boolean,
-    style: HomeBackdropStyle = HomeBackdropStyle.AURORA,
-    accent: Color = SoundnavPurple,
+    style: HomeBackdropStyle,
+    accent: Color,
 ): Modifier {
     val (first, second, third) = style.glowColors(accent)
     return drawWithCache {

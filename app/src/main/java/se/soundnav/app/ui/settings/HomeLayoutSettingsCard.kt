@@ -64,6 +64,7 @@ import se.soundnav.app.data.local.HomeSectionLayout
 import se.soundnav.app.ui.home.glowColors
 import se.soundnav.app.ui.home.homeColorBackdrop
 import se.soundnav.app.ui.theme.LocalSoundnavColors
+import se.soundnav.app.ui.theme.SoundnavPurple
 import se.soundnav.app.ui.theme.SoundnavSpacing
 
 @Composable
@@ -108,7 +109,7 @@ fun HomeLayoutSettingsCard(
         )
         if (appearance.homeColorBackdrop) {
             val colors = LocalSoundnavColors.current
-            val accent = MaterialTheme.colorScheme.primary
+            val accent = SoundnavPurple
             SettingsGroupContent(showDivider = true) {
                 Box(
                     modifier = Modifier.fillMaxWidth().height(96.dp)

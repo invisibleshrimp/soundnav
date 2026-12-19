@@ -3391,7 +3391,7 @@ internal fun MainScreen(
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     val homeBackdropModifier = if (showHomeColorBackdrop) {
                         val colors = LocalSoundnavColors.current
-                        val accent = MaterialTheme.colorScheme.primary
+                        val accent = SoundnavPurple
                         val style = LocalAppearanceOptions.current.homeBackdropStyle
                         remember(colors, accent, style) {
                             Modifier.homeColorBackdrop(colors.background, colors.isDark, style, accent)
