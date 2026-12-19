@@ -1215,6 +1215,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14130_title">Version 1.4.13</string>
+    <string name="changelog_v14130_body">- New Menus page under Layout &amp; navigation with a live preview: choose icon backgrounds, icon colours and size, row spacing, corner rounding, background dimming, descriptions, dividers and the drag handle.\n- Home no longer shows the refresh circle when it opens; it only appears when you pull to refresh.</string>
     <string name="changelog_v14120_title">Version 1.4.12</string>
     <string name="changelog_v14120_body">- Layout &amp; navigation is split into pages: Common, Home layout, Bottom menu, Library look, Music, Audiobooks and Stats.\n- The soft colour backdrop now lives under Common and shows on every tab in the bottom menu.</string>
     <string name="changelog_v14110_title">Version 1.4.11</string>

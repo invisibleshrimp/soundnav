@@ -1206,6 +1206,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14130_title">Version 1.4.13</string>
+    <string name="changelog_v14130_body">- Ny sida Menyer under Layout och navigering med förhandsvisning: välj ikonbakgrund, ikonfärger och storlek, radavstånd, hörnrundning, bakgrundsdämpning, beskrivningar, linjer och draghandtag.\n- Hem visar inte längre uppdateringscirkeln när sidan öppnas, bara när du drar för att uppdatera.</string>
     <string name="changelog_v14120_title">Version 1.4.12</string>
     <string name="changelog_v14120_body">- Layout och navigering är uppdelad i sidor: Gemensamt, Hemlayout, Bottenmeny, Biblioteksutseende, Musik, Ljudböcker och Statistik.\n- Den mjuka färgbakgrunden ligger nu under Gemensamt och visas på alla flikar i bottenmenyn.</string>
     <string name="changelog_v14110_title">Version 1.4.11</string>
