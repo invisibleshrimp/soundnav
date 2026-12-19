@@ -53,6 +53,9 @@ enum class AudiobookProgressStyle { LABELED_BAR, THIN_BAR, PERCENT_BADGE, RING, 
 /** Fill colour of audiobook progress indicators. */
 enum class AudiobookProgressColor { ACCENT, WHITE, GREEN }
 
+/** Colour set of the soft colour backdrop on Home. ACCENT follows the app's accent colour. */
+enum class HomeBackdropStyle { AURORA, SUNSET, OCEAN, FOREST, BERRY, EMBER, ACCENT }
+
 /** Height of the bottom navigation bar, in dp. */
 enum class BottomNavHeight(val heightDp: Int) { LOW(48), MEDIUM(56), HIGH(68) }
 
@@ -71,6 +74,7 @@ data class AppearanceOptions(
     val bottomNavHeight: BottomNavHeight = BottomNavHeight.MEDIUM,
     val bottomNavColor: SoundnavAccentColor? = null,
     val homeColorBackdrop: Boolean = false,
+    val homeBackdropStyle: HomeBackdropStyle = HomeBackdropStyle.AURORA,
     val audiobookProgressStyle: AudiobookProgressStyle = AudiobookProgressStyle.LABELED_BAR,
     val audiobookProgressColor: AudiobookProgressColor = AudiobookProgressColor.ACCENT,
     /** Draw the white rounded box behind the now-playing indicator (bars, dots, paused icon). */

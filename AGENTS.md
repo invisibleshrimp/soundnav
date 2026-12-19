@@ -83,7 +83,7 @@ Progress PATCH alone will not update the Stats day chart.
 The settings hub (in `MainScreen`) groups pages as **Accounts** (Servers), **Listening** (Music, Audiobooks, Sleep timer, Downloads), **Customization** (Theme & colors, Players, Layout & navigation), **General** (App, Notifications, Stats, Data & backup) and **About** (changelog, privacy policy, data safety). A search field at the top filters `settingsSearchEntries` in `ui/settings/SettingsSearch.kt`; add new settings there so they can be found.
 
 - Server connections (Navidrome, Audiobookshelf, ABS library, Cast URL) live only on the Servers page.
-- The “show tab” toggles for Music / Audiobooks / Stats live together at the **top** of Layout & navigation.
+- Layout & navigation starts with the Home layout row (the only way to edit Home; there is no edit button in the Home top bar), followed by the “show tab” toggles for Music / Audiobooks / Stats.
 - Settings pages hold settings. Content such as the download queue/downloaded items (`DownloadManager`) and saved alerts (`NotificationHistory`) are sub-pages opened from a row; `SettingsCategory.parent` controls where back goes.
 - Each setting appears on exactly one page — do not duplicate controls across pages.
 - Look: borderless 24 dp cards on the (warm, in light theme) background, faint inset dividers, sentence-case group labels, outlined icons, subtitles wrap to two lines instead of ellipsizing, external links show an open-in-new icon instead of a chevron.

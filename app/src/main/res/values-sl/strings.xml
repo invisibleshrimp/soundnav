@@ -1201,4 +1201,6 @@
     <string name="settings_mini_player_joined_hint">Mini predvajalnik in spodnja navigacija imata skupno ozadje in barvo.</string>
     <string name="settings_home_color_backdrop">Mehko barvno ozadje</string>
     <string name="settings_home_color_backdrop_hint">Prelije barve na vrhu začetne strani, tudi za vrstico stanja.</string>
+    <string name="settings_home_backdrop_colors">Barve ozadja</string>
+    <string name="settings_home_backdrop_variant">Barvna različica %1$d</string>
 </resources>

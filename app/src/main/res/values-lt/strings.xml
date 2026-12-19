@@ -1201,4 +1201,6 @@
     <string name="settings_mini_player_joined_hint">Mažasis grotuvas ir apatinė naršymo juosta turi bendrą foną ir spalvą.</string>
     <string name="settings_home_color_backdrop">Švelni spalvota užsklanda</string>
     <string name="settings_home_color_backdrop_hint">Sujungia spalvas pradžios puslapio viršuje, taip pat už būsenos juostos.</string>
+    <string name="settings_home_backdrop_colors">Fono spalvos</string>
+    <string name="settings_home_backdrop_variant">Spalvų variantas %1$d</string>
 </resources>

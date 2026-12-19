@@ -1217,4 +1217,6 @@
     <string name="settings_mini_player_joined_hint">迷你播放器和底部导航栏共用相同的背景和颜色。</string>
     <string name="settings_home_color_backdrop">柔和彩色背景</string>
     <string name="settings_home_color_backdrop_hint">在首页顶部混合色彩，并延伸至状态栏后方。</string>
+    <string name="settings_home_backdrop_colors">背景颜色</string>
+    <string name="settings_home_backdrop_variant">颜色方案 %1$d</string>
 </resources>

@@ -1201,4 +1201,6 @@
     <string name="settings_mini_player_joined_hint">Minireproduktor i donja navigacija dijele pozadinu i boju.</string>
     <string name="settings_home_color_backdrop">Nježna pozadina u boji</string>
     <string name="settings_home_color_backdrop_hint">Prelijeva boje na vrhu početne stranice, uključujući prostor iza statusne trake.</string>
+    <string name="settings_home_backdrop_colors">Boje pozadine</string>
+    <string name="settings_home_backdrop_variant">Varijanta boje %1$d</string>
 </resources>

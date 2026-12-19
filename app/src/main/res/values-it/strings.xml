@@ -1201,4 +1201,6 @@
     <string name="settings_mini_player_joined_hint">Il mini lettore e la navigazione in basso condividono sfondo e colore.</string>
     <string name="settings_home_color_backdrop">Sfondo dai colori tenui</string>
     <string name="settings_home_color_backdrop_hint">Sfuma i colori nella parte superiore della Home, anche dietro la barra di stato.</string>
+    <string name="settings_home_backdrop_colors">Colori dello sfondo</string>
+    <string name="settings_home_backdrop_variant">Variante di colore %1$d</string>
 </resources>

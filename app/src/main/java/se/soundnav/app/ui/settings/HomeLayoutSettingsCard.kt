@@ -1,5 +1,9 @@
 package se.soundnav.app.ui.settings
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,12 +12,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -36,19 +43,27 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import se.soundnav.app.AppContainer
 import se.soundnav.app.R
+import se.soundnav.app.data.local.HomeBackdropStyle
 import se.soundnav.app.data.local.HomePin
 import se.soundnav.app.data.local.HomeSectionEntry
 import se.soundnav.app.data.local.HomeSectionId
 import se.soundnav.app.data.local.HomeSectionLayout
+import se.soundnav.app.ui.home.glowColors
 import se.soundnav.app.ui.home.homeColorBackdrop
 import se.soundnav.app.ui.theme.LocalSoundnavColors
-import se.soundnav.app.ui.theme.SoundnavPurple
 import se.soundnav.app.ui.theme.SoundnavSpacing
 
 @Composable
@@ -93,11 +108,26 @@ fun HomeLayoutSettingsCard(
         )
         if (appearance.homeColorBackdrop) {
             val colors = LocalSoundnavColors.current
+            val accent = MaterialTheme.colorScheme.primary
             SettingsGroupContent(showDivider = true) {
                 Box(
                     modifier = Modifier.fillMaxWidth().height(96.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .homeColorBackdrop(colors.background, SoundnavPurple, colors.isDark),
+                        .homeColorBackdrop(colors.background, colors.isDark, appearance.homeBackdropStyle, accent),
+                )
+            }
+            SettingsFieldBlock(
+                title = stringResource(R.string.settings_home_backdrop_colors),
+                showDivider = true,
+            ) {
+                HomeBackdropStylePicker(
+                    selected = appearance.homeBackdropStyle,
+                    accent = accent,
+                    onSelected = { style ->
+                        appPreferences.setAppearanceOptions(
+                            appPreferences.appearanceOptions.value.copy(homeBackdropStyle = style),
+                        )
+                    },
                 )
             }
         }
@@ -164,6 +194,55 @@ fun HomeLayoutSettingsCard(
                 picker = null
             },
         )
+    }
+}
+
+@Composable
+private fun HomeBackdropStylePicker(
+    selected: HomeBackdropStyle,
+    accent: Color,
+    onSelected: (HomeBackdropStyle) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        HomeBackdropStyle.entries.forEachIndexed { index, style ->
+            val isSelected = style == selected
+            val label = stringResource(R.string.settings_home_backdrop_variant, index + 1)
+            Box(
+                modifier = Modifier
+                    .size(38.dp)
+                    .clip(CircleShape)
+                    .background(Brush.linearGradient(style.glowColors(accent)))
+                    .border(
+                        width = if (isSelected) 2.dp else 1.dp,
+                        color = if (isSelected) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
+                        },
+                        shape = CircleShape,
+                    )
+                    .clickable { onSelected(style) }
+                    .semantics {
+                        role = Role.RadioButton
+                        this.selected = isSelected
+                        contentDescription = label
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                if (isSelected) {
+                    Icon(
+                        imageVector = Icons.Default.Check,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+        }
     }
 }
 

@@ -1217,4 +1217,6 @@
     <string name="settings_mini_player_joined_hint">मिनी प्लेयर और नीचे की नेविगेशन पट्टी की पृष्ठभूमि और रंग एक जैसे हैं।</string>
     <string name="settings_home_color_backdrop">मुलायम रंगों की पृष्ठभूमि</string>
     <string name="settings_home_color_backdrop_hint">होम के ऊपरी हिस्से में रंगों को मिलाएँ, स्टेटस बार के पीछे भी।</string>
+    <string name="settings_home_backdrop_colors">पृष्ठभूमि के रंग</string>
+    <string name="settings_home_backdrop_variant">रंग विकल्प %1$d</string>
 </resources>

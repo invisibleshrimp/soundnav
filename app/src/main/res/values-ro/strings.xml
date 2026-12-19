@@ -1201,4 +1201,6 @@
     <string name="settings_mini_player_joined_hint">Miniplayerul și bara de navigare de jos au același fundal și aceeași culoare.</string>
     <string name="settings_home_color_backdrop">Fundal cu culori estompate</string>
     <string name="settings_home_color_backdrop_hint">Îmbină culorile în partea de sus a paginii principale, inclusiv în spatele barei de stare.</string>
+    <string name="settings_home_backdrop_colors">Culorile fundalului</string>
+    <string name="settings_home_backdrop_variant">Variantă de culoare %1$d</string>
 </resources>

@@ -1229,6 +1229,13 @@ fun SettingsScreen(
                     val audiobooksTabVisible = audiobooksTabEnabled && absCredentials != null
                     val canDisableMusicTab = !musicTabVisible || audiobooksTabVisible
                     val canDisableAudiobooksTab = !audiobooksTabVisible || musicTabVisible
+                    SettingsCard {
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_home_layout),
+                            subtitle = stringResource(R.string.settings_home_layout_hint),
+                            onClick = { onOpenCategory(SettingsCategory.HomeLayout) },
+                        )
+                    }
                     SettingsHubSection(title = stringResource(R.string.settings_section_tabs)) {
                         SettingsToggleRow(
                             title = stringResource(R.string.settings_music_show),
@@ -1436,13 +1443,6 @@ fun SettingsScreen(
                                 appPrefs.setSearchFieldStyle(style)
                                 onSearchFieldStyleChanged(style)
                             },
-                        )
-                    }
-                    SettingsCard {
-                        SettingsClickRow(
-                            title = stringResource(R.string.settings_home_layout),
-                            subtitle = stringResource(R.string.settings_home_layout_hint),
-                            onClick = { onOpenCategory(SettingsCategory.HomeLayout) },
                         )
                     }
                     SettingsHubSection(title = stringResource(R.string.settings_section_library_look)) {

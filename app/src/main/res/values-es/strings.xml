@@ -1217,4 +1217,6 @@
     <string name="settings_mini_player_joined_hint">El minirreproductor y la navegación inferior comparten fondo y color.</string>
     <string name="settings_home_color_backdrop">Fondo de colores suaves</string>
     <string name="settings_home_color_backdrop_hint">Mezcla colores en la parte superior de Inicio, también detrás de la barra de estado.</string>
+    <string name="settings_home_backdrop_colors">Colores del fondo</string>
+    <string name="settings_home_backdrop_variant">Variante de color %1$d</string>
 </resources>

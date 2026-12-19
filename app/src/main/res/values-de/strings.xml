@@ -1202,4 +1202,6 @@
     <string name="settings_mini_player_joined_hint">Miniplayer und untere Navigation haben denselben Hintergrund und dieselbe Farbe.</string>
     <string name="settings_home_color_backdrop">Sanfter Farbhintergrund</string>
     <string name="settings_home_color_backdrop_hint">Farbverläufe am oberen Rand der Startseite anzeigen, auch hinter der Statusleiste.</string>
+    <string name="settings_home_backdrop_colors">Hintergrundfarben</string>
+    <string name="settings_home_backdrop_variant">Farbvariante %1$d</string>
 </resources>

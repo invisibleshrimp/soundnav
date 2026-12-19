@@ -1201,4 +1201,6 @@
     <string name="settings_mini_player_joined_hint">Miniprehrávač a spodná navigácia majú spoločné pozadie a farbu.</string>
     <string name="settings_home_color_backdrop">Jemné farebné pozadie</string>
     <string name="settings_home_color_backdrop_hint">Prelína farby v hornej časti domovskej stránky aj za stavovým riadkom.</string>
+    <string name="settings_home_backdrop_colors">Farby pozadia</string>
+    <string name="settings_home_backdrop_variant">Farebný variant %1$d</string>
 </resources>

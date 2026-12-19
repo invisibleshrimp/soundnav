@@ -1201,4 +1201,6 @@
     <string name="settings_mini_player_joined_hint">Minispilleren og bunnmenyen deler bakgrunn og farge.</string>
     <string name="settings_home_color_backdrop">Myk fargebakgrunn</string>
     <string name="settings_home_color_backdrop_hint">La fargene tone ut øverst på Hjem, også bak statuslinjen.</string>
+    <string name="settings_home_backdrop_colors">Bakgrunnsfarger</string>
+    <string name="settings_home_backdrop_variant">Fargevariant %1$d</string>
 </resources>

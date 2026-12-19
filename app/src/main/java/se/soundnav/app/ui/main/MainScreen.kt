@@ -3391,14 +3391,18 @@ internal fun MainScreen(
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     val homeBackdropModifier = if (showHomeColorBackdrop) {
                         val colors = LocalSoundnavColors.current
-                        val accent = SoundnavPurple
-                        remember(colors, accent) {
-                            Modifier.homeColorBackdrop(colors.background, accent, colors.isDark)
+                        val accent = MaterialTheme.colorScheme.primary
+                        val style = LocalAppearanceOptions.current.homeBackdropStyle
+                        remember(colors, accent, style) {
+                            Modifier.homeColorBackdrop(colors.background, colors.isDark, style, accent)
                         }
                     } else Modifier
                     Scaffold(
                         modifier = homeBackdropModifier,
                         containerColor = if (showHomeColorBackdrop) Color.Transparent else PitchBlack,
+                        // A transparent container has no matching content colour, so Compose would
+                        // fall back to black text; keep the theme's text colour instead.
+                        contentColor = MaterialTheme.colorScheme.onBackground,
                         topBar = {
                             if (showTopBar) {
                                 val topBarBackground = if (showHomeColorBackdrop) Color.Transparent else PitchBlack
@@ -3777,15 +3781,6 @@ internal fun MainScreen(
                                                 )
                                             }
                                             if (currentRoute == SoundnavDestination.Home.route) {
-                                                IconButton(onClick = {
-                                                    drawerSettingsCategory = SettingsCategory.HomeLayout
-                                                    scope.launch { drawerState.open() }
-                                                }) {
-                                                    Icon(
-                                                        imageVector = Icons.Outlined.Dashboard,
-                                                        contentDescription = stringResource(R.string.settings_home_layout),
-                                                    )
-                                                }
                                                 IconButton(onClick = { homeRefreshToken++ }) {
                                                     Icon(
                                                         imageVector = Icons.Default.Refresh,

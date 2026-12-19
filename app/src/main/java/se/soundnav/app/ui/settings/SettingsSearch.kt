@@ -109,6 +109,7 @@ val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.settings_bottom_nav_selection_style, SettingsCategory.Layout),
     SettingsSearchEntry(R.string.settings_home_layout, SettingsCategory.HomeLayout),
     SettingsSearchEntry(R.string.settings_home_color_backdrop, SettingsCategory.HomeLayout),
+    SettingsSearchEntry(R.string.settings_home_backdrop_colors, SettingsCategory.HomeLayout),
     SettingsSearchEntry(R.string.home_section_add_pin, SettingsCategory.HomeLayout),
     SettingsSearchEntry(R.string.home_section_item_limit, SettingsCategory.HomeLayout),
     SettingsSearchEntry(R.string.settings_section_search_field, SettingsCategory.Layout),
