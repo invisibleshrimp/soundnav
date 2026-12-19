@@ -49,6 +49,7 @@ Get the latest signed APK from [Releases](https://github.com/invisibleshrimp/sou
 - **Progress sync:** Audiobookshelf progress is saved locally first and synced when connected. Listening sessions are reported so ABS stats work. Conflicting changes from other devices can be resolved by choosing the device or server position.
 - **Offline:** queue songs, playlists and audiobooks for background download (Wi-Fi/charging constraints, storage limits, cleanup rules, optional next-in-series automation). Downloaded books resume offline after restart. Automatically open the Downloaded library when the device goes offline, separately for music and audiobooks.
 - **Home:** liked songs, favorites, recently added/played music and audiobook continue-listening, with encrypted previews that show instantly and refresh per section. Open Home layout from the Home toolbar to reorder sections, choose carousel, grid, or compact list and how many items to show per section, and pin a playlist or audiobook series. The optional soft colour backdrop extends behind the Android status bar.
+- **Notifications:** the bell on Home marks new releases from followed artists and authors with an accent dot. Open it to see the same saved alerts as Settings → Notifications. Opening the inbox clears the dot for those alerts.
 - **Search history:** Settings → Data & backup controls whether searches are saved and shown.
 - **Stats:** local listening history plus Audiobookshelf and Navidrome statistics.
 - **Android Auto and Chromecast.**

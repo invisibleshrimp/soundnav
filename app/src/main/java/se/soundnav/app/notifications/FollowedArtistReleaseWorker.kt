@@ -67,6 +67,7 @@ class FollowedArtistReleaseWorker(
                 fresh.forEach { release ->
                     NewReleaseNotifications.showNewAlbum(
                         context = applicationContext,
+                        inbox = container.savedNotificationsStore,
                         artistName = artist.name,
                         albumName = release.title,
                         notificationIndex = notifyIndex++,

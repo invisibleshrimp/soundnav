@@ -884,6 +884,8 @@
     <string name="notification_new_album_title">New from %1$s</string>
     <string name="notification_new_album_body">%1$s released %2$s</string>
     <string name="settings_section_notifications">Notifications</string>
+    <string name="notifications_inbox_new">Notificări noi</string>
+    <string name="notifications_inbox_earlier">Anterioare</string>
     <string name="settings_notifications_history">Saved alerts</string>
     <string name="settings_notifications_empty">No saved alerts yet. When a followed artist or author gets a new release, it will appear here even if you swipe the system notification away.</string>
     <string name="settings_notifications_clear">Clear saved alerts</string>

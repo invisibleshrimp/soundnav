@@ -164,6 +164,8 @@
     <string name="settings_section_server">Server</string>
     <string name="settings_section_tab">Tab</string>
     <string name="settings_section_notifications">Notifications</string>
+    <string name="notifications_inbox_new">New alerts</string>
+    <string name="notifications_inbox_earlier">Earlier</string>
     <string name="settings_notifications_history">Saved alerts</string>
     <string name="settings_notifications_empty">No saved alerts yet. When a followed artist or author gets a new release, it will appear here even if you swipe the system notification away.</string>
     <string name="settings_notifications_clear">Clear saved alerts</string>
@@ -1215,6 +1217,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14150_title">Version 1.4.15</string>
+    <string name="changelog_v14150_body">- The bell on Home shows an accent dot when followed artists or authors have a new alert. Tap it to open the shared inbox.\n- Home refresh is available by pulling down.</string>
     <string name="changelog_v14140_title">Version 1.4.14</string>
     <string name="changelog_v14140_body">- Continue with similar music when the queue ends, or build a radio mix from up to five artists.\n- Rediscover forgotten favorites and explore your favorite genres in two new Home mixes.\n- Choose an Android folder to play on-device music, including its subfolders.\n- Import Spotify playlist JSON or public and unlisted YouTube and YouTube Music links. Missing tracks stay in place and can be matched again as your library grows.</string>
     <string name="changelog_v14130_title">Version 1.4.13</string>

@@ -52,7 +52,6 @@ import androidx.compose.material.icons.filled.Cached
 import androidx.compose.material.icons.filled.QueryStats
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.RestartAlt
-import androidx.compose.material.icons.filled.NotificationsOff
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.automirrored.filled.LibraryBooks
 import androidx.compose.material.icons.automirrored.filled.MenuBook
@@ -79,8 +78,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -131,10 +130,7 @@ import se.soundnav.app.data.local.HomeContentFilter
 import se.soundnav.app.data.local.StartupTab
 import se.soundnav.app.data.local.SongTapAction
 import se.soundnav.app.data.local.StatsChartTheme
-import se.soundnav.app.data.local.SavedNotification
-import se.soundnav.app.data.local.SavedNotificationKind
 import se.soundnav.app.data.metadata.SeriesLookupSource
-import android.text.format.DateUtils
 import se.soundnav.app.ui.common.LocalSoundnavToastHostState
 import se.soundnav.app.ui.player.SleepTimerDialog
 import se.soundnav.app.ui.theme.PitchBlack
@@ -165,7 +161,6 @@ enum class SettingsCategory {
     MenuLayout,
     App,
     Notifications,
-    NotificationHistory,
     Stats,
     Data,
     Changelog,
@@ -193,7 +188,6 @@ val SettingsCategory.titleRes: Int
         SettingsCategory.MenuLayout -> R.string.settings_layout_menus
         SettingsCategory.App -> R.string.settings_title_app
         SettingsCategory.Notifications -> R.string.settings_title_notifications
-        SettingsCategory.NotificationHistory -> R.string.settings_notifications_history
         SettingsCategory.Stats -> R.string.settings_title_stats
         SettingsCategory.Data -> R.string.settings_title_data_backup
         SettingsCategory.Changelog -> R.string.settings_title_changelog
@@ -212,7 +206,6 @@ val SettingsCategory.parent: SettingsCategory?
         SettingsCategory.StatsLayout,
         SettingsCategory.MenuLayout,
         -> SettingsCategory.Layout
-        SettingsCategory.NotificationHistory -> SettingsCategory.Notifications
         else -> null
     }
 
@@ -224,6 +217,7 @@ fun SettingsScreen(
     onBack: () -> Unit,
     scheduledProfileName: String? = null,
     onOpenCategory: (SettingsCategory) -> Unit = {},
+    onOpenNotificationInbox: () -> Unit = {},
     onServerChanged: () -> Unit = {},
     onMusicChanged: () -> Unit = {},
     onAudiobooksChanged: () -> Unit = {},
@@ -363,9 +357,7 @@ fun SettingsScreen(
     var followedAuthorNotificationsEnabled by remember {
         mutableStateOf(audiobooksPrefs.isFollowedAuthorNotificationsEnabled())
     }
-    var savedNotifications by remember {
-        mutableStateOf(container.savedNotificationsStore.all())
-    }
+    val savedNotifications by container.savedNotificationsStore.items.collectAsStateWithLifecycle()
     var defaultPlaybackSpeed by remember { mutableStateOf(audiobooksPrefs.getDefaultPlaybackSpeed()) }
     var audiobookSkipBack by remember { mutableStateOf(audiobooksPrefs.getSkipIntervalSeconds(forward = false)) }
     var audiobookSkipForward by remember { mutableStateOf(audiobooksPrefs.getSkipIntervalSeconds(forward = true)) }
@@ -411,8 +403,6 @@ fun SettingsScreen(
     var showAbsEditor by remember { mutableStateOf(false) }
     var showRemoveConfirm by remember { mutableStateOf(false) }
     var showAbsRemoveConfirm by remember { mutableStateOf(false) }
-    var pendingDeleteNotification by remember { mutableStateOf<SavedNotification?>(null) }
-    var showClearNotificationsConfirm by remember { mutableStateOf(false) }
     var showAppearanceResetConfirm by remember { mutableStateOf(false) }
     var pendingDataClear by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
     var isSaving by remember { mutableStateOf(false) }
@@ -621,10 +611,6 @@ fun SettingsScreen(
                 followedArtistNotificationsEnabled = musicPrefs.isFollowedArtistNotificationsEnabled()
                 followedAuthorNotificationsEnabled =
                     audiobooksPrefs.isFollowedAuthorNotificationsEnabled()
-                savedNotifications = container.savedNotificationsStore.all()
-            }
-            SettingsCategory.NotificationHistory -> {
-                savedNotifications = container.savedNotificationsStore.all()
             }
             SettingsCategory.HomeLayout, SettingsCategory.Changelog -> Unit
         }
@@ -633,8 +619,7 @@ fun SettingsScreen(
     val titleRes = category.titleRes
 
     val hasSettingsOverlay = showSleepTimerDialog || showServerEditor || showAbsEditor ||
-        showRemoveConfirm || showAbsRemoveConfirm || pendingDeleteNotification != null ||
-        showClearNotificationsConfirm
+        showRemoveConfirm || showAbsRemoveConfirm
     SideEffect {
         if (category == SettingsCategory.Downloaded ||
             category == SettingsCategory.DownloadManager
@@ -665,14 +650,6 @@ fun SettingsScreen(
                         }
                         showAbsRemoveConfirm -> {
                             showAbsRemoveConfirm = false
-                            true
-                        }
-                        pendingDeleteNotification != null -> {
-                            pendingDeleteNotification = null
-                            true
-                        }
-                        showClearNotificationsConfirm -> {
-                            showClearNotificationsConfirm = false
                             true
                         }
                         else -> false
@@ -2268,57 +2245,8 @@ fun SettingsScreen(
                                 savedNotifications.size,
                             ),
                             icon = Icons.Default.NotificationsActive,
-                            onClick = { onOpenCategory(SettingsCategory.NotificationHistory) },
+                            onClick = onOpenNotificationInbox,
                         )
-                    }
-                }
-                SettingsCategory.NotificationHistory -> {
-                    if (savedNotifications.isEmpty()) {
-                        SettingsEmptyState(
-                            icon = Icons.Default.NotificationsOff,
-                            title = stringResource(R.string.settings_notifications_history),
-                            message = stringResource(R.string.settings_notifications_empty),
-                        )
-                    } else SettingsHubSection(title = stringResource(R.string.settings_notifications_history)) {
-                        run {
-                            SettingsClickRow(
-                                title = stringResource(R.string.settings_notifications_clear),
-                                subtitle = stringResource(R.string.settings_notifications_clear_hint),
-                                icon = Icons.Default.DeleteForever,
-                                showChevron = false,
-                                destructive = true,
-                                onClick = { showClearNotificationsConfirm = true },
-                                showDivider = true,
-                            )
-                            savedNotifications.forEachIndexed { index, item ->
-                                val kindLabel = stringResource(
-                                    when (item.kind) {
-                                        SavedNotificationKind.Album ->
-                                            R.string.settings_notifications_type_album
-                                        SavedNotificationKind.Book ->
-                                            R.string.settings_notifications_type_book
-                                    },
-                                )
-                                val whenLabel = DateUtils.getRelativeTimeSpanString(
-                                    item.createdAtEpochMs,
-                                    System.currentTimeMillis(),
-                                    DateUtils.MINUTE_IN_MILLIS,
-                                ).toString()
-                                key(item.id) {
-                                    SavedNotificationSwipeRow(
-                                        title = item.releaseTitle.ifBlank { item.title },
-                                        subtitle = stringResource(
-                                            R.string.settings_notifications_item_subtitle,
-                                            kindLabel,
-                                            item.creatorName,
-                                            whenLabel,
-                                        ),
-                                        showDivider = index != savedNotifications.lastIndex,
-                                        onSwipeToDelete = { pendingDeleteNotification = item },
-                                    )
-                                }
-                            }
-                        }
                     }
                 }
                 SettingsCategory.Changelog -> {
@@ -2331,6 +2259,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v14150_title to R.string.changelog_v14150_body,
                             R.string.changelog_v14140_title to R.string.changelog_v14140_body,
                             R.string.changelog_v14130_title to R.string.changelog_v14130_body,
                             R.string.changelog_v14120_title to R.string.changelog_v14120_body,
@@ -2647,68 +2576,6 @@ fun SettingsScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showAbsRemoveConfirm = false }) {
-                    Text(stringResource(R.string.common_cancel))
-                }
-            },
-        )
-    }
-
-    pendingDeleteNotification?.let { item ->
-        val displayTitle = item.releaseTitle.ifBlank { item.title }
-        AlertDialog(
-            onDismissRequest = { pendingDeleteNotification = null },
-            title = { Text(stringResource(R.string.settings_notifications_delete_title)) },
-            text = {
-                Text(
-                    stringResource(
-                        R.string.settings_notifications_delete_message,
-                        displayTitle,
-                    ),
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        savedNotifications = container.savedNotificationsStore.remove(item.id)
-                        pendingDeleteNotification = null
-                    },
-                ) {
-                    Text(stringResource(R.string.settings_notifications_delete_confirm))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { pendingDeleteNotification = null }) {
-                    Text(stringResource(R.string.common_cancel))
-                }
-            },
-        )
-    }
-
-    if (showClearNotificationsConfirm) {
-        AlertDialog(
-            onDismissRequest = { showClearNotificationsConfirm = false },
-            title = { Text(stringResource(R.string.settings_notifications_clear_title)) },
-            text = {
-                Text(
-                    stringResource(
-                        R.string.settings_notifications_clear_message,
-                        savedNotifications.size,
-                    ),
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        container.savedNotificationsStore.clear()
-                        savedNotifications = emptyList()
-                        showClearNotificationsConfirm = false
-                    },
-                ) {
-                    Text(stringResource(R.string.settings_notifications_clear))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showClearNotificationsConfirm = false }) {
                     Text(stringResource(R.string.common_cancel))
                 }
             },

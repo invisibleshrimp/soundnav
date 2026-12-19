@@ -39,6 +39,7 @@ sealed class SoundnavDestination(
         const val PLAYLIST_DETAIL = "playlist/{playlistId}?name={name}"
         const val ALBUM_DETAIL = "album/{albumId}?name={name}"
         const val ARTIST_DETAIL = "artist/{artistId}?name={name}"
+        const val NOTIFICATION_INBOX = "notification-inbox"
         const val DEVICE_MUSIC = "device-music"
         const val GENRE_DETAIL = "genre/{genre}"
         const val SERIES_DETAIL = "series/{seriesId}?name={name}"
@@ -128,7 +129,8 @@ private val nestedDetailRoutePrefixes = listOf(
 /** Routes where the bottom bar stays visible on nested detail screens. */
 fun isNestedDetailRoute(route: String?): Boolean {
     if (route == null) return false
-    return route == SoundnavDestination.DEVICE_MUSIC || nestedDetailRoutePrefixes.any(route::startsWith)
+    return route == SoundnavDestination.DEVICE_MUSIC || route == SoundnavDestination.NOTIFICATION_INBOX ||
+        nestedDetailRoutePrefixes.any(route::startsWith)
 }
 
 fun isBottomTabRoute(route: String?): Boolean {

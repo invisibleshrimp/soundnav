@@ -145,7 +145,7 @@ val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
     // Notifications
     SettingsSearchEntry(R.string.settings_followed_artist_notifications, SettingsCategory.Notifications),
     SettingsSearchEntry(R.string.settings_followed_author_notifications, SettingsCategory.Notifications),
-    SettingsSearchEntry(R.string.settings_notifications_history, SettingsCategory.NotificationHistory),
+    SettingsSearchEntry(R.string.settings_notifications_history, SettingsCategory.Notifications),
     // Stats
     SettingsSearchEntry(R.string.settings_stats_soundnav, SettingsCategory.Stats),
     SettingsSearchEntry(R.string.settings_stats_audiobooks, SettingsCategory.Stats),

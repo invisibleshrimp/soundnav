@@ -62,6 +62,7 @@ class FollowedAuthorReleaseWorker(
                 fresh.forEach { work ->
                     NewReleaseNotifications.showNewBook(
                         context = applicationContext,
+                        inbox = container.savedNotificationsStore,
                         authorName = author.name,
                         bookTitle = work.title,
                         notificationIndex = notifyIndex++,

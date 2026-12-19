@@ -2,40 +2,41 @@ package se.soundnav.app.data.local
 
 import android.content.Context
 import android.content.SharedPreferences
-import org.json.JSONArray
-import org.json.JSONObject
 import java.util.UUID
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
+@Serializable
 enum class SavedNotificationKind {
     Album,
     Book,
 }
 
+@Serializable
 data class SavedNotification(
     val id: String,
-    val kind: SavedNotificationKind,
-    val creatorName: String,
-    val releaseTitle: String,
-    val title: String,
-    val body: String,
-    val createdAtEpochMs: Long,
+    val kind: SavedNotificationKind = SavedNotificationKind.Album,
+    val creatorName: String = "",
+    val releaseTitle: String = "",
+    val title: String = "",
+    val body: String = "",
+    val createdAtEpochMs: Long = 0L,
+    val isUnread: Boolean = false,
 )
 
-/** Inbox of followed-artist / followed-author release alerts for Settings → Notifications. */
-class SavedNotificationsStore(context: Context) {
+/** Shared inbox for followed-artist and followed-author releases. */
+class SavedNotificationsStore internal constructor(private val prefs: SharedPreferences) {
+    constructor(context: Context) : this(
+        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE),
+    )
 
-    private val prefs: SharedPreferences =
-        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-
-    fun all(): List<SavedNotification> {
-        val raw = prefs.getString(KEY_ITEMS, null) ?: return emptyList()
-        return runCatching {
-            val array = JSONArray(raw)
-            List(array.length()) { index ->
-                array.getJSONObject(index).toSavedNotification()
-            }
-        }.getOrDefault(emptyList())
-    }
+    private val lock = Any()
+    private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
+    private val savedItems = MutableStateFlow(load())
+    val items = savedItems.asStateFlow()
 
     fun addAlbum(
         artistName: String,
@@ -43,17 +44,7 @@ class SavedNotificationsStore(context: Context) {
         title: String,
         body: String,
         createdAtEpochMs: Long = System.currentTimeMillis(),
-    ): List<SavedNotification> = add(
-        SavedNotification(
-            id = UUID.randomUUID().toString(),
-            kind = SavedNotificationKind.Album,
-            creatorName = artistName,
-            releaseTitle = albumName,
-            title = title,
-            body = body,
-            createdAtEpochMs = createdAtEpochMs,
-        ),
-    )
+    ) = add(SavedNotificationKind.Album, artistName, albumName, title, body, createdAtEpochMs)
 
     fun addBook(
         authorName: String,
@@ -61,63 +52,54 @@ class SavedNotificationsStore(context: Context) {
         title: String,
         body: String,
         createdAtEpochMs: Long = System.currentTimeMillis(),
-    ): List<SavedNotification> = add(
-        SavedNotification(
+    ) = add(SavedNotificationKind.Book, authorName, bookTitle, title, body, createdAtEpochMs)
+
+    fun clear() = update { emptyList() }
+
+    fun remove(id: String) = update { items -> items.filterNot { it.id == id } }
+
+    fun markSeen(ids: Set<String>) = update { items ->
+        items.map { item ->
+            if (item.isUnread && item.id in ids) item.copy(isUnread = false) else item
+        }
+    }
+
+    private fun add(
+        kind: SavedNotificationKind,
+        creatorName: String,
+        releaseTitle: String,
+        title: String,
+        body: String,
+        createdAtEpochMs: Long,
+    ) {
+        val item = SavedNotification(
             id = UUID.randomUUID().toString(),
-            kind = SavedNotificationKind.Book,
-            creatorName = authorName,
-            releaseTitle = bookTitle,
+            kind = kind,
+            creatorName = creatorName,
+            releaseTitle = releaseTitle,
             title = title,
             body = body,
             createdAtEpochMs = createdAtEpochMs,
-        ),
-    )
-
-    fun clear() {
-        prefs.edit().remove(KEY_ITEMS).apply()
-    }
-
-    fun remove(id: String): List<SavedNotification> {
-        val next = all().filterNot { it.id == id }
-        save(next)
-        return next
-    }
-
-    private fun add(item: SavedNotification): List<SavedNotification> {
-        val next = (listOf(item) + all()).take(MAX_ITEMS)
-        save(next)
-        return next
-    }
-
-    private fun save(items: List<SavedNotification>) {
-        val array = JSONArray()
-        items.forEach { array.put(it.toJson()) }
-        prefs.edit().putString(KEY_ITEMS, array.toString()).apply()
-    }
-
-    private fun SavedNotification.toJson(): JSONObject =
-        JSONObject()
-            .put("id", id)
-            .put("kind", kind.name)
-            .put("creatorName", creatorName)
-            .put("releaseTitle", releaseTitle)
-            .put("title", title)
-            .put("body", body)
-            .put("createdAtEpochMs", createdAtEpochMs)
-
-    private fun JSONObject.toSavedNotification(): SavedNotification {
-        val kindName = optString("kind", SavedNotificationKind.Album.name)
-        val kind = runCatching { SavedNotificationKind.valueOf(kindName) }
-            .getOrDefault(SavedNotificationKind.Album)
-        return SavedNotification(
-            id = optString("id", UUID.randomUUID().toString()),
-            kind = kind,
-            creatorName = optString("creatorName"),
-            releaseTitle = optString("releaseTitle"),
-            title = optString("title"),
-            body = optString("body"),
-            createdAtEpochMs = optLong("createdAtEpochMs", 0L),
+            isUnread = true,
         )
+        update { items -> (listOf(item) + items).take(MAX_ITEMS) }
+    }
+
+    private fun update(transform: (List<SavedNotification>) -> List<SavedNotification>) {
+        synchronized(lock) {
+            val current = savedItems.value
+            val next = transform(current)
+            if (current == next) return
+            val edit = prefs.edit()
+            if (next.isEmpty()) edit.remove(KEY_ITEMS) else edit.putString(KEY_ITEMS, json.encodeToString(next))
+            edit.apply()
+            savedItems.value = next
+        }
+    }
+
+    private fun load(): List<SavedNotification> {
+        val raw = prefs.getString(KEY_ITEMS, null) ?: return emptyList()
+        return runCatching { json.decodeFromString<List<SavedNotification>>(raw) }.getOrDefault(emptyList())
     }
 
     private companion object {

@@ -31,13 +31,14 @@ object NewReleaseNotifications {
 
     fun showNewAlbum(
         context: Context,
+        inbox: SavedNotificationsStore,
         artistName: String,
         albumName: String,
         notificationIndex: Int,
     ) {
         val title = context.getString(R.string.notification_new_album_title, artistName)
         val body = context.getString(R.string.notification_new_album_body, artistName, albumName)
-        SavedNotificationsStore(context).addAlbum(
+        inbox.addAlbum(
             artistName = artistName,
             albumName = albumName,
             title = title,
@@ -54,13 +55,14 @@ object NewReleaseNotifications {
 
     fun showNewBook(
         context: Context,
+        inbox: SavedNotificationsStore,
         authorName: String,
         bookTitle: String,
         notificationIndex: Int,
     ) {
         val title = context.getString(R.string.notification_new_book_title, authorName)
         val body = context.getString(R.string.notification_new_book_body, authorName, bookTitle)
-        SavedNotificationsStore(context).addBook(
+        inbox.addBook(
             authorName = authorName,
             bookTitle = bookTitle,
             title = title,

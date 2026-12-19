@@ -162,6 +162,8 @@
     <string name="settings_section_server">Server</string>
     <string name="settings_section_tab">Flik</string>
     <string name="settings_section_notifications">Aviseringar</string>
+    <string name="notifications_inbox_new">Nya aviseringar</string>
+    <string name="notifications_inbox_earlier">Tidigare</string>
     <string name="settings_notifications_history">Sparade aviseringar</string>
     <string name="settings_notifications_empty">Inga sparade aviseringar ännu. När en följd artist eller författare får en ny utgåva visas den här även om du sveper bort systemaviseringen.</string>
     <string name="settings_notifications_clear">Rensa sparade aviseringar</string>
@@ -1206,6 +1208,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14150_title">Version 1.4.15</string>
+    <string name="changelog_v14150_body">- Klockan på Hem får en färgad prick vid nya aviseringar från artister och författare som du följer. Tryck för att öppna den gemensamma inkorgen.\n- Dra nedåt på Hem för att uppdatera.</string>
     <string name="changelog_v14140_title">Version 1.4.14</string>
     <string name="changelog_v14140_body">- Fortsätt med liknande musik när kön tar slut, eller bygg en radiomix från upp till fem artister.\n- Återupptäck glömda favoriter och utforska dina favoritgenrer i två nya mixar på Hem.\n- Välj en Android-mapp för att spela musik från enheten, även från undermappar.\n- Importera spellistor från Spotify-JSON eller offentliga och olistade YouTube- och YouTube Music-länkar. Saknade låtar ligger kvar på sin plats och kan matchas när biblioteket växer.</string>
     <string name="changelog_v14130_title">Version 1.4.13</string>

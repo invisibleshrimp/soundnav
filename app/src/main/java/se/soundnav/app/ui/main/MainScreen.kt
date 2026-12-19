@@ -71,7 +71,6 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.NewReleases
 import androidx.compose.material.icons.filled.PrivacyTip
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Bedtime
@@ -289,6 +288,8 @@ import se.soundnav.app.ui.settings.SettingsHubFooterRow
 import se.soundnav.app.ui.settings.SettingsHubGroup
 import se.soundnav.app.ui.settings.SettingsHubRow
 import se.soundnav.app.ui.settings.SettingsHubSection
+import se.soundnav.app.ui.notifications.NotificationInboxButton
+import se.soundnav.app.ui.notifications.NotificationInboxScreen
 import se.soundnav.app.ui.settings.SettingsScreen
 import se.soundnav.app.ui.settings.SettingsSearchField
 import se.soundnav.app.ui.settings.SettingsSearchResults
@@ -690,7 +691,8 @@ internal fun MainScreen(
         }
         if (tab != null) container.appPreferenceStore.setLastBottomTab(tab)
     }
-    val showTopBar = currentRoute != SoundnavDestination.DEVICE_MUSIC &&
+    val showTopBar = currentRoute != SoundnavDestination.NOTIFICATION_INBOX &&
+        currentRoute != SoundnavDestination.DEVICE_MUSIC &&
         currentRoute?.startsWith("playlist/") != true &&
         currentRoute?.startsWith("album/") != true &&
         currentRoute?.startsWith("artist/") != true &&
@@ -3293,6 +3295,14 @@ internal fun MainScreen(
                                         scheduledProfileName = scheduledProfileName,
                                         onBack = { drawerSettingsCategory = category.parent },
                                         onOpenCategory = { drawerSettingsCategory = it },
+                                        onOpenNotificationInbox = {
+                                            scope.launch {
+                                                drawerState.close()
+                                                navController.navigate(SoundnavDestination.NOTIFICATION_INBOX) {
+                                                    launchSingleTop = true
+                                                }
+                                            }
+                                        },
                                         onRegisterDrawerBackIntercept = { settingsDrawerBackInterceptor = it },
                                         onServerChanged = { libraryViewModel.refresh(); searchViewModel.connectionChanged() },
                                         onMusicChanged = {
@@ -3842,14 +3852,15 @@ internal fun MainScreen(
                                                 }
                                             }
                                             if (currentRoute == SoundnavDestination.Home.route) {
-                                                IconButton(onClick = { homeRefreshToken++ }) {
-                                                    Icon(
-                                                        imageVector = Icons.Default.Refresh,
-                                                        contentDescription = stringResource(
-                                                            R.string.home_refresh,
-                                                        ),
-                                                    )
-                                                }
+                                                val notifications by container.savedNotificationsStore.items.collectAsStateWithLifecycle()
+                                                NotificationInboxButton(
+                                                    hasUnread = notifications.any { it.isUnread },
+                                                    onClick = {
+                                                        navController.navigate(SoundnavDestination.NOTIFICATION_INBOX) {
+                                                            launchSingleTop = true
+                                                        }
+                                                    },
+                                                )
                                             }
                                             IconButton(
                                                 onClick = { scope.launch { drawerState.open() } },
@@ -3947,6 +3958,16 @@ internal fun MainScreen(
                                     navController = navController,
                                     startDestination = SoundnavDestination.Home.route,
                                 ) {
+                                    composable(SoundnavDestination.NOTIFICATION_INBOX) {
+                                        NotificationInboxScreen(
+                                            store = container.savedNotificationsStore,
+                                            onBack = { navController.popBackStack() },
+                                            onOpenSettings = {
+                                                drawerSettingsCategory = SettingsCategory.Notifications
+                                                scope.launch { drawerState.open() }
+                                            },
+                                        )
+                                    }
                                     composable(SoundnavDestination.Home.route) {
                                         HomeScreen(
                                             container = container,
