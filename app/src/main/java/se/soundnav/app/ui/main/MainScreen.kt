@@ -2805,6 +2805,9 @@ internal fun MainScreen(
                     }
                 }
             },
+            onRestartAudioOutput = {
+                context.startService(PlaybackCommands.restartAudioOutputIntent(context))
+            },
             onRestartBook = {
                 val bookId = playerAbsBookId ?: return@SoundnavFullScreenPlayer
                 scope.launch {

@@ -432,6 +432,7 @@
     <string name="settings_audiobooks_skip_interval">Hoppintervall</string>
     <string name="settings_audiobooks_skip_interval_hint">Hur långt bakåt- och framåtknapparna hoppar i ljudboksspelaren.</string>
     <string name="settings_audiobooks_skip_interval_value">%1$d sekunder</string>
+    <string name="player_restart_audio_output">Starta om ljudutgången</string>
     <string name="player_more_options">Fler alternativ</string>
     <string name="player_minimize">Minimera spelaren</string>
     <string name="player_mini_gesture_hint">Tips: svep vänster för att fästa, svep höger på knappen för att expandera.</string>
@@ -1208,6 +1209,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14160_title">Version 1.4.16</string>
+    <string name="changelog_v14160_body">- Avbruten crossfade återställer spelarens volym. SoundNav försöker igen när ljudutgången rapporterar start- eller skrivfel.\n- Öppna Mer i helskärmsspelaren och välj Starta om ljudutgången för att öppna en ny ljudsession vid samma position.</string>
     <string name="changelog_v14150_title">Version 1.4.15</string>
     <string name="changelog_v14150_body">- Klockan på Hem får en färgad prick vid nya aviseringar från artister och författare som du följer. Tryck för att öppna den gemensamma inkorgen.\n- Dra nedåt på Hem för att uppdatera.</string>
     <string name="changelog_v14140_title">Version 1.4.14</string>

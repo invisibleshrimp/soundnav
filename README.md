@@ -44,6 +44,7 @@ Get the latest signed APK from [Releases](https://github.com/invisibleshrimp/sou
 - **Personal Home mixes:** Forgotten favorites and Discover your favorite genres refresh on Home and can be reordered or hidden under Home layout. The mixes use starred tracks, listening history on this device, and server play counts when available.
 - **On-device music:** open On-device music in the Music toolbar (or on Home when Music is hidden). Choose an Android folder to browse and play audio files in it and its subfolders. The app remembers read access to that folder. Playback works with no music server.
 - **Sound:** ReplayGain (track, album or automatic, with pre-amp) and a five-band equalizer with presets.
+- **Audio recovery:** use More → Restart audio output in the full-screen player to reopen the local audio session while keeping your queue and position.
 - **Home-screen widget** with cover, title and playback controls.
 - **Audiobooks (Audiobookshelf):** browse, search and filter books, series, collections and authors. Includes per-book speed, chapters, bookmarks with notes, and Undo after accidental timeline jumps. Set the skip-back and skip-forward intervals separately. Choose a timed sleep timer with fade-out or stop at the current chapter boundary when chapter information is available.
 - **Progress sync:** Audiobookshelf progress is saved locally first and synced when connected. Listening sessions are reported so ABS stats work. Conflicting changes from other devices can be resolved by choosing the device or server position.

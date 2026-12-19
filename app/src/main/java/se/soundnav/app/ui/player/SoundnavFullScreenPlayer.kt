@@ -62,6 +62,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.RepeatOne
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Replay10
 import androidx.compose.material.icons.filled.Replay30
 import androidx.compose.material.icons.filled.Shuffle
@@ -203,6 +204,7 @@ internal fun SoundnavFullScreenPlayer(
     onToggleDownload: () -> Unit,
     canUndoSeek: Boolean = false,
     onUndoSeek: () -> Unit = {},
+    onRestartAudioOutput: () -> Unit = {},
     onRestartBook: () -> Unit = {},
     onMarkBookUnfinished: () -> Unit = {},
     onSleepTimerSelect: (Int?) -> Unit,
@@ -406,6 +408,8 @@ internal fun SoundnavFullScreenPlayer(
                 canDownload = !isDeviceTrack && !uiState.currentTrackId.isNullOrBlank(),
                 onToggleDownload = onToggleDownload,
                 isAudiobook = isAudiobook,
+                canRestartAudioOutput = uiState.hasActiveTrack && !uiState.isCastConnected,
+                onRestartAudioOutput = onRestartAudioOutput,
                 onRestartBook = onRestartBook,
                 onMarkBookUnfinished = onMarkBookUnfinished,
                 canUndoSeek = canUndoSeek,
@@ -1036,6 +1040,8 @@ private fun PlayerHeader(
     canDownload: Boolean,
     onToggleDownload: () -> Unit,
     isAudiobook: Boolean,
+    canRestartAudioOutput: Boolean,
+    onRestartAudioOutput: () -> Unit,
     onRestartBook: () -> Unit,
     onMarkBookUnfinished: () -> Unit,
     canUndoSeek: Boolean,
@@ -1140,6 +1146,16 @@ private fun PlayerHeader(
                         }
                     },
                 )
+                if (canRestartAudioOutput) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.player_restart_audio_output)) },
+                        leadingIcon = { Icon(Icons.Default.Refresh, contentDescription = null) },
+                        onClick = {
+                            onOverflowDismiss()
+                            onRestartAudioOutput()
+                        },
+                    )
+                }
                 if (isAudiobook) {
                     if (canUndoSeek) {
                         DropdownMenuItem(

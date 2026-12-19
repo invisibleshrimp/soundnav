@@ -66,6 +66,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.yield
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
@@ -127,6 +128,7 @@ class SoundnavMusicService : MediaLibraryService() {
     private var mediaLibrarySession: MediaLibrarySession? = null
     private var usingCastPlayer = false
     private var autoplayJob: Job? = null
+    private var lastAutomaticAudioRecoveryMs: Long? = null
     private var castTransferJob: Job? = null
     private var castWatchdogJob: Job? = null
     private var castPlayerListener: Player.Listener? = null
@@ -261,6 +263,7 @@ class SoundnavMusicService : MediaLibraryService() {
                             cancelSleepFadeForInteraction()
                         }
                     } else {
+                        ensurePlaybackVolume(exoPlayer)
                         beginLocalListeningSegment()
                         if (sleepFadeInProgress && !sleepPauseInProgress) {
                             cancelSleepFadeForInteraction()
@@ -280,6 +283,22 @@ class SoundnavMusicService : MediaLibraryService() {
                         "ExoPlayer error code=${error.errorCode} message=${error.message}",
                         error,
                     )
+                    if (error.errorCode == PlaybackException.ERROR_CODE_AUDIO_TRACK_INIT_FAILED ||
+                        error.errorCode == PlaybackException.ERROR_CODE_AUDIO_TRACK_WRITE_FAILED
+                    ) {
+                        serviceScope.launch {
+                            // Let Media3 finish publishing the audio error before preparing again.
+                            yield()
+                            val now = SystemClock.elapsedRealtime()
+                            if (activePlayer() === exoPlayer && exoPlayer.playerError === error &&
+                                exoPlayer.playWhenReady &&
+                                lastAutomaticAudioRecoveryMs?.let { now - it >= 30_000L } != false
+                            ) {
+                                lastAutomaticAudioRecoveryMs = now
+                                restartLocalAudioOutput()
+                            }
+                        }
+                    }
                 }
 
                 override fun onPositionDiscontinuity(
@@ -407,6 +426,7 @@ class SoundnavMusicService : MediaLibraryService() {
                 ACTION_PLAY_NEXT,
                 ACTION_REFRESH_SLEEP_TIMER,
                 ACTION_REFRESH_AUDIO_EFFECTS,
+                ACTION_RESTART_AUDIO_OUTPUT,
                 ACTION_PHONE_INTERACTION,
                 ACTION_DISCONNECT_CAST,
                 -> {
@@ -443,6 +463,7 @@ class SoundnavMusicService : MediaLibraryService() {
                                 applyReplayGainForCurrentItem()
                                 audioEffects.apply(exoPlayer.audioSessionId)
                             }
+                            ACTION_RESTART_AUDIO_OUTPUT -> restartLocalAudioOutput()
                             ACTION_PHONE_INTERACTION -> onUserActivity()
                             ACTION_DISCONNECT_CAST -> disconnectCast()
                         }
@@ -917,6 +938,23 @@ class SoundnavMusicService : MediaLibraryService() {
         }
     }
 
+    private fun restartLocalAudioOutput() {
+        if (!::exoPlayer.isInitialized || activePlayer() !== exoPlayer ||
+            castTransferJob?.isActive == true || exoPlayer.mediaItemCount == 0
+        ) return
+
+        if (sleepFadeInProgress) cancelSleepFadeForInteraction()
+        crossfadeController?.onQueueReplaced()
+        audioEffects.release()
+        try {
+            val sessionId = runCatching { audioManager.generateAudioSessionId() }
+                .getOrDefault(C.AUDIO_SESSION_ID_UNSET)
+            reopenLocalAudioOutput(exoPlayer, sessionId)
+        } catch (error: Exception) {
+            Log.w(TAG, "Unable to restart the local audio output", error)
+        }
+    }
+
     private fun restorePlayerVolumeIfNeeded(player: Player = activePlayer()) {
         sleepFadeOriginalVolume?.let { player.volume = it }
             ?: run {
@@ -935,6 +973,7 @@ class SoundnavMusicService : MediaLibraryService() {
         if (!player.isPlaying) {
             return
         }
+        crossfadeController?.onUserSkipOrSeek()
         val originalVolume = 1f
         if (player.volume < originalVolume) {
             player.volume = originalVolume
@@ -4012,6 +4051,7 @@ class SoundnavMusicService : MediaLibraryService() {
         const val EXTRA_SONG_TRACK_PEAKS = "extra_song_track_peaks"
         const val EXTRA_SONG_ALBUM_PEAKS = "extra_song_album_peaks"
         const val ACTION_REFRESH_AUDIO_EFFECTS = "se.soundnav.app.action.REFRESH_AUDIO_EFFECTS"
+        const val ACTION_RESTART_AUDIO_OUTPUT = "se.soundnav.app.RESTART_AUDIO_OUTPUT"
         const val EXTRA_START_INDEX = "extra_start_index"
         const val EXTRA_START_POSITION_MS = "extra_start_position_ms"
         private const val AUDIOBOOK_PROGRESS_SYNC_INTERVAL_MS = 20_000L
@@ -4083,6 +4123,11 @@ object PlaybackCommands {
             SoundnavMusicService.ACTION_REFRESH_AUDIO_EFFECTS,
         )
     }
+
+    fun restartAudioOutputIntent(context: android.content.Context): Intent =
+        Intent(context, SoundnavMusicService::class.java).setAction(
+            SoundnavMusicService.ACTION_RESTART_AUDIO_OUTPUT,
+        )
 
     fun refreshSleepTimerIntent(context: android.content.Context): Intent {
         return Intent(context, SoundnavMusicService::class.java).setAction(

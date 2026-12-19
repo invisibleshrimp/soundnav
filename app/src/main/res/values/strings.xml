@@ -441,6 +441,7 @@
     <string name="settings_audiobooks_skip_interval">Skip interval</string>
     <string name="settings_audiobooks_skip_interval_hint">How far the skip-back and skip-forward buttons jump in the audiobook player.</string>
     <string name="settings_audiobooks_skip_interval_value">%1$d seconds</string>
+    <string name="player_restart_audio_output">Restart audio output</string>
     <string name="player_more_options">More options</string>
     <string name="player_minimize">Minimise player</string>
     <string name="player_expand_mini">Expand mini player</string>
@@ -1217,6 +1218,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14160_title">Version 1.4.16</string>
+    <string name="changelog_v14160_body">- Interrupted crossfades restore local player volume. SoundNav retries audio initialization and write failures.\n- Open More in the full-screen player and choose Restart audio output to reopen the local audio session at the current position.</string>
     <string name="changelog_v14150_title">Version 1.4.15</string>
     <string name="changelog_v14150_body">- The bell on Home shows an accent dot when followed artists or authors have a new alert. Tap it to open the shared inbox.\n- Home refresh is available by pulling down.</string>
     <string name="changelog_v14140_title">Version 1.4.14</string>

@@ -300,6 +300,7 @@
     <string name="settings_audiobooks_skip_interval">Skip interval</string>
     <string name="settings_audiobooks_skip_interval_hint">How far the skip-back and skip-forward buttons jump in the audiobook player.</string>
     <string name="settings_audiobooks_skip_interval_value">%1 seconds</string>
+    <string name="player_restart_audio_output">Käynnistä äänilähtö uudelleen</string>
     <string name="player_more_options">Lisää vaihtoehtoja</string>
     <string name="player_minimize">Pienennä soitin</string>
     <string name="player_expand_mini">Laajenna minisoitin</string>

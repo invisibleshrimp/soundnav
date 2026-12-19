@@ -1,12 +1,14 @@
 package se.soundnav.app.playback
 
 import android.content.Context
+import android.os.SystemClock
 import android.util.Log
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -103,62 +105,74 @@ class CrossfadeController(
 
     private fun beginCrossfade(nextIndex: Int, nextItem: MediaItem, durationMs: Long) {
         fadeJob?.cancel()
+        val startingIndex = primary.currentMediaItemIndex
+        val startingItem = primary.currentMediaItem
         fadeJob = scope.launch {
             isCrossfading = true
-            val secondaryGain = GainAudioProcessor().apply {
-                targetGain = replayGainFor(nextItem.mediaId)
-            }
-            val secondaryPlayer = ExoPlayer.Builder(context, gainRenderersFactory(context, secondaryGain))
-                .setAudioAttributes(AudioAttributes.DEFAULT, /* handleAudioFocus= */ false)
-                .setHandleAudioBecomingNoisy(false)
-                .build()
-            secondary = secondaryPlayer
+            var player: ExoPlayer? = null
             try {
+                val secondaryGain = GainAudioProcessor().apply {
+                    targetGain = replayGainFor(nextItem.mediaId)
+                }
+                val secondaryPlayer = ExoPlayer.Builder(context, gainRenderersFactory(context, secondaryGain))
+                    .setAudioAttributes(AudioAttributes.DEFAULT, /* handleAudioFocus= */ false)
+                    .setHandleAudioBecomingNoisy(false)
+                    .build()
+                player = secondaryPlayer
+                secondary = secondaryPlayer
+
+                fun canContinue(): Boolean = isActive && !isSleepFading() && !isCasting() &&
+                    primary.isPlaying && primary.currentMediaItemIndex == startingIndex &&
+                    primary.currentMediaItem == startingItem &&
+                    primary.nextMediaItemIndex == nextIndex && nextIndex < primary.mediaItemCount &&
+                    primary.getMediaItemAt(nextIndex) == nextItem
+
                 secondaryPlayer.volume = 0f
                 secondaryPlayer.setMediaItem(nextItem)
                 secondaryPlayer.prepare()
                 secondaryPlayer.playWhenReady = true
 
-                val readyDeadline = System.currentTimeMillis() + PREPARE_TIMEOUT_MS
-                while (
-                    isActive &&
+                val readyDeadline = SystemClock.elapsedRealtime() + PREPARE_TIMEOUT_MS
+                while (canContinue() &&
                     secondaryPlayer.playbackState != Player.STATE_READY &&
                     secondaryPlayer.playerError == null &&
-                    System.currentTimeMillis() < readyDeadline
+                    SystemClock.elapsedRealtime() < readyDeadline
                 ) {
                     delay(50)
                 }
-                if (secondaryPlayer.playerError != null ||
-                    secondaryPlayer.playbackState == Player.STATE_IDLE
-                ) {
-                    Log.w(TAG, "Crossfade secondary failed to prepare")
-                    return@launch
-                }
+                if (!canContinue() || secondaryPlayer.playbackState != Player.STATE_READY ||
+                    secondaryPlayer.playerError != null
+                ) return@launch
 
-                val steps = (durationMs / STEP_MS).toInt().coerceIn(8, 48)
-                val stepDelay = durationMs / steps
+                // Preparing the next stream uses some of the original fade interval.
+                val remainingMs = primary.duration - primary.currentPosition
+                val fadeMs = (remainingMs - HANDOFF_MARGIN_MS).coerceAtMost(durationMs)
+                if (fadeMs <= 0L) return@launch
+                val steps = (fadeMs / STEP_MS).toInt().coerceIn(8, 48)
+                val stepDelay = (fadeMs / steps).coerceAtLeast(1L)
                 repeat(steps) { step ->
-                    if (!isActive || isSleepFading() || isCasting()) return@launch
-                    val fraction = (step + 1).toFloat() / steps
-                    primary.volume = (1f - fraction).coerceIn(0f, 1f)
-                    secondaryPlayer.volume = fraction.coerceIn(0f, 1f)
+                    if (!canContinue() || !secondaryPlayer.isPlaying) return@launch
+                    val fraction = step.toFloat() / steps
+                    primary.volume = 1f - fraction
+                    secondaryPlayer.volume = fraction
                     delay(stepDelay)
                 }
 
-                val handoffPosition = secondaryPlayer.currentPosition.coerceAtLeast(0L)
-                primary.volume = 0f
-                primary.seekTo(nextIndex, handoffPosition)
-                if (!primary.isPlaying) {
-                    primary.play()
+                if (canContinue() && secondaryPlayer.isPlaying) {
+                    primary.seekTo(nextIndex, secondaryPlayer.currentPosition.coerceAtLeast(0L))
                 }
-                primary.volume = 1f
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (error: Exception) {
                 Log.w(TAG, "Crossfade failed", error)
-                primary.volume = 1f
             } finally {
-                releaseSecondary()
-                isCrossfading = false
-                armedForMediaId = primary.currentMediaItem?.mediaId
+                // A cancelled fade may finish after a replacement was already started.
+                if (isActive || (player != null && secondary === player)) {
+                    if (!isSleepFading()) primary.volume = 1f
+                    releaseSecondary()
+                    isCrossfading = false
+                    armedForMediaId = primary.currentMediaItem?.mediaId
+                }
             }
         }
     }
@@ -174,11 +188,9 @@ class CrossfadeController(
     }
 
     private fun releaseSecondary() {
-        runCatching {
-            secondary?.stop()
-            secondary?.release()
-        }
+        val player = secondary
         secondary = null
+        runCatching { player?.release() }
     }
 
     private companion object {
@@ -186,6 +198,7 @@ class CrossfadeController(
         const val POLL_MS = 250L
         const val STEP_MS = 250L
         const val PREPARE_TIMEOUT_MS = 4_000L
+        const val HANDOFF_MARGIN_MS = 150L
         const val MIN_TRACK_MS = 8_000L
     }
 }
