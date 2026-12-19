@@ -1215,6 +1215,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14110_title">Version 1.4.11</string>
+    <string name="changelog_v14110_body">- Pick the bottom navigation colour and the Home backdrop colours from swatches, with six new backdrop colour sets.\n- Text on Home stays light on the dark theme when the colour backdrop is on.\n- Home layout is now first in Layout &amp; navigation, and the edit button in the Home top bar is gone.</string>
     <string name="changelog_v14100_title">Version 1.4.10</string>
     <string name="changelog_v14100_body">- Add a soft colour backdrop to Home that extends behind the status bar.\n- Choose a bottom navigation colour, join the mini player to the bottom bar, and schedule an appearance profile.\n- Set separate audiobook skip intervals and stop the sleep timer at a chapter boundary.\n- Customize song taps, remember library views and sorting by content type, switch to downloaded content offline, and choose whether to save search history.</string>
     <string name="changelog_v1490_title">Version 1.4.9</string>

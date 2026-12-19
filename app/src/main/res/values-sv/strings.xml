@@ -1206,6 +1206,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14110_title">Version 1.4.11</string>
+    <string name="changelog_v14110_body">- Välj färg på bottenmenyn och färger för bakgrunden på Hem med färgrutor, med sex nya färgvarianter.\n- Texten på Hem förblir ljus i mörkt tema när färgbakgrunden är på.\n- Home-layout ligger nu först under Layout och navigering, och redigeringsknappen i Hems toppfält är borttagen.</string>
     <string name="changelog_v14100_title">Version 1.4.10</string>
     <string name="changelog_v14100_body">- Välj en mjuk färgbakgrund på Hem som fortsätter bakom statusfältet.\n- Välj färg på bottenmenyn, foga ihop den med minispelaren och schemalägg en utseendeprofil.\n- Ställ in olika hoppintervall för ljudböcker och stoppa vid kapitelslut med insomningstimern.\n- Anpassa tryck på en låt, spara biblioteksvy och sortering per typ, växla till nedladdat offline och välj om sökhistorik ska sparas.</string>
     <string name="changelog_v1490_title">Version 1.4.9</string>
