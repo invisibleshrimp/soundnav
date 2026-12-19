@@ -1179,4 +1179,27 @@
     <string name="player_time_elapsed_total">Vergangene Zeit und Gesamtdauer</string>
     <string name="player_time_chapter_remaining">Restzeit des Kapitels</string>
     <string name="player_time_book_remaining">Restzeit des Buchs</string>
+    <string name="settings_audiobooks_skip_back">Sprung zurück</string>
+    <string name="settings_audiobooks_skip_forward">Sprung vorwärts</string>
+    <string name="settings_song_tap_action">Beim Antippen eines Titels</string>
+    <string name="settings_song_tap_play_from_here">Ab hier abspielen</string>
+    <string name="settings_song_tap_play_only">Nur diesen Titel abspielen</string>
+    <string name="settings_song_tap_enqueue">Ans Ende der Warteschlange setzen</string>
+    <string name="settings_library_presentation_per_type">Ansicht und Sortierung pro Inhaltstyp merken</string>
+    <string name="settings_offline_music_library">Offline heruntergeladene Musik anzeigen</string>
+    <string name="settings_offline_audiobook_library">Offline heruntergeladene Hörbücher anzeigen</string>
+    <string name="settings_save_search_history">Suchverlauf speichern</string>
+    <string name="settings_save_search_history_hint">Ausschalten, um frühere Suchen auszublenden und neue nicht mehr zu speichern.</string>
+    <string name="settings_sleep_timer_chapter_end">Am Kapitelende stoppen</string>
+    <string name="appearance_schedule">Zeitplan für Darstellungsprofil</string>
+    <string name="appearance_schedule_empty">Speichere ein Darstellungsprofil, um es zeitgesteuert zu verwenden.</string>
+    <string name="appearance_schedule_enabled">Profil nach Zeitplan verwenden</string>
+    <string name="appearance_schedule_active">%1$s ist aktiv. Änderungen an der Darstellung gelten für deine üblichen Einstellungen.</string>
+    <string name="appearance_schedule_hint">Das gewählte Profil wird täglich zwischen Start- und Endzeit verwendet.</string>
+    <string name="appearance_schedule_equal_times">Wähle unterschiedliche Start- und Endzeiten.</string>
+    <string name="settings_bottom_nav_color">Farbe der unteren Navigation</string>
+    <string name="settings_mini_player_joined">Mit unterer Navigation verbunden</string>
+    <string name="settings_mini_player_joined_hint">Miniplayer und untere Navigation haben denselben Hintergrund und dieselbe Farbe.</string>
+    <string name="settings_home_color_backdrop">Sanfter Farbhintergrund</string>
+    <string name="settings_home_color_backdrop_hint">Farbverläufe am oberen Rand der Startseite anzeigen, auch hinter der Statusleiste.</string>
 </resources>

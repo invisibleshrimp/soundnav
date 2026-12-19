@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Liðinn tími og heildarlengd</string>
     <string name="player_time_chapter_remaining">Tími eftir af kafla</string>
     <string name="player_time_book_remaining">Tími eftir af bók</string>
+    <string name="settings_audiobooks_skip_back">Stökk aftur á bak</string>
+    <string name="settings_audiobooks_skip_forward">Stökk áfram</string>
+    <string name="settings_song_tap_action">Þegar lag er valið</string>
+    <string name="settings_song_tap_play_from_here">Spila héðan</string>
+    <string name="settings_song_tap_play_only">Spila aðeins þetta lag</string>
+    <string name="settings_song_tap_enqueue">Bæta aftast í biðröð</string>
+    <string name="settings_library_presentation_per_type">Muna birtingu og röðun eftir efnistegund</string>
+    <string name="settings_offline_music_library">Sýna niðurhalaða tónlist án nets</string>
+    <string name="settings_offline_audiobook_library">Sýna niðurhalaðar hljóðbækur án nets</string>
+    <string name="settings_save_search_history">Vista leitarferil</string>
+    <string name="settings_save_search_history_hint">Slökktu til að fela fyrri leitir og hætta að vista nýjar.</string>
+    <string name="settings_sleep_timer_chapter_end">Stöðva í lok kaflans</string>
+    <string name="appearance_schedule">Tímasniðið útlit</string>
+    <string name="appearance_schedule_empty">Vistaðu útlitssnið til að tímasetja það.</string>
+    <string name="appearance_schedule_enabled">Nota snið samkvæmt áætlun</string>
+    <string name="appearance_schedule_active">%1$s er virkt. Breytingar á útliti gilda um venjulegar stillingar.</string>
+    <string name="appearance_schedule_hint">Valda sniðið er notað daglega milli upphafs- og lokatíma.</string>
+    <string name="appearance_schedule_equal_times">Veldu ólíkan upphafs- og lokatíma.</string>
+    <string name="settings_bottom_nav_color">Litur neðri valmyndar</string>
+    <string name="settings_mini_player_joined">Tengt neðri valmynd</string>
+    <string name="settings_mini_player_joined_hint">Smáspilarinn og neðri valmyndin hafa sama bakgrunn og lit.</string>
+    <string name="settings_home_color_backdrop">Mjúkur litabakgrunnur</string>
+    <string name="settings_home_color_backdrop_hint">Blandar litum efst á forsíðunni, einnig á bak við stöðustikuna.</string>
 </resources>

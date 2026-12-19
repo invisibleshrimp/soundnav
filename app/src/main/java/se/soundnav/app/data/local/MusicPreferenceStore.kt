@@ -2,7 +2,14 @@ package se.soundnav.app.data.local
 
 import android.content.Context
 import android.content.SharedPreferences
+import se.soundnav.app.R
 import se.soundnav.app.ui.library.LibraryFilter
+
+enum class SongTapAction(val labelRes: Int) {
+    PlayFromHere(R.string.settings_song_tap_play_from_here),
+    PlayOnlySong(R.string.settings_song_tap_play_only),
+    AddToQueue(R.string.settings_song_tap_enqueue),
+}
 
 enum class LyricsSource(val storageValue: String) {
     SERVER("server"),
@@ -137,19 +144,33 @@ class MusicPreferenceStore(context: Context) {
         }.apply()
     }
 
-    fun getLibraryViewMode(): LibraryViewMode =
-        LibraryViewMode.fromStorage(prefs.getString(KEY_LIBRARY_VIEW_MODE, null))
+    fun getSongTapAction(): SongTapAction =
+        SongTapAction.entries.firstOrNull { it.name == prefs.getString("song_tap_action", null) }
+            ?: SongTapAction.PlayFromHere
 
-    fun setLibraryViewMode(mode: LibraryViewMode) {
-        prefs.edit().putString(KEY_LIBRARY_VIEW_MODE, mode.storageValue).apply()
+    fun setSongTapAction(action: SongTapAction) {
+        prefs.edit().putString("song_tap_action", action.name).apply()
     }
 
-    fun getLibrarySortOrder(): LibrarySortOrder =
-        LibrarySortOrder.fromStorage(prefs.getString(KEY_LIBRARY_SORT_ORDER, null))
-
-    fun setLibrarySortOrder(order: LibrarySortOrder) {
-        prefs.edit().putString(KEY_LIBRARY_SORT_ORDER, order.storageValue).apply()
+    private val libraryPresentation by lazy {
+        LibraryPresentationPreferences(prefs, KEY_LIBRARY_VIEW_MODE, KEY_LIBRARY_SORT_ORDER)
     }
+
+    fun remembersLibraryPresentationPerType(): Boolean = libraryPresentation.isPerType()
+
+    fun setRememberLibraryPresentationPerType(enabled: Boolean) = libraryPresentation.setPerType(enabled)
+
+    fun getLibraryViewMode(filter: LibraryFilter?): LibraryViewMode =
+        libraryPresentation.viewMode(filter?.storageValue)
+
+    fun setLibraryViewMode(filter: LibraryFilter?, mode: LibraryViewMode) =
+        libraryPresentation.setViewMode(filter?.storageValue, mode)
+
+    fun getLibrarySortOrder(filter: LibraryFilter?): LibrarySortOrder =
+        libraryPresentation.sortOrder(filter?.storageValue)
+
+    fun setLibrarySortOrder(filter: LibraryFilter?, order: LibrarySortOrder) =
+        libraryPresentation.setSortOrder(filter?.storageValue, order)
 
     fun getSecondaryFilterType(): LibrarySecondaryFilterType? =
         LibrarySecondaryFilterType.fromStorage(prefs.getString(KEY_SECONDARY_FILTER_TYPE, null))

@@ -1194,4 +1194,27 @@
     <string name="player_time_elapsed_total">बीता समय और कुल अवधि</string>
     <string name="player_time_chapter_remaining">अध्याय का शेष समय</string>
     <string name="player_time_book_remaining">किताब का शेष समय</string>
+    <string name="settings_audiobooks_skip_back">पीछे जाने का अंतराल</string>
+    <string name="settings_audiobooks_skip_forward">आगे जाने का अंतराल</string>
+    <string name="settings_song_tap_action">गाने पर टैप करने पर</string>
+    <string name="settings_song_tap_play_from_here">यहाँ से चलाएँ</string>
+    <string name="settings_song_tap_play_only">सिर्फ़ यह गाना चलाएँ</string>
+    <string name="settings_song_tap_enqueue">कतार के अंत में जोड़ें</string>
+    <string name="settings_library_presentation_per_type">सामग्री के प्रकार के अनुसार दृश्य और क्रम याद रखें</string>
+    <string name="settings_offline_music_library">ऑफ़लाइन होने पर डाउनलोड किया गया संगीत दिखाएँ</string>
+    <string name="settings_offline_audiobook_library">ऑफ़लाइन होने पर डाउनलोड की गई ऑडियोबुक दिखाएँ</string>
+    <string name="settings_save_search_history">खोज इतिहास सहेजें</string>
+    <string name="settings_save_search_history_hint">पुरानी खोजें छिपाने और नई खोजें सहेजना रोकने के लिए बंद करें।</string>
+    <string name="settings_sleep_timer_chapter_end">इस अध्याय के अंत में रोकें</string>
+    <string name="appearance_schedule">शेड्यूल की गई रूप-रंग प्रोफ़ाइल</string>
+    <string name="appearance_schedule_empty">शेड्यूल बनाने के लिए रूप-रंग प्रोफ़ाइल सहेजें।</string>
+    <string name="appearance_schedule_enabled">प्रोफ़ाइल को शेड्यूल पर इस्तेमाल करें</string>
+    <string name="appearance_schedule_active">%1$s चालू है। रूप-रंग के बदलाव आपकी सामान्य सेटिंग पर लागू होंगे।</string>
+    <string name="appearance_schedule_hint">चुनी गई प्रोफ़ाइल हर दिन शुरू और खत्म होने के समय के बीच इस्तेमाल होती है।</string>
+    <string name="appearance_schedule_equal_times">शुरू और खत्म होने के अलग-अलग समय चुनें।</string>
+    <string name="settings_bottom_nav_color">नीचे की नेविगेशन पट्टी का रंग</string>
+    <string name="settings_mini_player_joined">नीचे की नेविगेशन पट्टी से जुड़ा हुआ</string>
+    <string name="settings_mini_player_joined_hint">मिनी प्लेयर और नीचे की नेविगेशन पट्टी की पृष्ठभूमि और रंग एक जैसे हैं।</string>
+    <string name="settings_home_color_backdrop">मुलायम रंगों की पृष्ठभूमि</string>
+    <string name="settings_home_color_backdrop_hint">होम के ऊपरी हिस्से में रंगों को मिलाएँ, स्टेटस बार के पीछे भी।</string>
 </resources>

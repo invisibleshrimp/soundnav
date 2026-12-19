@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Forløpt tid og total varighet</string>
     <string name="player_time_chapter_remaining">Tid igjen av kapitlet</string>
     <string name="player_time_book_remaining">Tid igjen av boken</string>
+    <string name="settings_audiobooks_skip_back">Hopp bakover</string>
+    <string name="settings_audiobooks_skip_forward">Hopp fremover</string>
+    <string name="settings_song_tap_action">Når du trykker på en låt</string>
+    <string name="settings_song_tap_play_from_here">Spill herfra</string>
+    <string name="settings_song_tap_play_only">Spill bare denne låten</string>
+    <string name="settings_song_tap_enqueue">Legg til bakerst i køen</string>
+    <string name="settings_library_presentation_per_type">Husk visning og sortering per innholdstype</string>
+    <string name="settings_offline_music_library">Vis nedlastet musikk uten nett</string>
+    <string name="settings_offline_audiobook_library">Vis nedlastede lydbøker uten nett</string>
+    <string name="settings_save_search_history">Lagre søkehistorikk</string>
+    <string name="settings_save_search_history_hint">Slå av for å skjule tidligere søk og slutte å lagre nye.</string>
+    <string name="settings_sleep_timer_chapter_end">Stopp ved slutten av kapittelet</string>
+    <string name="appearance_schedule">Planlagt utseendeprofil</string>
+    <string name="appearance_schedule_empty">Lagre en utseendeprofil for å planlegge bruken.</string>
+    <string name="appearance_schedule_enabled">Bruk profil etter tidsplan</string>
+    <string name="appearance_schedule_active">%1$s er aktiv. Endringer i utseende lagres i de vanlige innstillingene.</string>
+    <string name="appearance_schedule_hint">Den valgte profilen brukes hver dag mellom start- og sluttidspunktet.</string>
+    <string name="appearance_schedule_equal_times">Velg ulike start- og sluttidspunkt.</string>
+    <string name="settings_bottom_nav_color">Farge på bunnmenyen</string>
+    <string name="settings_mini_player_joined">Sammenkoblet med bunnmenyen</string>
+    <string name="settings_mini_player_joined_hint">Minispilleren og bunnmenyen deler bakgrunn og farge.</string>
+    <string name="settings_home_color_backdrop">Myk fargebakgrunn</string>
+    <string name="settings_home_color_backdrop_hint">La fargene tone ut øverst på Hjem, også bak statuslinjen.</string>
 </resources>

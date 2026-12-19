@@ -87,6 +87,7 @@ fun PlaylistDetailScreen(
     initialName: String,
     onBack: () -> Unit,
     onPlaySongs: (List<Song>, Int, String) -> Unit,
+    onSongSelected: (List<Song>, Int, String) -> Unit = onPlaySongs,
     onOverflow: (OverflowTarget) -> Unit,
     onDelete: (Playlist) -> Unit,
     onMessage: (String) -> Unit,
@@ -362,7 +363,7 @@ fun PlaylistDetailScreen(
                                             enabled = !unavailable && playIndex >= 0,
                                             onClick = {
                                                 if (!unavailable && playIndex >= 0) {
-                                                    onPlaySongs(
+                                                    onSongSelected(
                                                         playableSongs,
                                                         playIndex,
                                                         uiState.name,

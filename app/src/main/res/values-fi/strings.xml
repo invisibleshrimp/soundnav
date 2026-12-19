@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Kulunut aika ja kokonaiskesto</string>
     <string name="player_time_chapter_remaining">Luvun jäljellä oleva aika</string>
     <string name="player_time_book_remaining">Kirjan jäljellä oleva aika</string>
+    <string name="settings_audiobooks_skip_back">Siirry taaksepäin</string>
+    <string name="settings_audiobooks_skip_forward">Siirry eteenpäin</string>
+    <string name="settings_song_tap_action">Kappaletta napautettaessa</string>
+    <string name="settings_song_tap_play_from_here">Toista tästä</string>
+    <string name="settings_song_tap_play_only">Toista vain tämä kappale</string>
+    <string name="settings_song_tap_enqueue">Lisää jonon loppuun</string>
+    <string name="settings_library_presentation_per_type">Muista näkymä ja lajittelu sisältötyypeittäin</string>
+    <string name="settings_offline_music_library">Näytä ladattu musiikki ilman verkkoyhteyttä</string>
+    <string name="settings_offline_audiobook_library">Näytä ladatut äänikirjat ilman verkkoyhteyttä</string>
+    <string name="settings_save_search_history">Tallenna hakuhistoria</string>
+    <string name="settings_save_search_history_hint">Poista käytöstä, jos haluat piilottaa aiemmat haut ja lopettaa uusien tallennuksen.</string>
+    <string name="settings_sleep_timer_chapter_end">Pysäytä luvun lopussa</string>
+    <string name="appearance_schedule">Ajastettu ulkoasuprofiili</string>
+    <string name="appearance_schedule_empty">Tallenna ulkoasuprofiili, jotta voit ajastaa sen.</string>
+    <string name="appearance_schedule_enabled">Käytä profiilia ajastetusti</string>
+    <string name="appearance_schedule_active">%1$s on käytössä. Ulkoasumuutokset tallentuvat tavallisiin asetuksiisi.</string>
+    <string name="appearance_schedule_hint">Valittua profiilia käytetään joka päivä aloitus- ja päättymisajan välillä.</string>
+    <string name="appearance_schedule_equal_times">Valitse eri aloitus- ja päättymisajat.</string>
+    <string name="settings_bottom_nav_color">Alavalikon väri</string>
+    <string name="settings_mini_player_joined">Yhdistetty alavalikkoon</string>
+    <string name="settings_mini_player_joined_hint">Minisoitin ja alavalikko käyttävät yhteistä taustaa ja väriä.</string>
+    <string name="settings_home_color_backdrop">Pehmeä värillinen tausta</string>
+    <string name="settings_home_color_backdrop_hint">Häivytä värejä etusivun yläosassa, myös tilapalkin takana.</string>
 </resources>

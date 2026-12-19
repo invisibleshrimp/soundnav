@@ -29,6 +29,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -410,8 +411,8 @@ internal fun AppearanceProfilesSettings(
     preferences: AppPreferenceStore,
     onApplied: () -> Unit,
 ) {
-    var refresh by rememberSaveable { mutableStateOf(0) }
-    val names = remember(preferences, refresh) { preferences.appearanceProfileNames() }
+    val revision by preferences.appearanceProfileRevision.collectAsState()
+    val names = remember(preferences, revision) { preferences.appearanceProfileNames() }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var showSave by rememberSaveable { mutableStateOf(false) }
     var deleteName by rememberSaveable { mutableStateOf<String?>(null) }
@@ -451,7 +452,6 @@ internal fun AppearanceProfilesSettings(
             onSave = { value ->
                 val name = value.trim()
                 preferences.saveAppearanceProfile(name)
-                refresh++
                 selected = name
                 showSave = false
             },
@@ -465,7 +465,6 @@ internal fun AppearanceProfilesSettings(
             confirmButton = {
                 TextButton(onClick = {
                     preferences.deleteAppearanceProfile(name)
-                    refresh++
                     selected = null
                     deleteName = null
                 }) {

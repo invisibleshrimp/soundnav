@@ -2,13 +2,36 @@ package se.soundnav.app.data.local
 
 import android.content.Context
 import android.content.SharedPreferences
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+
+data class AutoOfflineLibrary(val music: Boolean = false, val audiobooks: Boolean = false)
 
 class DownloadPreferenceStore(context: Context) {
 
     private val prefs: SharedPreferences =
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
-    /** Defaults to true so behavior matches the previous hard Wi‑Fi lock. */
+    private val mutableAutoOfflineLibrary = MutableStateFlow(
+        AutoOfflineLibrary(
+            music = prefs.getBoolean("auto_offline_music", false),
+            audiobooks = prefs.getBoolean("auto_offline_audiobooks", false),
+        ),
+    )
+    val autoOfflineLibrary = mutableAutoOfflineLibrary.asStateFlow()
+
+    fun setAutoOfflineMusic(enabled: Boolean) {
+        prefs.edit().putBoolean("auto_offline_music", enabled).apply()
+        mutableAutoOfflineLibrary.update { it.copy(music = enabled) }
+    }
+
+    fun setAutoOfflineAudiobooks(enabled: Boolean) {
+        prefs.edit().putBoolean("auto_offline_audiobooks", enabled).apply()
+        mutableAutoOfflineLibrary.update { it.copy(audiobooks = enabled) }
+    }
+
+    /** Defaults to true so behavior matches the previous hard Wi-Fi lock. */
     fun isWifiOnly(): Boolean = prefs.getBoolean(KEY_WIFI_ONLY, true)
 
     fun setWifiOnly(enabled: Boolean) {

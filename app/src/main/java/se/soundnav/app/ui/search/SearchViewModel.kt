@@ -83,7 +83,15 @@ class SearchViewModel(
     private var generation = 0L
     private var historyJob: Job? = null
 
-    init { viewModelScope.launch { refreshBrowseContent() } }
+    init {
+        viewModelScope.launch { refreshBrowseContent() }
+        viewModelScope.launch {
+            searchHistoryStore.enabled.collect { enabled ->
+                if (!enabled) historyJob?.cancel()
+                _uiState.update { it.copy(recentQueries = searchHistoryStore.recentQueries()) }
+            }
+        }
+    }
 
     private suspend fun refreshBrowseContent() {
         val identity = connectionIdentity()
@@ -164,9 +172,11 @@ class SearchViewModel(
             musicResults = if (value == it.query && sameConnection) it.musicResults else emptyList(),
             audiobookResults = if (value == it.query && sameConnection) it.audiobookResults else emptyList()) }
         if (value.isBlank()) return
-        historyJob = viewModelScope.launch {
-            delay(350)
-            publish(value, token) { it.copy(recentQueries = searchHistoryStore.add(value)) }
+        if (searchHistoryStore.enabled.value) {
+            historyJob = viewModelScope.launch {
+                delay(350)
+                publish(value, token) { it.copy(recentQueries = searchHistoryStore.add(value)) }
+            }
         }
         startMusic(value, token, debounce)
         startBooks(value, token, force, debounce)

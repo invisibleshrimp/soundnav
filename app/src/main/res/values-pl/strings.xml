@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Czas odtwarzania i pełny czas trwania</string>
     <string name="player_time_chapter_remaining">Pozostały czas rozdziału</string>
     <string name="player_time_book_remaining">Pozostały czas książki</string>
+    <string name="settings_audiobooks_skip_back">Skok wstecz</string>
+    <string name="settings_audiobooks_skip_forward">Skok do przodu</string>
+    <string name="settings_song_tap_action">Po dotknięciu utworu</string>
+    <string name="settings_song_tap_play_from_here">Odtwarzaj od tego miejsca</string>
+    <string name="settings_song_tap_play_only">Odtwórz tylko ten utwór</string>
+    <string name="settings_song_tap_enqueue">Dodaj na koniec kolejki</string>
+    <string name="settings_library_presentation_per_type">Zapamiętaj widok i sortowanie według typu treści</string>
+    <string name="settings_offline_music_library">Pokaż pobraną muzykę offline</string>
+    <string name="settings_offline_audiobook_library">Pokaż pobrane audiobooki offline</string>
+    <string name="settings_save_search_history">Zapisuj historię wyszukiwania</string>
+    <string name="settings_save_search_history_hint">Wyłącz, aby ukryć poprzednie wyszukiwania i przestać zapisywać nowe.</string>
+    <string name="settings_sleep_timer_chapter_end">Zatrzymaj na końcu rozdziału</string>
+    <string name="appearance_schedule">Zaplanowany profil wyglądu</string>
+    <string name="appearance_schedule_empty">Zapisz profil wyglądu, aby go zaplanować.</string>
+    <string name="appearance_schedule_enabled">Używaj profilu według harmonogramu</string>
+    <string name="appearance_schedule_active">Profil %1$s jest aktywny. Zmiany wyglądu dotyczą zwykłych ustawień.</string>
+    <string name="appearance_schedule_hint">Wybrany profil jest używany codziennie między godziną rozpoczęcia i zakończenia.</string>
+    <string name="appearance_schedule_equal_times">Wybierz różne godziny rozpoczęcia i zakończenia.</string>
+    <string name="settings_bottom_nav_color">Kolor dolnej nawigacji</string>
+    <string name="settings_mini_player_joined">Połączony z dolną nawigacją</string>
+    <string name="settings_mini_player_joined_hint">Miniplayer i dolna nawigacja mają wspólne tło i kolor.</string>
+    <string name="settings_home_color_backdrop">Miękkie kolorowe tło</string>
+    <string name="settings_home_color_backdrop_hint">Łączy kolory u góry strony głównej, także za paskiem stanu.</string>
 </resources>

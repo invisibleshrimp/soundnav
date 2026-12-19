@@ -1179,4 +1179,27 @@
     <string name="player_time_elapsed_total">Uplynulý čas a celková délka</string>
     <string name="player_time_chapter_remaining">Zbývající čas kapitoly</string>
     <string name="player_time_book_remaining">Zbývající čas knihy</string>
+    <string name="settings_audiobooks_skip_back">Interval skoku zpět</string>
+    <string name="settings_audiobooks_skip_forward">Interval skoku vpřed</string>
+    <string name="settings_song_tap_action">Při klepnutí na skladbu</string>
+    <string name="settings_song_tap_play_from_here">Přehrát odtud</string>
+    <string name="settings_song_tap_play_only">Přehrát jen tuto skladbu</string>
+    <string name="settings_song_tap_enqueue">Přidat na konec fronty</string>
+    <string name="settings_library_presentation_per_type">Zapamatovat zobrazení a řazení podle typu obsahu</string>
+    <string name="settings_offline_music_library">Zobrazovat staženou hudbu offline</string>
+    <string name="settings_offline_audiobook_library">Zobrazovat stažené audioknihy offline</string>
+    <string name="settings_save_search_history">Ukládat historii hledání</string>
+    <string name="settings_save_search_history_hint">Vypnutím skryjete předchozí vyhledávání a zastavíte ukládání nových.</string>
+    <string name="settings_sleep_timer_chapter_end">Zastavit na konci kapitoly</string>
+    <string name="appearance_schedule">Naplánovaný profil vzhledu</string>
+    <string name="appearance_schedule_empty">Uložte profil vzhledu, abyste ho mohli naplánovat.</string>
+    <string name="appearance_schedule_enabled">Používat profil podle plánu</string>
+    <string name="appearance_schedule_active">Profil %1$s je aktivní. Změny vzhledu se použijí na běžná nastavení.</string>
+    <string name="appearance_schedule_hint">Vybraný profil se používá každý den mezi začátkem a koncem.</string>
+    <string name="appearance_schedule_equal_times">Zvolte odlišné časy začátku a konce.</string>
+    <string name="settings_bottom_nav_color">Barva spodní navigace</string>
+    <string name="settings_mini_player_joined">Spojený se spodní navigací</string>
+    <string name="settings_mini_player_joined_hint">Minipřehrávač a spodní navigace mají společné pozadí a barvu.</string>
+    <string name="settings_home_color_backdrop">Jemné barevné pozadí</string>
+    <string name="settings_home_color_backdrop_hint">Prolne barvy v horní části úvodní stránky, včetně prostoru za stavovým řádkem.</string>
 </resources>

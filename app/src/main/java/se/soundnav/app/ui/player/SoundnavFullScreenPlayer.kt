@@ -79,8 +79,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
@@ -170,12 +168,15 @@ internal fun SoundnavFullScreenPlayer(
     isDownloaded: Boolean,
     downloadProgress: Float?,
     sleepTimerMinutes: Int?,
+    chapterSleepActive: Boolean = false,
+    onSleepAtChapterEnd: (() -> Unit)? = null,
     chapters: List<AbsChapter> = emptyList(),
     bookPositionSeconds: Double? = null,
     bookTiming: BookTrackTiming? = null,
     bookmarks: List<AbsBookmark> = emptyList(),
     bookmarkNotes: Map<Long, String> = emptyMap(),
-    skipIntervalSeconds: Int = 10,
+    skipBackSeconds: Int = 10,
+    skipForwardSeconds: Int = 10,
     lyricsEnabled: Boolean = false,
     onFetchLyrics: suspend (
         trackId: String,
@@ -626,7 +627,8 @@ internal fun SoundnavFullScreenPlayer(
 
             PlayerTransportRow(
                 isPlaying = uiState.isPlaying,
-                skipIntervalSeconds = if (isAudiobook) skipIntervalSeconds else 10,
+                skipBackSeconds = if (isAudiobook) skipBackSeconds else 10,
+                skipForwardSeconds = if (isAudiobook) skipForwardSeconds else 10,
                 chaptersAvailable = chaptersAvailable,
                 canSkipPreviousChapter = canSkipPreviousChapter,
                 canSkipNextChapter = canSkipNextChapter,
@@ -646,7 +648,7 @@ internal fun SoundnavFullScreenPlayer(
 
             PlayerUtilityRow(
                 playbackSpeed = uiState.playbackSpeed,
-                sleepTimerMinutes = sleepTimerMinutes,
+                sleepTimerActive = sleepTimerMinutes != null || chapterSleepActive,
                 shuffleEnabled = uiState.shuffleEnabled,
                 repeatMode = uiState.repeatMode,
                 isAudiobook = isAudiobook,
@@ -677,8 +679,15 @@ internal fun SoundnavFullScreenPlayer(
     }
 
     if (showSleepTimerDialog) {
-        PlayerSleepTimerDialog(
+        SleepTimerDialog(
             selectedMinutes = sleepTimerMinutes,
+            chapterActive = chapterSleepActive,
+            onSelectChapter = onSleepAtChapterEnd?.let { select ->
+                {
+                    showSleepTimerDialog = false
+                    select()
+                }
+            },
             onDismiss = { showSleepTimerDialog = false },
             onSelect = { minutes ->
                 onSleepTimerSelect(minutes)
@@ -1154,7 +1163,8 @@ private fun PlayerHeader(
 @Composable
 private fun PlayerTransportRow(
     isPlaying: Boolean,
-    skipIntervalSeconds: Int,
+    skipBackSeconds: Int,
+    skipForwardSeconds: Int,
     chaptersAvailable: Boolean,
     canSkipPreviousChapter: Boolean,
     canSkipNextChapter: Boolean,
@@ -1166,9 +1176,8 @@ private fun PlayerTransportRow(
     onSkipNextChapter: () -> Unit,
     onPlayPause: () -> Unit,
 ) {
-    val skipIntervalMs = skipIntervalSeconds * 1_000L
-    val skipBackDescription = stringResource(R.string.player_skip_back_seconds, skipIntervalSeconds)
-    val skipForwardDescription = stringResource(R.string.player_skip_forward_seconds, skipIntervalSeconds)
+    val skipBackDescription = stringResource(R.string.player_skip_back_seconds, skipBackSeconds)
+    val skipForwardDescription = stringResource(R.string.player_skip_forward_seconds, skipForwardSeconds)
     val playButtonTint = if (LocalSoundnavColors.current.isDark) {
         PlayButtonColorDark
     } else {
@@ -1181,9 +1190,9 @@ private fun PlayerTransportRow(
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButtonLite(onClick = { onSeekRelative(-skipIntervalMs) }, size = skipButtonSize) {
+        IconButtonLite(onClick = { onSeekRelative(-skipBackSeconds * 1_000L) }, size = skipButtonSize) {
             Icon(
-                imageVector = skipBackIcon(skipIntervalSeconds),
+                imageVector = skipBackIcon(skipBackSeconds),
                 contentDescription = skipBackDescription,
                 tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(skipIconSize),
@@ -1250,9 +1259,9 @@ private fun PlayerTransportRow(
             )
         }
 
-        IconButtonLite(onClick = { onSeekRelative(skipIntervalMs) }, size = skipButtonSize) {
+        IconButtonLite(onClick = { onSeekRelative(skipForwardSeconds * 1_000L) }, size = skipButtonSize) {
             Icon(
-                imageVector = skipForwardIcon(skipIntervalSeconds),
+                imageVector = skipForwardIcon(skipForwardSeconds),
                 contentDescription = skipForwardDescription,
                 tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(skipIconSize),
@@ -1389,7 +1398,7 @@ private data class PlayerUtilityAction(
 @Composable
 private fun PlayerUtilityRow(
     playbackSpeed: Float,
-    sleepTimerMinutes: Int?,
+    sleepTimerActive: Boolean,
     shuffleEnabled: Boolean,
     repeatMode: Int,
     isAudiobook: Boolean,
@@ -1418,7 +1427,7 @@ private fun PlayerUtilityRow(
                 formatPlaybackSpeed(playbackSpeed), active = playbackSpeed != 1f,
                 contentDescription = label, onClick = onCyclePlaybackSpeed,
             )
-            PlayerShortcut.SLEEP -> PlayerUtilityAction(label, sleepTimerMinutes != null, onClick = onSleepClick)
+            PlayerShortcut.SLEEP -> PlayerUtilityAction(label, sleepTimerActive, onClick = onSleepClick)
             PlayerShortcut.SHUFFLE -> PlayerUtilityAction(
                 stringResource(if (shuffleEnabled) R.string.player_shuffle_on else R.string.player_shuffle_off),
                 active = shuffleEnabled, contentDescription = label, onClick = onToggleShuffle,
@@ -1675,66 +1684,6 @@ private fun PlayerLyricsSheet(
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun PlayerSleepTimerDialog(
-    selectedMinutes: Int?,
-    onDismiss: () -> Unit,
-    onSelect: (Int?) -> Unit,
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.settings_sleep_timer)) },
-        text = {
-            Column {
-                SleepTimerOption(
-                    label = stringResource(R.string.settings_sleep_timer_off),
-                    selected = selectedMinutes == null,
-                    onClick = { onSelect(null) },
-                )
-                listOf(15, 30, 45, 60).forEach { minutes ->
-                    SleepTimerOption(
-                        label = stringResource(R.string.settings_sleep_timer_duration, minutes),
-                        selected = selectedMinutes == minutes,
-                        onClick = { onSelect(minutes) },
-                    )
-                }
-            }
-        },
-        confirmButton = {},
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.common_cancel))
-            }
-        },
-    )
-}
-
-@Composable
-private fun SleepTimerOption(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RadioButton(
-            selected = selected,
-            onClick = onClick,
-            colors = RadioButtonDefaults.colors(
-                selectedColor = SoundnavPurpleLight,
-                unselectedColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
-            ),
-        )
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(text = label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
     }
 }
 

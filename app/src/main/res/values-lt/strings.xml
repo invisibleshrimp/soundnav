@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Praėjęs laikas ir visa trukmė</string>
     <string name="player_time_chapter_remaining">Likęs skyriaus laikas</string>
     <string name="player_time_book_remaining">Likęs knygos laikas</string>
+    <string name="settings_audiobooks_skip_back">Peršokimo atgal trukmė</string>
+    <string name="settings_audiobooks_skip_forward">Peršokimo pirmyn trukmė</string>
+    <string name="settings_song_tap_action">Palietus dainą</string>
+    <string name="settings_song_tap_play_from_here">Leisti nuo čia</string>
+    <string name="settings_song_tap_play_only">Leisti tik šią dainą</string>
+    <string name="settings_song_tap_enqueue">Pridėti į eilės galą</string>
+    <string name="settings_library_presentation_per_type">Įsiminti rodinį ir rikiavimą pagal turinio tipą</string>
+    <string name="settings_offline_music_library">Rodyti atsisiųstą muziką neprisijungus</string>
+    <string name="settings_offline_audiobook_library">Rodyti atsisiųstas garsines knygas neprisijungus</string>
+    <string name="settings_save_search_history">Saugoti paieškų istoriją</string>
+    <string name="settings_save_search_history_hint">Išjunkite, kad paslėptumėte ankstesnes paieškas ir nebesaugotumėte naujų.</string>
+    <string name="settings_sleep_timer_chapter_end">Sustabdyti skyriaus pabaigoje</string>
+    <string name="appearance_schedule">Suplanuotas išvaizdos profilis</string>
+    <string name="appearance_schedule_empty">Išsaugokite išvaizdos profilį, kad galėtumėte jį suplanuoti.</string>
+    <string name="appearance_schedule_enabled">Naudoti profilį pagal tvarkaraštį</string>
+    <string name="appearance_schedule_active">Aktyvus profilis %1$s. Išvaizdos keitimai taikomi įprastiems nustatymams.</string>
+    <string name="appearance_schedule_hint">Pasirinktas profilis naudojamas kasdien nuo pradžios iki pabaigos laiko.</string>
+    <string name="appearance_schedule_equal_times">Pasirinkite skirtingą pradžios ir pabaigos laiką.</string>
+    <string name="settings_bottom_nav_color">Apatinės naršymo juostos spalva</string>
+    <string name="settings_mini_player_joined">Sujungtas su apatine naršymo juosta</string>
+    <string name="settings_mini_player_joined_hint">Mažasis grotuvas ir apatinė naršymo juosta turi bendrą foną ir spalvą.</string>
+    <string name="settings_home_color_backdrop">Švelni spalvota užsklanda</string>
+    <string name="settings_home_color_backdrop_hint">Sujungia spalvas pradžios puslapio viršuje, taip pat už būsenos juostos.</string>
 </resources>

@@ -1194,4 +1194,27 @@
     <string name="player_time_elapsed_total">已播放时间和总时长</string>
     <string name="player_time_chapter_remaining">章节剩余时间</string>
     <string name="player_time_book_remaining">全书剩余时间</string>
+    <string name="settings_audiobooks_skip_back">后退间隔</string>
+    <string name="settings_audiobooks_skip_forward">前进间隔</string>
+    <string name="settings_song_tap_action">点按歌曲时</string>
+    <string name="settings_song_tap_play_from_here">从此处播放</string>
+    <string name="settings_song_tap_play_only">仅播放这首歌</string>
+    <string name="settings_song_tap_enqueue">添加到队列末尾</string>
+    <string name="settings_library_presentation_per_type">按内容类型记住视图和排序</string>
+    <string name="settings_offline_music_library">离线时显示已下载的音乐</string>
+    <string name="settings_offline_audiobook_library">离线时显示已下载的有声书</string>
+    <string name="settings_save_search_history">保存搜索历史</string>
+    <string name="settings_save_search_history_hint">关闭后会隐藏以往的搜索，并停止保存新搜索。</string>
+    <string name="settings_sleep_timer_chapter_end">在本章结束时停止</string>
+    <string name="appearance_schedule">定时外观配置</string>
+    <string name="appearance_schedule_empty">请先保存一个外观配置，再为其设置时间。</string>
+    <string name="appearance_schedule_enabled">按时间表使用配置</string>
+    <string name="appearance_schedule_active">%1$s 已启用。外观修改会应用到常用设置。</string>
+    <string name="appearance_schedule_hint">每天在开始和结束时间之间使用所选配置。</string>
+    <string name="appearance_schedule_equal_times">请选择不同的开始和结束时间。</string>
+    <string name="settings_bottom_nav_color">底部导航栏颜色</string>
+    <string name="settings_mini_player_joined">与底部导航栏相连</string>
+    <string name="settings_mini_player_joined_hint">迷你播放器和底部导航栏共用相同的背景和颜色。</string>
+    <string name="settings_home_color_backdrop">柔和彩色背景</string>
+    <string name="settings_home_color_backdrop_hint">在首页顶部混合色彩，并延伸至状态栏后方。</string>
 </resources>

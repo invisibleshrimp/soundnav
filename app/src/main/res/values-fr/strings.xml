@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Temps écoulé et durée totale</string>
     <string name="player_time_chapter_remaining">Temps restant du chapitre</string>
     <string name="player_time_book_remaining">Temps restant du livre</string>
+    <string name="settings_audiobooks_skip_back">Saut en arrière</string>
+    <string name="settings_audiobooks_skip_forward">Saut en avant</string>
+    <string name="settings_song_tap_action">Au toucher d’un titre</string>
+    <string name="settings_song_tap_play_from_here">Lire à partir d’ici</string>
+    <string name="settings_song_tap_play_only">Lire uniquement ce titre</string>
+    <string name="settings_song_tap_enqueue">Ajouter en fin de file</string>
+    <string name="settings_library_presentation_per_type">Mémoriser l’affichage et le tri par type de contenu</string>
+    <string name="settings_offline_music_library">Afficher la musique téléchargée hors ligne</string>
+    <string name="settings_offline_audiobook_library">Afficher les livres audio téléchargés hors ligne</string>
+    <string name="settings_save_search_history">Enregistrer l’historique des recherches</string>
+    <string name="settings_save_search_history_hint">Désactivez pour masquer les anciennes recherches et ne plus enregistrer les nouvelles.</string>
+    <string name="settings_sleep_timer_chapter_end">Arrêter à la fin du chapitre</string>
+    <string name="appearance_schedule">Profil d’apparence programmé</string>
+    <string name="appearance_schedule_empty">Enregistrez un profil d’apparence pour le programmer.</string>
+    <string name="appearance_schedule_enabled">Programmer le profil</string>
+    <string name="appearance_schedule_active">%1$s est actif. Les modifications d’apparence s’appliquent à vos réglages habituels.</string>
+    <string name="appearance_schedule_hint">Le profil choisi est utilisé chaque jour entre les heures de début et de fin.</string>
+    <string name="appearance_schedule_equal_times">Choisissez des heures de début et de fin différentes.</string>
+    <string name="settings_bottom_nav_color">Couleur de la barre de navigation</string>
+    <string name="settings_mini_player_joined">Joint à la barre de navigation</string>
+    <string name="settings_mini_player_joined_hint">Le mini-lecteur et la barre du bas partagent le même fond et la même couleur.</string>
+    <string name="settings_home_color_backdrop">Fond aux couleurs douces</string>
+    <string name="settings_home_color_backdrop_hint">Mélange les couleurs en haut de l’accueil, jusque derrière la barre d’état.</string>
 </resources>

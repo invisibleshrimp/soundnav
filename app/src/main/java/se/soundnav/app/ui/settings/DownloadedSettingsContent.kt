@@ -87,6 +87,7 @@ fun DownloadedSettingsContent(
     val books = remember(items) { items.filter { it.kind == OfflineDownloadKind.Book } }
     val totalBytes = remember(items) { items.sumOf { it.bytes } }
     val downloadPrefs = container.downloadPreferenceStore
+    val autoOffline by downloadPrefs.autoOfflineLibrary.collectAsStateWithLifecycle()
     var series by remember { mutableStateOf<List<AbsSeries>>(emptyList()) }
     var offlineSeriesIds by remember { mutableStateOf(downloadPrefs.getOfflineSeriesIds()) }
     var cleanupDays by remember { mutableStateOf(downloadPrefs.getAutoCleanupDays()) }
@@ -210,6 +211,18 @@ fun DownloadedSettingsContent(
         }
         item {
             SettingsHubSection(title = stringResource(R.string.settings_download_automation)) {
+                SettingsToggleRow(
+                    title = stringResource(R.string.settings_offline_music_library),
+                    checked = autoOffline.music,
+                    onCheckedChange = downloadPrefs::setAutoOfflineMusic,
+                    showDivider = true,
+                )
+                SettingsToggleRow(
+                    title = stringResource(R.string.settings_offline_audiobook_library),
+                    checked = autoOffline.audiobooks,
+                    onCheckedChange = downloadPrefs::setAutoOfflineAudiobooks,
+                    showDivider = true,
+                )
                 SettingsFieldBlock(
                     title = stringResource(R.string.settings_download_cleanup),
                     subtitle = stringResource(R.string.settings_download_cleanup_hint),

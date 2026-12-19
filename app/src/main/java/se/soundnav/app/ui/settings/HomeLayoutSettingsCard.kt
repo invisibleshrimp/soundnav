@@ -1,5 +1,6 @@
 package se.soundnav.app.ui.settings
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
@@ -23,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -32,6 +35,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -42,6 +46,9 @@ import se.soundnav.app.data.local.HomePin
 import se.soundnav.app.data.local.HomeSectionEntry
 import se.soundnav.app.data.local.HomeSectionId
 import se.soundnav.app.data.local.HomeSectionLayout
+import se.soundnav.app.ui.home.homeColorBackdrop
+import se.soundnav.app.ui.theme.LocalSoundnavColors
+import se.soundnav.app.ui.theme.SoundnavPurple
 import se.soundnav.app.ui.theme.SoundnavSpacing
 
 @Composable
@@ -50,6 +57,8 @@ fun HomeLayoutSettingsCard(
     onLayoutChanged: () -> Unit = {},
 ) {
     val homeSectionConfigStore = container.homeSectionConfigStore
+    val appPreferences = container.appPreferenceStore
+    val appearance by appPreferences.appearanceOptions.collectAsState()
     var sections by remember { mutableStateOf(homeSectionConfigStore.getConfig()) }
     var picker by rememberSaveable { mutableStateOf<HomeSectionId?>(null) }
     val playlistScope = container.homePlaylistScope()
@@ -72,6 +81,25 @@ fun HomeLayoutSettingsCard(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+        SettingsToggleRow(
+            title = stringResource(R.string.settings_home_color_backdrop),
+            subtitle = stringResource(R.string.settings_home_color_backdrop_hint),
+            checked = appearance.homeColorBackdrop,
+            onCheckedChange = { enabled ->
+                appPreferences.setAppearanceOptions(appPreferences.appearanceOptions.value.copy(homeColorBackdrop = enabled))
+            },
+            showDivider = true,
+        )
+        if (appearance.homeColorBackdrop) {
+            val colors = LocalSoundnavColors.current
+            SettingsGroupContent(showDivider = true) {
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(96.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .homeColorBackdrop(colors.background, SoundnavPurple, colors.isDark),
+                )
+            }
         }
         if (playlistScope != null) {
             SettingsClickRow(

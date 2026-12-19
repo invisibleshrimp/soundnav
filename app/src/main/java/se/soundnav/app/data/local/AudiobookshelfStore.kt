@@ -211,12 +211,17 @@ class AudiobooksPreferenceStore(context: Context) {
         prefs.edit().putFloat("book_speed_$bookId", speed).apply()
     }
 
-    fun getSkipIntervalSeconds(): AudiobookSkipIntervalSeconds =
-        AudiobookSkipIntervalSeconds.fromStorage(prefs.getString(KEY_SKIP_INTERVAL_SECONDS, null))
+    fun getSkipIntervalSeconds(forward: Boolean): AudiobookSkipIntervalSeconds =
+        AudiobookSkipIntervalSeconds.fromStorage(
+            prefs.getString(skipIntervalKey(forward), null) ?: prefs.getString(KEY_SKIP_INTERVAL_SECONDS, null),
+        )
 
-    fun setSkipIntervalSeconds(interval: AudiobookSkipIntervalSeconds) {
-        prefs.edit().putString(KEY_SKIP_INTERVAL_SECONDS, interval.storageValue).apply()
+    fun setSkipIntervalSeconds(forward: Boolean, interval: AudiobookSkipIntervalSeconds) {
+        prefs.edit().putString(skipIntervalKey(forward), interval.storageValue).apply()
     }
+
+    private fun skipIntervalKey(forward: Boolean): String =
+        if (forward) "audiobook_skip_forward_seconds" else "audiobook_skip_back_seconds"
 
     fun getDefaultAudiobooksFilter(): AudiobooksFilter? =
         AudiobooksFilter.fromStorage(prefs.getString(KEY_DEFAULT_AUDIOBOOKS_FILTER, null))
@@ -288,19 +293,25 @@ class AudiobooksPreferenceStore(context: Context) {
         return enabled
     }
 
-    fun getLibraryViewMode(): LibraryViewMode =
-        LibraryViewMode.fromStorage(prefs.getString(KEY_LIBRARY_VIEW_MODE, null))
-
-    fun setLibraryViewMode(mode: LibraryViewMode) {
-        prefs.edit().putString(KEY_LIBRARY_VIEW_MODE, mode.storageValue).apply()
+    private val libraryPresentation by lazy {
+        LibraryPresentationPreferences(prefs, KEY_LIBRARY_VIEW_MODE, KEY_LIBRARY_SORT_ORDER)
     }
 
-    fun getLibrarySortOrder(): LibrarySortOrder =
-        LibrarySortOrder.fromStorage(prefs.getString(KEY_LIBRARY_SORT_ORDER, null))
+    fun remembersLibraryPresentationPerType(): Boolean = libraryPresentation.isPerType()
 
-    fun setLibrarySortOrder(order: LibrarySortOrder) {
-        prefs.edit().putString(KEY_LIBRARY_SORT_ORDER, order.storageValue).apply()
-    }
+    fun setRememberLibraryPresentationPerType(enabled: Boolean) = libraryPresentation.setPerType(enabled)
+
+    fun getLibraryViewMode(filter: AudiobooksFilter?): LibraryViewMode =
+        libraryPresentation.viewMode(filter?.storageValue)
+
+    fun setLibraryViewMode(filter: AudiobooksFilter?, mode: LibraryViewMode) =
+        libraryPresentation.setViewMode(filter?.storageValue, mode)
+
+    fun getLibrarySortOrder(filter: AudiobooksFilter?): LibrarySortOrder =
+        libraryPresentation.sortOrder(filter?.storageValue)
+
+    fun setLibrarySortOrder(filter: AudiobooksFilter?, order: LibrarySortOrder) =
+        libraryPresentation.setSortOrder(filter?.storageValue, order)
 
     fun getSecondaryFilterType(): LibrarySecondaryFilterType? =
         LibrarySecondaryFilterType.fromStorage(prefs.getString(KEY_SECONDARY_FILTER_TYPE, null))

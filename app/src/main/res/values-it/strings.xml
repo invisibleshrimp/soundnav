@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Tempo trascorso e durata totale</string>
     <string name="player_time_chapter_remaining">Tempo rimanente del capitolo</string>
     <string name="player_time_book_remaining">Tempo rimanente del libro</string>
+    <string name="settings_audiobooks_skip_back">Intervallo del salto indietro</string>
+    <string name="settings_audiobooks_skip_forward">Intervallo del salto avanti</string>
+    <string name="settings_song_tap_action">Quando tocchi un brano</string>
+    <string name="settings_song_tap_play_from_here">Riproduci da qui</string>
+    <string name="settings_song_tap_play_only">Riproduci solo questo brano</string>
+    <string name="settings_song_tap_enqueue">Aggiungi in fondo alla coda</string>
+    <string name="settings_library_presentation_per_type">Ricorda vista e ordinamento per tipo di contenuto</string>
+    <string name="settings_offline_music_library">Mostra la musica scaricata offline</string>
+    <string name="settings_offline_audiobook_library">Mostra gli audiolibri scaricati offline</string>
+    <string name="settings_save_search_history">Salva la cronologia delle ricerche</string>
+    <string name="settings_save_search_history_hint">Disattiva per nascondere le ricerche precedenti e smettere di salvare quelle nuove.</string>
+    <string name="settings_sleep_timer_chapter_end">Interrompi a fine capitolo</string>
+    <string name="appearance_schedule">Profilo di aspetto programmato</string>
+    <string name="appearance_schedule_empty">Salva un profilo di aspetto per programmarlo.</string>
+    <string name="appearance_schedule_enabled">Usa il profilo a orari stabiliti</string>
+    <string name="appearance_schedule_active">%1$s è attivo. Le modifiche di aspetto si applicano alle impostazioni abituali.</string>
+    <string name="appearance_schedule_hint">Il profilo scelto viene usato ogni giorno tra un orario di inizio e uno di fine.</string>
+    <string name="appearance_schedule_equal_times">Scegli orari di inizio e fine diversi.</string>
+    <string name="settings_bottom_nav_color">Colore della navigazione in basso</string>
+    <string name="settings_mini_player_joined">Unito alla navigazione in basso</string>
+    <string name="settings_mini_player_joined_hint">Il mini lettore e la navigazione in basso condividono sfondo e colore.</string>
+    <string name="settings_home_color_backdrop">Sfondo dai colori tenui</string>
+    <string name="settings_home_color_backdrop_hint">Sfuma i colori nella parte superiore della Home, anche dietro la barra di stato.</string>
 </resources>

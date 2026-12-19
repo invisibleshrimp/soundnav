@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Pretečeni čas in skupno trajanje</string>
     <string name="player_time_chapter_remaining">Preostali čas poglavja</string>
     <string name="player_time_book_remaining">Preostali čas knjige</string>
+    <string name="settings_audiobooks_skip_back">Interval preskoka nazaj</string>
+    <string name="settings_audiobooks_skip_forward">Interval preskoka naprej</string>
+    <string name="settings_song_tap_action">Ob dotiku skladbe</string>
+    <string name="settings_song_tap_play_from_here">Predvajaj od tukaj</string>
+    <string name="settings_song_tap_play_only">Predvajaj samo to skladbo</string>
+    <string name="settings_song_tap_enqueue">Dodaj na konec čakalne vrste</string>
+    <string name="settings_library_presentation_per_type">Zapomni si prikaz in razvrstitev za vsako vrsto vsebine</string>
+    <string name="settings_offline_music_library">Brez povezave prikaži preneseno glasbo</string>
+    <string name="settings_offline_audiobook_library">Brez povezave prikaži prenesene zvočne knjige</string>
+    <string name="settings_save_search_history">Shrani zgodovino iskanja</string>
+    <string name="settings_save_search_history_hint">Izklopite, da skrijete pretekla iskanja in prenehate shranjevati nova.</string>
+    <string name="settings_sleep_timer_chapter_end">Ustavi na koncu poglavja</string>
+    <string name="appearance_schedule">Načrtovan profil videza</string>
+    <string name="appearance_schedule_empty">Shrani profil videza, da ga lahko razporediš.</string>
+    <string name="appearance_schedule_enabled">Uporabljaj profil po urniku</string>
+    <string name="appearance_schedule_active">Profil %1$s je aktiven. Spremembe videza veljajo za običajne nastavitve.</string>
+    <string name="appearance_schedule_hint">Izbrani profil se uporablja vsak dan med začetnim in končnim časom.</string>
+    <string name="appearance_schedule_equal_times">Izberi različna začetni in končni čas.</string>
+    <string name="settings_bottom_nav_color">Barva spodnje navigacije</string>
+    <string name="settings_mini_player_joined">Združen s spodnjo navigacijo</string>
+    <string name="settings_mini_player_joined_hint">Mini predvajalnik in spodnja navigacija imata skupno ozadje in barvo.</string>
+    <string name="settings_home_color_backdrop">Mehko barvno ozadje</string>
+    <string name="settings_home_color_backdrop_hint">Prelije barve na vrhu začetne strani, tudi za vrstico stanja.</string>
 </resources>

@@ -192,7 +192,7 @@ private fun OnAccentColorSwatch(
 }
 
 @Composable
-private fun accentColorLabel(color: SoundnavAccentColor): String {
+internal fun accentColorLabel(color: SoundnavAccentColor): String {
     return when (color) {
         SoundnavAccentColor.PINK -> stringResource(R.string.settings_accent_pink)
         SoundnavAccentColor.BLUE -> stringResource(R.string.settings_accent_blue)

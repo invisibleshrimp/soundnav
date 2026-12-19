@@ -61,6 +61,7 @@ fun CollectionDetailScreen(
     initialName: String,
     onBack: () -> Unit,
     onPlaySongs: (List<Song>, Int, String) -> Unit,
+    onSongSelected: (List<Song>, Int, String) -> Unit = onPlaySongs,
     onOverflow: (OverflowTarget) -> Unit,
     currentTrackId: String? = null,
     isPlaying: Boolean = false,
@@ -226,7 +227,7 @@ fun CollectionDetailScreen(
                                     currentTrackId = currentTrackId,
                                     isPlaying = isPlaying,
                                     playableSongs = playableSongs,
-                                    onPlaySongs = onPlaySongs,
+                                    onSongSelected = onSongSelected,
                                     collectionName = uiState.name,
                                     onOverflow = onOverflow,
                                 )
@@ -250,7 +251,7 @@ private fun ArtistSongListRow(
     currentTrackId: String?,
     isPlaying: Boolean,
     playableSongs: List<Song>,
-    onPlaySongs: (List<Song>, Int, String) -> Unit,
+    onSongSelected: (List<Song>, Int, String) -> Unit,
     collectionName: String,
     onOverflow: (OverflowTarget) -> Unit,
 ) {
@@ -306,7 +307,7 @@ private fun ArtistSongListRow(
         enabled = !unavailable && playIndex >= 0,
         onClick = {
             if (!unavailable && playIndex >= 0) {
-                onPlaySongs(playableSongs, playIndex, collectionName)
+                onSongSelected(playableSongs, playIndex, collectionName)
             }
         },
         onOverflow = {

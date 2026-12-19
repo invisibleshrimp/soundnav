@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Am caite agus fad iomlán</string>
     <string name="player_time_chapter_remaining">Am fágtha sa chaibidil</string>
     <string name="player_time_book_remaining">Am fágtha sa leabhar</string>
+    <string name="settings_audiobooks_skip_back">Fad léime siar</string>
+    <string name="settings_audiobooks_skip_forward">Fad léime ar aghaidh</string>
+    <string name="settings_song_tap_action">Nuair a thapáiltear amhrán</string>
+    <string name="settings_song_tap_play_from_here">Seinn as seo</string>
+    <string name="settings_song_tap_play_only">Seinn an t-amhrán seo amháin</string>
+    <string name="settings_song_tap_enqueue">Cuir ag deireadh na scuaine</string>
+    <string name="settings_library_presentation_per_type">Cuimhnigh ar an amharc agus ar an ord sórtála de réir cineáil ábhair</string>
+    <string name="settings_offline_music_library">Taispeáin ceol íoslódáilte as líne</string>
+    <string name="settings_offline_audiobook_library">Taispeáin closleabhair íoslódáilte as líne</string>
+    <string name="settings_save_search_history">Sábháil stair chuardaigh</string>
+    <string name="settings_save_search_history_hint">Múch chun seanchuardaigh a cheilt agus chun stop a chur le cuardaigh nua a shábháil.</string>
+    <string name="settings_sleep_timer_chapter_end">Stop ag deireadh na caibidle</string>
+    <string name="appearance_schedule">Próifíl chuma sceidealaithe</string>
+    <string name="appearance_schedule_empty">Sábháil próifíl chuma chun í a sceidealú.</string>
+    <string name="appearance_schedule_enabled">Úsáid próifíl de réir sceidil</string>
+    <string name="appearance_schedule_active">Tá %1$s gníomhach. Baineann athruithe cuma le do ghnáthshocruithe.</string>
+    <string name="appearance_schedule_hint">Úsáidtear an phróifíl roghnaithe gach lá idir an t-am tosaigh agus an t-am deiridh.</string>
+    <string name="appearance_schedule_equal_times">Roghnaigh amanna tosaigh agus deiridh éagsúla.</string>
+    <string name="settings_bottom_nav_color">Dath an nascleanúna íochtaraigh</string>
+    <string name="settings_mini_player_joined">Ceangailte leis an nascleanúint íochtarach</string>
+    <string name="settings_mini_player_joined_hint">Tá an cúlra agus an dath céanna ag an mionseinnteoir agus ag an nascleanúint íochtarach.</string>
+    <string name="settings_home_color_backdrop">Cúlra le dathanna boga</string>
+    <string name="settings_home_color_backdrop_hint">Cumaisc dathanna ag barr an leathanaigh baile, taobh thiar den bharra stádais freisin.</string>
 </resources>

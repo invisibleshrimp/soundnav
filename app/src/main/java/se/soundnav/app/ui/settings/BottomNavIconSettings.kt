@@ -56,18 +56,17 @@ import se.soundnav.app.data.local.HomeBottomNavIcon
 import se.soundnav.app.data.local.MusicBottomNavIcon
 import se.soundnav.app.data.local.SearchBottomNavIcon
 import se.soundnav.app.data.local.StatsBottomNavIcon
+import se.soundnav.app.data.local.SoundnavAccentColor
+import se.soundnav.app.ui.theme.bottomNavColors
 import se.soundnav.app.ui.common.BottomMenuBarHeight
 import se.soundnav.app.ui.navigation.BottomNavSelectedUnderline
 import se.soundnav.app.ui.navigation.bottomNavSelectedTreatment
 import se.soundnav.app.ui.navigation.iconPair
 import se.soundnav.app.ui.navigation.iconPairFor
 import se.soundnav.app.ui.navigation.toDestination
-import se.soundnav.app.ui.theme.DarkSoundnavColors
-import se.soundnav.app.ui.theme.LightSoundnavColors
 import se.soundnav.app.ui.theme.LocalSoundnavColors
 import se.soundnav.app.ui.theme.SoundnavColors
 import se.soundnav.app.ui.theme.SoundnavPurple
-import se.soundnav.app.ui.theme.TextSecondary
 import kotlin.math.roundToInt
 
 @Composable
@@ -82,16 +81,14 @@ fun BottomNavIconSettings(
     onTabOrderChanged: (List<BottomNavTabId>) -> Unit,
     modifier: Modifier = Modifier,
     bottomNavOpacity: Float = 1f,
+    bottomNavColor: SoundnavAccentColor? = null,
+    showJoinedPlayer: Boolean = false,
     showLabels: Boolean = true,
     barHeight: Dp = BottomMenuBarHeight,
     selectionStyle: BottomNavSelectionStyle = BottomNavSelectionStyle.ICON_TINT,
 ) {
     var editingTab by remember { mutableStateOf<BottomNavTabId?>(null) }
-    val previewColors = if (LocalSoundnavColors.current.isDark) {
-        DarkSoundnavColors
-    } else {
-        LightSoundnavColors
-    }
+    val previewColors = LocalSoundnavColors.current
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -112,6 +109,8 @@ fun BottomNavIconSettings(
             tabOrder = tabOrder,
             colors = previewColors,
             bottomNavOpacity = bottomNavOpacity,
+            bottomNavColor = bottomNavColor,
+            showJoinedPlayer = showJoinedPlayer,
             showLabels = showLabels,
             barHeight = barHeight,
             selectionStyle = selectionStyle,
@@ -161,6 +160,8 @@ private fun ReorderableBottomNavPreview(
     tabOrder: List<BottomNavTabId>,
     colors: SoundnavColors,
     bottomNavOpacity: Float,
+    bottomNavColor: SoundnavAccentColor?,
+    showJoinedPlayer: Boolean,
     showLabels: Boolean,
     barHeight: Dp,
     selectionStyle: BottomNavSelectionStyle,
@@ -171,96 +172,102 @@ private fun ReorderableBottomNavPreview(
     var draggingIndex by remember { mutableStateOf<Int?>(null) }
     var dragOffsetX by remember { mutableFloatStateOf(0f) }
     val tabs = tabOrder
-    val barColor = colors.bottomBar.copy(alpha = bottomNavOpacity.coerceIn(0f, 1f))
+    val palette = bottomNavColors(colors, bottomNavColor, bottomNavOpacity, SoundnavPurple)
 
     CompositionLocalProvider(LocalSoundnavColors provides colors) {
         val shape = RoundedCornerShape(12.dp)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .onSizeChanged { rowWidthPx = it.width.toFloat() }
+        Column(
+            modifier = Modifier.fillMaxWidth()
                 .clip(shape)
                 .border(width = 1.dp, color = colors.sheetBorder, shape = shape)
-                .background(barColor)
-                .height(barHeight)
-                .padding(horizontal = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
+                .background(colors.background)
+                .background(palette.container),
         ) {
-            val slotWidth = if (tabs.isEmpty()) 0f else rowWidthPx / tabs.size
-            tabs.forEachIndexed { index, tab ->
-                val icons = preferences.iconPairFor(tab)
-                val label = stringResource(tab.toDestination().labelRes)
-                val isDragging = draggingIndex == index
-                val selected = index == 0
-                val tint = if (selected) SoundnavPurple else TextSecondary
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .graphicsLayer {
-                            alpha = if (draggingIndex != null && !isDragging) 0.55f else 1f
-                            scaleX = if (isDragging) 1.08f else 1f
-                            scaleY = if (isDragging) 1.08f else 1f
-                        }
-                        .offset {
-                            IntOffset(
-                                x = if (isDragging) dragOffsetX.roundToInt() else 0,
-                                y = 0,
-                            )
-                        }
-                        .pointerInput(tabs, slotWidth) {
-                            detectDragGesturesAfterLongPress(
-                                onDragStart = {
-                                    draggingIndex = index
-                                    dragOffsetX = 0f
-                                },
-                                onDragCancel = {
-                                    draggingIndex = null
-                                    dragOffsetX = 0f
-                                },
-                                onDragEnd = {
-                                    val from = draggingIndex
-                                    draggingIndex = null
-                                    if (from != null && slotWidth > 0f) {
-                                        val shift = (dragOffsetX / slotWidth).roundToInt()
-                                        val to = (from + shift).coerceIn(0, tabs.lastIndex)
-                                        if (to != from) onReorder(from, to)
-                                    }
-                                    dragOffsetX = 0f
-                                },
-                                onDrag = { change, dragAmount ->
-                                    change.consume()
-                                    dragOffsetX += dragAmount.x
-                                },
-                            )
-                        }
-                        .clickable { onTabClick(tab) },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                ) {
+            if (showJoinedPlayer) JoinedMiniPlayerPreview(palette.content)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .onSizeChanged { rowWidthPx = it.width.toFloat() }
+                    .height(barHeight)
+                    .padding(horizontal = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                val slotWidth = if (tabs.isEmpty()) 0f else rowWidthPx / tabs.size
+                tabs.forEachIndexed { index, tab ->
+                    val icons = preferences.iconPairFor(tab)
+                    val label = stringResource(tab.toDestination().labelRes)
+                    val isDragging = draggingIndex == index
+                    val selected = index == 0
+                    val tint = if (selected) palette.selected else palette.unselected
                     Column(
-                        modifier = Modifier.bottomNavSelectedTreatment(selected, selectionStyle, tint),
+                        modifier = Modifier
+                            .weight(1f)
+                            .graphicsLayer {
+                                alpha = if (draggingIndex != null && !isDragging) 0.55f else 1f
+                                scaleX = if (isDragging) 1.08f else 1f
+                                scaleY = if (isDragging) 1.08f else 1f
+                            }
+                            .offset {
+                                IntOffset(
+                                    x = if (isDragging) dragOffsetX.roundToInt() else 0,
+                                    y = 0,
+                                )
+                            }
+                            .pointerInput(tabs, slotWidth) {
+                                detectDragGesturesAfterLongPress(
+                                    onDragStart = {
+                                        draggingIndex = index
+                                        dragOffsetX = 0f
+                                    },
+                                    onDragCancel = {
+                                        draggingIndex = null
+                                        dragOffsetX = 0f
+                                    },
+                                    onDragEnd = {
+                                        val from = draggingIndex
+                                        draggingIndex = null
+                                        if (from != null && slotWidth > 0f) {
+                                            val shift = (dragOffsetX / slotWidth).roundToInt()
+                                            val to = (from + shift).coerceIn(0, tabs.lastIndex)
+                                            if (to != from) onReorder(from, to)
+                                        }
+                                        dragOffsetX = 0f
+                                    },
+                                    onDrag = { change, dragAmount ->
+                                        change.consume()
+                                        dragOffsetX += dragAmount.x
+                                    },
+                                )
+                            }
+                            .clickable { onTabClick(tab) },
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        Icon(
-                            imageVector = if (selected) icons.filled else icons.outlined,
-                            contentDescription = label,
-                            tint = tint,
-                            modifier = Modifier.size(if (showLabels) 28.dp else 30.dp),
-                        )
-                        if (showLabels) {
-                            Spacer(modifier = Modifier.height(1.dp))
-                            Text(
-                                text = label,
-                                color = tint,
-                                fontSize = 10.sp,
-                                lineHeight = 12.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
+                        Column(
+                            modifier = Modifier.bottomNavSelectedTreatment(selected, selectionStyle, tint),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center,
+                        ) {
+                            Icon(
+                                imageVector = if (selected) icons.filled else icons.outlined,
+                                contentDescription = label,
+                                tint = tint,
+                                modifier = Modifier.size(if (showLabels) 28.dp else 30.dp),
                             )
+                            if (showLabels) {
+                                Spacer(modifier = Modifier.height(1.dp))
+                                Text(
+                                    text = label,
+                                    color = tint,
+                                    fontSize = 10.sp,
+                                    lineHeight = 12.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
+                        BottomNavSelectedUnderline(selected, selectionStyle, tint)
                     }
-                    BottomNavSelectedUnderline(selected, selectionStyle, tint)
                 }
             }
         }

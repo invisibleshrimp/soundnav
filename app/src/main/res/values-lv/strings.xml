@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Pagājušais laiks un kopējais ilgums</string>
     <string name="player_time_chapter_remaining">Nodaļas atlikušais laiks</string>
     <string name="player_time_book_remaining">Grāmatas atlikušais laiks</string>
+    <string name="settings_audiobooks_skip_back">Pārlēkšanas atpakaļ intervāls</string>
+    <string name="settings_audiobooks_skip_forward">Pārlēkšanas uz priekšu intervāls</string>
+    <string name="settings_song_tap_action">Pieskaroties dziesmai</string>
+    <string name="settings_song_tap_play_from_here">Atskaņot no šejienes</string>
+    <string name="settings_song_tap_play_only">Atskaņot tikai šo dziesmu</string>
+    <string name="settings_song_tap_enqueue">Pievienot rindas beigās</string>
+    <string name="settings_library_presentation_per_type">Atcerēties skatu un kārtošanu katram satura veidam</string>
+    <string name="settings_offline_music_library">Rādīt lejupielādēto mūziku bezsaistē</string>
+    <string name="settings_offline_audiobook_library">Rādīt lejupielādētās audiogrāmatas bezsaistē</string>
+    <string name="settings_save_search_history">Saglabāt meklēšanas vēsturi</string>
+    <string name="settings_save_search_history_hint">Izslēdziet, lai slēptu iepriekšējos meklējumus un vairs nesaglabātu jaunus.</string>
+    <string name="settings_sleep_timer_chapter_end">Apturēt nodaļas beigās</string>
+    <string name="appearance_schedule">Ieplānots izskata profils</string>
+    <string name="appearance_schedule_empty">Saglabājiet izskata profilu, lai to ieplānotu.</string>
+    <string name="appearance_schedule_enabled">Izmantot profilu pēc grafika</string>
+    <string name="appearance_schedule_active">%1$s ir aktīvs. Izskata izmaiņas attiecas uz parastajiem iestatījumiem.</string>
+    <string name="appearance_schedule_hint">Izvēlēto profilu izmanto katru dienu starp sākuma un beigu laiku.</string>
+    <string name="appearance_schedule_equal_times">Izvēlieties atšķirīgus sākuma un beigu laikus.</string>
+    <string name="settings_bottom_nav_color">Apakšējās navigācijas krāsa</string>
+    <string name="settings_mini_player_joined">Savienots ar apakšējo navigāciju</string>
+    <string name="settings_mini_player_joined_hint">Mini atskaņotājam un apakšējai navigācijai ir kopīgs fons un krāsa.</string>
+    <string name="settings_home_color_backdrop">Maigs krāsu fons</string>
+    <string name="settings_home_color_backdrop_hint">Sapludini krāsas sākumlapas augšdaļā, arī aiz statusa joslas.</string>
 </resources>

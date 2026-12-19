@@ -1,5 +1,9 @@
 package se.soundnav.app.ui.main
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.util.Log
@@ -13,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -22,6 +27,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import java.time.LocalTime
 import se.soundnav.app.R
 import se.soundnav.app.SoundnavApplication
 import se.soundnav.app.ui.onboarding.OnboardingScreen
@@ -32,6 +39,33 @@ import se.soundnav.app.ui.common.ProvideSoundnavHaptics
 import se.soundnav.app.ui.theme.SoundnavTheme
 
 class MainActivity : AppCompatActivity() {
+
+    private var appearanceMinute by mutableIntStateOf(localMinuteOfDay())
+    private val appearanceClockReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            appearanceMinute = localMinuteOfDay()
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        ContextCompat.registerReceiver(
+            this,
+            appearanceClockReceiver,
+            IntentFilter().apply {
+                addAction(Intent.ACTION_TIME_TICK)
+                addAction(Intent.ACTION_TIME_CHANGED)
+                addAction(Intent.ACTION_TIMEZONE_CHANGED)
+            },
+            ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+        appearanceMinute = localMinuteOfDay()
+    }
+
+    override fun onStop() {
+        unregisterReceiver(appearanceClockReceiver)
+        super.onStop()
+    }
 
     override fun onResume() {
         super.onResume()
@@ -77,7 +111,14 @@ class MainActivity : AppCompatActivity() {
             intensity = container.appPreferenceStore.getMotionIntensityLevel()
         }
         setSoundnavContent(motionScale) {
-            val appearance by container.appPreferenceStore.appearanceOptions.collectAsState()
+            val preferences = container.appPreferenceStore
+            val appearance by preferences.appearanceOptions.collectAsState()
+            val schedule by preferences.appearanceProfileSchedule.collectAsState()
+            val profileRevision by preferences.appearanceProfileRevision.collectAsState()
+            val scheduledProfileName = schedule.activeProfileAt(appearanceMinute)
+            val scheduledAppearance = remember(preferences, scheduledProfileName, profileRevision) {
+                scheduledProfileName?.let(preferences::scheduledAppearance)
+            }
             var accentColor by remember {
                 mutableStateOf(container.appPreferenceStore.getAccentColor())
             }
@@ -136,30 +177,34 @@ class MainActivity : AppCompatActivity() {
                 mutableStateOf(container.appPreferenceStore.isMatchAccentToCoverEnabled())
             }
             var coverAccentOverride by remember { mutableStateOf<Color?>(null) }
-            val effectiveCoverAccent = if (matchAccentToCover) coverAccentOverride else null
-            val animationsEnabled = motionIntensityLevel != MotionIntensityLevel.OFF &&
+            val useCoverAccent = scheduledAppearance?.matchAccentToCover ?: matchAccentToCover
+            val effectiveCoverAccent = if (useCoverAccent) coverAccentOverride else null
+            val effectiveMotion = scheduledAppearance?.motionIntensity ?: motionIntensityLevel
+            val animationsEnabled = effectiveMotion != MotionIntensityLevel.OFF &&
                 motionScale.systemScale.floatValue > 0f
-            SideEffect { motionScale.intensity = motionIntensityLevel }
+            var homeStatusBackdrop by remember { mutableStateOf(false) }
+            SideEffect { motionScale.intensity = effectiveMotion }
             SoundnavTheme(
-                appearance = appearance,
+                appearance = scheduledAppearance?.options ?: appearance,
+                drawHomeBehindStatusBar = homeStatusBackdrop,
                 animationsEnabled = animationsEnabled,
-                accentColor = accentColor,
-                onAccentColor = onAccentColor,
-                themeMode = themeMode,
-                bottomNavOpacity = bottomNavOpacityLevel.alpha,
-                libraryDensity = libraryDensityLevel,
-                motionIntensity = motionIntensityLevel,
-                coverCornerStyle = coverCornerStyle,
-                bottomNavSelectionStyle = bottomNavSelectionStyle,
-                artworkTreatment = artworkTreatment,
-                nowPlayingIndicatorStyle = nowPlayingIndicatorStyle,
-                fullPlayerLook = fullPlayerLook,
-                statsChartTheme = statsChartTheme,
-                miniPlayerColorMode = miniPlayerColorMode,
-                miniPlayerSolidColor = miniPlayerSolidColor,
-                miniPlayerPlayButtonStyle = miniPlayerPlayButtonStyle,
-                fullPlayerColorMode = fullPlayerColorMode,
-                fullPlayerSolidColor = fullPlayerSolidColor,
+                accentColor = scheduledAppearance?.accentColor ?: accentColor,
+                onAccentColor = scheduledAppearance?.onAccentColor ?: onAccentColor,
+                themeMode = scheduledAppearance?.themeMode ?: themeMode,
+                bottomNavOpacity = scheduledAppearance?.bottomNavOpacity?.alpha ?: bottomNavOpacityLevel.alpha,
+                libraryDensity = scheduledAppearance?.libraryDensity ?: libraryDensityLevel,
+                motionIntensity = effectiveMotion,
+                coverCornerStyle = scheduledAppearance?.coverCornerStyle ?: coverCornerStyle,
+                bottomNavSelectionStyle = scheduledAppearance?.bottomNavSelectionStyle ?: bottomNavSelectionStyle,
+                artworkTreatment = scheduledAppearance?.artworkTreatment ?: artworkTreatment,
+                nowPlayingIndicatorStyle = scheduledAppearance?.nowPlayingIndicatorStyle ?: nowPlayingIndicatorStyle,
+                fullPlayerLook = scheduledAppearance?.fullPlayerLook ?: fullPlayerLook,
+                statsChartTheme = scheduledAppearance?.statsChartTheme ?: statsChartTheme,
+                miniPlayerColorMode = scheduledAppearance?.miniPlayerColorMode ?: miniPlayerColorMode,
+                miniPlayerSolidColor = scheduledAppearance?.miniPlayerSolidColor ?: miniPlayerSolidColor,
+                miniPlayerPlayButtonStyle = scheduledAppearance?.miniPlayerPlayButtonStyle ?: miniPlayerPlayButtonStyle,
+                fullPlayerColorMode = scheduledAppearance?.fullPlayerColorMode ?: fullPlayerColorMode,
+                fullPlayerSolidColor = scheduledAppearance?.fullPlayerSolidColor ?: fullPlayerSolidColor,
                 coverAccentOverride = effectiveCoverAccent,
             ) {
                 ProvideSoundnavHaptics(level = hapticLevel) {
@@ -171,6 +216,8 @@ class MainActivity : AppCompatActivity() {
                     MainScreen(
                         container = container,
                         context = this@MainActivity,
+                        scheduledAppearance = scheduledAppearance,
+                        scheduledProfileName = scheduledProfileName?.takeIf { scheduledAppearance != null },
                         onAccentColorChanged = { accentColor = it },
                         onOnAccentColorChanged = { onAccentColor = it },
                         onThemeModeChanged = { themeMode = it },
@@ -217,14 +264,12 @@ class MainActivity : AppCompatActivity() {
                         onStatsChartThemeChanged = { theme ->
                             statsChartTheme = theme
                         },
-                        onMatchAccentToCoverChanged = { enabled ->
-                            matchAccentToCover = enabled
-                            if (!enabled) coverAccentOverride = null
-                        },
+                        onMatchAccentToCoverChanged = { enabled -> matchAccentToCover = enabled },
                         onCoverAccentOverrideChanged = { color ->
                             coverAccentOverride = color
                         },
                         onOrientationLockChanged = { applyOrientationLock(container) },
+                        onHomeStatusBackdropChanged = { homeStatusBackdrop = it },
                     )
                 } else {
                     OnboardingScreen(
@@ -247,6 +292,8 @@ class MainActivity : AppCompatActivity() {
 
     private companion object {
         const val TAG = "MainActivity"
+
+        fun localMinuteOfDay(): Int = LocalTime.now().let { it.hour * 60 + it.minute }
     }
 
     private fun notifyPlaybackOfPhoneInteraction() {

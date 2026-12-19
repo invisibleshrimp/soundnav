@@ -107,6 +107,7 @@ fun GenreDetailScreen(
     genre: String,
     onBack: () -> Unit,
     onPlaySongs: (List<Song>, Int, String) -> Unit,
+    onSongSelected: (List<Song>, Int, String) -> Unit = onPlaySongs,
     onSongOverflow: (Song) -> Unit,
     viewModel: GenreDetailViewModel = viewModel(
         factory = GenreDetailViewModelFactory(container, genre),
@@ -188,7 +189,7 @@ fun GenreDetailScreen(
                         showOfflineIndicator = true,
                         downloaded = song.id in offlineState.songIds,
                         downloadProgress = offlineState.songProgress[song.id],
-                        onClick = { onPlaySongs(uiState.songs, index, genre) },
+                        onClick = { onSongSelected(uiState.songs, index, genre) },
                         onOverflow = { onSongOverflow(song) },
                     )
                 }

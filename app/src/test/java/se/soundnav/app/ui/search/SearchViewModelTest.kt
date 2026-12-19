@@ -5,6 +5,7 @@ import java.io.IOException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
@@ -72,7 +73,38 @@ class SearchViewModelTest {
         } finally { Dispatchers.resetMain() }
     }
 
-    private suspend fun model(repo: NavidromeRepository, index: AudiobookSearchIndex): SearchViewModel {
+    @Test fun disablingHistoryHidesRecentQueriesAndCancelsPendingWrites() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        try {
+            val repo = Mockito.mock(NavidromeRepository::class.java)
+            Mockito.`when`(repo.search("term")).thenReturn(listOf(Song("song", "Song")))
+            val enabled = MutableStateFlow(true)
+            val history = Mockito.mock(SearchHistoryStore::class.java)
+            Mockito.`when`(history.enabled).thenReturn(enabled)
+            Mockito.`when`(history.recentQueries()).thenAnswer { if (enabled.value) listOf("earlier") else emptyList<String>() }
+            val index = AudiobookSearchIndex(
+                MemoryPreferences(), { "a" }, { emptyList() }, workScope = backgroundScope,
+                ioDispatcher = StandardTestDispatcher(testScheduler),
+                computeDispatcher = StandardTestDispatcher(testScheduler),
+            )
+            val vm = model(repo, index, history)
+            vm.updateQuery("term")
+            runCurrent()
+            assertEquals(listOf("earlier"), vm.uiState.value.recentQueries)
+            enabled.value = false
+            advanceTimeBy(351)
+            runCurrent()
+            assertTrue(vm.uiState.value.recentQueries.isEmpty())
+            assertEquals("song", vm.uiState.value.musicResults.single().id)
+            Mockito.verify(history, Mockito.never()).add("term")
+        } finally { Dispatchers.resetMain() }
+    }
+
+    private suspend fun model(
+        repo: NavidromeRepository,
+        index: AudiobookSearchIndex,
+        history: SearchHistoryStore = defaultHistory(),
+    ): SearchViewModel {
         Mockito.`when`(repo.getGenres()).thenReturn(emptyList())
         Mockito.`when`(repo.getAlbums(300)).thenReturn(emptyList())
         Mockito.`when`(repo.getArtists()).thenReturn(emptyList())
@@ -84,13 +116,18 @@ class SearchViewModelTest {
         Mockito.`when`(abs.getSeries()).thenReturn(emptyList())
         val prefs = Mockito.mock(MusicPreferenceStore::class.java)
         Mockito.`when`(prefs.getHiddenGenres()).thenReturn(emptySet())
-        val history = Mockito.mock(SearchHistoryStore::class.java)
-        Mockito.`when`(history.recentQueries()).thenReturn(emptyList())
-        Mockito.`when`(history.add("term")).thenReturn(listOf("term"))
         val credentials = Mockito.mock(ServerCredentialsStore::class.java)
         Mockito.`when`(credentials.hasCredentials()).thenReturn(true)
         val context = Mockito.mock(Context::class.java)
         Mockito.`when`(context.getString(R.string.search_failed)).thenReturn("Search failed")
         return SearchViewModel(repo, abs, index, prefs, history, credentials, context)
     }
+    private fun defaultHistory(): SearchHistoryStore {
+        val history = Mockito.mock(SearchHistoryStore::class.java)
+        Mockito.`when`(history.enabled).thenReturn(MutableStateFlow(true))
+        Mockito.`when`(history.recentQueries()).thenReturn(emptyList())
+        Mockito.`when`(history.add("term")).thenReturn(listOf("term"))
+        return history
+    }
+
 }

@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Ħin li għadda u tul totali</string>
     <string name="player_time_chapter_remaining">Ħin li fadal fil-kapitlu</string>
     <string name="player_time_book_remaining">Ħin li fadal fil-ktieb</string>
+    <string name="settings_audiobooks_skip_back">Intervall ta’ qbiż lura</string>
+    <string name="settings_audiobooks_skip_forward">Intervall ta’ qbiż ’il quddiem</string>
+    <string name="settings_song_tap_action">Meta ttektek fuq kanzunetta</string>
+    <string name="settings_song_tap_play_from_here">Doqq minn hawn</string>
+    <string name="settings_song_tap_play_only">Doqq din il-kanzunetta biss</string>
+    <string name="settings_song_tap_enqueue">Żid fl-aħħar tal-kju</string>
+    <string name="settings_library_presentation_per_type">Ftakar id-dehra u l-ordni għal kull tip ta’ kontenut</string>
+    <string name="settings_offline_music_library">Uri l-mużika mniżżla offline</string>
+    <string name="settings_offline_audiobook_library">Uri l-awdjokotba mniżżla offline</string>
+    <string name="settings_save_search_history">Issejvja l-istorja tat-tiftix</string>
+    <string name="settings_save_search_history_hint">Itfi biex taħbi tiftix preċedenti u tieqaf issalva tiftix ġdid.</string>
+    <string name="settings_sleep_timer_chapter_end">Waqqaf fi tmiem il-kapitlu</string>
+    <string name="appearance_schedule">Profil tad-dehra skedat</string>
+    <string name="appearance_schedule_empty">Issejvja profil tad-dehra biex tiskedah.</string>
+    <string name="appearance_schedule_enabled">Uża l-profil skont skeda</string>
+    <string name="appearance_schedule_active">%1$s huwa attiv. Il-bidliet fid-dehra japplikaw għas-settings tas-soltu.</string>
+    <string name="appearance_schedule_hint">Il-profil magħżul jintuża kuljum bejn il-ħin tal-bidu u tat-tmiem.</string>
+    <string name="appearance_schedule_equal_times">Agħżel ħinijiet differenti għall-bidu u t-tmiem.</string>
+    <string name="settings_bottom_nav_color">Kulur tan-navigazzjoni t’isfel</string>
+    <string name="settings_mini_player_joined">Magħqud man-navigazzjoni t’isfel</string>
+    <string name="settings_mini_player_joined_hint">Il-mini plejer u n-navigazzjoni t’isfel għandhom l-istess sfond u kulur.</string>
+    <string name="settings_home_color_backdrop">Sfond b’kuluri rotob</string>
+    <string name="settings_home_color_backdrop_hint">Ħallat il-kuluri fin-naħa ta’ fuq tal-paġna ewlenija, anki wara l-istrixxa tal-istatus.</string>
 </resources>

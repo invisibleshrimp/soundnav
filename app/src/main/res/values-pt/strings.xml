@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Tempo decorrido e duração total</string>
     <string name="player_time_chapter_remaining">Tempo restante do capítulo</string>
     <string name="player_time_book_remaining">Tempo restante do livro</string>
+    <string name="settings_audiobooks_skip_back">Intervalo de recuo</string>
+    <string name="settings_audiobooks_skip_forward">Intervalo de avanço</string>
+    <string name="settings_song_tap_action">Ao tocar numa música</string>
+    <string name="settings_song_tap_play_from_here">Reproduzir a partir daqui</string>
+    <string name="settings_song_tap_play_only">Reproduzir apenas esta música</string>
+    <string name="settings_song_tap_enqueue">Adicionar ao fim da fila</string>
+    <string name="settings_library_presentation_per_type">Memorizar vista e ordenação por tipo de conteúdo</string>
+    <string name="settings_offline_music_library">Mostrar música descarregada offline</string>
+    <string name="settings_offline_audiobook_library">Mostrar audiolivros descarregados offline</string>
+    <string name="settings_save_search_history">Guardar histórico de pesquisa</string>
+    <string name="settings_save_search_history_hint">Desative para ocultar pesquisas anteriores e deixar de guardar novas.</string>
+    <string name="settings_sleep_timer_chapter_end">Parar no final do capítulo</string>
+    <string name="appearance_schedule">Perfil de aparência agendado</string>
+    <string name="appearance_schedule_empty">Guarde um perfil de aparência para o agendar.</string>
+    <string name="appearance_schedule_enabled">Utilizar perfil segundo um horário</string>
+    <string name="appearance_schedule_active">%1$s está ativo. As alterações de aparência aplicam-se às suas definições habituais.</string>
+    <string name="appearance_schedule_hint">O perfil escolhido é usado todos os dias entre as horas de início e fim.</string>
+    <string name="appearance_schedule_equal_times">Escolha horas de início e fim diferentes.</string>
+    <string name="settings_bottom_nav_color">Cor da navegação inferior</string>
+    <string name="settings_mini_player_joined">Unido à navegação inferior</string>
+    <string name="settings_mini_player_joined_hint">O minileitor e a navegação inferior partilham o fundo e a cor.</string>
+    <string name="settings_home_color_backdrop">Fundo de cores suaves</string>
+    <string name="settings_home_color_backdrop_hint">Mistura as cores no topo da página inicial, incluindo atrás da barra de estado.</string>
 </resources>

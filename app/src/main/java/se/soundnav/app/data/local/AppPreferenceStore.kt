@@ -56,6 +56,7 @@ enum class SoundnavOnAccentColor(val storageValue: String) {
 enum class MiniPlayerStyle(val storageValue: String) {
     FLOATING("floating"),
     ATTACHED("attached"),
+    JOINED("joined"),
     PILL("pill"),
     ;
 
@@ -128,7 +129,56 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
             .getOrDefault(emptyMap())
     }
 
+    private val mutableAppearanceProfileRevision = MutableStateFlow(0)
+    internal val appearanceProfileRevision = mutableAppearanceProfileRevision.asStateFlow()
+
+    private val mutableAppearanceProfileSchedule = MutableStateFlow(readAppearanceProfileSchedule())
+    val appearanceProfileSchedule = mutableAppearanceProfileSchedule.asStateFlow()
+
     fun appearanceProfileNames(): List<String> = readAppearanceProfiles().keys.sorted()
+
+    fun setAppearanceProfileSchedule(schedule: AppearanceProfileSchedule) {
+        val profile = schedule.profileName?.takeIf { it in readAppearanceProfiles() }
+        val normalized = schedule.copy(
+            profileName = profile,
+            enabled = schedule.enabled && profile != null,
+            startMinutes = schedule.startMinutes.coerceIn(0, 1439),
+            endMinutes = schedule.endMinutes.coerceIn(0, 1439),
+        )
+        prefs.edit().writeAppearanceProfileSchedule(normalized).apply()
+        mutableAppearanceProfileSchedule.value = normalized
+    }
+
+    private fun readAppearanceProfileSchedule(): AppearanceProfileSchedule {
+        val defaults = AppearanceProfileSchedule()
+        val profile = prefs.getString(KEY_SCHEDULED_PROFILE, null)?.takeIf { it in readAppearanceProfiles() }
+        return AppearanceProfileSchedule(
+            profileName = profile,
+            enabled = profile != null && prefs.getBoolean(KEY_APPEARANCE_SCHEDULE_ENABLED, false),
+            startMinutes = prefs.getInt(KEY_APPEARANCE_SCHEDULE_START, defaults.startMinutes).coerceIn(0, 1439),
+            endMinutes = prefs.getInt(KEY_APPEARANCE_SCHEDULE_END, defaults.endMinutes).coerceIn(0, 1439),
+        )
+    }
+
+    private fun SharedPreferences.Editor.writeAppearanceProfileSchedule(value: AppearanceProfileSchedule) =
+        putString(KEY_SCHEDULED_PROFILE, value.profileName)
+            .putBoolean(KEY_APPEARANCE_SCHEDULE_ENABLED, value.enabled)
+            .putInt(KEY_APPEARANCE_SCHEDULE_START, value.startMinutes)
+            .putInt(KEY_APPEARANCE_SCHEDULE_END, value.endMinutes)
+
+    internal fun scheduledAppearance(name: String): ScheduledAppearance? {
+        val snapshot = readAppearanceProfiles()[name] ?: return null
+        val profilePreferences = object : SharedPreferences by prefs {
+            override fun getString(key: String, defValue: String?): String? =
+                if (key in appearanceKeys) snapshot[key]?.takeIf { it.isString }?.content ?: defValue
+                else prefs.getString(key, defValue)
+
+            override fun getBoolean(key: String, defValue: Boolean): Boolean =
+                if (key in appearanceKeys) snapshot[key]?.takeUnless { it.isString }?.booleanOrNull ?: defValue
+                else prefs.getBoolean(key, defValue)
+        }
+        return ScheduledAppearance(AppPreferenceStore(profilePreferences))
+    }
 
     fun saveAppearanceProfile(name: String) {
         val snapshot = buildMap {
@@ -167,7 +217,16 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
     }
 
     private fun writeAppearanceProfiles(profiles: Map<String, Map<String, JsonPrimitive>>) {
-        prefs.edit().putString(KEY_APPEARANCE_PROFILES, Json.encodeToString(profiles)).apply()
+        val schedule = appearanceProfileSchedule.value
+        val editor = prefs.edit().putString(KEY_APPEARANCE_PROFILES, Json.encodeToString(profiles))
+        if (schedule.profileName != null && schedule.profileName !in profiles) {
+            val cleared = schedule.copy(profileName = null, enabled = false)
+            editor.writeAppearanceProfileSchedule(cleared).apply()
+            mutableAppearanceProfileSchedule.value = cleared
+        } else {
+            editor.apply()
+        }
+        mutableAppearanceProfileRevision.value++
     }
 
     fun getAccentColor(): SoundnavAccentColor {
@@ -567,6 +626,10 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
         const val KEY_BOTTOM_NAV_LABEL_MODE = "bottom_nav_label_mode"
         const val KEY_STATS_CHART_THEME = "stats_chart_theme"
         const val KEY_APPEARANCE_OPTIONS = "appearance_options"
+        const val KEY_SCHEDULED_PROFILE = "scheduled_appearance_profile"
+        const val KEY_APPEARANCE_SCHEDULE_ENABLED = "appearance_schedule_enabled"
+        const val KEY_APPEARANCE_SCHEDULE_START = "appearance_schedule_start"
+        const val KEY_APPEARANCE_SCHEDULE_END = "appearance_schedule_end"
         const val KEY_APPEARANCE_PROFILES = "appearance_profiles"
         const val KEY_NOTIFICATIONS_PERMISSION_PROMPTED = "notifications_permission_prompted"
 

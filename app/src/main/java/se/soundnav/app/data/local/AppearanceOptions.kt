@@ -69,6 +69,8 @@ data class AppearanceOptions(
     val audiobookDensity: LibraryDensityLevel? = null,
     val font: AppFont = AppFont.PLUS_JAKARTA_SANS,
     val bottomNavHeight: BottomNavHeight = BottomNavHeight.MEDIUM,
+    val bottomNavColor: SoundnavAccentColor? = null,
+    val homeColorBackdrop: Boolean = false,
     val audiobookProgressStyle: AudiobookProgressStyle = AudiobookProgressStyle.LABELED_BAR,
     val audiobookProgressColor: AudiobookProgressColor = AudiobookProgressColor.ACCENT,
     /** Draw the white rounded box behind the now-playing indicator (bars, dots, paused icon). */

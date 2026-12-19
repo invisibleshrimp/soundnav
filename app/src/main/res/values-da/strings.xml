@@ -1179,4 +1179,27 @@
     <string name="player_time_elapsed_total">Forløbet tid og samlet varighed</string>
     <string name="player_time_chapter_remaining">Resterende tid af kapitlet</string>
     <string name="player_time_book_remaining">Resterende tid af bogen</string>
+    <string name="settings_audiobooks_skip_back">Spring tilbage</string>
+    <string name="settings_audiobooks_skip_forward">Spring frem</string>
+    <string name="settings_song_tap_action">Når du trykker på et nummer</string>
+    <string name="settings_song_tap_play_from_here">Afspil herfra</string>
+    <string name="settings_song_tap_play_only">Afspil kun dette nummer</string>
+    <string name="settings_song_tap_enqueue">Føj til slutningen af køen</string>
+    <string name="settings_library_presentation_per_type">Husk visning og sortering pr. indholdstype</string>
+    <string name="settings_offline_music_library">Vis downloadet musik offline</string>
+    <string name="settings_offline_audiobook_library">Vis downloadede lydbøger offline</string>
+    <string name="settings_save_search_history">Gem søgehistorik</string>
+    <string name="settings_save_search_history_hint">Slå fra for at skjule tidligere søgninger og stoppe med at gemme nye.</string>
+    <string name="settings_sleep_timer_chapter_end">Stop ved slutningen af kapitlet</string>
+    <string name="appearance_schedule">Planlagt udseendeprofil</string>
+    <string name="appearance_schedule_empty">Gem en udseendeprofil for at planlægge den.</string>
+    <string name="appearance_schedule_enabled">Brug profil efter tidsplan</string>
+    <string name="appearance_schedule_active">%1$s er aktiv. Ændringer af udseendet gemmes i dine almindelige indstillinger.</string>
+    <string name="appearance_schedule_hint">Den valgte profil bruges hver dag mellem start- og sluttidspunktet.</string>
+    <string name="appearance_schedule_equal_times">Vælg forskellige start- og sluttidspunkter.</string>
+    <string name="settings_bottom_nav_color">Farve på bundmenuen</string>
+    <string name="settings_mini_player_joined">Forbundet med bundmenuen</string>
+    <string name="settings_mini_player_joined_hint">Miniafspilleren og bundmenuen deler baggrund og farve.</string>
+    <string name="settings_home_color_backdrop">Blød farvebaggrund</string>
+    <string name="settings_home_color_backdrop_hint">Lad farverne tone ud øverst på Hjem, også bag statuslinjen.</string>
 </resources>

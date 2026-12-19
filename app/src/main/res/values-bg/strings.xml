@@ -1179,4 +1179,27 @@
     <string name="player_time_elapsed_total">Изминало време и обща продължителност</string>
     <string name="player_time_chapter_remaining">Оставащо време от главата</string>
     <string name="player_time_book_remaining">Оставащо време от книгата</string>
+    <string name="settings_audiobooks_skip_back">Интервал за връщане</string>
+    <string name="settings_audiobooks_skip_forward">Интервал за прескачане напред</string>
+    <string name="settings_song_tap_action">При докосване на песен</string>
+    <string name="settings_song_tap_play_from_here">Пускане оттук</string>
+    <string name="settings_song_tap_play_only">Пускане само на тази песен</string>
+    <string name="settings_song_tap_enqueue">Добавяне в края на опашката</string>
+    <string name="settings_library_presentation_per_type">Запомняне на изгледа и подредбата по вид съдържание</string>
+    <string name="settings_offline_music_library">Показване на изтеглената музика офлайн</string>
+    <string name="settings_offline_audiobook_library">Показване на изтеглените аудиокниги офлайн</string>
+    <string name="settings_save_search_history">Запазване на историята на търсене</string>
+    <string name="settings_save_search_history_hint">Изключете, за да скриете старите търсения и да спрете запазването на нови.</string>
+    <string name="settings_sleep_timer_chapter_end">Спиране в края на главата</string>
+    <string name="appearance_schedule">График за профил на изгледа</string>
+    <string name="appearance_schedule_empty">Запазете профил на изгледа, за да го добавите към графика.</string>
+    <string name="appearance_schedule_enabled">Използване на профила по график</string>
+    <string name="appearance_schedule_active">%1$s е активен. Промените по изгледа се запазват в обичайните настройки.</string>
+    <string name="appearance_schedule_hint">Избраният профил се използва всеки ден между началния и крайния час.</string>
+    <string name="appearance_schedule_equal_times">Изберете различни начален и краен час.</string>
+    <string name="settings_bottom_nav_color">Цвят на долната навигация</string>
+    <string name="settings_mini_player_joined">Свързан с долната навигация</string>
+    <string name="settings_mini_player_joined_hint">Миниплейърът и долната навигация споделят един фон и цвят.</string>
+    <string name="settings_home_color_backdrop">Мек цветен фон</string>
+    <string name="settings_home_color_backdrop_hint">Прелейте цветове в горната част на началния екран, включително зад лентата на състоянието.</string>
 </resources>

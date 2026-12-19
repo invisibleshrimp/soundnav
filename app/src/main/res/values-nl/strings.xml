@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Verstreken tijd en totale duur</string>
     <string name="player_time_chapter_remaining">Resterende tijd van het hoofdstuk</string>
     <string name="player_time_book_remaining">Resterende tijd van het boek</string>
+    <string name="settings_audiobooks_skip_back">Terugspringinterval</string>
+    <string name="settings_audiobooks_skip_forward">Vooruitspringinterval</string>
+    <string name="settings_song_tap_action">Bij tikken op een nummer</string>
+    <string name="settings_song_tap_play_from_here">Vanaf hier afspelen</string>
+    <string name="settings_song_tap_play_only">Alleen dit nummer afspelen</string>
+    <string name="settings_song_tap_enqueue">Achteraan de wachtrij toevoegen</string>
+    <string name="settings_library_presentation_per_type">Weergave en sortering per inhoudstype onthouden</string>
+    <string name="settings_offline_music_library">Gedownloade muziek offline tonen</string>
+    <string name="settings_offline_audiobook_library">Gedownloade luisterboeken offline tonen</string>
+    <string name="settings_save_search_history">Zoekgeschiedenis opslaan</string>
+    <string name="settings_save_search_history_hint">Schakel uit om eerdere zoekopdrachten te verbergen en nieuwe niet meer op te slaan.</string>
+    <string name="settings_sleep_timer_chapter_end">Stoppen aan het eind van het hoofdstuk</string>
+    <string name="appearance_schedule">Gepland weergaveprofiel</string>
+    <string name="appearance_schedule_empty">Sla een weergaveprofiel op om het te plannen.</string>
+    <string name="appearance_schedule_enabled">Profiel volgens schema gebruiken</string>
+    <string name="appearance_schedule_active">%1$s is actief. Wijzigingen gelden voor je gewone weergave-instellingen.</string>
+    <string name="appearance_schedule_hint">Het gekozen profiel wordt dagelijks tussen de begin- en eindtijd gebruikt.</string>
+    <string name="appearance_schedule_equal_times">Kies verschillende begin- en eindtijden.</string>
+    <string name="settings_bottom_nav_color">Kleur van de onderste navigatie</string>
+    <string name="settings_mini_player_joined">Verbonden met de onderste navigatie</string>
+    <string name="settings_mini_player_joined_hint">De minispeler en de onderste navigatie delen dezelfde achtergrond en kleur.</string>
+    <string name="settings_home_color_backdrop">Zachte gekleurde achtergrond</string>
+    <string name="settings_home_color_backdrop_hint">Laat kleuren bovenaan Start in elkaar overlopen, ook achter de statusbalk.</string>
 </resources>

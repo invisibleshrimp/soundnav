@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Kulunud aeg ja kogukestus</string>
     <string name="player_time_chapter_remaining">Peatüki lõpuni jäänud aeg</string>
     <string name="player_time_book_remaining">Raamatu lõpuni jäänud aeg</string>
+    <string name="settings_audiobooks_skip_back">Tagasihüppe pikkus</string>
+    <string name="settings_audiobooks_skip_forward">Edasihüppe pikkus</string>
+    <string name="settings_song_tap_action">Loo puudutamisel</string>
+    <string name="settings_song_tap_play_from_here">Esita siit alates</string>
+    <string name="settings_song_tap_play_only">Esita ainult see lugu</string>
+    <string name="settings_song_tap_enqueue">Lisa järjekorra lõppu</string>
+    <string name="settings_library_presentation_per_type">Jäta vaade ja sortimine sisutüübi kaupa meelde</string>
+    <string name="settings_offline_music_library">Kuva allalaaditud muusika võrguühenduseta</string>
+    <string name="settings_offline_audiobook_library">Kuva allalaaditud audioraamatud võrguühenduseta</string>
+    <string name="settings_save_search_history">Salvesta otsinguajalugu</string>
+    <string name="settings_save_search_history_hint">Lülita välja varasemate otsingute peitmiseks ja uute salvestamise lõpetamiseks.</string>
+    <string name="settings_sleep_timer_chapter_end">Peata peatüki lõpus</string>
+    <string name="appearance_schedule">Ajastatud välimusprofiil</string>
+    <string name="appearance_schedule_empty">Ajastamiseks salvesta välimusprofiil.</string>
+    <string name="appearance_schedule_enabled">Kasuta profiili ajakava järgi</string>
+    <string name="appearance_schedule_active">%1$s on aktiivne. Välimuse muudatused rakenduvad tavaseadetele.</string>
+    <string name="appearance_schedule_hint">Valitud profiili kasutatakse iga päev algus- ja lõppaja vahel.</string>
+    <string name="appearance_schedule_equal_times">Vali erinev algus- ja lõpuaeg.</string>
+    <string name="settings_bottom_nav_color">Alumise navigeerimisriba värv</string>
+    <string name="settings_mini_player_joined">Ühendatud alumise ribaga</string>
+    <string name="settings_mini_player_joined_hint">Minipleieril ja alumisel navigeerimisribal on ühine taust ja värv.</string>
+    <string name="settings_home_color_backdrop">Pehme värvitaust</string>
+    <string name="settings_home_color_backdrop_hint">Hajuta värvid avalehe ülaosas, ka olekuriba taga.</string>
 </resources>

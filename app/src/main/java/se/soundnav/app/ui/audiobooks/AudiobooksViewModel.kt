@@ -171,8 +171,8 @@ class AudiobooksViewModel(
             backendConfigured = repository.hasConfiguredBackend(),
             selectedLibraryId = repository.currentLibraryId(),
             downloadedBookIds = offlineLibrary.downloadedAbsBookIds(),
-            viewMode = audiobooksPrefs.getLibraryViewMode(),
-            sortOrder = audiobooksPrefs.getLibrarySortOrder(),
+            viewMode = audiobooksPrefs.getLibraryViewMode(audiobooksPrefs.getDefaultAudiobooksFilter()),
+            sortOrder = audiobooksPrefs.getLibrarySortOrder(audiobooksPrefs.getDefaultAudiobooksFilter()),
             secondaryFilterType = audiobooksPrefs.getSecondaryFilterType(),
             secondaryFilterValue = audiobooksPrefs.getSecondaryFilterValue(),
         ),
@@ -202,6 +202,8 @@ class AudiobooksViewModel(
         _uiState.update {
             it.copy(
                 filter = filter,
+                viewMode = audiobooksPrefs.getLibraryViewMode(filter),
+                sortOrder = audiobooksPrefs.getLibrarySortOrder(filter),
                 showOnlyNotCompleted = it.showOnlyNotCompleted && filter.supportsNotCompletedFilter,
                 selectedBookIds = emptySet(),
                 errorMessage = null,
@@ -215,6 +217,8 @@ class AudiobooksViewModel(
         _uiState.update {
             it.copy(
                 filter = null,
+                viewMode = audiobooksPrefs.getLibraryViewMode(null),
+                sortOrder = audiobooksPrefs.getLibrarySortOrder(null),
                 showOnlyNotCompleted = false,
                 selectedBookIds = emptySet(),
                 errorMessage = null,
@@ -248,6 +252,8 @@ class AudiobooksViewModel(
         _uiState.update {
             it.copy(
                 filter = filter,
+                viewMode = audiobooksPrefs.getLibraryViewMode(filter),
+                sortOrder = audiobooksPrefs.getLibrarySortOrder(filter),
                 showOnlyNotCompleted = showOnlyNotCompleted,
                 selectedBookIds = emptySet(),
                 errorMessage = null,
@@ -262,11 +268,26 @@ class AudiobooksViewModel(
         _uiState.update { it.copy(hideLibraryPills = hideLibraryPills) }
     }
 
+    private var sourceBeforeAutomaticOffline: LibrarySourceMode? = null
+
+    fun applyAutomaticOfflineView(offline: Boolean) {
+        if (offline && sourceBeforeAutomaticOffline == null) {
+            sourceBeforeAutomaticOffline = _uiState.value.sourceMode
+            setSourceMode(LibrarySourceMode.Downloaded)
+        } else if (!offline) {
+            val previous = sourceBeforeAutomaticOffline ?: return
+            sourceBeforeAutomaticOffline = null
+            setSourceMode(previous)
+            if (previous == LibrarySourceMode.All) refresh()
+        }
+    }
+
     fun setSourceMode(mode: LibrarySourceMode) {
         if (_uiState.value.sourceMode == mode) return
         _uiState.update {
             it.copy(
                 sourceMode = mode,
+                selectedBookIds = emptySet(),
                 downloadedBookIds = offlineLibrary.downloadedAbsBookIds(),
             )
         }
@@ -284,15 +305,24 @@ class AudiobooksViewModel(
         _uiState.update { it.copy(searchQuery = "") }
     }
 
+    fun applyLibraryPresentationPreference() {
+        _uiState.update {
+            it.copy(
+                viewMode = audiobooksPrefs.getLibraryViewMode(it.filter),
+                sortOrder = audiobooksPrefs.getLibrarySortOrder(it.filter),
+            )
+        }
+    }
+
     fun setViewMode(mode: LibraryViewMode) {
         if (_uiState.value.viewMode == mode) return
-        audiobooksPrefs.setLibraryViewMode(mode)
+        audiobooksPrefs.setLibraryViewMode(_uiState.value.filter, mode)
         _uiState.update { it.copy(viewMode = mode) }
     }
 
     fun setSortOrder(order: LibrarySortOrder) {
         if (_uiState.value.sortOrder == order) return
-        audiobooksPrefs.setLibrarySortOrder(order)
+        audiobooksPrefs.setLibrarySortOrder(_uiState.value.filter, order)
         _uiState.update { it.copy(sortOrder = order) }
     }
 

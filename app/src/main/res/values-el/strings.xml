@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Χρόνος που πέρασε και συνολική διάρκεια</string>
     <string name="player_time_chapter_remaining">Χρόνος που απομένει στο κεφάλαιο</string>
     <string name="player_time_book_remaining">Χρόνος που απομένει στο βιβλίο</string>
+    <string name="settings_audiobooks_skip_back">Διάστημα μετάβασης προς τα πίσω</string>
+    <string name="settings_audiobooks_skip_forward">Διάστημα μετάβασης προς τα εμπρός</string>
+    <string name="settings_song_tap_action">Με πάτημα τραγουδιού</string>
+    <string name="settings_song_tap_play_from_here">Αναπαραγωγή από εδώ</string>
+    <string name="settings_song_tap_play_only">Αναπαραγωγή μόνο αυτού του τραγουδιού</string>
+    <string name="settings_song_tap_enqueue">Προσθήκη στο τέλος της ουράς</string>
+    <string name="settings_library_presentation_per_type">Απομνημόνευση προβολής και ταξινόμησης ανά τύπο περιεχομένου</string>
+    <string name="settings_offline_music_library">Εμφάνιση ληφθείσας μουσικής εκτός σύνδεσης</string>
+    <string name="settings_offline_audiobook_library">Εμφάνιση ληφθέντων ηχητικών βιβλίων εκτός σύνδεσης</string>
+    <string name="settings_save_search_history">Αποθήκευση ιστορικού αναζήτησης</string>
+    <string name="settings_save_search_history_hint">Απενεργοποιήστε για να κρύψετε τις παλιές αναζητήσεις και να μη σώζονται νέες.</string>
+    <string name="settings_sleep_timer_chapter_end">Διακοπή στο τέλος του κεφαλαίου</string>
+    <string name="appearance_schedule">Προγραμματισμένο προφίλ εμφάνισης</string>
+    <string name="appearance_schedule_empty">Αποθηκεύστε ένα προφίλ εμφάνισης για να το προγραμματίσετε.</string>
+    <string name="appearance_schedule_enabled">Χρήση προφίλ βάσει προγράμματος</string>
+    <string name="appearance_schedule_active">Το %1$s είναι ενεργό. Οι αλλαγές εμφάνισης εφαρμόζονται στις συνήθεις ρυθμίσεις σας.</string>
+    <string name="appearance_schedule_hint">Το επιλεγμένο προφίλ χρησιμοποιείται καθημερινά μεταξύ της ώρας έναρξης και λήξης.</string>
+    <string name="appearance_schedule_equal_times">Επιλέξτε διαφορετικές ώρες έναρξης και λήξης.</string>
+    <string name="settings_bottom_nav_color">Χρώμα κάτω πλοήγησης</string>
+    <string name="settings_mini_player_joined">Ενωμένο με την κάτω πλοήγηση</string>
+    <string name="settings_mini_player_joined_hint">Το μικρό πρόγραμμα αναπαραγωγής και η κάτω πλοήγηση έχουν κοινό φόντο και χρώμα.</string>
+    <string name="settings_home_color_backdrop">Απαλό χρωματικό φόντο</string>
+    <string name="settings_home_color_backdrop_hint">Συνδυάζει χρώματα στο πάνω μέρος της αρχικής οθόνης, ακόμη και πίσω από τη γραμμή κατάστασης.</string>
 </resources>

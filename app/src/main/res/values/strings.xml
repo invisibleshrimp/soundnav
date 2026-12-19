@@ -1215,6 +1215,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14100_title">Version 1.4.10</string>
+    <string name="changelog_v14100_body">- Add a soft colour backdrop to Home that extends behind the status bar.\n- Choose a bottom navigation colour, join the mini player to the bottom bar, and schedule an appearance profile.\n- Set separate audiobook skip intervals and stop the sleep timer at a chapter boundary.\n- Customize song taps, remember library views and sorting by content type, switch to downloaded content offline, and choose whether to save search history.</string>
     <string name="changelog_v1490_title">Version 1.4.9</string>
     <string name="changelog_v1490_body">- Choose which tab opens at startup and which filter is selected on Home.\n- Set how many items each Home section displays.\n- Choose the time display independently for music and audiobooks with a live preview.</string>
     <string name="changelog_v1480_title">Version 1.4.8</string>
@@ -1246,4 +1248,27 @@
     <string name="player_time_elapsed_total">Elapsed time and total duration</string>
     <string name="player_time_chapter_remaining">Chapter time remaining</string>
     <string name="player_time_book_remaining">Book time remaining</string>
+    <string name="settings_audiobooks_skip_back">Skip back interval</string>
+    <string name="settings_audiobooks_skip_forward">Skip forward interval</string>
+    <string name="settings_song_tap_action">When tapping a song</string>
+    <string name="settings_song_tap_play_from_here">Play from here</string>
+    <string name="settings_song_tap_play_only">Play this song only</string>
+    <string name="settings_song_tap_enqueue">Add to the end of the queue</string>
+    <string name="settings_library_presentation_per_type">Remember layout and sort order per content type</string>
+    <string name="settings_offline_music_library">Show downloaded music when offline</string>
+    <string name="settings_offline_audiobook_library">Show downloaded audiobooks when offline</string>
+    <string name="settings_save_search_history">Save search history</string>
+    <string name="settings_save_search_history_hint">Turn off to hide previous searches and stop saving new ones.</string>
+    <string name="settings_sleep_timer_chapter_end">Stop at the end of this chapter</string>
+    <string name="appearance_schedule">Scheduled appearance profile</string>
+    <string name="appearance_schedule_empty">Save an appearance profile to schedule it.</string>
+    <string name="appearance_schedule_enabled">Use profile on a schedule</string>
+    <string name="appearance_schedule_active">%1$s is active. Appearance edits apply to your usual settings.</string>
+    <string name="appearance_schedule_hint">Uses the chosen profile every day between the start and end times.</string>
+    <string name="appearance_schedule_equal_times">Choose different start and end times.</string>
+    <string name="settings_bottom_nav_color">Bottom navigation colour</string>
+    <string name="settings_mini_player_joined">Joined to bottom navigation</string>
+    <string name="settings_mini_player_joined_hint">The mini player and bottom navigation share the same background and colour.</string>
+    <string name="settings_home_color_backdrop">Soft colour backdrop</string>
+    <string name="settings_home_color_backdrop_hint">Blend colours at the top of Home, including behind the status bar.</string>
 </resources>

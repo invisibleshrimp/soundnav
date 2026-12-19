@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Timp scurs și durată totală</string>
     <string name="player_time_chapter_remaining">Timp rămas din capitol</string>
     <string name="player_time_book_remaining">Timp rămas din carte</string>
+    <string name="settings_audiobooks_skip_back">Interval pentru salt înapoi</string>
+    <string name="settings_audiobooks_skip_forward">Interval pentru salt înainte</string>
+    <string name="settings_song_tap_action">La atingerea unei melodii</string>
+    <string name="settings_song_tap_play_from_here">Redă de aici</string>
+    <string name="settings_song_tap_play_only">Redă doar această melodie</string>
+    <string name="settings_song_tap_enqueue">Adaugă la sfârșitul cozii</string>
+    <string name="settings_library_presentation_per_type">Reține afișarea și sortarea pentru fiecare tip de conținut</string>
+    <string name="settings_offline_music_library">Arată muzica descărcată când ești offline</string>
+    <string name="settings_offline_audiobook_library">Arată cărțile audio descărcate când ești offline</string>
+    <string name="settings_save_search_history">Salvează istoricul căutărilor</string>
+    <string name="settings_save_search_history_hint">Dezactivează pentru a ascunde căutările anterioare și a nu mai salva altele noi.</string>
+    <string name="settings_sleep_timer_chapter_end">Oprește la sfârșitul capitolului</string>
+    <string name="appearance_schedule">Profil de aspect programat</string>
+    <string name="appearance_schedule_empty">Salvează un profil de aspect pentru a-l programa.</string>
+    <string name="appearance_schedule_enabled">Folosește profilul după program</string>
+    <string name="appearance_schedule_active">Profilul %1$s este activ. Schimbările de aspect se aplică setărilor obișnuite.</string>
+    <string name="appearance_schedule_hint">Profilul ales este folosit zilnic între ora de început și cea de sfârșit.</string>
+    <string name="appearance_schedule_equal_times">Alege ore de început și de sfârșit diferite.</string>
+    <string name="settings_bottom_nav_color">Culoarea barei de navigare de jos</string>
+    <string name="settings_mini_player_joined">Unit cu bara de navigare de jos</string>
+    <string name="settings_mini_player_joined_hint">Miniplayerul și bara de navigare de jos au același fundal și aceeași culoare.</string>
+    <string name="settings_home_color_backdrop">Fundal cu culori estompate</string>
+    <string name="settings_home_color_backdrop_hint">Îmbină culorile în partea de sus a paginii principale, inclusiv în spatele barei de stare.</string>
 </resources>

@@ -47,10 +47,13 @@ import se.soundnav.app.R
 import se.soundnav.app.data.local.MiniPlayerPlayButtonStyle
 import se.soundnav.app.data.local.MiniPlayerStyle
 import se.soundnav.app.data.local.PlayerColorMode
+import se.soundnav.app.data.local.SoundnavAccentColor
 import se.soundnav.app.data.local.StatsChartTheme
 import se.soundnav.app.ui.common.genreGradient
 import se.soundnav.app.ui.common.genreIcon
+import se.soundnav.app.ui.navigation.SoundnavDestination
 import se.soundnav.app.ui.player.MiniPlayerDockedFabSize
+import se.soundnav.app.ui.theme.bottomNavColors
 import se.soundnav.app.ui.player.MiniPlayerHeight
 import se.soundnav.app.ui.theme.DarkGray
 import se.soundnav.app.ui.theme.DarkSoundnavColors
@@ -80,18 +83,22 @@ fun MiniPlayerStylePicker(
     selected: MiniPlayerStyle,
     onSelected: (MiniPlayerStyle) -> Unit,
     modifier: Modifier = Modifier,
+    bottomNavColor: SoundnavAccentColor? = null,
+    bottomNavOpacity: Float = 1f,
 ) {
     // One live preview of the chosen style plus a menu, instead of a preview per option.
     val options = MiniPlayerStyle.entries.map { style ->
         style to when (style) {
             MiniPlayerStyle.FLOATING -> stringResource(R.string.settings_mini_player_floating)
             MiniPlayerStyle.ATTACHED -> stringResource(R.string.settings_mini_player_attached)
+            MiniPlayerStyle.JOINED -> stringResource(R.string.settings_mini_player_joined)
             MiniPlayerStyle.PILL -> stringResource(R.string.settings_mini_player_pill)
         }
     }
     val hint = when (selected) {
         MiniPlayerStyle.FLOATING -> stringResource(R.string.settings_mini_player_floating_hint)
         MiniPlayerStyle.ATTACHED -> stringResource(R.string.settings_mini_player_attached_hint)
+        MiniPlayerStyle.JOINED -> stringResource(R.string.settings_mini_player_joined_hint)
         MiniPlayerStyle.PILL -> stringResource(R.string.settings_mini_player_pill_hint)
     }
     Column(
@@ -99,7 +106,44 @@ fun MiniPlayerStylePicker(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         ThemePreviewFrame(colors = currentThemePreviewColors()) {
-            MiniPlayerPreviewBar(style = selected)
+            if (selected == MiniPlayerStyle.JOINED) {
+                val palette = bottomNavColors(LocalSoundnavColors.current, bottomNavColor, bottomNavOpacity, SoundnavPurple)
+                Column(modifier = Modifier.fillMaxWidth().background(palette.container)) {
+                    JoinedMiniPlayerPreview(palette.content)
+                    val destinations = listOf(
+                        SoundnavDestination.Home, SoundnavDestination.Search,
+                        SoundnavDestination.Music, SoundnavDestination.Audiobooks,
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth().height(48.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        destinations.forEachIndexed { index, destination ->
+                            val tint = if (index == 0) palette.selected else palette.unselected
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                Icon(
+                                    imageVector = if (index == 0) destination.filledIcon else destination.outlinedIcon,
+                                    contentDescription = null,
+                                    tint = tint,
+                                    modifier = Modifier.size(22.dp),
+                                )
+                                Text(
+                                    text = stringResource(destination.labelRes),
+                                    color = tint,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    overflow = TextOverflow.Ellipsis,
+                                    maxLines = 1,
+                                )
+                            }
+                        }
+                    }
+                }
+            } else {
+                MiniPlayerPreviewBar(style = selected)
+            }
         }
         Text(
             text = hint,
@@ -291,8 +335,19 @@ private fun ThemePreviewFrame(
 }
 
 @Composable
+internal fun JoinedMiniPlayerPreview(contentColor: Color) {
+    MiniPlayerPreviewBar(style = MiniPlayerStyle.JOINED, joinedContentColor = contentColor)
+    Box(
+        modifier = Modifier.fillMaxWidth().height(2.dp).background(contentColor.copy(alpha = 0.26f)),
+    ) {
+        Box(modifier = Modifier.fillMaxWidth(0.32f).fillMaxHeight().background(contentColor))
+    }
+}
+
+@Composable
 private fun MiniPlayerPreviewBar(
     style: MiniPlayerStyle,
+    joinedContentColor: Color? = null,
 ) {
     val isFloating = style == MiniPlayerStyle.FLOATING
     val isPill = style == MiniPlayerStyle.PILL
@@ -311,14 +366,16 @@ private fun MiniPlayerPreviewBar(
         PlayerColorMode.ACCENT -> OnSoundnavPurple
         PlayerColorMode.SOLID -> solidPalette.onAccent
     }
-    val tinted = isPill || colorMode == PlayerColorMode.SOLID
+    val tinted = joinedContentColor != null || isPill || colorMode == PlayerColorMode.SOLID
+    val contentTint = joinedContentColor ?: tintOnColor
     val shellBackground = when {
+        joinedContentColor != null -> Color.Transparent
         tinted -> tintColor
         isDark -> Color(0xFF19171B)
         else -> Color(0xFFF7F5F9)
     }
     val shellBorder = when {
-        tinted -> tintOnColor.copy(alpha = 0.22f)
+        tinted -> contentTint.copy(alpha = 0.22f)
         isDark -> Color.White.copy(alpha = if (isFloating) 0.18f else 0.12f)
         else -> Color.Black.copy(alpha = if (isFloating) 0.1f else 0.08f)
     }
@@ -328,7 +385,7 @@ private fun MiniPlayerPreviewBar(
         else -> RoundedCornerShape(0.dp)
     }
     val primaryContent = if (tinted) {
-        tintOnColor
+        contentTint
     } else if (isDark) {
         Color.White
     } else {
@@ -338,13 +395,13 @@ private fun MiniPlayerPreviewBar(
     val playButtonStyle = LocalMiniPlayerPlayButtonStyle.current
     val playBackground = when {
         playButtonStyle == MiniPlayerPlayButtonStyle.TRANSPARENT -> Color.Transparent
-        tinted -> tintOnColor.copy(alpha = 0.2f)
+        tinted -> contentTint.copy(alpha = 0.2f)
         isDark -> Color.White
         else -> Color(0xFF171419)
     }
     val playContent = when {
         playButtonStyle == MiniPlayerPlayButtonStyle.TRANSPARENT -> primaryContent
-        tinted -> tintOnColor
+        tinted -> contentTint
         isDark -> Color(0xFF171419)
         else -> Color.White
     }
@@ -355,6 +412,7 @@ private fun MiniPlayerPreviewBar(
     }
     val height = if (isPill) MiniPlayerDockedFabSize else se.soundnav.app.ui.player.LocalMiniPlayerHeight.current
     val elevation = when {
+        joinedContentColor != null -> 0.dp
         isPill -> 4.dp
         isFloating -> 8.dp
         else -> 2.dp
@@ -367,7 +425,7 @@ private fun MiniPlayerPreviewBar(
             .shadow(elevation = elevation, shape = shape, clip = false)
             .clip(shape)
             .background(shellBackground)
-            .border(width = 1.dp, color = shellBorder, shape = shape)
+            .then(if (joinedContentColor == null) Modifier.border(1.dp, shellBorder, shape) else Modifier)
             .height(height)
             .padding(horizontal = SoundnavSpacing.Sm),
         contentAlignment = Alignment.CenterStart,
@@ -383,7 +441,7 @@ private fun MiniPlayerPreviewBar(
                     .clip(if (isPill) CircleShape else RoundedCornerShape(SoundnavRadii.Sm))
                     .background(
                         if (tinted) {
-                            tintOnColor.copy(alpha = 0.18f)
+                            contentTint.copy(alpha = 0.18f)
                         } else {
                             tintColor.copy(alpha = 0.35f)
                         },

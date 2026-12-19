@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Proteklo vrijeme i ukupno trajanje</string>
     <string name="player_time_chapter_remaining">Preostalo vrijeme poglavlja</string>
     <string name="player_time_book_remaining">Preostalo vrijeme knjige</string>
+    <string name="settings_audiobooks_skip_back">Razmak za preskok unatrag</string>
+    <string name="settings_audiobooks_skip_forward">Razmak za preskok unaprijed</string>
+    <string name="settings_song_tap_action">Pri dodiru pjesme</string>
+    <string name="settings_song_tap_play_from_here">Reproduciraj odavde</string>
+    <string name="settings_song_tap_play_only">Reproduciraj samo ovu pjesmu</string>
+    <string name="settings_song_tap_enqueue">Dodaj na kraj reda</string>
+    <string name="settings_library_presentation_per_type">Zapamti prikaz i sortiranje po vrsti sadržaja</string>
+    <string name="settings_offline_music_library">Prikaži preuzetu glazbu izvan mreže</string>
+    <string name="settings_offline_audiobook_library">Prikaži preuzete audioknjige izvan mreže</string>
+    <string name="settings_save_search_history">Spremi povijest pretraživanja</string>
+    <string name="settings_save_search_history_hint">Isključi za skrivanje starih pretraga i prestanak spremanja novih.</string>
+    <string name="settings_sleep_timer_chapter_end">Zaustavi na kraju poglavlja</string>
+    <string name="appearance_schedule">Zakazani profil izgleda</string>
+    <string name="appearance_schedule_empty">Spremi profil izgleda kako bi ga mogao zakazati.</string>
+    <string name="appearance_schedule_enabled">Koristi profil prema rasporedu</string>
+    <string name="appearance_schedule_active">Profil %1$s je aktivan. Promjene izgleda primjenjuju se na uobičajene postavke.</string>
+    <string name="appearance_schedule_hint">Odabrani profil upotrebljava se svaki dan između početka i kraja.</string>
+    <string name="appearance_schedule_equal_times">Odaberi različita vremena početka i kraja.</string>
+    <string name="settings_bottom_nav_color">Boja donje navigacije</string>
+    <string name="settings_mini_player_joined">Spojen s donjom navigacijom</string>
+    <string name="settings_mini_player_joined_hint">Minireproduktor i donja navigacija dijele pozadinu i boju.</string>
+    <string name="settings_home_color_backdrop">Nježna pozadina u boji</string>
+    <string name="settings_home_color_backdrop_hint">Prelijeva boje na vrhu početne stranice, uključujući prostor iza statusne trake.</string>
 </resources>

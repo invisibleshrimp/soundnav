@@ -129,12 +129,14 @@ import se.soundnav.app.data.local.SoundnavOnAccentColor
 import se.soundnav.app.data.local.SoundnavThemeMode
 import se.soundnav.app.data.local.HomeContentFilter
 import se.soundnav.app.data.local.StartupTab
+import se.soundnav.app.data.local.SongTapAction
 import se.soundnav.app.data.local.StatsChartTheme
 import se.soundnav.app.data.local.SavedNotification
 import se.soundnav.app.data.local.SavedNotificationKind
 import se.soundnav.app.data.metadata.SeriesLookupSource
 import android.text.format.DateUtils
 import se.soundnav.app.ui.common.LocalSoundnavToastHostState
+import se.soundnav.app.ui.player.SleepTimerDialog
 import se.soundnav.app.ui.theme.PitchBlack
 import se.soundnav.app.ui.theme.SoundnavSpacing
 import se.soundnav.app.ui.audiobooks.AudiobooksFilter
@@ -198,12 +200,14 @@ fun SettingsScreen(
     container: AppContainer,
     category: SettingsCategory,
     onBack: () -> Unit,
+    scheduledProfileName: String? = null,
     onOpenCategory: (SettingsCategory) -> Unit = {},
     onServerChanged: () -> Unit = {},
     onMusicChanged: () -> Unit = {},
     onAudiobooksChanged: () -> Unit = {},
     onStatsChanged: () -> Unit = {},
     onSleepTimerChanged: () -> Unit = {},
+    onSleepAtChapterEnd: (() -> Unit)? = null,
     onAudioEffectsChanged: () -> Unit = {},
     onHomeLayoutChanged: () -> Unit = {},
     onImportPlaylist: () -> Unit = {},
@@ -211,6 +215,8 @@ fun SettingsScreen(
     onLibraryCacheCleared: () -> Unit = {},
     onAudiobooksLibraryChanged: () -> Unit = {},
     onMusicDefaultViewChanged: () -> Unit = {},
+    onMusicLibraryPresentationChanged: () -> Unit = {},
+    onAudiobookLibraryPresentationChanged: () -> Unit = {},
     onAudiobooksDefaultViewChanged: () -> Unit = {},
     onAudiobooksLibraryPillsVisibilityChanged: () -> Unit = {},
     onAccentColorChanged: (SoundnavAccentColor) -> Unit = {},
@@ -338,9 +344,8 @@ fun SettingsScreen(
         mutableStateOf(container.savedNotificationsStore.all())
     }
     var defaultPlaybackSpeed by remember { mutableStateOf(audiobooksPrefs.getDefaultPlaybackSpeed()) }
-    var audiobookSkipInterval by remember {
-        mutableStateOf(audiobooksPrefs.getSkipIntervalSeconds())
-    }
+    var audiobookSkipBack by remember { mutableStateOf(audiobooksPrefs.getSkipIntervalSeconds(forward = false)) }
+    var audiobookSkipForward by remember { mutableStateOf(audiobooksPrefs.getSkipIntervalSeconds(forward = true)) }
     var defaultMusicFilter by remember { mutableStateOf(musicPrefs.getDefaultLibraryFilter()) }
     var defaultAudiobooksFilter by remember { mutableStateOf(audiobooksPrefs.getDefaultAudiobooksFilter()) }
     var defaultAudiobooksNotCompleted by remember {
@@ -394,6 +399,7 @@ fun SettingsScreen(
     var statusMessage by remember { mutableStateOf<String?>(null) }
     var absStatusMessage by remember { mutableStateOf<String?>(null) }
     var sleepTimerMinutes by remember { mutableStateOf(sleepTimerPrefs.activeDurationMinutes()) }
+    val chapterSleepTarget by sleepTimerPrefs.chapterTarget.collectAsState()
     var sleepTimerMode by remember { mutableStateOf(sleepTimerPrefs.getMode()) }
     var showSleepTimerDialog by remember { mutableStateOf(false) }
     var orientationLock by remember { mutableStateOf(appPrefs.getScreenOrientationLock()) }
@@ -548,7 +554,8 @@ fun SettingsScreen(
             }
             SettingsCategory.Audiobooks -> {
                 defaultPlaybackSpeed = audiobooksPrefs.getDefaultPlaybackSpeed()
-                audiobookSkipInterval = audiobooksPrefs.getSkipIntervalSeconds()
+                audiobookSkipBack = audiobooksPrefs.getSkipIntervalSeconds(forward = false)
+                audiobookSkipForward = audiobooksPrefs.getSkipIntervalSeconds(forward = true)
                 defaultAudiobooksFilter = audiobooksPrefs.getDefaultAudiobooksFilter()
                 defaultAudiobooksNotCompleted = audiobooksPrefs.isDefaultShowOnlyNotCompleted()
                 hideLibraryPills = audiobooksPrefs.hideLibraryPills()
@@ -805,9 +812,11 @@ fun SettingsScreen(
                     SettingsHubSection(title = stringResource(R.string.settings_section_sleep)) {
                         SettingsClickRow(
                             title = stringResource(R.string.settings_sleep_timer),
-                            subtitle = sleepTimerMinutes?.let { minutes ->
-                                stringResource(R.string.settings_sleep_timer_active, minutes)
-                            } ?: stringResource(R.string.settings_sleep_timer_off),
+                            subtitle = when {
+                                chapterSleepTarget != null -> stringResource(R.string.settings_sleep_timer_chapter_end)
+                                sleepTimerMinutes != null -> stringResource(R.string.settings_sleep_timer_active, sleepTimerMinutes ?: 0)
+                                else -> stringResource(R.string.settings_sleep_timer_off)
+                            },
                             icon = Icons.Default.Schedule,
                             onClick = { showSleepTimerDialog = true },
                             showDivider = true,
@@ -1019,6 +1028,7 @@ fun SettingsScreen(
                     SettingsHubSection(title = stringResource(R.string.appearance_profiles)) {
                         AppearanceProfilesSettings(appPrefs, ::applyAppearancePreferences)
                     }
+                    AppearanceScheduleSettings(appPrefs, scheduledProfileName)
                     SettingsHubSection(title = stringResource(R.string.settings_section_appearance_reset)) {
                         SettingsClickRow(
                             title = stringResource(R.string.settings_appearance_reset_defaults),
@@ -1041,23 +1051,27 @@ fun SettingsScreen(
                         ) {
                             MiniPlayerStylePicker(
                                 selected = miniPlayerStyle,
+                                bottomNavColor = appearance.bottomNavColor,
+                                bottomNavOpacity = bottomNavOpacityLevel.alpha,
                                 onSelected = { style ->
                                     miniPlayerStyle = style
                                     appPrefs.setMiniPlayerStyle(style)
                                     onMiniPlayerStyleChanged(style)
                                 },
                             )
-                            Spacer(modifier = Modifier.height(12.dp))
-                            Text(
-                                text = stringResource(R.string.settings_mini_player_swipe_hint),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
-                            )
-                            Spacer(modifier = Modifier.height(12.dp))
-                            SettingsOutlineButton(
-                                onClick = { appPrefs.setMiniPlayerGestureHintShown(false) },
-                            ) {
-                                Text(stringResource(R.string.settings_mini_player_reset_hint))
+                            if (miniPlayerStyle != MiniPlayerStyle.JOINED) {
+                                Spacer(modifier = Modifier.height(12.dp))
+                                Text(
+                                    text = stringResource(R.string.settings_mini_player_swipe_hint),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
+                                )
+                                Spacer(modifier = Modifier.height(12.dp))
+                                SettingsOutlineButton(
+                                    onClick = { appPrefs.setMiniPlayerGestureHintShown(false) },
+                                ) {
+                                    Text(stringResource(R.string.settings_mini_player_reset_hint))
+                                }
                             }
                         }
                         SettingsToggleRow(
@@ -1087,37 +1101,39 @@ fun SettingsScreen(
                                 },
                             )
                         }
-                        SettingsFieldBlock(
-                            title = stringResource(R.string.settings_mini_player_color),
-                            subtitle = stringResource(R.string.settings_player_color_hint),
-                            icon = Icons.Default.Palette,
-                            showDivider = true,
-                        ) {
-                            PlayerColorModePicker(
-                                selected = miniPlayerColorMode,
-                                onSelected = { mode ->
-                                    miniPlayerColorMode = mode
-                                    appPrefs.setMiniPlayerColorMode(mode)
-                                    onMiniPlayerColorModeChanged(mode)
-                                },
-                            )
-                            if (miniPlayerColorMode == PlayerColorMode.SOLID) {
-                                Spacer(modifier = Modifier.height(12.dp))
-                                Text(
-                                    text = stringResource(R.string.settings_player_solid_color),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                )
-                                Spacer(modifier = Modifier.height(8.dp))
-                                AccentColorPicker(
-                                    selectedAccent = miniPlayerSolidColor,
-                                    onAccentOverride = onAccentColor,
-                                    onSelected = { color ->
-                                        miniPlayerSolidColor = color
-                                        appPrefs.setMiniPlayerSolidColor(color)
-                                        onMiniPlayerSolidColorChanged(color)
+                        if (miniPlayerStyle != MiniPlayerStyle.JOINED) {
+                            SettingsFieldBlock(
+                                title = stringResource(R.string.settings_mini_player_color),
+                                subtitle = stringResource(R.string.settings_player_color_hint),
+                                icon = Icons.Default.Palette,
+                                showDivider = true,
+                            ) {
+                                PlayerColorModePicker(
+                                    selected = miniPlayerColorMode,
+                                    onSelected = { mode ->
+                                        miniPlayerColorMode = mode
+                                        appPrefs.setMiniPlayerColorMode(mode)
+                                        onMiniPlayerColorModeChanged(mode)
                                     },
                                 )
+                                if (miniPlayerColorMode == PlayerColorMode.SOLID) {
+                                    Spacer(modifier = Modifier.height(12.dp))
+                                    Text(
+                                        text = stringResource(R.string.settings_player_solid_color),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                    )
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    AccentColorPicker(
+                                        selectedAccent = miniPlayerSolidColor,
+                                        onAccentOverride = onAccentColor,
+                                        onSelected = { color ->
+                                            miniPlayerSolidColor = color
+                                            appPrefs.setMiniPlayerSolidColor(color)
+                                            onMiniPlayerSolidColorChanged(color)
+                                        },
+                                    )
+                                }
                             }
                         }
                         SettingsFieldBlock(
@@ -1295,12 +1311,29 @@ fun SettingsScreen(
                         }
                         BottomNavHeightSetting(appearance, appPrefs::setAppearanceOptions)
                         SettingsFieldBlock(
+                            title = stringResource(R.string.settings_bottom_nav_color),
+                            showDivider = true,
+                        ) {
+                            val themeColor = stringResource(R.string.settings_library_density_default)
+                            SettingsDropdown(
+                                selectedLabel = appearance.bottomNavColor?.let { accentColorLabel(it) } ?: themeColor,
+                                options = listOf("" to themeColor) +
+                                    SoundnavAccentColor.entries.map { it.name to accentColorLabel(it) },
+                                onOptionSelected = { value ->
+                                    val color = SoundnavAccentColor.entries.firstOrNull { it.name == value }
+                                    appPrefs.setAppearanceOptions(appearance.copy(bottomNavColor = color))
+                                },
+                            )
+                        }
+                        SettingsFieldBlock(
                             title = stringResource(R.string.settings_bottom_nav_icons),
                             subtitle = stringResource(R.string.settings_bottom_nav_icons_hint),
                             icon = Icons.Default.Apps,
                             showDivider = true,
                         ) {
                             BottomNavIconSettings(
+                                bottomNavColor = appearance.bottomNavColor,
+                                showJoinedPlayer = miniPlayerStyle == MiniPlayerStyle.JOINED,
                                 preferences = bottomNavIcons,
                                 tabOrder = bottomNavTabOrder,
                                 bottomNavOpacity = bottomNavOpacityLevel.alpha,
@@ -1529,6 +1562,15 @@ fun SettingsScreen(
 
                 SettingsCategory.Data -> {
                     BackupSettingsSection(backupService = container.backupService)
+                    val saveSearchHistory by container.searchHistoryStore.enabled.collectAsState()
+                    SettingsCard {
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_save_search_history),
+                            subtitle = stringResource(R.string.settings_save_search_history_hint),
+                            checked = saveSearchHistory,
+                            onCheckedChange = container.searchHistoryStore::setEnabled,
+                        )
+                    }
                     SettingsHubSection(title = stringResource(R.string.settings_section_import)) {
                         SettingsClickRow(
                             title = stringResource(R.string.settings_import_playlist),
@@ -1796,6 +1838,28 @@ fun SettingsScreen(
                         onChanged = onAudioEffectsChanged,
                     )
                     SettingsHubSection(title = stringResource(R.string.settings_section_library)) {
+                        var songTapAction by remember { mutableStateOf(musicPrefs.getSongTapAction()) }
+                        SettingsFieldBlock(title = stringResource(R.string.settings_song_tap_action), showDivider = true) {
+                            SettingsDropdown(
+                                selectedLabel = stringResource(songTapAction.labelRes),
+                                options = SongTapAction.entries.map { it.name to stringResource(it.labelRes) },
+                                onOptionSelected = {
+                                    songTapAction = SongTapAction.valueOf(it)
+                                    musicPrefs.setSongTapAction(songTapAction)
+                                },
+                            )
+                        }
+                        var perType by remember { mutableStateOf(musicPrefs.remembersLibraryPresentationPerType()) }
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_library_presentation_per_type),
+                            checked = perType,
+                            onCheckedChange = {
+                                perType = it
+                                musicPrefs.setRememberLibraryPresentationPerType(it)
+                                onMusicLibraryPresentationChanged()
+                            },
+                            showDivider = true,
+                        )
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_music_default_view),
                             subtitle = stringResource(R.string.settings_music_default_view_hint),
@@ -1911,6 +1975,17 @@ fun SettingsScreen(
                                     showDivider = true,
                                 )
                             }
+                            var perType by remember { mutableStateOf(audiobooksPrefs.remembersLibraryPresentationPerType()) }
+                            SettingsToggleRow(
+                                title = stringResource(R.string.settings_library_presentation_per_type),
+                                checked = perType,
+                                onCheckedChange = {
+                                    perType = it
+                                    audiobooksPrefs.setRememberLibraryPresentationPerType(it)
+                                    onAudiobookLibraryPresentationChanged()
+                                },
+                                showDivider = true,
+                            )
                             SettingsFieldBlock(
                                 title = stringResource(R.string.settings_audiobooks_default_view),
                                 subtitle = stringResource(R.string.settings_audiobooks_default_view_hint),
@@ -1965,18 +2040,22 @@ fun SettingsScreen(
                                 )
                             }
                             SettingsFieldBlock(
-                                title = stringResource(R.string.settings_audiobooks_skip_interval),
-                                subtitle = stringResource(R.string.settings_audiobooks_skip_interval_hint),
-                                icon = Icons.Default.Forward10,
+                                title = stringResource(R.string.settings_audiobooks_skip_back),
                                 showDivider = true,
                             ) {
-                                AudiobookSkipIntervalDropdown(
-                                    selected = audiobookSkipInterval,
-                                    onSelected = { interval ->
-                                        audiobookSkipInterval = interval
-                                        audiobooksPrefs.setSkipIntervalSeconds(interval)
-                                    },
-                                )
+                                AudiobookSkipIntervalDropdown(selected = audiobookSkipBack, onSelected = { interval ->
+                                    audiobookSkipBack = interval
+                                    audiobooksPrefs.setSkipIntervalSeconds(forward = false, interval)
+                                })
+                            }
+                            SettingsFieldBlock(
+                                title = stringResource(R.string.settings_audiobooks_skip_forward),
+                                showDivider = true,
+                            ) {
+                                AudiobookSkipIntervalDropdown(selected = audiobookSkipForward, onSelected = { interval ->
+                                    audiobookSkipForward = interval
+                                    audiobooksPrefs.setSkipIntervalSeconds(forward = true, interval)
+                                })
                             }
                             SettingsToggleRow(
                                 title = stringResource(R.string.settings_audiobooks_ask_progress_conflict),
@@ -2142,6 +2221,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v14100_title to R.string.changelog_v14100_body,
                             R.string.changelog_v1490_title to R.string.changelog_v1490_body,
                             R.string.changelog_v1480_title to R.string.changelog_v1480_body,
                             R.string.changelog_v1470_title to R.string.changelog_v1470_body,
@@ -2236,6 +2316,14 @@ fun SettingsScreen(
     if (showSleepTimerDialog) {
         SleepTimerDialog(
             selectedMinutes = sleepTimerMinutes,
+            chapterActive = chapterSleepTarget != null,
+            onSelectChapter = onSleepAtChapterEnd?.let { select ->
+                {
+                    sleepTimerMinutes = null
+                    showSleepTimerDialog = false
+                    select()
+                }
+            },
             onDismiss = { showSleepTimerDialog = false },
             onSelect = { minutes ->
                 if (minutes == null) {
@@ -2635,40 +2723,6 @@ private fun ServerSettingsCard(
 }
 
 @Composable
-private fun SleepTimerDialog(
-    selectedMinutes: Int?,
-    onDismiss: () -> Unit,
-    onSelect: (Int?) -> Unit,
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.settings_sleep_timer)) },
-        text = {
-            Column {
-                SleepTimerOption(
-                    label = stringResource(R.string.settings_sleep_timer_off),
-                    selected = selectedMinutes == null,
-                    onClick = { onSelect(null) },
-                )
-                listOf(15, 30, 45, 60).forEach { minutes ->
-                    SleepTimerOption(
-                        label = stringResource(R.string.settings_sleep_timer_duration, minutes),
-                        selected = selectedMinutes == minutes,
-                        onClick = { onSelect(minutes) },
-                    )
-                }
-            }
-        },
-        confirmButton = {},
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.common_cancel))
-            }
-        },
-    )
-}
-
-@Composable
 private fun SleepTimerModeOption(
     label: String,
     description: String,
@@ -2699,28 +2753,6 @@ private fun SleepTimerModeOption(
     }
 }
 
-@Composable
-private fun SleepTimerOption(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RadioButton(
-            selected = selected,
-            onClick = onClick,
-            colors = RadioButtonDefaults.colors(selectedColor = SoundnavPurpleLight),
-        )
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(text = label, style = MaterialTheme.typography.bodyLarge)
-    }
-}
 
 @Composable
 private fun HiddenGenresDialog(

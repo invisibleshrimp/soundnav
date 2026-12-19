@@ -39,13 +39,14 @@ Get the latest signed APK from [Releases](https://github.com/invisibleshrimp/sou
 
 ## Features
 
-- **Music (Navidrome / Subsonic API 1.16.0):** browse and search playlists, songs, albums, artists and genres; like and rate songs (1–5 stars); manage playlists; queue, shuffle and repeat; instant mixes of similar songs from a song or artist; optional lyrics, crossfade and online cover fallback.
+- **Music (Navidrome / Subsonic API 1.16.0):** browse and search playlists, songs, albums, artists and genres; like and rate songs (1–5 stars); manage playlists; queue, shuffle and repeat; instant mixes of similar songs from a song or artist; optional lyrics, crossfade and online cover fallback. Choose whether tapping a song plays from it, plays it alone or adds it to the end of the queue.
 - **Sound:** ReplayGain (track, album or automatic, with pre-amp) and a five-band equalizer with presets.
 - **Home-screen widget** with cover, title and playback controls.
-- **Audiobooks (Audiobookshelf):** browse, search and filter books, series, collections and authors; per-book speed, chapters, bookmarks with notes, sleep timer with fade-out, and protection against accidental timeline jumps (with Undo).
+- **Audiobooks (Audiobookshelf):** browse, search and filter books, series, collections and authors. Includes per-book speed, chapters, bookmarks with notes, and Undo after accidental timeline jumps. Set the skip-back and skip-forward intervals separately. Choose a timed sleep timer with fade-out or stop at the current chapter boundary when chapter information is available.
 - **Progress sync:** Audiobookshelf progress is saved locally first and synced when connected. Listening sessions are reported so ABS stats work. Conflicting changes from other devices can be resolved by choosing the device or server position.
-- **Offline:** queue songs, playlists and audiobooks for background download (Wi-Fi/charging constraints, storage limits, cleanup rules, optional next-in-series automation). Downloaded books resume offline after restart.
-- **Home:** liked songs, favorites, recently added/played music and audiobook continue-listening, with encrypted previews that show instantly and refresh per section. Open Home layout from the Home toolbar to reorder sections, choose carousel, grid, or compact list and how many items to show per section, and pin a playlist or audiobook series.
+- **Offline:** queue songs, playlists and audiobooks for background download (Wi-Fi/charging constraints, storage limits, cleanup rules, optional next-in-series automation). Downloaded books resume offline after restart. Automatically open the Downloaded library when the device goes offline, separately for music and audiobooks.
+- **Home:** liked songs, favorites, recently added/played music and audiobook continue-listening, with encrypted previews that show instantly and refresh per section. Open Home layout from the Home toolbar to reorder sections, choose carousel, grid, or compact list and how many items to show per section, and pin a playlist or audiobook series. The optional soft colour backdrop extends behind the Android status bar.
+- **Search history:** Settings → Data & backup controls whether searches are saved and shown.
 - **Stats:** local listening history plus Audiobookshelf and Navidrome statistics.
 - **Android Auto and Chromecast.**
 - **Update check:** optionally looks for a new GitHub release once a day and offers to download it.
@@ -58,12 +59,12 @@ Get the latest signed APK from [Releases](https://github.com/invisibleshrimp/sou
 Soundnav is built to be shaped to your taste, far beyond what the screenshots show. All options are free and live under Settings → Customization (Theme & colors, Players, Layout & navigation). Use the search field at the top of Settings to jump straight to any option:
 
 - **Theme and accent:** light, dark and AMOLED themes; 16 accent colors with selectable contrast color for text and icons on accent backgrounds. The accent can come from the Soundnav palette, current cover, Android system colors (Android 12 or later), or a custom RGB hex color.
-- **Mini player:** floating card, attached full-width bar or accent pill, with its own color mode, solid color and play button style. Swipe it aside to minimize it into a play button.
+- **Mini player:** floating card, attached full-width bar, accent pill, or a joined bar that shares the bottom navigation background. Other styles have their own color mode. Swipe a floating, attached, or pill mini player aside to minimize it into a play button.
 - **Full player:** independently choose the cover style and background. Music can use a large-cover layout, and audiobooks can emphasize chapters, remaining time and seek buttons. Choose and reorder shortcuts independently for music and audiobooks in the live preview settings. Other shortcuts are available under More. Set the time display separately for music and audiobooks, with chapter or book time remaining available for audiobooks.
-- **Bottom navigation:** pick an icon for each tab, drag tabs into any order, show icons with labels or icons only, choose how the selected tab is highlighted, and set how see-through the bar is in light and dark themes. Music, Audiobooks and Stats tabs can be hidden. Choose a startup tab and the default Home filter under Layout & navigation.
-- **Library and covers:** choose separate cover sizes for music and audiobook grids, with a shared library density as the fallback. The genre grid, cover corners and artwork treatment can also be adjusted.
+- **Bottom navigation:** pick an icon for each tab, drag tabs into any order, show icons with labels or icons only, choose how the selected tab is highlighted, and choose the bar colour and transparency. Music, Audiobooks and Stats tabs can be hidden. Choose a startup tab and the default Home filter under Layout & navigation.
+- **Library and covers:** optionally remember the view and sort order per content type. Choose separate cover sizes for music and audiobook grids, with a shared library density as the fallback. The genre grid, cover corners and artwork treatment can also be adjusted.
 - **Readability, motion and charts:** increase the app text size, switch to high contrast, follow Android’s animation setting or turn app animations off, and choose a stats chart theme and now-playing indicator.
-- **Appearance profiles:** save the current appearance under a name and switch profiles without restarting. The existing JSON backup includes saved profiles.
+- **Appearance profiles:** save the current appearance under a name and switch profiles without restarting. Under Theme & colors, pick a profile and a daily start and end time. The app uses that profile during the selected hours and returns to your usual appearance afterwards. The JSON backup includes saved profiles and the schedule.
 
 ## Getting started
 

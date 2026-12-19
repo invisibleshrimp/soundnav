@@ -1194,4 +1194,27 @@
     <string name="player_time_elapsed_total">Tiempo transcurrido y duración total</string>
     <string name="player_time_chapter_remaining">Tiempo restante del capítulo</string>
     <string name="player_time_book_remaining">Tiempo restante del libro</string>
+    <string name="settings_audiobooks_skip_back">Intervalo de retroceso</string>
+    <string name="settings_audiobooks_skip_forward">Intervalo de avance</string>
+    <string name="settings_song_tap_action">Al tocar una canción</string>
+    <string name="settings_song_tap_play_from_here">Reproducir desde aquí</string>
+    <string name="settings_song_tap_play_only">Reproducir solo esta canción</string>
+    <string name="settings_song_tap_enqueue">Añadir al final de la cola</string>
+    <string name="settings_library_presentation_per_type">Recordar vista y orden por tipo de contenido</string>
+    <string name="settings_offline_music_library">Mostrar música descargada sin conexión</string>
+    <string name="settings_offline_audiobook_library">Mostrar audiolibros descargados sin conexión</string>
+    <string name="settings_save_search_history">Guardar historial de búsqueda</string>
+    <string name="settings_save_search_history_hint">Desactiva para ocultar las búsquedas anteriores y dejar de guardar nuevas.</string>
+    <string name="settings_sleep_timer_chapter_end">Detener al final del capítulo</string>
+    <string name="appearance_schedule">Perfil de apariencia programado</string>
+    <string name="appearance_schedule_empty">Guarda un perfil de apariencia para programarlo.</string>
+    <string name="appearance_schedule_enabled">Usar perfil según horario</string>
+    <string name="appearance_schedule_active">%1$s está activo. Los cambios de apariencia se aplican a tus ajustes habituales.</string>
+    <string name="appearance_schedule_hint">El perfil elegido se usa cada día entre las horas de inicio y fin.</string>
+    <string name="appearance_schedule_equal_times">Elige horas de inicio y fin distintas.</string>
+    <string name="settings_bottom_nav_color">Color de la navegación inferior</string>
+    <string name="settings_mini_player_joined">Unido a la navegación inferior</string>
+    <string name="settings_mini_player_joined_hint">El minirreproductor y la navegación inferior comparten fondo y color.</string>
+    <string name="settings_home_color_backdrop">Fondo de colores suaves</string>
+    <string name="settings_home_color_backdrop_hint">Mezcla colores en la parte superior de Inicio, también detrás de la barra de estado.</string>
 </resources>

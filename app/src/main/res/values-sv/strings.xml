@@ -1206,6 +1206,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14100_title">Version 1.4.10</string>
+    <string name="changelog_v14100_body">- Välj en mjuk färgbakgrund på Hem som fortsätter bakom statusfältet.\n- Välj färg på bottenmenyn, foga ihop den med minispelaren och schemalägg en utseendeprofil.\n- Ställ in olika hoppintervall för ljudböcker och stoppa vid kapitelslut med insomningstimern.\n- Anpassa tryck på en låt, spara biblioteksvy och sortering per typ, växla till nedladdat offline och välj om sökhistorik ska sparas.</string>
     <string name="changelog_v1490_title">Version 1.4.9</string>
     <string name="changelog_v1490_body">- Välj vilken flik som öppnas vid start och vilket filter som används på Hem.\n- Välj hur många poster som visas i varje sektion på Hem.\n- Välj tidsvisning separat för musik och ljudböcker med liveförhandsvisning.</string>
     <string name="changelog_v1480_title">Version 1.4.8</string>
@@ -1237,4 +1239,27 @@
     <string name="player_time_elapsed_total">Förfluten tid och total längd</string>
     <string name="player_time_chapter_remaining">Tid kvar i kapitlet</string>
     <string name="player_time_book_remaining">Tid kvar i boken</string>
+    <string name="settings_audiobooks_skip_back">Hoppa bakåt</string>
+    <string name="settings_audiobooks_skip_forward">Hoppa framåt</string>
+    <string name="settings_song_tap_action">När du trycker på en låt</string>
+    <string name="settings_song_tap_play_from_here">Spela härifrån</string>
+    <string name="settings_song_tap_play_only">Spela bara den här låten</string>
+    <string name="settings_song_tap_enqueue">Lägg sist i kön</string>
+    <string name="settings_library_presentation_per_type">Spara vy och sortering per innehållstyp</string>
+    <string name="settings_offline_music_library">Visa nedladdad musik offline</string>
+    <string name="settings_offline_audiobook_library">Visa nedladdade ljudböcker offline</string>
+    <string name="settings_save_search_history">Spara sökhistorik</string>
+    <string name="settings_save_search_history_hint">Stäng av för att dölja tidigare sökningar och sluta spara nya.</string>
+    <string name="settings_sleep_timer_chapter_end">Stoppa vid kapitelslut</string>
+    <string name="appearance_schedule">Schemalägg utseendeprofil</string>
+    <string name="appearance_schedule_empty">Spara en utseendeprofil för att kunna schemalägga den.</string>
+    <string name="appearance_schedule_enabled">Aktivera schema</string>
+    <string name="appearance_schedule_active">%1$s är aktiv. Ändringar av utseendet sparas i dina vanliga inställningar.</string>
+    <string name="appearance_schedule_hint">Den valda profilen används varje dag mellan start- och sluttiden.</string>
+    <string name="appearance_schedule_equal_times">Välj olika start- och sluttider.</string>
+    <string name="settings_bottom_nav_color">Färg på bottenmenyn</string>
+    <string name="settings_mini_player_joined">Sitter ihop med bottenmenyn</string>
+    <string name="settings_mini_player_joined_hint">Minispelaren och bottenmenyn bildar en sammanhängande yta med samma färg.</string>
+    <string name="settings_home_color_backdrop">Mjuk färgbakgrund</string>
+    <string name="settings_home_color_backdrop_hint">Låt färger tona ut från toppen av Hem och synas bakom statusfältet.</string>
 </resources>

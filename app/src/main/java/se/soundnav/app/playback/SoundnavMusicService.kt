@@ -36,6 +36,7 @@ import androidx.media3.common.Player
 import androidx.media3.common.Timeline
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.PlayerMessage
 import androidx.media3.session.CommandButton
 import androidx.media3.session.DefaultMediaNotificationProvider
 import androidx.media3.session.LibraryResult
@@ -128,6 +129,7 @@ class SoundnavMusicService : MediaLibraryService() {
     private var castWatchdogJob: Job? = null
     private var castPlayerListener: Player.Listener? = null
     private var sleepTimerJob: Job? = null
+    private var chapterSleepMessage: PlayerMessage? = null
     private var audiobookProgressJob: Job? = null
     private var localListeningJob: Job? = null
     private var localListeningSegmentStartMs: Long = 0L
@@ -279,6 +281,7 @@ class SoundnavMusicService : MediaLibraryService() {
                     newPosition: Player.PositionInfo,
                     reason: Int,
                 ) {
+                    handleChapterSleepDiscontinuity(exoPlayer, oldPosition, newPosition, reason)
                     if (suppressAudiobookProgressSaves) return
                     when (reason) {
                         Player.DISCONTINUITY_REASON_SEEK,
@@ -315,6 +318,7 @@ class SoundnavMusicService : MediaLibraryService() {
                 }
 
                 override fun onEvents(player: Player, events: Player.Events) {
+                    updateChapterSleepForEvents(player, events)
                     if (
                         events.containsAny(
                             Player.EVENT_SHUFFLE_MODE_ENABLED_CHANGED,
@@ -422,7 +426,13 @@ class SoundnavMusicService : MediaLibraryService() {
                                 val songs = parseSongsFromIntent(intent)
                                 playNext(songs)
                             }
-                            ACTION_REFRESH_SLEEP_TIMER -> scheduleSleepTimer()
+                            ACTION_REFRESH_SLEEP_TIMER -> {
+                                if (sleepFadeInProgress) {
+                                    sleepTimerJob?.cancel()
+                                    restorePlayerVolumeIfNeeded()
+                                }
+                                scheduleSleepTimer()
+                            }
                             ACTION_REFRESH_AUDIO_EFFECTS -> {
                                 applyReplayGainForCurrentItem()
                                 audioEffects.apply(exoPlayer.audioSessionId)
@@ -516,6 +526,10 @@ class SoundnavMusicService : MediaLibraryService() {
         if (::audioEffects.isInitialized) audioEffects.release()
         SoundnavWidgetProvider.push(this, state = null)
         sleepTimerJob?.cancel()
+        chapterSleepMessage?.cancel()
+        if (::sleepTimerPreferences.isInitialized) {
+            sleepTimerPreferences.chapterTarget.value?.let(sleepTimerPreferences::clearChapterTimer)
+        }
         restorePlayerVolumeIfNeeded()
         audiobookProgressJob?.cancel()
         localListeningJob?.cancel()
@@ -672,9 +686,16 @@ class SoundnavMusicService : MediaLibraryService() {
     private fun scheduleSleepTimer() {
         if (!::sleepTimerPreferences.isInitialized) return
         if (sleepFadeInProgress) return
-        sleepTimerPreferences.applyAutoSleepSchedule()
         sleepTimerJob?.cancel()
+        chapterSleepMessage?.cancel()
+        chapterSleepMessage = null
         val player = activePlayer()
+        val chapter = sleepTimerPreferences.chapterTarget.value
+        if (chapter != null) {
+            scheduleChapterSleep(player, chapter)
+            return
+        }
+        sleepTimerPreferences.applyAutoSleepSchedule()
         if (!player.isPlaying) return
         var remainingMillis = sleepTimerPreferences.remainingMillis() ?: return
         // Stale deadline from auto-schedule / previous cycle while paused — re-arm instead
@@ -687,6 +708,96 @@ class SoundnavMusicService : MediaLibraryService() {
         sleepTimerJob = serviceScope.launch {
             delay(remainingMillis)
             expireSleepTimer()
+        }
+    }
+
+    private fun scheduleChapterSleep(player: Player, target: ChapterSleepTarget) {
+        if (player.mediaItemCount == 0) return
+        val currentTrack = player.currentMediaItem?.mediaId
+        if (!target.contains(currentTrack, player.currentPosition)) {
+            if (currentTrack == target.endTrackId && player.currentPosition >= target.endPositionMs) {
+                finishChapterSleep(player, target)
+            } else {
+                sleepTimerPreferences.clearChapterTimer(target)
+            }
+            return
+        }
+        if (!player.isPlaying) return
+        val endIndex = (0 until player.mediaItemCount).firstOrNull {
+            player.getMediaItemAt(it).mediaId == target.endTrackId
+        } ?: run {
+            sleepTimerPreferences.clearChapterTimer(target)
+            return
+        }
+        if (player === exoPlayer) {
+            chapterSleepMessage = exoPlayer.createMessage { _, _ ->
+                finishChapterSleep(player, target)
+            }.setLooper(android.os.Looper.getMainLooper())
+                .setPosition(endIndex, target.endPositionMs)
+                .send()
+        } else if (currentTrack == target.endTrackId) {
+            sleepTimerJob = serviceScope.launch {
+                while (activePlayer() === player && player.isPlaying &&
+                    player.currentMediaItem?.mediaId == target.endTrackId &&
+                    sleepTimerPreferences.chapterTarget.value == target
+                ) {
+                    val remaining = target.endPositionMs - player.currentPosition
+                    if (remaining <= 0L) {
+                        finishChapterSleep(player, target)
+                        break
+                    }
+                    val speed = player.playbackParameters.speed.coerceAtLeast(0.1f)
+                    delay((remaining / speed).toLong().coerceIn(25L, 1_000L))
+                }
+            }
+        }
+    }
+
+    private fun finishChapterSleep(player: Player, target: ChapterSleepTarget) {
+        if (activePlayer() === player && sleepTimerPreferences.clearChapterTimer(target)) {
+            player.pause()
+        }
+    }
+
+    private fun handleChapterSleepDiscontinuity(
+        player: Player,
+        oldPosition: Player.PositionInfo,
+        newPosition: Player.PositionInfo,
+        reason: Int,
+    ) {
+        val target = sleepTimerPreferences.chapterTarget.value ?: return
+        if (activePlayer() !== player) return
+        when (reason) {
+            Player.DISCONTINUITY_REASON_AUTO_TRANSITION -> {
+                if (oldPosition.mediaItem?.mediaId == target.endTrackId) finishChapterSleep(player, target)
+            }
+            Player.DISCONTINUITY_REASON_SEEK, Player.DISCONTINUITY_REASON_SEEK_ADJUSTMENT -> {
+                if (!target.contains(newPosition.mediaItem?.mediaId, newPosition.positionMs)) {
+                    sleepTimerPreferences.clearChapterTimer(target)
+                    chapterSleepMessage?.cancel()
+                    sleepTimerJob?.cancel()
+                }
+            }
+        }
+    }
+
+    private fun updateChapterSleepForEvents(player: Player, events: Player.Events) {
+        val target = sleepTimerPreferences.chapterTarget.value ?: return
+        if (activePlayer() !== player) return
+        if (player.playbackState == Player.STATE_ENDED) {
+            sleepTimerPreferences.clearChapterTimer(target)
+            chapterSleepMessage?.cancel()
+            sleepTimerJob?.cancel()
+            return
+        }
+        if (events.containsAny(
+                Player.EVENT_MEDIA_ITEM_TRANSITION,
+                Player.EVENT_TIMELINE_CHANGED,
+                Player.EVENT_IS_PLAYING_CHANGED,
+                Player.EVENT_PLAYBACK_STATE_CHANGED,
+            )
+        ) {
+            scheduleSleepTimer()
         }
     }
 
@@ -745,7 +856,7 @@ class SoundnavMusicService : MediaLibraryService() {
     }
 
     private suspend fun expireSleepTimer() {
-        if (sleepFadeInProgress) return
+        if (sleepFadeInProgress || sleepTimerPreferences.chapterTarget.value != null) return
         val player = activePlayer()
         if (!player.isPlaying) {
             return
@@ -904,7 +1015,16 @@ class SoundnavMusicService : MediaLibraryService() {
                                 }
                             }
 
+                            override fun onPositionDiscontinuity(
+                                oldPosition: Player.PositionInfo,
+                                newPosition: Player.PositionInfo,
+                                reason: Int,
+                            ) {
+                                handleChapterSleepDiscontinuity(player, oldPosition, newPosition, reason)
+                            }
+
                             override fun onEvents(player: Player, events: Player.Events) {
+                                updateChapterSleepForEvents(player, events)
                                 if (
                                     !usingCastPlayer ||
                                     !events.containsAny(

@@ -2,6 +2,9 @@ package se.soundnav.app.data.local
 
 import android.content.Context
 import android.content.SharedPreferences
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import se.soundnav.app.playback.ChapterSleepTarget
 
 enum class SleepTimerMode(val storageValue: String) {
     STRICT("strict"),
@@ -20,6 +23,18 @@ class SleepTimerPreferenceStore(context: Context) {
 
     private val prefs: SharedPreferences =
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
+    private val mutableChapterTarget = MutableStateFlow<ChapterSleepTarget?>(null)
+    val chapterTarget = mutableChapterTarget.asStateFlow()
+
+    fun setChapterTimer(target: ChapterSleepTarget) {
+        clearTimer()
+        mutableChapterTarget.value = target
+    }
+
+    /** Consume only the target that was scheduled, preserving a newer choice. */
+    fun clearChapterTimer(target: ChapterSleepTarget): Boolean =
+        mutableChapterTarget.compareAndSet(target, null)
 
     fun getMode(): SleepTimerMode {
         return SleepTimerMode.fromStorage(prefs.getString(KEY_MODE, null))
@@ -100,6 +115,7 @@ class SleepTimerPreferenceStore(context: Context) {
     }
 
     fun applyAutoSleepSchedule(nowMinutes: Int = currentMinutesOfDay()): Boolean {
+        if (chapterTarget.value != null) return false
         if (!isAutoSleepTimerEnabled()) {
             if (isAutoScheduleTimerActive()) {
                 clearTimer()
@@ -137,6 +153,7 @@ class SleepTimerPreferenceStore(context: Context) {
     }
 
     fun setTimer(minutes: Int) {
+        mutableChapterTarget.value = null
         val now = System.currentTimeMillis()
         val editor = prefs.edit()
             .putInt(KEY_DURATION_MINUTES, minutes)
@@ -160,6 +177,7 @@ class SleepTimerPreferenceStore(context: Context) {
     }
 
     fun clearTimer() {
+        mutableChapterTarget.value = null
         prefs.edit()
             .remove(KEY_DURATION_MINUTES)
             .remove(KEY_IDLE_SINCE_MILLIS)

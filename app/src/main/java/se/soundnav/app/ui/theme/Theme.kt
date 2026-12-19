@@ -2,6 +2,7 @@ package se.soundnav.app.ui.theme
 
 import android.app.Activity
 import android.os.Build
+import android.view.WindowManager
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -9,6 +10,7 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -61,6 +63,7 @@ fun SoundnavTheme(
     coverAccentOverride: Color? = null,
     appearance: AppearanceOptions = AppearanceOptions(),
     animationsEnabled: Boolean = true,
+    drawHomeBehindStatusBar: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val preferencePalette = accentColor.palette(onAccentColor)
@@ -138,19 +141,41 @@ fun SoundnavTheme(
     val colorScheme = if (appearance.highContrast) baseColorScheme.copy(outline = colors.onSurface)
     else baseColorScheme
 
+    val bottomNav = bottomNavColors(colors, appearance.bottomNavColor, bottomNavOpacity, palette.accent)
     val view = LocalView.current
-    if (!view.isInEditMode) {
+    val window = if (view.isInEditMode) null else (view.context as? Activity)?.window
+    if (window != null) {
+        val legacyEdgeToEdge = drawHomeBehindStatusBar && Build.VERSION.SDK_INT < 35
+        if (legacyEdgeToEdge) {
+            DisposableEffect(window) {
+                val cutoutMode = if (Build.VERSION.SDK_INT >= 28) window.attributes.layoutInDisplayCutoutMode else null
+                val enforceContrast = if (Build.VERSION.SDK_INT >= 29) window.isStatusBarContrastEnforced else null
+                WindowCompat.setDecorFitsSystemWindows(window, false)
+                if (Build.VERSION.SDK_INT >= 28) {
+                    window.attributes = window.attributes.apply {
+                        layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                    }
+                }
+                if (Build.VERSION.SDK_INT >= 29) window.isStatusBarContrastEnforced = false
+                onDispose {
+                    WindowCompat.setDecorFitsSystemWindows(window, true)
+                    if (Build.VERSION.SDK_INT >= 28 && cutoutMode != null) {
+                        window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = cutoutMode }
+                    }
+                    if (Build.VERSION.SDK_INT >= 29 && enforceContrast != null) {
+                        window.isStatusBarContrastEnforced = enforceContrast
+                    }
+                }
+            }
+        }
         SideEffect {
-            val window = (view.context as? Activity)?.window ?: return@SideEffect
             @Suppress("DEPRECATION")
-            window.statusBarColor = colors.background.toArgb()
+            window.statusBarColor = (if (drawHomeBehindStatusBar) Color.Transparent else colors.background).toArgb()
             @Suppress("DEPRECATION")
-            window.navigationBarColor = colors.bottomBar
-                .copy(alpha = bottomNavOpacity.coerceIn(0f, 1f))
-                .toArgb()
+            window.navigationBarColor = (if (legacyEdgeToEdge) Color.Transparent else bottomNav.container).toArgb()
             WindowCompat.getInsetsController(window, view).apply {
                 isAppearanceLightStatusBars = !colors.isDark
-                isAppearanceLightNavigationBars = !colors.isDark
+                isAppearanceLightNavigationBars = bottomNav.content == Color.Black
             }
         }
     }

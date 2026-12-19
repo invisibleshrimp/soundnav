@@ -1178,4 +1178,27 @@
     <string name="player_time_elapsed_total">Eltelt idő és teljes hossz</string>
     <string name="player_time_chapter_remaining">A fejezet hátralévő ideje</string>
     <string name="player_time_book_remaining">A könyv hátralévő ideje</string>
+    <string name="settings_audiobooks_skip_back">Visszaugrás időtartama</string>
+    <string name="settings_audiobooks_skip_forward">Előreugrás időtartama</string>
+    <string name="settings_song_tap_action">Dal megérintésekor</string>
+    <string name="settings_song_tap_play_from_here">Lejátszás innen</string>
+    <string name="settings_song_tap_play_only">Csak ennek a dalnak a lejátszása</string>
+    <string name="settings_song_tap_enqueue">Hozzáadás a sor végéhez</string>
+    <string name="settings_library_presentation_per_type">Nézet és rendezés megjegyzése tartalomtípusonként</string>
+    <string name="settings_offline_music_library">Letöltött zene megjelenítése offline</string>
+    <string name="settings_offline_audiobook_library">Letöltött hangoskönyvek megjelenítése offline</string>
+    <string name="settings_save_search_history">Keresési előzmények mentése</string>
+    <string name="settings_save_search_history_hint">Kapcsold ki a korábbi keresések elrejtéséhez és az újak mentésének leállításához.</string>
+    <string name="settings_sleep_timer_chapter_end">Leállítás a fejezet végén</string>
+    <string name="appearance_schedule">Időzített megjelenési profil</string>
+    <string name="appearance_schedule_empty">Ments egy megjelenési profilt az időzítéshez.</string>
+    <string name="appearance_schedule_enabled">Profil használata ütemezés szerint</string>
+    <string name="appearance_schedule_active">A(z) %1$s aktív. A megjelenési módosítások a szokásos beállításokra vonatkoznak.</string>
+    <string name="appearance_schedule_hint">A kiválasztott profil minden nap a kezdet és a befejezés között érvényes.</string>
+    <string name="appearance_schedule_equal_times">Válassz eltérő kezdési és befejezési időpontot.</string>
+    <string name="settings_bottom_nav_color">Alsó navigáció színe</string>
+    <string name="settings_mini_player_joined">Az alsó navigációhoz kapcsolva</string>
+    <string name="settings_mini_player_joined_hint">A minilejátszó és az alsó navigáció háttere és színe közös.</string>
+    <string name="settings_home_color_backdrop">Lágy színes háttér</string>
+    <string name="settings_home_color_backdrop_hint">Elmosódó színek a kezdőlap tetején, az állapotsáv mögött is.</string>
 </resources>

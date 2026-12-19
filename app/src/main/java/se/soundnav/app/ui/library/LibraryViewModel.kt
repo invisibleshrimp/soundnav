@@ -125,8 +125,8 @@ class LibraryViewModel(
     private val _uiState = MutableStateFlow(
         LibraryUiState(
             filter = musicPrefs.getDefaultLibraryFilter(),
-            viewMode = musicPrefs.getLibraryViewMode(),
-            sortOrder = musicPrefs.getLibrarySortOrder(),
+            viewMode = musicPrefs.getLibraryViewMode(musicPrefs.getDefaultLibraryFilter()),
+            sortOrder = musicPrefs.getLibrarySortOrder(musicPrefs.getDefaultLibraryFilter()),
             secondaryFilterType = musicPrefs.getSecondaryFilterType(),
             secondaryFilterValue = musicPrefs.getSecondaryFilterValue(),
         ),
@@ -149,9 +149,23 @@ class LibraryViewModel(
         }
     }
 
+    private var sourceBeforeAutomaticOffline: LibrarySourceMode? = null
+
+    fun applyAutomaticOfflineView(offline: Boolean) {
+        if (offline && sourceBeforeAutomaticOffline == null) {
+            sourceBeforeAutomaticOffline = _uiState.value.sourceMode
+            setSourceMode(LibrarySourceMode.Downloaded)
+        } else if (!offline) {
+            val previous = sourceBeforeAutomaticOffline ?: return
+            sourceBeforeAutomaticOffline = null
+            setSourceMode(previous)
+            if (previous == LibrarySourceMode.All) refresh()
+        }
+    }
+
     fun setSourceMode(mode: LibrarySourceMode) {
         if (_uiState.value.sourceMode == mode) return
-        _uiState.update { it.copy(sourceMode = mode) }
+        _uiState.update { it.copy(sourceMode = mode, selectedIds = emptySet(), selectionFilter = null) }
         if (mode == LibrarySourceMode.Downloaded) {
             viewModelScope.launch { resolvePlaylistsWithDownloads() }
         } else {
@@ -169,6 +183,8 @@ class LibraryViewModel(
         _uiState.update {
             it.copy(
                 filter = filter,
+                viewMode = musicPrefs.getLibraryViewMode(filter),
+                sortOrder = musicPrefs.getLibrarySortOrder(filter),
                 selectedIds = emptySet(),
                 selectionFilter = null,
                 errorMessage = null,
@@ -182,6 +198,8 @@ class LibraryViewModel(
         _uiState.update {
             it.copy(
                 filter = null,
+                viewMode = musicPrefs.getLibraryViewMode(null),
+                sortOrder = musicPrefs.getLibrarySortOrder(null),
                 selectedIds = emptySet(),
                 selectionFilter = null,
                 errorMessage = null,
@@ -196,6 +214,8 @@ class LibraryViewModel(
         _uiState.update {
             it.copy(
                 filter = filter,
+                viewMode = musicPrefs.getLibraryViewMode(filter),
+                sortOrder = musicPrefs.getLibrarySortOrder(filter),
                 selectedIds = emptySet(),
                 selectionFilter = null,
                 errorMessage = null,
@@ -213,15 +233,24 @@ class LibraryViewModel(
         _uiState.update { it.copy(searchQuery = "") }
     }
 
+    fun applyLibraryPresentationPreference() {
+        _uiState.update {
+            it.copy(
+                viewMode = musicPrefs.getLibraryViewMode(it.filter),
+                sortOrder = musicPrefs.getLibrarySortOrder(it.filter),
+            )
+        }
+    }
+
     fun setViewMode(mode: LibraryViewMode) {
         if (_uiState.value.viewMode == mode) return
-        musicPrefs.setLibraryViewMode(mode)
+        musicPrefs.setLibraryViewMode(_uiState.value.filter, mode)
         _uiState.update { it.copy(viewMode = mode) }
     }
 
     fun setSortOrder(order: LibrarySortOrder) {
         if (_uiState.value.sortOrder == order) return
-        musicPrefs.setLibrarySortOrder(order)
+        musicPrefs.setLibrarySortOrder(_uiState.value.filter, order)
         _uiState.update { it.copy(sortOrder = order) }
     }
 

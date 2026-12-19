@@ -129,6 +129,7 @@ fun SoundnavMiniPlayer(
     docked: Boolean,
     onDockedChange: (Boolean) -> Unit,
     style: MiniPlayerStyle = MiniPlayerStyle.FLOATING,
+    joinedContentColor: Color? = null,
     hasFab: Boolean = false,
     onGestureHintDismissed: () -> Unit = {},
     modifier: Modifier = Modifier,
@@ -136,6 +137,8 @@ fun SoundnavMiniPlayer(
     if (!uiState.hasActiveTrack) return
     var showChapters by remember { mutableStateOf(false) }
 
+    val joined = joinedContentColor != null
+    val canDock = style != MiniPlayerStyle.JOINED
     val isFloating = style == MiniPlayerStyle.FLOATING
     val isPillStyle = style == MiniPlayerStyle.PILL
     val playerShape = if (isFloating) MiniPlayerShape else AttachedMiniPlayerShape
@@ -147,14 +150,14 @@ fun SoundnavMiniPlayer(
         LocalConfiguration.current.screenWidthDp.dp.toPx()
     }
     val dockThresholdPx = with(density) { 72.dp.toPx() }
-    val dragOffset = remember { Animatable(0f) }
+    val dragOffset = remember(canDock) { Animatable(0f) }
     var dragSnapJob by remember { mutableStateOf<Job?>(null) }
-    val dockMorph = remember { Animatable(if (docked) 1f else 0f) }
-    var dragAccumulated by remember { mutableFloatStateOf(0f) }
+    val dockMorph = remember(canDock) { Animatable(if (docked) 1f else 0f) }
+    var dragAccumulated by remember(canDock) { mutableFloatStateOf(0f) }
     var coverAccent by remember(uiState.artworkUri) { mutableStateOf(Color(0xFF3A3A3A)) }
     val colorMode = LocalMiniPlayerColorMode.current
     val solidPalette = LocalMiniPlayerSolidColor.current.palette()
-    val needsCoverAccent = colorMode == PlayerColorMode.FROM_COVER
+    val needsCoverAccent = !joined && colorMode == PlayerColorMode.FROM_COVER
 
     val dockMorphSpring = motionSpring(
         dampingRatio = Spring.DampingRatioMediumBouncy,
@@ -162,7 +165,7 @@ fun SoundnavMiniPlayer(
     )
     val dragSnapSpring = motionSpring(stiffness = Spring.StiffnessMediumLow)
 
-    LaunchedEffect(docked) {
+    LaunchedEffect(docked, canDock) {
         dockMorph.animateTo(
             targetValue = if (docked) 1f else 0f,
             animationSpec = dockMorphSpring,
@@ -247,6 +250,7 @@ fun SoundnavMiniPlayer(
     val isDarkTheme = LocalSoundnavColors.current.isDark
     val useSolidShell = isPillStyle || colorMode == PlayerColorMode.SOLID
     val shellBackground = when {
+        joined -> Color.Transparent
         useSolidShell -> tintColor
         isDarkTheme -> Color(0xFF19171B)
         else -> Color(0xFFF7F5F9)
@@ -257,6 +261,7 @@ fun SoundnavMiniPlayer(
         else -> Color.Black.copy(alpha = if (isFloating) 0.1f else 0.08f)
     }
     val shellElevation = when {
+        joined -> 0.dp
         useSolidShell -> if (hasFab) 6.dp else 4.dp
         isFloating -> 8.dp
         else -> 2.dp
@@ -299,7 +304,7 @@ fun SoundnavMiniPlayer(
                     .matchParentSize()
                     .alpha(expandedAlpha)
                     .then(
-                        if (!docked && morph < 0.98f) {
+                        if (canDock && !docked && morph < 0.98f) {
                             Modifier.pointerInput(dockThresholdPx) {
                                 detectHorizontalDragGestures(
                                     onDragCancel = {
@@ -350,13 +355,12 @@ fun SoundnavMiniPlayer(
                     )
                     .clip(expandedShape)
                     .background(shellBackground)
-                    .border(
-                        width = 1.dp,
-                        color = shellBorder,
-                        shape = expandedShape,
+                    .then(
+                        if (joined) Modifier
+                        else Modifier.border(width = 1.dp, color = shellBorder, shape = expandedShape),
                     )
                     .clickable(onClick = onOpenFullScreen)
-                    .semantics { contentDescription = minimizeDescription },
+                    .then(if (canDock) Modifier.semantics { contentDescription = minimizeDescription } else Modifier),
             ) {
                 ExpandedMiniPlayerContent(
                     uiState = uiState,
@@ -365,7 +369,8 @@ fun SoundnavMiniPlayer(
                     progressAccent = progressAccent,
                     isPillStyle = isPillStyle,
                     colorMode = colorMode,
-                    onContentColor = tintOnColor,
+                    onContentColor = joinedContentColor ?: tintOnColor,
+                    joined = joined,
                     onPlayPause = onPlayPause,
                     onPlayPauseHaptic = triggerTapHaptic,
                     onSkipPrevious = onSkipPrevious,
@@ -440,6 +445,7 @@ private fun ExpandedMiniPlayerContent(
     isPillStyle: Boolean,
     colorMode: PlayerColorMode,
     onContentColor: Color,
+    joined: Boolean,
     onPlayPause: () -> Unit,
     onPlayPauseHaptic: () -> Unit,
     onSkipPrevious: () -> Unit,
@@ -449,7 +455,7 @@ private fun ExpandedMiniPlayerContent(
     onGestureHintDismissed: () -> Unit,
 ) {
     val isDarkTheme = LocalSoundnavColors.current.isDark
-    val useTintedShell = isPillStyle || colorMode == PlayerColorMode.SOLID
+    val useTintedShell = joined || isPillStyle || colorMode == PlayerColorMode.SOLID
     val showCoverBackdrop = !useTintedShell
     val accentLuma = accent.luminance()
     val extraScrimAlpha = when {
@@ -583,7 +589,7 @@ private fun ExpandedMiniPlayerContent(
                     )
                 }
                 if (!isPillStyle) {
-                    val outputTint = uiState.audioOutputKind.displayTint(
+                    val outputTint = if (joined) secondaryContent else uiState.audioOutputKind.displayTint(
                         lightContent = isDarkTheme,
                         isCastConnected = uiState.isCastConnected,
                     )
