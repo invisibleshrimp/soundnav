@@ -161,6 +161,7 @@ import se.soundnav.app.data.local.ArtworkTreatment
 import se.soundnav.app.data.local.BottomNavTabId
 import se.soundnav.app.data.local.CoverCornerStyle
 import se.soundnav.app.data.local.FullPlayerLookPreset
+import se.soundnav.app.data.local.HomeSectionId
 import se.soundnav.app.data.local.LibraryDensityLevel
 import se.soundnav.app.data.local.LyricsSource
 import se.soundnav.app.data.local.MiniPlayerPlayButtonStyle
@@ -3639,6 +3640,15 @@ fun MainScreen(
                                                 )
                                             }
                                             if (currentRoute == SoundnavDestination.Home.route) {
+                                                IconButton(onClick = {
+                                                    drawerSettingsCategory = SettingsCategory.HomeLayout
+                                                    scope.launch { drawerState.open() }
+                                                }) {
+                                                    Icon(
+                                                        imageVector = Icons.Outlined.Dashboard,
+                                                        contentDescription = stringResource(R.string.settings_home_layout),
+                                                    )
+                                                }
                                                 IconButton(onClick = { homeRefreshToken++ }) {
                                                     Icon(
                                                         imageVector = Icons.Default.Refresh,
@@ -3746,6 +3756,16 @@ fun MainScreen(
                                                         album.displayTitle,
                                                     ),
                                                 )
+                                            },
+                                            onOpenPinnedSection = { entry ->
+                                                entry.pin?.let { pin ->
+                                                    val route = if (entry.id == HomeSectionId.PinnedPlaylist) {
+                                                        SoundnavDestination.playlistDetail(pin.mediaId, pin.title)
+                                                    } else {
+                                                        SoundnavDestination.seriesDetail(pin.mediaId, pin.title)
+                                                    }
+                                                    navController.navigate(route)
+                                                }
                                             },
                                             onAudiobookSelected = { book ->
                                                 navController.navigate(

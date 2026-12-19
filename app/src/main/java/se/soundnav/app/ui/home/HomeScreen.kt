@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -21,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
@@ -33,6 +33,8 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -42,6 +44,9 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.key
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -87,6 +92,7 @@ import kotlinx.coroutines.launch
 import se.soundnav.app.AppContainer
 import se.soundnav.app.data.local.HomeSectionId
 import se.soundnav.app.data.local.HomeSectionEntry
+import se.soundnav.app.data.local.HomeSectionLayout
 import se.soundnav.app.R
 import androidx.compose.foundation.lazy.LazyListScope
 import se.soundnav.app.data.audiobookshelf.AbsBook
@@ -106,6 +112,8 @@ import se.soundnav.app.ui.common.ErrorStateContent
 import se.soundnav.app.ui.common.HomeSkeletonPlaceholder
 import se.soundnav.app.ui.common.ReportScrollToTop
 import se.soundnav.app.ui.common.SoundnavCoverImage
+import se.soundnav.app.ui.common.SoundnavMediaListRow
+import se.soundnav.app.ui.common.SoundnavListRowDensity
 import se.soundnav.app.ui.common.rememberDismissKeyboard
 import se.soundnav.app.ui.common.FinishedAudiobookBadge
 import se.soundnav.app.ui.common.NowPlayingIndicator
@@ -139,6 +147,7 @@ private val HomeSectionId.isAudiobookSection: Boolean
         HomeSectionId.ContinueListening,
         HomeSectionId.RecentlyAddedAudiobooks,
         HomeSectionId.RecentlyAddedSeries,
+        HomeSectionId.PinnedSeries,
         HomeSectionId.NewestAuthors,
         -> true
         else -> false
@@ -156,6 +165,7 @@ fun HomeScreen(
     container: AppContainer,
     onSongSelected: (List<Song>, Int, String) -> Unit,
     onAlbumSelected: (Album) -> Unit = {},
+    onOpenPinnedSection: (HomeSectionEntry) -> Unit = {},
     onAudiobookSelected: (AbsBook) -> Unit = {},
     onPlayAudiobook: (AbsBook) -> Unit = {},
     onAudiobookSeriesSelected: (AbsSeries) -> Unit = {},
@@ -181,6 +191,17 @@ fun HomeScreen(
         mutableStateOf(container.homeSectionConfigStore.getConfig())
     }
     var pendingSections by remember { mutableStateOf(sectionConfig) }
+    var pinRefresh by remember { mutableStateOf(0) }
+    val playlistScope = container.homePlaylistScope()
+    val seriesScope = container.homeSeriesScope()
+    val sectionsForConnection = sectionConfig.filter { entry ->
+        when (entry.id) {
+            HomeSectionId.PinnedPlaylist -> playlistScope != null && entry.pin?.serverScope == playlistScope
+            HomeSectionId.PinnedSeries -> seriesScope != null && entry.pin?.serverScope == seriesScope
+            else -> true
+        }
+    }
+    val hasVisiblePins = sectionsForConnection.any { it.visible && it.pin != null }
     var contentFilter by rememberSaveable { mutableStateOf(HomeContentFilter.All) }
     // Pills only make sense when both music and audiobooks are connected.
     val showContentFilter = container.credentialsStore.hasCredentials() &&
@@ -249,6 +270,7 @@ fun HomeScreen(
     }
 
     LaunchedEffect(cacheScope, refreshToken) {
+        sectionConfig = container.homeSectionConfigStore.getConfig()
         loadHome(fullScreenSpinner = feed.isEmpty)
     }
     fun moveSection(fromIndex: Int, toIndex: Int) {
@@ -268,7 +290,7 @@ fun HomeScreen(
     fun handleSectionDrag(deltaY: Float) {
         val dragId = draggingSectionId ?: return
         dragOffsetY += deltaY
-        var currentIndex = pendingSections.indexOfFirst { it.id.id == dragId }
+        var currentIndex = pendingSections.indexOfFirst { it.key == dragId }
         if (currentIndex < 0) return
 
         while (currentIndex < pendingSections.lastIndex) {
@@ -279,7 +301,7 @@ fun HomeScreen(
             currentIndex++
         }
         while (currentIndex > 0) {
-            val heightAbove = sectionHeightPx(pendingSections[currentIndex - 1].id.id)
+            val heightAbove = sectionHeightPx(pendingSections[currentIndex - 1].key)
             if (dragOffsetY >= -heightAbove / 2f) break
             moveSection(currentIndex, currentIndex - 1)
             dragOffsetY += heightAbove
@@ -308,6 +330,7 @@ fun HomeScreen(
         isRefreshing = isRefreshing,
         onRefresh = {
             if (!isEditMode) {
+                pinRefresh++
                 scope.launch { loadHome(fullScreenSpinner = false) }
             }
         },
@@ -325,10 +348,10 @@ fun HomeScreen(
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             when {
-                isLoading -> {
+                isLoading && !hasVisiblePins && !isEditMode -> {
                     HomeSkeletonPlaceholder(modifier = Modifier.align(Alignment.TopCenter))
                 }
-                errorMessage != null && feed.isEmpty -> {
+                errorMessage != null && feed.isEmpty && !hasVisiblePins && !isEditMode -> {
                     ErrorStateContent(
                         message = errorMessage.orEmpty(),
                         onRetry = { scope.launch { loadHome(fullScreenSpinner = true) } },
@@ -342,7 +365,7 @@ fun HomeScreen(
                     val displaySections = if (isEditMode) {
                         pendingSections
                     } else {
-                        sectionConfig.filter { it.visible && activeFilter.includes(it.id) }
+                        sectionsForConnection.filter { it.visible && activeFilter.includes(it.id) }
                     }
                     val editCallbacks = if (isEditMode) {
                         HomeSectionEditCallbacks(
@@ -359,7 +382,12 @@ fun HomeScreen(
                             },
                             onVisibilityToggle = { sectionId ->
                                 pendingSections = pendingSections.map { entry ->
-                                    if (entry.id == sectionId) entry.copy(visible = !entry.visible) else entry
+                                    if (entry.key == sectionId) entry.copy(visible = !entry.visible) else entry
+                                }
+                            },
+                            onLayoutChanged = { sectionKey, layout ->
+                                pendingSections = pendingSections.map {
+                                    if (it.key == sectionKey) it.copy(layout = layout) else it
                                 }
                             },
                             onSectionHeightMeasured = { sectionId, heightPx ->
@@ -413,6 +441,24 @@ fun HomeScreen(
                             onAudiobookSeriesSelected = onAudiobookSeriesSelected,
                             onAudiobookAuthorSelected = onAudiobookAuthorSelected,
                             onAlbumSelected = onAlbumSelected,
+                            pinnedSection = { entry ->
+                                PinnedHomeSection(
+                                    entry = entry,
+                                    container = container,
+                                    refreshToken = refreshToken to pinRefresh,
+                                    currentTrackId = currentTrackId,
+                                    isPlaying = isPlaying,
+                                    onOpen = { onOpenPinnedSection(entry) },
+                                    onPlaySongs = { songs, index ->
+                                        dismissKeyboard()
+                                        onSongSelected(songs, index, entry.pin?.title.orEmpty())
+                                    },
+                                    onOpenBook = { book ->
+                                        dismissKeyboard()
+                                        onAudiobookSelected(book)
+                                    },
+                                )
+                            },
                         )
                     }
                 }
@@ -455,7 +501,8 @@ private data class HomeSectionEditCallbacks(
     val onDragStart: (String) -> Unit,
     val onDrag: (Float) -> Unit,
     val onDragEnd: () -> Unit,
-    val onVisibilityToggle: (HomeSectionId) -> Unit,
+    val onVisibilityToggle: (String) -> Unit,
+    val onLayoutChanged: (String, HomeSectionLayout) -> Unit,
     val onSectionHeightMeasured: (String, Float) -> Unit,
 )
 
@@ -478,6 +525,7 @@ private fun LazyListScope.homeFeedSections(
     onAudiobookSeriesSelected: (AbsSeries) -> Unit,
     onAudiobookAuthorSelected: (AbsAuthor) -> Unit,
     onAlbumSelected: (Album) -> Unit,
+    pinnedSection: @Composable (HomeSectionEntry) -> Unit,
 ) {
     sections.forEach { entry ->
         if (!isEditMode && (entry.id in loadingSections || entry.id in failedSections)) {
@@ -507,29 +555,26 @@ private fun LazyListScope.homeFeedSections(
                     ) {
                         HomeSection(
                             title = stringResource(R.string.home_liked),
-                            showTitle = !isEditMode,
-                        ) {
-                            itemsIndexed(
-                                feed.liked,
-                                key = { _, song -> "liked-${song.id}" },
-                            ) { index, song ->
-                                MediaCard(
-                                    title = song.displayTitle,
-                                    subtitle = song.artist.orEmpty(),
-                                    imageUrl = repository.getCoverArtUrl(song.coverArt ?: song.id),
-                                    isCurrent = song.id == currentTrackId,
-                                    isPlaying = isPlaying,
-                                    enabled = !isEditMode,
-                                    onClick = {
-                                        dismissKeyboard()
-                                        onSongSelected(
-                                            feed.liked,
-                                            index,
-                                            context.getString(R.string.home_playing_liked),
-                                        )
-                                    },
-                                )
-                            }
+                            layout = entry.layout,
+                            items = feed.liked,
+                            itemKey = { _, song -> "liked-${song.id}" },
+                        ) { index, song ->
+                            MediaCard(
+                                title = song.displayTitle,
+                                subtitle = song.artist.orEmpty(),
+                                imageUrl = repository.getCoverArtUrl(song.coverArt ?: song.id),
+                                isCurrent = song.id == currentTrackId,
+                                isPlaying = isPlaying,
+                                enabled = !isEditMode,
+                                onClick = {
+                                    dismissKeyboard()
+                                    onSongSelected(
+                                        feed.liked,
+                                        index,
+                                        context.getString(R.string.home_playing_liked),
+                                    )
+                                },
+                            )
                         }
                     }
                 }
@@ -546,29 +591,26 @@ private fun LazyListScope.homeFeedSections(
                     ) {
                         HomeSection(
                             title = stringResource(R.string.home_recently_added_songs),
-                            showTitle = !isEditMode,
-                        ) {
-                            itemsIndexed(
-                                feed.recentlyAddedSongs,
-                                key = { _, song -> "added-song-${song.id}" },
-                            ) { index, song ->
-                                MediaCard(
-                                    title = song.displayTitle,
-                                    subtitle = song.artist.orEmpty(),
-                                    imageUrl = repository.getCoverArtUrl(song.coverArt ?: song.id),
-                                    isCurrent = song.id == currentTrackId,
-                                    isPlaying = isPlaying,
-                                    enabled = !isEditMode,
-                                    onClick = {
-                                        dismissKeyboard()
-                                        onSongSelected(
-                                            feed.recentlyAddedSongs,
-                                            index,
-                                            context.getString(R.string.home_playing_added_songs),
-                                        )
-                                    },
-                                )
-                            }
+                            layout = entry.layout,
+                            items = feed.recentlyAddedSongs,
+                            itemKey = { _, song -> "added-song-${song.id}" },
+                        ) { index, song ->
+                            MediaCard(
+                                title = song.displayTitle,
+                                subtitle = song.artist.orEmpty(),
+                                imageUrl = repository.getCoverArtUrl(song.coverArt ?: song.id),
+                                isCurrent = song.id == currentTrackId,
+                                isPlaying = isPlaying,
+                                enabled = !isEditMode,
+                                onClick = {
+                                    dismissKeyboard()
+                                    onSongSelected(
+                                        feed.recentlyAddedSongs,
+                                        index,
+                                        context.getString(R.string.home_playing_added_songs),
+                                    )
+                                },
+                            )
                         }
                     }
                 }
@@ -585,29 +627,26 @@ private fun LazyListScope.homeFeedSections(
                     ) {
                         HomeSection(
                             title = stringResource(R.string.home_recently_played_songs),
-                            showTitle = !isEditMode,
-                        ) {
-                            itemsIndexed(
-                                feed.recentlyPlayedSongs,
-                                key = { _, song -> "played-song-${song.id}" },
-                            ) { index, song ->
-                                MediaCard(
-                                    title = song.displayTitle,
-                                    subtitle = song.artist.orEmpty(),
-                                    imageUrl = repository.getCoverArtUrl(song.coverArt ?: song.id),
-                                    isCurrent = song.id == currentTrackId,
-                                    isPlaying = isPlaying,
-                                    enabled = !isEditMode,
-                                    onClick = {
-                                        dismissKeyboard()
-                                        onSongSelected(
-                                            feed.recentlyPlayedSongs,
-                                            index,
-                                            context.getString(R.string.home_playing_played_songs),
-                                        )
-                                    },
-                                )
-                            }
+                            layout = entry.layout,
+                            items = feed.recentlyPlayedSongs,
+                            itemKey = { _, song -> "played-song-${song.id}" },
+                        ) { index, song ->
+                            MediaCard(
+                                title = song.displayTitle,
+                                subtitle = song.artist.orEmpty(),
+                                imageUrl = repository.getCoverArtUrl(song.coverArt ?: song.id),
+                                isCurrent = song.id == currentTrackId,
+                                isPlaying = isPlaying,
+                                enabled = !isEditMode,
+                                onClick = {
+                                    dismissKeyboard()
+                                    onSongSelected(
+                                        feed.recentlyPlayedSongs,
+                                        index,
+                                        context.getString(R.string.home_playing_played_songs),
+                                    )
+                                },
+                            )
                         }
                     }
                 }
@@ -624,20 +663,17 @@ private fun LazyListScope.homeFeedSections(
                     ) {
                         HomeSection(
                             title = stringResource(R.string.home_favorites),
-                            showTitle = !isEditMode,
-                        ) {
-                            items(
-                                feed.favorites,
-                                key = { "fav-${it.id}" },
-                            ) { album ->
-                                MediaCard(
-                                    title = album.displayTitle,
-                                    subtitle = album.artist.orEmpty(),
-                                    imageUrl = repository.getCoverArtUrl(album.coverArt ?: album.id),
-                                    enabled = !isEditMode,
-                                    onClick = { onAlbumSelected(album) },
-                                )
-                            }
+                            layout = entry.layout,
+                            items = feed.favorites,
+                            itemKey = { _, item -> "fav-${item.id}" },
+                        ) { _, album ->
+                            MediaCard(
+                                title = album.displayTitle,
+                                subtitle = album.artist.orEmpty(),
+                                imageUrl = repository.getCoverArtUrl(album.coverArt ?: album.id),
+                                enabled = !isEditMode,
+                                onClick = { onAlbumSelected(album) },
+                            )
                         }
                     }
                 }
@@ -654,20 +690,17 @@ private fun LazyListScope.homeFeedSections(
                     ) {
                         HomeSection(
                             title = stringResource(R.string.home_top_rated),
-                            showTitle = !isEditMode,
-                        ) {
-                            items(
-                                feed.topRated,
-                                key = { "top-${it.id}" },
-                            ) { album ->
-                                MediaCard(
-                                    title = album.displayTitle,
-                                    subtitle = album.artist.orEmpty(),
-                                    imageUrl = repository.getCoverArtUrl(album.coverArt ?: album.id),
-                                    enabled = !isEditMode,
-                                    onClick = { onAlbumSelected(album) },
-                                )
-                            }
+                            layout = entry.layout,
+                            items = feed.topRated,
+                            itemKey = { _, item -> "top-${item.id}" },
+                        ) { _, album ->
+                            MediaCard(
+                                title = album.displayTitle,
+                                subtitle = album.artist.orEmpty(),
+                                imageUrl = repository.getCoverArtUrl(album.coverArt ?: album.id),
+                                enabled = !isEditMode,
+                                onClick = { onAlbumSelected(album) },
+                            )
                         }
                     }
                 }
@@ -684,20 +717,17 @@ private fun LazyListScope.homeFeedSections(
                     ) {
                         HomeSection(
                             title = stringResource(R.string.home_recently_added),
-                            showTitle = !isEditMode,
-                        ) {
-                            items(
-                                feed.recentlyAdded,
-                                key = { "added-${it.id}" },
-                            ) { album ->
-                                MediaCard(
-                                    title = album.displayTitle,
-                                    subtitle = album.artist.orEmpty(),
-                                    imageUrl = repository.getCoverArtUrl(album.coverArt ?: album.id),
-                                    enabled = !isEditMode,
-                                    onClick = { onAlbumSelected(album) },
-                                )
-                            }
+                            layout = entry.layout,
+                            items = feed.recentlyAdded,
+                            itemKey = { _, item -> "added-${item.id}" },
+                        ) { _, album ->
+                            MediaCard(
+                                title = album.displayTitle,
+                                subtitle = album.artist.orEmpty(),
+                                imageUrl = repository.getCoverArtUrl(album.coverArt ?: album.id),
+                                enabled = !isEditMode,
+                                onClick = { onAlbumSelected(album) },
+                            )
                         }
                     }
                 }
@@ -714,20 +744,17 @@ private fun LazyListScope.homeFeedSections(
                     ) {
                         HomeSection(
                             title = stringResource(R.string.home_recently_played),
-                            showTitle = !isEditMode,
-                        ) {
-                            items(
-                                feed.recentlyPlayed,
-                                key = { "played-${it.id}" },
-                            ) { album ->
-                                MediaCard(
-                                    title = album.displayTitle,
-                                    subtitle = album.artist.orEmpty(),
-                                    imageUrl = repository.getCoverArtUrl(album.coverArt ?: album.id),
-                                    enabled = !isEditMode,
-                                    onClick = { onAlbumSelected(album) },
-                                )
-                            }
+                            layout = entry.layout,
+                            items = feed.recentlyPlayed,
+                            itemKey = { _, item -> "played-${item.id}" },
+                        ) { _, album ->
+                            MediaCard(
+                                title = album.displayTitle,
+                                subtitle = album.artist.orEmpty(),
+                                imageUrl = repository.getCoverArtUrl(album.coverArt ?: album.id),
+                                enabled = !isEditMode,
+                                onClick = { onAlbumSelected(album) },
+                            )
                         }
                     }
                 }
@@ -745,21 +772,46 @@ private fun LazyListScope.homeFeedSections(
                         showContent = !isEditMode || entry.visible,
                     ) {
                         if (detail != null && book != null) {
-                            LastPlayedAudiobookSection(
-                                detail = detail,
-                                isCurrent = isAudiobookTrackForBook(currentTrackId, book.id),
-                                isPlaying = isPlaying,
-                                showTitle = !isEditMode,
-                                enabled = !isEditMode,
-                                onPlay = {
-                                    dismissKeyboard()
-                                    onPlayAudiobook(book)
-                                },
-                                onDetails = {
-                                    dismissKeyboard()
-                                    onAudiobookSelected(book)
-                                },
-                            )
+                            if (entry.layout == HomeSectionLayout.Carousel) {
+                                LastPlayedAudiobookSection(
+                                    detail = detail,
+                                    isCurrent = isAudiobookTrackForBook(currentTrackId, book.id),
+                                    isPlaying = isPlaying,
+                                    showTitle = !isEditMode,
+                                    enabled = !isEditMode,
+                                    onPlay = {
+                                        dismissKeyboard()
+                                        onPlayAudiobook(book)
+                                    },
+                                    onDetails = {
+                                        dismissKeyboard()
+                                        onAudiobookSelected(book)
+                                    },
+                                )
+                            } else {
+                                HomeSection(
+                                    title = stringResource(R.string.home_continue_listening),
+                                    layout = entry.layout,
+                                    items = listOf(book),
+                                    itemKey = { _, item -> item.id },
+                                ) { _, item ->
+                                    MediaCard(
+                                        title = item.title,
+                                        subtitle = buildContinueSecondaryInfoLine(item.narrator, detail.series).orEmpty(),
+                                        imageUrl = item.coverUrl,
+                                        progress = item.playProgress,
+                                        isFinished = item.isFinished,
+                                        remainingTimeSeconds = item.remainingTimeSeconds(),
+                                        isCurrent = isAudiobookTrackForBook(currentTrackId, item.id),
+                                        isPlaying = isPlaying,
+                                        coverKind = CoverArtKind.Book,
+                                        onClick = {
+                                            dismissKeyboard()
+                                            onPlayAudiobook(item)
+                                        },
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -776,30 +828,27 @@ private fun LazyListScope.homeFeedSections(
                     ) {
                         HomeSection(
                             title = stringResource(R.string.home_recently_added_audiobooks),
-                            showTitle = !isEditMode,
-                        ) {
-                            items(
-                                feed.recentlyAddedAudiobooks,
-                                key = { "audiobook-${it.id}" },
-                            ) { book ->
-                                MediaCard(
-                                    title = book.title,
-                                    subtitle = listOfNotNull(book.author, book.narrator)
-                                        .joinToString(" · "),
-                                    imageUrl = book.coverUrl,
-                                    progress = book.playProgress,
-                                    isFinished = book.isFinished,
-                                    remainingTimeSeconds = book.remainingTimeSeconds(),
-                                    isCurrent = isAudiobookTrackForBook(currentTrackId, book.id),
-                                    isPlaying = isPlaying,
-                                    enabled = !isEditMode,
-                                    coverKind = CoverArtKind.Book,
-                                    onClick = {
-                                        dismissKeyboard()
-                                        onAudiobookSelected(book)
-                                    },
-                                )
-                            }
+                            layout = entry.layout,
+                            items = feed.recentlyAddedAudiobooks,
+                            itemKey = { _, item -> "audiobook-${item.id}" },
+                        ) { _, book ->
+                            MediaCard(
+                                title = book.title,
+                                subtitle = listOfNotNull(book.author, book.narrator)
+                                    .joinToString(" · "),
+                                imageUrl = book.coverUrl,
+                                progress = book.playProgress,
+                                isFinished = book.isFinished,
+                                remainingTimeSeconds = book.remainingTimeSeconds(),
+                                isCurrent = isAudiobookTrackForBook(currentTrackId, book.id),
+                                isPlaying = isPlaying,
+                                enabled = !isEditMode,
+                                coverKind = CoverArtKind.Book,
+                                onClick = {
+                                    dismissKeyboard()
+                                    onAudiobookSelected(book)
+                                },
+                            )
                         }
                     }
                 }
@@ -816,26 +865,23 @@ private fun LazyListScope.homeFeedSections(
                     ) {
                         HomeSection(
                             title = stringResource(R.string.home_recently_added_series),
-                            showTitle = !isEditMode,
-                        ) {
-                            items(
-                                feed.recentlyAddedSeries,
-                                key = { "series-${it.id}" },
-                            ) { series ->
-                                MediaCard(
-                                    title = series.name,
-                                    subtitle = stringResource(
-                                        R.string.audiobooks_books_count,
-                                        series.bookCount,
-                                    ),
-                                    imageUrl = series.coverUrl,
-                                    progress = series.playProgress,
-                                    isFinished = series.isFinished,
-                                    enabled = !isEditMode,
-                                    coverKind = CoverArtKind.Book,
-                                    onClick = { onAudiobookSeriesSelected(series) },
-                                )
-                            }
+                            layout = entry.layout,
+                            items = feed.recentlyAddedSeries,
+                            itemKey = { _, item -> "series-${item.id}" },
+                        ) { _, series ->
+                            MediaCard(
+                                title = series.name,
+                                subtitle = stringResource(
+                                    R.string.audiobooks_books_count,
+                                    series.bookCount,
+                                ),
+                                imageUrl = series.coverUrl,
+                                progress = series.playProgress,
+                                isFinished = series.isFinished,
+                                enabled = !isEditMode,
+                                coverKind = CoverArtKind.Book,
+                                onClick = { onAudiobookSeriesSelected(series) },
+                            )
                         }
                     }
                 }
@@ -852,29 +898,31 @@ private fun LazyListScope.homeFeedSections(
                     ) {
                         HomeSection(
                             title = stringResource(R.string.home_newest_authors),
-                            showTitle = !isEditMode,
-                        ) {
-                            items(
-                                feed.newestAuthors,
-                                key = { "author-${it.id}" },
-                            ) { author ->
-                                MediaCard(
-                                    title = author.name,
-                                    subtitle = stringResource(
-                                        R.string.audiobooks_books_count,
-                                        author.bookCount,
-                                    ),
-                                    imageUrl = author.imageUrl,
-                                    enabled = !isEditMode,
-                                    coverKind = CoverArtKind.Person,
-                                    onClick = {
-                                        dismissKeyboard()
-                                        onAudiobookAuthorSelected(author)
-                                    },
-                                )
-                            }
+                            layout = entry.layout,
+                            items = feed.newestAuthors,
+                            itemKey = { _, item -> "author-${item.id}" },
+                        ) { _, author ->
+                            MediaCard(
+                                title = author.name,
+                                subtitle = stringResource(
+                                    R.string.audiobooks_books_count,
+                                    author.bookCount,
+                                ),
+                                imageUrl = author.imageUrl,
+                                enabled = !isEditMode,
+                                coverKind = CoverArtKind.Person,
+                                onClick = {
+                                    dismissKeyboard()
+                                    onAudiobookAuthorSelected(author)
+                                },
+                            )
                         }
                     }
+                }
+            }
+            HomeSectionId.PinnedPlaylist, HomeSectionId.PinnedSeries -> {
+                homeSectionItem(entry, isEditMode, editCallbacks, showContent = entry.visible) {
+                    pinnedSection(entry)
                 }
             }
         }
@@ -888,8 +936,8 @@ private fun LazyListScope.homeSectionItem(
     showContent: Boolean,
     content: @Composable () -> Unit,
 ) {
-    item(key = entry.id.id) {
-        val isDragging = isEditMode && editCallbacks?.draggingSectionId == entry.id.id
+    item(key = entry.key) {
+        val isDragging = isEditMode && editCallbacks?.draggingSectionId == entry.key
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -899,7 +947,7 @@ private fun LazyListScope.homeSectionItem(
                 .onGloballyPositioned { coordinates ->
                     if (isEditMode) {
                         editCallbacks?.onSectionHeightMeasured(
-                            entry.id.id,
+                            entry.key,
                             coordinates.size.height.toFloat(),
                         )
                     }
@@ -916,8 +964,9 @@ private fun LazyListScope.homeSectionItem(
                     }
                     HomeSectionEditHeader(
                         section = entry,
-                        onVisibilityToggle = { editCallbacks.onVisibilityToggle(entry.id) },
-                        onDragStart = { editCallbacks.onDragStart(entry.id.id) },
+                        onVisibilityToggle = { editCallbacks.onVisibilityToggle(entry.key) },
+                        onDragStart = { editCallbacks.onDragStart(entry.key) },
+                        onLayoutChanged = { editCallbacks.onLayoutChanged(entry.key, it) },
                         onDrag = editCallbacks.onDrag,
                         onDragEnd = editCallbacks.onDragEnd,
                         modifier = Modifier.graphicsLayer {
@@ -966,6 +1015,7 @@ private fun HomeSectionDropPlaceholder(
 private fun HomeSectionEditHeader(
     section: HomeSectionEntry,
     onVisibilityToggle: () -> Unit,
+    onLayoutChanged: (HomeSectionLayout) -> Unit,
     onDragStart: () -> Unit,
     onDrag: (Float) -> Unit,
     onDragEnd: () -> Unit,
@@ -985,7 +1035,7 @@ private fun HomeSectionEditHeader(
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier
                 .size(40.dp)
-                .pointerInput(section.id) {
+                .pointerInput(section.key) {
                     detectDragGesturesAfterLongPress(
                         onDragStart = { onDragStart() },
                         onDragEnd = { onDragEnd() },
@@ -999,7 +1049,7 @@ private fun HomeSectionEditHeader(
                 .padding(8.dp),
         )
         Text(
-            text = stringResource(section.id.titleRes),
+            text = section.pin?.title ?: stringResource(section.id.titleRes),
             style = MaterialTheme.typography.titleLarge,
             color = if (section.visible) {
                 MaterialTheme.colorScheme.onSurface
@@ -1012,6 +1062,18 @@ private fun HomeSectionEditHeader(
                 .weight(1f)
                 .padding(vertical = 8.dp),
         )
+        var layoutMenu by remember { mutableStateOf(false) }
+        Box {
+            TextButton(onClick = { layoutMenu = true }) { Text(stringResource(section.layout.labelRes)) }
+            DropdownMenu(expanded = layoutMenu, onDismissRequest = { layoutMenu = false }) {
+                HomeSectionLayout.entries.forEach { layout ->
+                    DropdownMenuItem(text = { Text(stringResource(layout.labelRes)) }, onClick = {
+                        layoutMenu = false
+                        onLayoutChanged(layout)
+                    })
+                }
+            }
+        }
         IconButton(onClick = onVisibilityToggle) {
             Icon(
                 imageVector = if (section.visible) {
@@ -1032,26 +1094,60 @@ private fun HomeSectionEditHeader(
     }
 }
 
+private val LocalHomeSectionLayout = staticCompositionLocalOf { HomeSectionLayout.Carousel }
+
 @Composable
-private fun HomeSection(
+internal fun <T> HomeSection(
     title: String,
-    showTitle: Boolean = true,
-    content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit,
+    layout: HomeSectionLayout,
+    items: List<T>,
+    itemKey: (Int, T) -> String,
+    onOpen: (() -> Unit)? = null,
+    content: @Composable (Int, T) -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
-        if (showTitle) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(horizontal = SoundnavSpacing.Md, vertical = SoundnavSpacing.Sm),
-            )
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = SoundnavSpacing.Md, vertical = SoundnavSpacing.Sm),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(text = title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            if (onOpen != null) {
+                TextButton(onClick = onOpen) { Text(stringResource(R.string.home_section_open_pin)) }
+            }
         }
-        CarouselWidthScope(modifier = Modifier.fillMaxWidth()) {
-            LazyRow(
-                contentPadding = CarouselLayout.lazyRowContentPadding,
-                horizontalArrangement = Arrangement.spacedBy(CarouselLayout.ItemSpacing),
-                content = content,
-            )
+        CompositionLocalProvider(LocalHomeSectionLayout provides layout) {
+            when (layout) {
+                HomeSectionLayout.Carousel -> CarouselWidthScope(modifier = Modifier.fillMaxWidth()) {
+                    LazyRow(
+                        contentPadding = CarouselLayout.lazyRowContentPadding,
+                        horizontalArrangement = Arrangement.spacedBy(CarouselLayout.ItemSpacing),
+                    ) {
+                        itemsIndexed(items, key = itemKey) { index, item -> content(index, item) }
+                    }
+                }
+                HomeSectionLayout.Grid -> BoxWithConstraints(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = SoundnavSpacing.Md),
+                ) {
+                    val spacing = CarouselLayout.ItemSpacing
+                    val columns = (maxWidth.value / 140f).toInt().coerceIn(2, 6)
+                    val cardWidth = ((maxWidth - spacing * (columns - 1)) / columns).coerceAtLeast(1.dp)
+                    CompositionLocalProvider(LocalCarouselCardWidth provides cardWidth) {
+                        Column(verticalArrangement = Arrangement.spacedBy(spacing)) {
+                            items.indices.chunked(columns).forEach { row ->
+                                Row(horizontalArrangement = Arrangement.spacedBy(spacing)) {
+                                    row.forEach { index ->
+                                        val item = items[index]
+                                        key(itemKey(index, item)) { content(index, item) }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                HomeSectionLayout.CompactList -> items.forEachIndexed { index, item ->
+                    key(itemKey(index, item)) { content(index, item) }
+                }
+            }
         }
         Spacer(modifier = Modifier.height(SoundnavSpacing.Md))
     }
@@ -1374,7 +1470,7 @@ private fun buildContinueSecondaryInfoLine(
 }
 
 @Composable
-private fun MediaCard(
+internal fun MediaCard(
     title: String,
     subtitle: String,
     imageUrl: String?,
@@ -1387,6 +1483,24 @@ private fun MediaCard(
     coverKind: CoverArtKind = CoverArtKind.Music,
     onClick: () -> Unit,
 ) {
+    if (LocalHomeSectionLayout.current == HomeSectionLayout.CompactList) {
+        SoundnavMediaListRow(
+            title = title,
+            subtitle = subtitle,
+            coverUrl = imageUrl,
+            coverKind = coverKind,
+            showFinishedBadge = isFinished || (progress ?: 0f) >= CompletedProgressThreshold,
+            belowSubtitle = {
+                AudiobookProgress(progress, isFinished, remainingTimeSeconds)
+            },
+            density = SoundnavListRowDensity.Compact,
+            isCurrent = isCurrent,
+            isPlaying = isPlaying,
+            enabled = enabled,
+            onClick = onClick,
+        )
+        return
+    }
     val cardWidth = LocalCarouselCardWidth.current
     val mediaCorner = resolvedHomeMediaCorner
     Column(

@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Toista</string>
     <string name="player_repeat_label_all">Kaikki</string>
     <string name="player_repeat_label_one">Yksi</string>
+    <string name="appearance_player_shortcuts">Soittimen pikavalinnat</string>
+    <string name="appearance_player_shortcuts_hint">Valitse ja järjestä kunkin soittimen painikkeet. Muut pikavalinnat löytyvät Lisää-valikosta.</string>
+    <string name="appearance_shortcut_shuffle">Satunnaistoisto</string>
+    <string name="appearance_shortcut_more">Lisää</string>
+    <string name="appearance_shortcut_move_up">Siirrä %1$s ylös</string>
+    <string name="appearance_shortcut_move_down">Siirrä %1$s alas</string>
+    <string name="home_section_layout">Osion asettelu</string>
+    <string name="home_section_carousel">Karuselli</string>
+    <string name="home_section_grid">Ruudukko</string>
+    <string name="home_section_compact_list">Tiivis luettelo</string>
+    <string name="home_section_add_pin">Kiinnitä etusivulle</string>
+    <string name="home_section_pin_playlist">Kiinnitä soittolista</string>
+    <string name="home_section_pin_series">Kiinnitä äänikirjasarja</string>
+    <string name="home_section_unpin">Irrota etusivulta</string>
+    <string name="home_section_nothing_to_pin">Ei muuta kiinnitettävää</string>
+    <string name="home_section_open_pin">Avaa</string>
 </resources>

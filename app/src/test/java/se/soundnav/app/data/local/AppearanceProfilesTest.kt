@@ -50,6 +50,35 @@ class AppearanceProfilesTest {
     }
 
     @Test
+    fun shortcutOrderAndEmptySelectionAreIndependentAndRestoredWithProfiles() {
+        val prefs = MemoryPreferences()
+        val store = AppPreferenceStore(prefs)
+        val music = listOf(PlayerShortcut.QUEUE, PlayerShortcut.SHUFFLE)
+        val custom = AppearanceOptions()
+            .withPlayerShortcuts(isAudiobook = false, shortcuts = music)
+            .withPlayerShortcuts(isAudiobook = true, shortcuts = emptyList())
+        store.setAppearanceOptions(custom)
+        store.saveAppearanceProfile("Shortcuts")
+
+        val restored = AppPreferenceStore(prefs)
+        restored.setAppearanceOptions(AppearanceOptions())
+        assertTrue(restored.applyAppearanceProfile("Shortcuts"))
+        assertEquals(music, restored.appearanceOptions.value.playerShortcuts(isAudiobook = false))
+        assertEquals(emptyList<PlayerShortcut>(), restored.appearanceOptions.value.playerShortcuts(isAudiobook = true))
+    }
+
+    @Test
+    fun shortcutsIgnoreUnknownDuplicatesAndActionsFromTheOtherPlayer() {
+        val decoded = AppearanceOptions.decode(
+            """{"musicPlayerShortcuts":["QUEUE","UNKNOWN","CHAPTERS","QUEUE","SLEEP"]}""",
+        )
+
+        assertEquals(listOf(PlayerShortcut.QUEUE, PlayerShortcut.SLEEP), decoded.playerShortcuts(false))
+        assertEquals(PlayerShortcut.defaults(true), decoded.playerShortcuts(true))
+        assertEquals(PlayerShortcut.defaults(false), AppearanceOptions.decode("{}").playerShortcuts(false))
+    }
+
+    @Test
     fun olderAndUnsupportedValuesKeepSafeDefaults() {
         assertEquals(AppearanceOptions(), AppearanceOptions.decode(null))
         val decoded = AppearanceOptions.decode(

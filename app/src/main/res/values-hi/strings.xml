@@ -1169,4 +1169,20 @@
     <string name="player_repeat_label_off">दोहराएँ</string>
     <string name="player_repeat_label_all">सभी</string>
     <string name="player_repeat_label_one">एक</string>
+    <string name="appearance_player_shortcuts">प्लेयर शॉर्टकट</string>
+    <string name="appearance_player_shortcuts_hint">हर प्लेयर के बटन चुनें और उनका क्रम बदलें। बाकी शॉर्टकट ‘और’ में दिखेंगे।</string>
+    <string name="appearance_shortcut_shuffle">शफ़ल</string>
+    <string name="appearance_shortcut_more">और</string>
+    <string name="appearance_shortcut_move_up">%1$s को ऊपर ले जाएँ</string>
+    <string name="appearance_shortcut_move_down">%1$s को नीचे ले जाएँ</string>
+    <string name="home_section_layout">सेक्शन का लेआउट</string>
+    <string name="home_section_carousel">कैरोसेल</string>
+    <string name="home_section_grid">ग्रिड</string>
+    <string name="home_section_compact_list">संक्षिप्त सूची</string>
+    <string name="home_section_add_pin">होम पर पिन करें</string>
+    <string name="home_section_pin_playlist">प्लेलिस्ट पिन करें</string>
+    <string name="home_section_pin_series">ऑडियोबुक शृंखला पिन करें</string>
+    <string name="home_section_unpin">होम से हटाएँ</string>
+    <string name="home_section_nothing_to_pin">पिन करने के लिए और कुछ नहीं</string>
+    <string name="home_section_open_pin">खोलें</string>
 </resources>

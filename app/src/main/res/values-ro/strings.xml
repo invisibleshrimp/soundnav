@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Repetă</string>
     <string name="player_repeat_label_all">Tot</string>
     <string name="player_repeat_label_one">Una</string>
+    <string name="appearance_player_shortcuts">Comenzi rapide ale playerului</string>
+    <string name="appearance_player_shortcuts_hint">Alege și reordonează butoanele fiecărui player. Celelalte comenzi apar la Mai multe.</string>
+    <string name="appearance_shortcut_shuffle">Redare aleatorie</string>
+    <string name="appearance_shortcut_more">Mai multe</string>
+    <string name="appearance_shortcut_move_up">Mută %1$s în sus</string>
+    <string name="appearance_shortcut_move_down">Mută %1$s în jos</string>
+    <string name="home_section_layout">Aspectul secțiunii</string>
+    <string name="home_section_carousel">Carusel</string>
+    <string name="home_section_grid">Grilă</string>
+    <string name="home_section_compact_list">Listă compactă</string>
+    <string name="home_section_add_pin">Fixează pe pagina principală</string>
+    <string name="home_section_pin_playlist">Fixează un playlist</string>
+    <string name="home_section_pin_series">Fixează o serie de cărți audio</string>
+    <string name="home_section_unpin">Elimină de pe pagina principală</string>
+    <string name="home_section_nothing_to_pin">Nu mai sunt elemente de fixat</string>
+    <string name="home_section_open_pin">Deschide</string>
 </resources>

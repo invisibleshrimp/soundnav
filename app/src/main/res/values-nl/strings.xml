@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Herhalen</string>
     <string name="player_repeat_label_all">Alles</string>
     <string name="player_repeat_label_one">Eén</string>
+    <string name="appearance_player_shortcuts">Spelersnelkoppelingen</string>
+    <string name="appearance_player_shortcuts_hint">Kies en rangschik de knoppen van elke speler. Andere snelkoppelingen staan onder Meer.</string>
+    <string name="appearance_shortcut_shuffle">Willekeurig</string>
+    <string name="appearance_shortcut_more">Meer</string>
+    <string name="appearance_shortcut_move_up">Verplaats %1$s omhoog</string>
+    <string name="appearance_shortcut_move_down">Verplaats %1$s omlaag</string>
+    <string name="home_section_layout">Sectie-indeling</string>
+    <string name="home_section_carousel">Carrousel</string>
+    <string name="home_section_grid">Raster</string>
+    <string name="home_section_compact_list">Compacte lijst</string>
+    <string name="home_section_add_pin">Vastmaken aan Start</string>
+    <string name="home_section_pin_playlist">Een afspeellijst vastmaken</string>
+    <string name="home_section_pin_series">Een luisterboekenreeks vastmaken</string>
+    <string name="home_section_unpin">Losmaken van Start</string>
+    <string name="home_section_nothing_to_pin">Niets meer om vast te maken</string>
+    <string name="home_section_open_pin">Openen</string>
 </resources>

@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Headset
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
@@ -44,6 +45,8 @@ import se.soundnav.app.data.local.FullPlayerLookPreset
 import se.soundnav.app.data.local.PlayerBackdrop
 import se.soundnav.app.data.local.PlayerColorMode
 import se.soundnav.app.data.local.PlayerLayout
+import se.soundnav.app.data.local.PlayerShortcut
+import se.soundnav.app.ui.player.icon
 import se.soundnav.app.data.local.SoundnavAccentColor
 import se.soundnav.app.ui.theme.LocalSoundnavColors
 import se.soundnav.app.ui.theme.SoundnavPurple
@@ -173,7 +176,7 @@ private fun FullPlayerPreviewPhone(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(0.56f)
+            .aspectRatio(0.51f)
             .clip(frameShape)
             .border(width = 1.dp, color = colors.sheetBorder, shape = frameShape)
             .background(if (useSolidColor) tintColor else colors.background),
@@ -279,6 +282,29 @@ private fun FullPlayerPreviewPhone(
                     tint = primary,
                     modifier = Modifier.size(if (chapterFocus) 18.dp else 16.dp),
                 )
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            val shortcuts = appearance.playerShortcuts(sample.isAudiobook)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                shortcuts.forEach { shortcut ->
+                    Icon(
+                        imageVector = shortcut.icon,
+                        contentDescription = stringResource(shortcut.labelRes),
+                        tint = primary,
+                        modifier = Modifier.size(12.dp),
+                    )
+                }
+                if (shortcuts.size < PlayerShortcut.defaults(sample.isAudiobook).size) {
+                    Icon(
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = stringResource(R.string.appearance_shortcut_more),
+                        tint = primary,
+                        modifier = Modifier.size(12.dp),
+                    )
+                }
             }
         }
     }

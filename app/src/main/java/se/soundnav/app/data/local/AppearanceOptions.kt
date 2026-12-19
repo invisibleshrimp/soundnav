@@ -3,12 +3,33 @@ package se.soundnav.app.data.local
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import se.soundnav.app.R
 
 enum class AccentSource { PALETTE, ANDROID, CUSTOM }
 
 enum class PlayerBackdrop { PRESET, SOLID, COVER_TINT, BLURRED_COVER }
 
 enum class PlayerLayout { STANDARD, LARGE_ARTWORK, CHAPTER_FOCUS }
+
+enum class PlayerShortcut(val labelRes: Int) {
+    SPEED(R.string.player_speed),
+    SLEEP(R.string.player_sleep),
+    SHUFFLE(R.string.appearance_shortcut_shuffle),
+    REPEAT(R.string.player_repeat_label_off),
+    CHAPTERS(R.string.player_chapters),
+    BOOKMARKS(R.string.player_bookmarks),
+    LYRICS(R.string.player_lyrics),
+    QUEUE(R.string.player_up_next),
+    ;
+
+    companion object {
+        fun defaults(isAudiobook: Boolean): List<PlayerShortcut> = if (isAudiobook) {
+            listOf(SPEED, SLEEP, CHAPTERS, BOOKMARKS, QUEUE)
+        } else {
+            listOf(SPEED, SLEEP, SHUFFLE, REPEAT, LYRICS, QUEUE)
+        }
+    }
+}
 
 /** Typeface used across the whole app. All three are bundled under the SIL Open Font License. */
 enum class AppFont { PLUS_JAKARTA_SANS, INTER, MANROPE }
@@ -39,7 +60,22 @@ data class AppearanceOptions(
     val audiobookProgressColor: AudiobookProgressColor = AudiobookProgressColor.ACCENT,
     /** Draw the white rounded box behind the now-playing indicator (bars, dots, paused icon). */
     val nowPlayingIndicatorBackground: Boolean = true,
+    val musicPlayerShortcuts: List<String>? = null,
+    val audiobookPlayerShortcuts: List<String>? = null,
 ) {
+    fun playerShortcuts(isAudiobook: Boolean): List<PlayerShortcut> {
+        val saved = if (isAudiobook) audiobookPlayerShortcuts else musicPlayerShortcuts
+        val available = PlayerShortcut.defaults(isAudiobook)
+        return saved?.mapNotNull { name -> available.firstOrNull { it.name == name } }
+            ?.distinct() ?: available
+    }
+
+    fun withPlayerShortcuts(isAudiobook: Boolean, shortcuts: List<PlayerShortcut>): AppearanceOptions {
+        val names = shortcuts.map { it.name }
+        return if (isAudiobook) copy(audiobookPlayerShortcuts = names)
+        else copy(musicPlayerShortcuts = names)
+    }
+
     internal fun encode(): String = json.encodeToString(this)
 
     companion object {

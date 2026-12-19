@@ -1206,6 +1206,24 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v1480_title">Version 1.4.8</string>
+    <string name="changelog_v1480_body">- Välj och ordna helskärmsspelarens genvägar separat för musik och ljudböcker, med liveförhandsvisning.\n- Välj karusell, rutnät eller kompakt lista per sektion på Hem. Fäst spellistor och ljudboksserier som egna sektioner.</string>
     <string name="changelog_v1470_title">Version 1.4.7</string>
     <string name="changelog_v1470_body">- Fullskärmsspelaren: repetera-knappen har flyttats ned bredvid blanda, så att spela/paus ligger centrerad mellan hoppknapparna.</string>
+    <string name="appearance_player_shortcuts">Spelarens genvägar</string>
+    <string name="appearance_player_shortcuts_hint">Välj och ordna knapparna i varje spelare. Övriga genvägar visas under Mer.</string>
+    <string name="appearance_shortcut_shuffle">Blanda</string>
+    <string name="appearance_shortcut_more">Mer</string>
+    <string name="appearance_shortcut_move_up">Flytta upp %1$s</string>
+    <string name="appearance_shortcut_move_down">Flytta ned %1$s</string>
+    <string name="home_section_layout">Sektionens layout</string>
+    <string name="home_section_carousel">Karusell</string>
+    <string name="home_section_grid">Rutnät</string>
+    <string name="home_section_compact_list">Kompakt lista</string>
+    <string name="home_section_add_pin">Fäst på Hem</string>
+    <string name="home_section_pin_playlist">Fäst en spellista</string>
+    <string name="home_section_pin_series">Fäst en ljudboksserie</string>
+    <string name="home_section_unpin">Ta bort från Hem</string>
+    <string name="home_section_nothing_to_pin">Inget mer att fästa</string>
+    <string name="home_section_open_pin">Öppna</string>
 </resources>

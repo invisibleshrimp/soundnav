@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Ripeti</string>
     <string name="player_repeat_label_all">Tutti</string>
     <string name="player_repeat_label_one">Uno</string>
+    <string name="appearance_player_shortcuts">Scorciatoie del lettore</string>
+    <string name="appearance_player_shortcuts_hint">Scegli e riordina i pulsanti di ogni lettore. Le altre scorciatoie sono in Altro.</string>
+    <string name="appearance_shortcut_shuffle">Casuale</string>
+    <string name="appearance_shortcut_more">Altro</string>
+    <string name="appearance_shortcut_move_up">Sposta %1$s in alto</string>
+    <string name="appearance_shortcut_move_down">Sposta %1$s in basso</string>
+    <string name="home_section_layout">Layout della sezione</string>
+    <string name="home_section_carousel">Carosello</string>
+    <string name="home_section_grid">Griglia</string>
+    <string name="home_section_compact_list">Elenco compatto</string>
+    <string name="home_section_add_pin">Fissa nella Home</string>
+    <string name="home_section_pin_playlist">Fissa una playlist</string>
+    <string name="home_section_pin_series">Fissa una serie di audiolibri</string>
+    <string name="home_section_unpin">Rimuovi dalla Home</string>
+    <string name="home_section_nothing_to_pin">Non ci sono altri elementi da fissare</string>
+    <string name="home_section_open_pin">Apri</string>
 </resources>

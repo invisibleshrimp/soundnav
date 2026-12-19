@@ -5,37 +5,55 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import se.soundnav.app.data.local.HomeSectionConfigStore
+import kotlinx.coroutines.CancellationException
+import se.soundnav.app.AppContainer
+import se.soundnav.app.R
+import se.soundnav.app.data.local.HomePin
 import se.soundnav.app.data.local.HomeSectionEntry
 import se.soundnav.app.data.local.HomeSectionId
+import se.soundnav.app.data.local.HomeSectionLayout
 import se.soundnav.app.ui.theme.SoundnavSpacing
 
 @Composable
 fun HomeLayoutSettingsCard(
-    homeSectionConfigStore: HomeSectionConfigStore,
+    container: AppContainer,
     onLayoutChanged: () -> Unit = {},
 ) {
+    val homeSectionConfigStore = container.homeSectionConfigStore
     var sections by remember { mutableStateOf(homeSectionConfigStore.getConfig()) }
+    var picker by rememberSaveable { mutableStateOf<HomeSectionId?>(null) }
+    val playlistScope = container.homePlaylistScope()
+    val seriesScope = container.homeSeriesScope()
 
     fun persist(updated: List<HomeSectionEntry>) {
         sections = updated
@@ -43,58 +61,78 @@ fun HomeLayoutSettingsCard(
         onLayoutChanged()
     }
 
-    SettingsHubSection(title = stringResource(se.soundnav.app.R.string.settings_section_home)) {
+    fun moveSection(from: Int, to: Int) {
+        persist(sections.toMutableList().apply { add(to, removeAt(from)) })
+    }
+
+    SettingsHubSection(title = stringResource(R.string.settings_section_home)) {
         SettingsGroupContent(showDivider = true) {
             Text(
-                text = stringResource(se.soundnav.app.R.string.settings_home_layout_hint),
+                text = stringResource(R.string.settings_home_layout_hint),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        sections.forEachIndexed { index, entry ->
-            HomeLayoutSectionRow(
-                entry = entry,
-                canMoveUp = index > 0,
-                canMoveDown = index < sections.lastIndex,
-                onMoveUp = {
-                    if (index > 0) {
-                        val updated = sections.toMutableList()
-                        val item = updated.removeAt(index)
-                        updated.add(index - 1, item)
-                        persist(updated)
-                    }
-                },
-                onMoveDown = {
-                    if (index < sections.lastIndex) {
-                        val updated = sections.toMutableList()
-                        val item = updated.removeAt(index)
-                        updated.add(index + 1, item)
-                        persist(updated)
-                    }
-                },
-                onToggleVisibility = {
-                    persist(
-                        sections.map { section ->
-                            if (section.id == entry.id) {
-                                section.copy(visible = !section.visible)
-                            } else {
-                                section
-                            }
-                        },
-                    )
-                },
+        if (playlistScope != null) {
+            SettingsClickRow(
+                title = stringResource(R.string.home_section_pin_playlist),
+                onClick = { picker = HomeSectionId.PinnedPlaylist },
                 showDivider = true,
             )
+        }
+        if (seriesScope != null) {
+            SettingsClickRow(
+                title = stringResource(R.string.home_section_pin_series),
+                onClick = { picker = HomeSectionId.PinnedSeries },
+                showDivider = true,
+            )
+        }
+        sections.forEachIndexed { index, entry ->
+            key(entry.key) {
+                HomeLayoutSectionRow(
+                    entry = entry,
+                    canMoveUp = index > 0,
+                    canMoveDown = index < sections.lastIndex,
+                    onMoveUp = { moveSection(index, index - 1) },
+                    onMoveDown = { moveSection(index, index + 1) },
+                    onToggleVisibility = {
+                        persist(sections.map {
+                            if (it.key == entry.key) it.copy(visible = !it.visible) else it
+                        })
+                    },
+                    onChangeLayout = { layout ->
+                        persist(sections.map { if (it.key == entry.key) it.copy(layout = layout) else it })
+                    },
+                    onUnpin = entry.pin?.let { { persist(sections.filterNot { it.key == entry.key }) } },
+                    showDivider = true,
+                )
+            }
         }
         SettingsGroupContent {
             SettingsOutlineButton(
                 onClick = {
-                    persist(HomeSectionId.defaultConfig())
+                    persist(HomeSectionId.defaultConfig() + sections.filter { it.pin != null }
+                        .map { it.copy(layout = HomeSectionLayout.Carousel) })
                 },
             ) {
-                Text(stringResource(se.soundnav.app.R.string.settings_home_layout_reset))
+                Text(stringResource(R.string.settings_home_layout_reset))
             }
         }
+    }
+    val pickerId = picker
+    val serverScope = if (pickerId == HomeSectionId.PinnedPlaylist) playlistScope else seriesScope
+    if (pickerId != null && serverScope != null) {
+        HomePinPicker(
+            container = container,
+            type = pickerId,
+            serverScope = serverScope,
+            pinned = sections.map { it.key }.toSet(),
+            onDismiss = { picker = null },
+            onAdd = { entry ->
+                persist((sections + entry).distinctBy { it.key })
+                picker = null
+            },
+        )
     }
 }
 
@@ -106,6 +144,8 @@ private fun HomeLayoutSectionRow(
     onMoveUp: () -> Unit,
     onMoveDown: () -> Unit,
     onToggleVisibility: () -> Unit,
+    onChangeLayout: (HomeSectionLayout) -> Unit,
+    onUnpin: (() -> Unit)?,
     showDivider: Boolean,
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
@@ -117,7 +157,7 @@ private fun HomeLayoutSectionRow(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = stringResource(entry.id.titleRes),
+                    text = entry.pin?.title ?: stringResource(entry.id.titleRes),
                     style = MaterialTheme.typography.titleMedium,
                     color = if (entry.visible) {
                         MaterialTheme.colorScheme.onSurface
@@ -131,14 +171,19 @@ private fun HomeLayoutSectionRow(
             IconButton(onClick = onMoveUp, enabled = canMoveUp) {
                 Icon(
                     imageVector = Icons.Default.ArrowUpward,
-                    contentDescription = stringResource(se.soundnav.app.R.string.settings_home_layout_move_up),
+                    contentDescription = stringResource(R.string.settings_home_layout_move_up),
                 )
             }
             IconButton(onClick = onMoveDown, enabled = canMoveDown) {
                 Icon(
                     imageVector = Icons.Default.ArrowDownward,
-                    contentDescription = stringResource(se.soundnav.app.R.string.settings_home_layout_move_down),
+                    contentDescription = stringResource(R.string.settings_home_layout_move_down),
                 )
+            }
+            if (onUnpin != null) {
+                IconButton(onClick = onUnpin) {
+                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.home_section_unpin))
+                }
             }
             IconButton(onClick = onToggleVisibility) {
                 Icon(
@@ -149,16 +194,82 @@ private fun HomeLayoutSectionRow(
                     },
                     contentDescription = stringResource(
                         if (entry.visible) {
-                            se.soundnav.app.R.string.home_edit_hide_section
+                            R.string.home_edit_hide_section
                         } else {
-                            se.soundnav.app.R.string.home_edit_show_section
+                            R.string.home_edit_show_section
                         },
                     ),
                 )
             }
         }
+        SettingsFieldBlock(
+            title = stringResource(R.string.home_section_layout),
+            showDivider = false,
+        ) {
+            SettingsDropdown(
+                selectedLabel = stringResource(entry.layout.labelRes),
+                options = HomeSectionLayout.entries.map { it.name to stringResource(it.labelRes) },
+                onOptionSelected = { onChangeLayout(HomeSectionLayout.valueOf(it)) },
+            )
+        }
         if (showDivider) {
             SettingsItemDivider()
         }
     }
+}
+
+@Composable
+private fun HomePinPicker(
+    container: AppContainer,
+    type: HomeSectionId,
+    serverScope: String,
+    pinned: Set<String>,
+    onDismiss: () -> Unit,
+    onAdd: (HomeSectionEntry) -> Unit,
+) {
+    var choices by remember(type, serverScope) { mutableStateOf<List<HomeSectionEntry>?>(null) }
+    var failed by remember(type, serverScope) { mutableStateOf(false) }
+    var attempt by remember { mutableStateOf(0) }
+    LaunchedEffect(type, serverScope, attempt) {
+        failed = false
+        try {
+            val media = if (type == HomeSectionId.PinnedPlaylist) {
+                container.repository.getPlaylists().map { it.id to it.name }
+            } else {
+                container.audiobookshelfRepository.getSeries().map { it.id to it.name }
+            }
+            choices = media.sortedBy { it.second.lowercase() }.map { (id, name) ->
+                HomeSectionEntry(type, visible = true, pin = HomePin(id, name, serverScope))
+            }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            failed = true
+        }
+    }
+    val available = choices.orEmpty().filterNot { it.key in pinned }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(type.titleRes)) },
+        text = {
+            when {
+                failed -> Column {
+                    Text(stringResource(R.string.settings_server_failed))
+                    TextButton(onClick = { attempt++ }) { Text(stringResource(R.string.common_retry)) }
+                }
+                choices == null -> CircularProgressIndicator()
+                available.isEmpty() -> Text(stringResource(R.string.home_section_nothing_to_pin))
+                else -> LazyColumn(modifier = Modifier.heightIn(max = 360.dp)) {
+                    items(available, key = { it.key }) { entry ->
+                        TextButton(onClick = { onAdd(entry) }, modifier = Modifier.fillMaxWidth()) {
+                            Text(entry.pin?.title.orEmpty())
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
+        },
+    )
 }

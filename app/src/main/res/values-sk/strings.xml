@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Opakovať</string>
     <string name="player_repeat_label_all">Všetko</string>
     <string name="player_repeat_label_one">Jednu</string>
+    <string name="appearance_player_shortcuts">Skratky prehrávača</string>
+    <string name="appearance_player_shortcuts_hint">Vyberte a zoraďte tlačidlá jednotlivých prehrávačov. Ostatné skratky nájdete v ponuke Viac.</string>
+    <string name="appearance_shortcut_shuffle">Náhodné prehrávanie</string>
+    <string name="appearance_shortcut_more">Viac</string>
+    <string name="appearance_shortcut_move_up">Posunúť %1$s nahor</string>
+    <string name="appearance_shortcut_move_down">Posunúť %1$s nadol</string>
+    <string name="home_section_layout">Rozloženie sekcie</string>
+    <string name="home_section_carousel">Karusel</string>
+    <string name="home_section_grid">Mriežka</string>
+    <string name="home_section_compact_list">Kompaktný zoznam</string>
+    <string name="home_section_add_pin">Pripnúť na domovskú stránku</string>
+    <string name="home_section_pin_playlist">Pripnúť zoznam skladieb</string>
+    <string name="home_section_pin_series">Pripnúť sériu audiokníh</string>
+    <string name="home_section_unpin">Odopnúť z domovskej stránky</string>
+    <string name="home_section_nothing_to_pin">Nie je čo ďalšie pripnúť</string>
+    <string name="home_section_open_pin">Otvoriť</string>
 </resources>

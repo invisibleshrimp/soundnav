@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Ponavljaj</string>
     <string name="player_repeat_label_all">Vse</string>
     <string name="player_repeat_label_one">Eno</string>
+    <string name="appearance_player_shortcuts">Bližnjice predvajalnika</string>
+    <string name="appearance_player_shortcuts_hint">Izberite in razvrstite gumbe posameznega predvajalnika. Druge bližnjice so v meniju Več.</string>
+    <string name="appearance_shortcut_shuffle">Naključno</string>
+    <string name="appearance_shortcut_more">Več</string>
+    <string name="appearance_shortcut_move_up">Premakni %1$s navzgor</string>
+    <string name="appearance_shortcut_move_down">Premakni %1$s navzdol</string>
+    <string name="home_section_layout">Postavitev razdelka</string>
+    <string name="home_section_carousel">Vrtiljak</string>
+    <string name="home_section_grid">Mreža</string>
+    <string name="home_section_compact_list">Strnjen seznam</string>
+    <string name="home_section_add_pin">Pripni na začetno stran</string>
+    <string name="home_section_pin_playlist">Pripni seznam predvajanja</string>
+    <string name="home_section_pin_series">Pripni zbirko zvočnih knjig</string>
+    <string name="home_section_unpin">Odpni z začetne strani</string>
+    <string name="home_section_nothing_to_pin">Ni več elementov za pripenjanje</string>
+    <string name="home_section_open_pin">Odpri</string>
 </resources>

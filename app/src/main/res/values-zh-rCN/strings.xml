@@ -1169,4 +1169,20 @@
     <string name="player_repeat_label_off">重复</string>
     <string name="player_repeat_label_all">全部</string>
     <string name="player_repeat_label_one">单曲</string>
+    <string name="appearance_player_shortcuts">播放器快捷操作</string>
+    <string name="appearance_player_shortcuts_hint">为每个播放器选择按钮并调整顺序。其他快捷操作显示在“更多”中。</string>
+    <string name="appearance_shortcut_shuffle">随机播放</string>
+    <string name="appearance_shortcut_more">更多</string>
+    <string name="appearance_shortcut_move_up">上移%1$s</string>
+    <string name="appearance_shortcut_move_down">下移%1$s</string>
+    <string name="home_section_layout">区块布局</string>
+    <string name="home_section_carousel">轮播</string>
+    <string name="home_section_grid">网格</string>
+    <string name="home_section_compact_list">紧凑列表</string>
+    <string name="home_section_add_pin">固定到首页</string>
+    <string name="home_section_pin_playlist">固定播放列表</string>
+    <string name="home_section_pin_series">固定有声书系列</string>
+    <string name="home_section_unpin">从首页取消固定</string>
+    <string name="home_section_nothing_to_pin">没有其他可固定的内容</string>
+    <string name="home_section_open_pin">打开</string>
 </resources>

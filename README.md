@@ -45,7 +45,7 @@ Get the latest signed APK from [Releases](https://github.com/invisibleshrimp/sou
 - **Audiobooks (Audiobookshelf):** browse, search and filter books, series, collections and authors; per-book speed, chapters, bookmarks with notes, sleep timer with fade-out, and protection against accidental timeline jumps (with Undo).
 - **Progress sync:** Audiobookshelf progress is saved locally first and synced when connected. Listening sessions are reported so ABS stats work. Conflicting changes from other devices can be resolved by choosing the device or server position.
 - **Offline:** queue songs, playlists and audiobooks for background download (Wi-Fi/charging constraints, storage limits, cleanup rules, optional next-in-series automation). Downloaded books resume offline after restart.
-- **Home:** liked songs, favorites, recently added/played music and audiobook continue-listening, with encrypted previews that show instantly and refresh per section.
+- **Home:** liked songs, favorites, recently added/played music and audiobook continue-listening, with encrypted previews that show instantly and refresh per section. Open Home layout from the Home toolbar to reorder sections, choose carousel, grid, or compact list per section, and pin a playlist or audiobook series.
 - **Stats:** local listening history plus Audiobookshelf and Navidrome statistics.
 - **Android Auto and Chromecast.**
 - **Update check:** optionally looks for a new GitHub release once a day and offers to download it.
@@ -59,7 +59,7 @@ Soundnav is built to be shaped to your taste, far beyond what the screenshots sh
 
 - **Theme and accent:** light, dark and AMOLED themes; 16 accent colors with selectable contrast color for text and icons on accent backgrounds. The accent can come from the Soundnav palette, current cover, Android system colors (Android 12 or later), or a custom RGB hex color.
 - **Mini player:** floating card, attached full-width bar or accent pill, with its own color mode, solid color and play button style. Swipe it aside to minimize it into a play button.
-- **Full player:** independently choose the cover style and background. Music can use a large-cover layout, and audiobooks can emphasize chapters, remaining time and seek buttons.
+- **Full player:** independently choose the cover style and background. Music can use a large-cover layout, and audiobooks can emphasize chapters, remaining time and seek buttons. Choose and reorder shortcuts independently for music and audiobooks in the live preview settings. Other shortcuts are available under More.
 - **Bottom navigation:** pick an icon for each tab, drag tabs into any order, show icons with labels or icons only, choose how the selected tab is highlighted, and set how see-through the bar is in light and dark themes. Music, Audiobooks and Stats tabs can be hidden.
 - **Library and covers:** choose separate cover sizes for music and audiobook grids, with a shared library density as the fallback. The genre grid, cover corners and artwork treatment can also be adjusted.
 - **Readability, motion and charts:** increase the app text size, switch to high contrast, follow Android’s animation setting or turn app animations off, and choose a stats chart theme and now-playing indicator.

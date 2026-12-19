@@ -151,6 +151,7 @@ enum class SettingsCategory {
     Appearance,
     Players,
     Layout,
+    HomeLayout,
     App,
     Notifications,
     NotificationHistory,
@@ -171,6 +172,7 @@ val SettingsCategory.titleRes: Int
         SettingsCategory.Appearance -> R.string.settings_title_theme_colors
         SettingsCategory.Players -> R.string.settings_section_players
         SettingsCategory.Layout -> R.string.settings_title_layout
+        SettingsCategory.HomeLayout -> R.string.settings_home_layout
         SettingsCategory.App -> R.string.settings_title_app
         SettingsCategory.Notifications -> R.string.settings_title_notifications
         SettingsCategory.NotificationHistory -> R.string.settings_notifications_history
@@ -183,6 +185,7 @@ val SettingsCategory.titleRes: Int
 val SettingsCategory.parent: SettingsCategory?
     get() = when (this) {
         SettingsCategory.DownloadManager -> SettingsCategory.Downloaded
+        SettingsCategory.HomeLayout -> SettingsCategory.Layout
         SettingsCategory.NotificationHistory -> SettingsCategory.Notifications
         else -> null
     }
@@ -582,7 +585,7 @@ fun SettingsScreen(
             SettingsCategory.NotificationHistory -> {
                 savedNotifications = container.savedNotificationsStore.all()
             }
-            SettingsCategory.Changelog -> Unit
+            SettingsCategory.HomeLayout, SettingsCategory.Changelog -> Unit
         }
     }
 
@@ -1137,6 +1140,7 @@ fun SettingsScreen(
                                 },
                             )
                         }
+                        PlayerShortcutsSettings(appearance, appPrefs::setAppearanceOptions)
                         FullPlayerAppearanceSettings(appearance, appPrefs::setAppearanceOptions)
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_full_player_color),
@@ -1374,10 +1378,13 @@ fun SettingsScreen(
                             },
                         )
                     }
-                    HomeLayoutSettingsCard(
-                        homeSectionConfigStore = container.homeSectionConfigStore,
-                        onLayoutChanged = onHomeLayoutChanged,
-                    )
+                    SettingsCard {
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_home_layout),
+                            subtitle = stringResource(R.string.settings_home_layout_hint),
+                            onClick = { onOpenCategory(SettingsCategory.HomeLayout) },
+                        )
+                    }
                     SettingsHubSection(title = stringResource(R.string.settings_section_library_look)) {
                         // Shared preview for density, cover corners and artwork treatment below.
                         SettingsGroupContent(showDivider = true) {
@@ -1483,6 +1490,11 @@ fun SettingsScreen(
                         }
                     }
                 }
+
+                SettingsCategory.HomeLayout -> HomeLayoutSettingsCard(
+                    container = container,
+                    onLayoutChanged = onHomeLayoutChanged,
+                )
 
                 SettingsCategory.Data -> {
                     BackupSettingsSection(backupService = container.backupService)
@@ -2099,6 +2111,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v1480_title to R.string.changelog_v1480_body,
                             R.string.changelog_v1470_title to R.string.changelog_v1470_body,
                             R.string.changelog_v1460_title to R.string.changelog_v1460_body,
                             R.string.changelog_v1450_title to R.string.changelog_v1450_body,

@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Powtarzaj</string>
     <string name="player_repeat_label_all">Wszystko</string>
     <string name="player_repeat_label_one">Jeden</string>
+    <string name="appearance_player_shortcuts">Skróty odtwarzacza</string>
+    <string name="appearance_player_shortcuts_hint">Wybierz i uporządkuj przyciski każdego odtwarzacza. Pozostałe skróty są w menu Więcej.</string>
+    <string name="appearance_shortcut_shuffle">Losowo</string>
+    <string name="appearance_shortcut_more">Więcej</string>
+    <string name="appearance_shortcut_move_up">Przesuń %1$s w górę</string>
+    <string name="appearance_shortcut_move_down">Przesuń %1$s w dół</string>
+    <string name="home_section_layout">Układ sekcji</string>
+    <string name="home_section_carousel">Karuzela</string>
+    <string name="home_section_grid">Siatka</string>
+    <string name="home_section_compact_list">Lista kompaktowa</string>
+    <string name="home_section_add_pin">Przypnij na stronie głównej</string>
+    <string name="home_section_pin_playlist">Przypnij playlistę</string>
+    <string name="home_section_pin_series">Przypnij serię audiobooków</string>
+    <string name="home_section_unpin">Odepnij ze strony głównej</string>
+    <string name="home_section_nothing_to_pin">Nie ma więcej elementów do przypięcia</string>
+    <string name="home_section_open_pin">Otwórz</string>
 </resources>

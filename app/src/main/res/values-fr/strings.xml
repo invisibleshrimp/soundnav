@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Répéter</string>
     <string name="player_repeat_label_all">Tout</string>
     <string name="player_repeat_label_one">Un</string>
+    <string name="appearance_player_shortcuts">Raccourcis du lecteur</string>
+    <string name="appearance_player_shortcuts_hint">Choisissez et réorganisez les boutons de chaque lecteur. Les autres raccourcis sont dans Plus.</string>
+    <string name="appearance_shortcut_shuffle">Lecture aléatoire</string>
+    <string name="appearance_shortcut_more">Plus</string>
+    <string name="appearance_shortcut_move_up">Monter %1$s</string>
+    <string name="appearance_shortcut_move_down">Descendre %1$s</string>
+    <string name="home_section_layout">Disposition de la section</string>
+    <string name="home_section_carousel">Carrousel</string>
+    <string name="home_section_grid">Grille</string>
+    <string name="home_section_compact_list">Liste compacte</string>
+    <string name="home_section_add_pin">Épingler à l’accueil</string>
+    <string name="home_section_pin_playlist">Épingler une liste de lecture</string>
+    <string name="home_section_pin_series">Épingler une série de livres audio</string>
+    <string name="home_section_unpin">Désépingler de l’accueil</string>
+    <string name="home_section_nothing_to_pin">Aucun autre élément à épingler</string>
+    <string name="home_section_open_pin">Ouvrir</string>
 </resources>

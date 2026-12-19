@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Ponavljaj</string>
     <string name="player_repeat_label_all">Sve</string>
     <string name="player_repeat_label_one">Jednu</string>
+    <string name="appearance_player_shortcuts">Prečaci reproduktora</string>
+    <string name="appearance_player_shortcuts_hint">Odaberite i poredajte gumbe za svaki reproduktor. Ostali prečaci su pod Više.</string>
+    <string name="appearance_shortcut_shuffle">Nasumično</string>
+    <string name="appearance_shortcut_more">Više</string>
+    <string name="appearance_shortcut_move_up">Pomakni %1$s gore</string>
+    <string name="appearance_shortcut_move_down">Pomakni %1$s dolje</string>
+    <string name="home_section_layout">Raspored odjeljka</string>
+    <string name="home_section_carousel">Vrtuljak</string>
+    <string name="home_section_grid">Rešetka</string>
+    <string name="home_section_compact_list">Sažeti popis</string>
+    <string name="home_section_add_pin">Prikvači na početnu</string>
+    <string name="home_section_pin_playlist">Prikvači popis za reprodukciju</string>
+    <string name="home_section_pin_series">Prikvači seriju audioknjiga</string>
+    <string name="home_section_unpin">Ukloni s početne</string>
+    <string name="home_section_nothing_to_pin">Nema više stavki za prikvačiti</string>
+    <string name="home_section_open_pin">Otvori</string>
 </resources>

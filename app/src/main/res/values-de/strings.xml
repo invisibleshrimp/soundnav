@@ -1154,4 +1154,20 @@
     <string name="player_repeat_label_off">Wiederholen</string>
     <string name="player_repeat_label_all">Alle</string>
     <string name="player_repeat_label_one">Eins</string>
+    <string name="appearance_player_shortcuts">Player-Kurzbefehle</string>
+    <string name="appearance_player_shortcuts_hint">Wähle die Schaltflächen für jeden Player und ordne sie an. Weitere Kurzbefehle findest du unter Mehr.</string>
+    <string name="appearance_shortcut_shuffle">Zufallswiedergabe</string>
+    <string name="appearance_shortcut_more">Mehr</string>
+    <string name="appearance_shortcut_move_up">%1$s nach oben verschieben</string>
+    <string name="appearance_shortcut_move_down">%1$s nach unten verschieben</string>
+    <string name="home_section_layout">Bereichslayout</string>
+    <string name="home_section_carousel">Karussell</string>
+    <string name="home_section_grid">Raster</string>
+    <string name="home_section_compact_list">Kompakte Liste</string>
+    <string name="home_section_add_pin">An Start anheften</string>
+    <string name="home_section_pin_playlist">Wiedergabeliste anheften</string>
+    <string name="home_section_pin_series">Hörbuchreihe anheften</string>
+    <string name="home_section_unpin">Von Start lösen</string>
+    <string name="home_section_nothing_to_pin">Nichts Weiteres zum Anheften</string>
+    <string name="home_section_open_pin">Öffnen</string>
 </resources>

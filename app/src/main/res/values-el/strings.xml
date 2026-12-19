@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Επανάληψη</string>
     <string name="player_repeat_label_all">Όλα</string>
     <string name="player_repeat_label_one">Ένα</string>
+    <string name="appearance_player_shortcuts">Συντομεύσεις αναπαραγωγής</string>
+    <string name="appearance_player_shortcuts_hint">Επιλέξτε και ταξινομήστε τα κουμπιά κάθε προγράμματος αναπαραγωγής. Οι υπόλοιπες συντομεύσεις εμφανίζονται στο Περισσότερα.</string>
+    <string name="appearance_shortcut_shuffle">Τυχαία σειρά</string>
+    <string name="appearance_shortcut_more">Περισσότερα</string>
+    <string name="appearance_shortcut_move_up">Μετακίνηση του %1$s πάνω</string>
+    <string name="appearance_shortcut_move_down">Μετακίνηση του %1$s κάτω</string>
+    <string name="home_section_layout">Διάταξη ενότητας</string>
+    <string name="home_section_carousel">Καρουζέλ</string>
+    <string name="home_section_grid">Πλέγμα</string>
+    <string name="home_section_compact_list">Συμπαγής λίστα</string>
+    <string name="home_section_add_pin">Καρφίτσωμα στην αρχική</string>
+    <string name="home_section_pin_playlist">Καρφίτσωμα λίστας αναπαραγωγής</string>
+    <string name="home_section_pin_series">Καρφίτσωμα σειράς ηχητικών βιβλίων</string>
+    <string name="home_section_unpin">Ξεκαρφίτσωμα από την αρχική</string>
+    <string name="home_section_nothing_to_pin">Δεν υπάρχει άλλο στοιχείο για καρφίτσωμα</string>
+    <string name="home_section_open_pin">Άνοιγμα</string>
 </resources>

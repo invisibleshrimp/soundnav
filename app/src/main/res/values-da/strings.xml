@@ -1154,4 +1154,20 @@
     <string name="player_repeat_label_off">Gentag</string>
     <string name="player_repeat_label_all">Alle</string>
     <string name="player_repeat_label_one">Én</string>
+    <string name="appearance_player_shortcuts">Afspillergenveje</string>
+    <string name="appearance_player_shortcuts_hint">Vælg og sortér knapperne i hver afspiller. Andre genveje vises under Mere.</string>
+    <string name="appearance_shortcut_shuffle">Bland</string>
+    <string name="appearance_shortcut_more">Mere</string>
+    <string name="appearance_shortcut_move_up">Flyt %1$s op</string>
+    <string name="appearance_shortcut_move_down">Flyt %1$s ned</string>
+    <string name="home_section_layout">Sektionens layout</string>
+    <string name="home_section_carousel">Karrusel</string>
+    <string name="home_section_grid">Gitter</string>
+    <string name="home_section_compact_list">Kompakt liste</string>
+    <string name="home_section_add_pin">Fastgør på Hjem</string>
+    <string name="home_section_pin_playlist">Fastgør en playliste</string>
+    <string name="home_section_pin_series">Fastgør en lydbogsserie</string>
+    <string name="home_section_unpin">Fjern fra Hjem</string>
+    <string name="home_section_nothing_to_pin">Ikke mere at fastgøre</string>
+    <string name="home_section_open_pin">Åbn</string>
 </resources>

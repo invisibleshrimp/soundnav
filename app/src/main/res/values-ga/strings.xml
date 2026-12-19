@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Athdhéan</string>
     <string name="player_repeat_label_all">Gach rud</string>
     <string name="player_repeat_label_one">Ceann</string>
+    <string name="appearance_player_shortcuts">Aicearraí an tseinnteora</string>
+    <string name="appearance_player_shortcuts_hint">Roghnaigh agus atheagraigh cnaipí gach seinnteora. Tá na haicearraí eile faoi Tuilleadh.</string>
+    <string name="appearance_shortcut_shuffle">Suaitheadh</string>
+    <string name="appearance_shortcut_more">Tuilleadh</string>
+    <string name="appearance_shortcut_move_up">Bog %1$s suas</string>
+    <string name="appearance_shortcut_move_down">Bog %1$s síos</string>
+    <string name="home_section_layout">Leagan amach na rannóige</string>
+    <string name="home_section_carousel">Timpeallán</string>
+    <string name="home_section_grid">Greille</string>
+    <string name="home_section_compact_list">Liosta dlúth</string>
+    <string name="home_section_add_pin">Pionnáil ar Baile</string>
+    <string name="home_section_pin_playlist">Pionnáil seinmliosta</string>
+    <string name="home_section_pin_series">Pionnáil sraith chlosleabhar</string>
+    <string name="home_section_unpin">Díphionnáil ó Baile</string>
+    <string name="home_section_nothing_to_pin">Níl aon rud eile le pionnáil</string>
+    <string name="home_section_open_pin">Oscail</string>
 </resources>

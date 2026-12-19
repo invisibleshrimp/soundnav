@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Endurtaka</string>
     <string name="player_repeat_label_all">Allt</string>
     <string name="player_repeat_label_one">Eitt</string>
+    <string name="appearance_player_shortcuts">Flýtileiðir spilarans</string>
+    <string name="appearance_player_shortcuts_hint">Veldu og raðaðu hnöppum hvers spilara. Aðrar flýtileiðir birtast undir Meira.</string>
+    <string name="appearance_shortcut_shuffle">Stokkun</string>
+    <string name="appearance_shortcut_more">Meira</string>
+    <string name="appearance_shortcut_move_up">Færa %1$s upp</string>
+    <string name="appearance_shortcut_move_down">Færa %1$s niður</string>
+    <string name="home_section_layout">Útlit hluta</string>
+    <string name="home_section_carousel">Hringekja</string>
+    <string name="home_section_grid">Reitir</string>
+    <string name="home_section_compact_list">Þéttur listi</string>
+    <string name="home_section_add_pin">Festa á forsíðu</string>
+    <string name="home_section_pin_playlist">Festa spilunarlista</string>
+    <string name="home_section_pin_series">Festa hljóðbókaröð</string>
+    <string name="home_section_unpin">Losa af forsíðu</string>
+    <string name="home_section_nothing_to_pin">Ekkert fleira til að festa</string>
+    <string name="home_section_open_pin">Opna</string>
 </resources>

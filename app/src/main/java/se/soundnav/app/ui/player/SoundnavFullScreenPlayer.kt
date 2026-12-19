@@ -132,6 +132,7 @@ import se.soundnav.app.data.audiobookshelf.AbsChapter
 import se.soundnav.app.data.local.PlayerBackdrop
 import se.soundnav.app.data.local.PlayerColorMode
 import se.soundnav.app.data.local.PlayerLayout
+import se.soundnav.app.data.local.PlayerShortcut
 import se.soundnav.app.ui.audiobooks.currentChapterAt
 import se.soundnav.app.ui.common.LocalSoundnavHaptics
 import se.soundnav.app.ui.theme.LocalAnimationsEnabled
@@ -228,6 +229,7 @@ fun SoundnavFullScreenPlayer(
     val queueListState = rememberLazyListState()
     val isAudiobook = uiState.currentTrackId?.startsWith("abs:") == true
     val appearance = LocalAppearanceOptions.current
+    val shortcuts = appearance.playerShortcuts(isAudiobook)
     val animationsEnabled = LocalAnimationsEnabled.current
     val layout = if (isAudiobook) appearance.audiobookPlayerLayout else appearance.musicPlayerLayout
     val chapterFocus = isAudiobook && layout == PlayerLayout.CHAPTER_FOCUS
@@ -470,8 +472,18 @@ fun SoundnavFullScreenPlayer(
                 } else {
                     stringResource(R.string.player_chapters)
                 }
-                TextButton(onClick = { showChaptersSheet = true }) {
-                    Text(chapterTitle, style = MaterialTheme.typography.titleMedium, color = primaryText)
+                if (PlayerShortcut.CHAPTERS in shortcuts) {
+                    TextButton(onClick = { showChaptersSheet = true }) {
+                        Text(chapterTitle, style = MaterialTheme.typography.titleMedium, color = primaryText)
+                    }
+                } else {
+                    Text(
+                        text = chapterTitle,
+                        modifier = Modifier.padding(vertical = 12.dp),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = primaryText,
+                        textAlign = TextAlign.Center,
+                    )
                 }
             }
 
@@ -632,11 +644,11 @@ fun SoundnavFullScreenPlayer(
                 sleepTimerMinutes = sleepTimerMinutes,
                 shuffleEnabled = uiState.shuffleEnabled,
                 repeatMode = uiState.repeatMode,
-                showRepeat = !isAudiobook,
+                isAudiobook = isAudiobook,
+                shortcuts = shortcuts,
                 queueAvailable = uiState.queue.isNotEmpty(),
                 queueExpanded = queueExpanded,
                 chaptersAvailable = chaptersAvailable,
-                bookmarksAvailable = isAudiobook,
                 lyricsAvailable = lyricsAvailable,
                 onCyclePlaybackSpeed = onCyclePlaybackSpeed,
                 onSleepClick = { showSleepTimerDialog = true },
@@ -1345,17 +1357,37 @@ private fun PlayerSeekBar(
     }
 }
 
+internal val PlayerShortcut.icon: androidx.compose.ui.graphics.vector.ImageVector
+    get() = when (this) {
+        PlayerShortcut.SPEED -> Icons.Default.Speed
+        PlayerShortcut.SLEEP -> Icons.Default.Timer
+        PlayerShortcut.SHUFFLE -> Icons.Default.Shuffle
+        PlayerShortcut.REPEAT -> Icons.Default.Repeat
+        PlayerShortcut.CHAPTERS -> Icons.Default.AutoStories
+        PlayerShortcut.BOOKMARKS -> Icons.Default.BookmarkBorder
+        PlayerShortcut.LYRICS -> Icons.Default.Lyrics
+        PlayerShortcut.QUEUE -> Icons.AutoMirrored.Filled.QueueMusic
+    }
+
+private data class PlayerUtilityAction(
+    val label: String,
+    val active: Boolean = false,
+    val enabled: Boolean = true,
+    val contentDescription: String = label,
+    val onClick: () -> Unit,
+)
+
 @Composable
 private fun PlayerUtilityRow(
     playbackSpeed: Float,
     sleepTimerMinutes: Int?,
     shuffleEnabled: Boolean,
     repeatMode: Int,
-    showRepeat: Boolean,
+    isAudiobook: Boolean,
+    shortcuts: List<PlayerShortcut>,
     queueAvailable: Boolean,
     queueExpanded: Boolean,
     chaptersAvailable: Boolean,
-    bookmarksAvailable: Boolean,
     lyricsAvailable: Boolean,
     onCyclePlaybackSpeed: () -> Unit,
     onSleepClick: () -> Unit,
@@ -1366,54 +1398,31 @@ private fun PlayerUtilityRow(
     onBookmarksClick: () -> Unit,
     onLyricsClick: () -> Unit,
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        PlayerUtilityButton(
-            icon = Icons.Default.Speed,
-            label = formatPlaybackSpeed(playbackSpeed),
-            active = playbackSpeed != 1f,
-            onClick = onCyclePlaybackSpeed,
-            modifier = Modifier.weight(1f),
-        )
-        PlayerUtilityButton(
-            icon = Icons.Default.Timer,
-            label = stringResource(R.string.player_sleep),
-            active = sleepTimerMinutes != null,
-            onClick = onSleepClick,
-            modifier = Modifier.weight(1f),
-        )
-        if (chaptersAvailable) {
-            PlayerUtilityButton(
-                icon = Icons.Default.AutoStories,
-                label = stringResource(R.string.player_chapters),
-                active = false,
-                onClick = onChaptersClick,
-                modifier = Modifier.weight(1f),
+    var menuOpen by remember(isAudiobook) { mutableStateOf(false) }
+    val available = PlayerShortcut.defaults(isAudiobook).filter {
+        it != PlayerShortcut.LYRICS || lyricsAvailable
+    }
+    val action: @Composable (PlayerShortcut) -> PlayerUtilityAction = { shortcut ->
+        val label = stringResource(shortcut.labelRes)
+        when (shortcut) {
+            PlayerShortcut.SPEED -> PlayerUtilityAction(
+                formatPlaybackSpeed(playbackSpeed), active = playbackSpeed != 1f,
+                contentDescription = label, onClick = onCyclePlaybackSpeed,
             )
-        } else {
-            PlayerUtilityButton(
-                icon = Icons.Default.Shuffle,
-                label = stringResource(
-                    if (shuffleEnabled) R.string.player_shuffle_on else R.string.player_shuffle_off,
-                ),
-                active = shuffleEnabled,
-                onClick = onToggleShuffle,
-                modifier = Modifier.weight(1f),
+            PlayerShortcut.SLEEP -> PlayerUtilityAction(label, sleepTimerMinutes != null, onClick = onSleepClick)
+            PlayerShortcut.SHUFFLE -> PlayerUtilityAction(
+                stringResource(if (shuffleEnabled) R.string.player_shuffle_on else R.string.player_shuffle_off),
+                active = shuffleEnabled, contentDescription = label, onClick = onToggleShuffle,
             )
-        }
-        if (showRepeat) {
-            // Repeat sits next to shuffle so the transport row stays symmetric around play/pause.
-            PlayerUtilityButton(
-                icon = if (repeatMode == Player.REPEAT_MODE_ONE) Icons.Default.RepeatOne else Icons.Default.Repeat,
-                label = stringResource(
+            PlayerShortcut.REPEAT -> PlayerUtilityAction(
+                stringResource(
                     when (repeatMode) {
                         Player.REPEAT_MODE_ONE -> R.string.player_repeat_label_one
                         Player.REPEAT_MODE_ALL -> R.string.player_repeat_label_all
                         else -> R.string.player_repeat_label_off
                     },
                 ),
+                active = repeatMode != Player.REPEAT_MODE_OFF,
                 contentDescription = stringResource(
                     when (repeatMode) {
                         Player.REPEAT_MODE_ONE -> R.string.player_repeat_one
@@ -1421,37 +1430,61 @@ private fun PlayerUtilityRow(
                         else -> R.string.player_repeat_off
                     },
                 ),
-                active = repeatMode != Player.REPEAT_MODE_OFF,
                 onClick = onCycleRepeat,
-                modifier = Modifier.weight(1f),
+            )
+            PlayerShortcut.CHAPTERS -> PlayerUtilityAction(label, enabled = chaptersAvailable, onClick = onChaptersClick)
+            PlayerShortcut.BOOKMARKS -> PlayerUtilityAction(label, onClick = onBookmarksClick)
+            PlayerShortcut.LYRICS -> PlayerUtilityAction(label, onClick = onLyricsClick)
+            PlayerShortcut.QUEUE -> PlayerUtilityAction(
+                label, active = queueExpanded, enabled = queueAvailable, onClick = onToggleQueue,
             )
         }
-        if (bookmarksAvailable) {
+    }
+    val visible = shortcuts.filter { it in available }
+    val overflow = available - visible.toSet()
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        visible.forEach { shortcut ->
+            val item = action(shortcut)
             PlayerUtilityButton(
-                icon = Icons.Default.BookmarkBorder,
-                label = stringResource(R.string.player_bookmarks),
-                active = false,
-                onClick = onBookmarksClick,
+                icon = if (shortcut == PlayerShortcut.REPEAT && repeatMode == Player.REPEAT_MODE_ONE) {
+                    Icons.Default.RepeatOne
+                } else shortcut.icon,
+                label = item.label,
+                active = item.active,
+                enabled = item.enabled,
+                contentDescription = item.contentDescription,
+                onClick = item.onClick,
                 modifier = Modifier.weight(1f),
             )
         }
-        if (lyricsAvailable) {
-            PlayerUtilityButton(
-                icon = Icons.Default.Lyrics,
-                label = stringResource(R.string.player_lyrics),
-                active = false,
-                onClick = onLyricsClick,
-                modifier = Modifier.weight(1f),
-            )
+        if (overflow.isNotEmpty()) {
+            Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                PlayerUtilityButton(
+                    icon = Icons.Default.MoreVert,
+                    label = stringResource(R.string.appearance_shortcut_more),
+                    active = false,
+                    onClick = { menuOpen = true },
+                )
+                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    overflow.forEach { shortcut ->
+                        val item = action(shortcut)
+                        DropdownMenuItem(
+                            text = { Text(stringResource(shortcut.labelRes)) },
+                            leadingIcon = { Icon(shortcut.icon, contentDescription = null) },
+                            enabled = item.enabled,
+                            onClick = {
+                                menuOpen = false
+                                item.onClick()
+                            },
+                        )
+                    }
+                }
+            }
         }
-        PlayerUtilityButton(
-            icon = Icons.AutoMirrored.Filled.QueueMusic,
-            label = stringResource(R.string.player_up_next),
-            active = queueExpanded,
-            onClick = onToggleQueue,
-            enabled = queueAvailable,
-            modifier = Modifier.weight(1f),
-        )
     }
 }
 

@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Repetir</string>
     <string name="player_repeat_label_all">Tudo</string>
     <string name="player_repeat_label_one">Uma</string>
+    <string name="appearance_player_shortcuts">Atalhos do leitor</string>
+    <string name="appearance_player_shortcuts_hint">Escolha e organize os botões de cada leitor. Os restantes atalhos aparecem em Mais.</string>
+    <string name="appearance_shortcut_shuffle">Aleatório</string>
+    <string name="appearance_shortcut_more">Mais</string>
+    <string name="appearance_shortcut_move_up">Mover %1$s para cima</string>
+    <string name="appearance_shortcut_move_down">Mover %1$s para baixo</string>
+    <string name="home_section_layout">Disposição da secção</string>
+    <string name="home_section_carousel">Carrossel</string>
+    <string name="home_section_grid">Grelha</string>
+    <string name="home_section_compact_list">Lista compacta</string>
+    <string name="home_section_add_pin">Fixar no início</string>
+    <string name="home_section_pin_playlist">Fixar uma lista de reprodução</string>
+    <string name="home_section_pin_series">Fixar uma série de audiolivros</string>
+    <string name="home_section_unpin">Remover do início</string>
+    <string name="home_section_nothing_to_pin">Não há mais itens para fixar</string>
+    <string name="home_section_open_pin">Abrir</string>
 </resources>

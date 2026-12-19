@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Ismétlés</string>
     <string name="player_repeat_label_all">Mind</string>
     <string name="player_repeat_label_one">Egy</string>
+    <string name="appearance_player_shortcuts">Lejátszó gyorsműveletei</string>
+    <string name="appearance_player_shortcuts_hint">Válaszd ki és rendezd a lejátszók gombjait. A többi gyorsművelet a Továbbiak menüben található.</string>
+    <string name="appearance_shortcut_shuffle">Véletlen sorrend</string>
+    <string name="appearance_shortcut_more">Továbbiak</string>
+    <string name="appearance_shortcut_move_up">%1$s mozgatása felfelé</string>
+    <string name="appearance_shortcut_move_down">%1$s mozgatása lefelé</string>
+    <string name="home_section_layout">Szakasz elrendezése</string>
+    <string name="home_section_carousel">Lapozható sor</string>
+    <string name="home_section_grid">Rács</string>
+    <string name="home_section_compact_list">Tömör lista</string>
+    <string name="home_section_add_pin">Rögzítés a kezdőlapon</string>
+    <string name="home_section_pin_playlist">Lejátszási lista rögzítése</string>
+    <string name="home_section_pin_series">Hangoskönyvsorozat rögzítése</string>
+    <string name="home_section_unpin">Eltávolítás a kezdőlapról</string>
+    <string name="home_section_nothing_to_pin">Nincs több rögzíthető elem</string>
+    <string name="home_section_open_pin">Megnyitás</string>
 </resources>

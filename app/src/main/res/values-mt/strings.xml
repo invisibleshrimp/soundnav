@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Irrepeti</string>
     <string name="player_repeat_label_all">Kollox</string>
     <string name="player_repeat_label_one">Waħda</string>
+    <string name="appearance_player_shortcuts">Taqsiriet tal-plejer</string>
+    <string name="appearance_player_shortcuts_hint">Agħżel u ordna l-buttuni ta’ kull plejer. It-taqsiriet l-oħra jidhru taħt Aktar.</string>
+    <string name="appearance_shortcut_shuffle">Ħallat</string>
+    <string name="appearance_shortcut_more">Aktar</string>
+    <string name="appearance_shortcut_move_up">Mexxi %1$s ’il fuq</string>
+    <string name="appearance_shortcut_move_down">Mexxi %1$s ’l isfel</string>
+    <string name="home_section_layout">Tqassim tat-taqsima</string>
+    <string name="home_section_carousel">Karusell</string>
+    <string name="home_section_grid">Grilja</string>
+    <string name="home_section_compact_list">Lista kompatta</string>
+    <string name="home_section_add_pin">Waħħal mal-paġna ewlenija</string>
+    <string name="home_section_pin_playlist">Waħħal lista ta’ daqq</string>
+    <string name="home_section_pin_series">Waħħal sensiela ta’ awdjokotba</string>
+    <string name="home_section_unpin">Neħħi mill-paġna ewlenija</string>
+    <string name="home_section_nothing_to_pin">M’hemm xejn aktar x’twaħħal</string>
+    <string name="home_section_open_pin">Iftaħ</string>
 </resources>

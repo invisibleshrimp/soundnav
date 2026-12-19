@@ -14,6 +14,8 @@ enum class HomeSectionId(val id: String) {
     RecentlyAddedAudiobooks("recently_added_audiobooks"),
     RecentlyAddedSeries("recently_added_series"),
     NewestAuthors("newest_authors"),
+    PinnedPlaylist("pinned_playlist"),
+    PinnedSeries("pinned_series"),
     ;
 
     val titleRes: Int
@@ -29,16 +31,34 @@ enum class HomeSectionId(val id: String) {
             RecentlyAddedAudiobooks -> R.string.home_recently_added_audiobooks
             RecentlyAddedSeries -> R.string.home_recently_added_series
             NewestAuthors -> R.string.home_newest_authors
+            PinnedPlaylist -> R.string.home_section_pin_playlist
+            PinnedSeries -> R.string.home_section_pin_series
         }
+
+    val isPin: Boolean get() = this == PinnedPlaylist || this == PinnedSeries
 
     companion object {
         fun fromId(id: String): HomeSectionId? = entries.firstOrNull { it.id == id }
 
-        fun defaultConfig(): List<HomeSectionEntry> = entries.map { HomeSectionEntry(it, visible = true) }
+        fun defaultConfig(): List<HomeSectionEntry> = entries
+            .filterNot { it.isPin }
+            .map { HomeSectionEntry(it, visible = true) }
     }
 }
+
+enum class HomeSectionLayout(val labelRes: Int) {
+    Carousel(R.string.home_section_carousel),
+    Grid(R.string.home_section_grid),
+    CompactList(R.string.home_section_compact_list),
+}
+
+data class HomePin(val mediaId: String, val title: String, val serverScope: String)
 
 data class HomeSectionEntry(
     val id: HomeSectionId,
     val visible: Boolean,
-)
+    val layout: HomeSectionLayout = HomeSectionLayout.Carousel,
+    val pin: HomePin? = null,
+) {
+    val key: String get() = pin?.let { "${id.id}:${it.serverScope}:${it.mediaId}" } ?: id.id
+}

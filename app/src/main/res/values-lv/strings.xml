@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Atkārtot</string>
     <string name="player_repeat_label_all">Visu</string>
     <string name="player_repeat_label_one">Vienu</string>
+    <string name="appearance_player_shortcuts">Atskaņotāja saīsnes</string>
+    <string name="appearance_player_shortcuts_hint">Izvēlieties un sakārtojiet katra atskaņotāja pogas. Pārējās saīsnes ir sadaļā Vairāk.</string>
+    <string name="appearance_shortcut_shuffle">Jaukt</string>
+    <string name="appearance_shortcut_more">Vairāk</string>
+    <string name="appearance_shortcut_move_up">Pārvietot %1$s uz augšu</string>
+    <string name="appearance_shortcut_move_down">Pārvietot %1$s uz leju</string>
+    <string name="home_section_layout">Sadaļas izkārtojums</string>
+    <string name="home_section_carousel">Karuselis</string>
+    <string name="home_section_grid">Režģis</string>
+    <string name="home_section_compact_list">Kompakts saraksts</string>
+    <string name="home_section_add_pin">Piespraust sākumlapā</string>
+    <string name="home_section_pin_playlist">Piespraust atskaņošanas sarakstu</string>
+    <string name="home_section_pin_series">Piespraust audiogrāmatu sēriju</string>
+    <string name="home_section_unpin">Atspraust no sākumlapas</string>
+    <string name="home_section_nothing_to_pin">Nav citu piespraužamu vienumu</string>
+    <string name="home_section_open_pin">Atvērt</string>
 </resources>

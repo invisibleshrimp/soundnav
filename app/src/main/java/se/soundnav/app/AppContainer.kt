@@ -119,6 +119,14 @@ class AppContainer(context: Context) {
             books?.serverUrl.orEmpty(), books?.username.orEmpty(), books?.libraryId.orEmpty(), books?.token.orEmpty())
     }
 
+    fun homePlaylistScope(): String? = credentialsStore.getCredentials()?.let {
+        connectionScope(it.serverUrl, it.username)
+    }
+
+    fun homeSeriesScope(): String? = audiobookshelfCredentialsStore.getCredentials()?.let {
+        connectionScope(it.serverUrl, it.username, it.libraryId)
+    }
+
     fun isMusicTabVisible(): Boolean {
         return musicPreferenceStore.isTabEnabled() &&
             credentialsStore.hasCredentials()

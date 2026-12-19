@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Gjenta</string>
     <string name="player_repeat_label_all">Alle</string>
     <string name="player_repeat_label_one">Én</string>
+    <string name="appearance_player_shortcuts">Spillersnarveier</string>
+    <string name="appearance_player_shortcuts_hint">Velg og sorter knappene i hver spiller. Andre snarveier vises under Mer.</string>
+    <string name="appearance_shortcut_shuffle">Bland</string>
+    <string name="appearance_shortcut_more">Mer</string>
+    <string name="appearance_shortcut_move_up">Flytt %1$s opp</string>
+    <string name="appearance_shortcut_move_down">Flytt %1$s ned</string>
+    <string name="home_section_layout">Seksjonsoppsett</string>
+    <string name="home_section_carousel">Karusell</string>
+    <string name="home_section_grid">Rutenett</string>
+    <string name="home_section_compact_list">Kompakt liste</string>
+    <string name="home_section_add_pin">Fest på Hjem</string>
+    <string name="home_section_pin_playlist">Fest en spilleliste</string>
+    <string name="home_section_pin_series">Fest en lydbokserie</string>
+    <string name="home_section_unpin">Løsne fra Hjem</string>
+    <string name="home_section_nothing_to_pin">Ingenting mer å feste</string>
+    <string name="home_section_open_pin">Åpne</string>
 </resources>

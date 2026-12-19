@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Kartoti</string>
     <string name="player_repeat_label_all">Visus</string>
     <string name="player_repeat_label_one">Vieną</string>
+    <string name="appearance_player_shortcuts">Grotuvo spartieji veiksmai</string>
+    <string name="appearance_player_shortcuts_hint">Pasirinkite ir surikiuokite kiekvieno grotuvo mygtukus. Kiti veiksmai rodomi meniu Daugiau.</string>
+    <string name="appearance_shortcut_shuffle">Maišyti</string>
+    <string name="appearance_shortcut_more">Daugiau</string>
+    <string name="appearance_shortcut_move_up">Perkelti %1$s aukštyn</string>
+    <string name="appearance_shortcut_move_down">Perkelti %1$s žemyn</string>
+    <string name="home_section_layout">Skilties išdėstymas</string>
+    <string name="home_section_carousel">Karuselė</string>
+    <string name="home_section_grid">Tinklelis</string>
+    <string name="home_section_compact_list">Glaustas sąrašas</string>
+    <string name="home_section_add_pin">Prisegti pradžioje</string>
+    <string name="home_section_pin_playlist">Prisegti grojaraštį</string>
+    <string name="home_section_pin_series">Prisegti garsinių knygų seriją</string>
+    <string name="home_section_unpin">Atsegti nuo pradžios</string>
+    <string name="home_section_nothing_to_pin">Daugiau nėra ką prisegti</string>
+    <string name="home_section_open_pin">Atidaryti</string>
 </resources>

@@ -1153,4 +1153,20 @@
     <string name="player_repeat_label_off">Korda</string>
     <string name="player_repeat_label_all">Kõik</string>
     <string name="player_repeat_label_one">Üks</string>
+    <string name="appearance_player_shortcuts">Pleieri otseteed</string>
+    <string name="appearance_player_shortcuts_hint">Vali ja järjesta kummagi pleieri nupud. Ülejäänud otseteed leiad menüüst Rohkem.</string>
+    <string name="appearance_shortcut_shuffle">Juhuesitus</string>
+    <string name="appearance_shortcut_more">Rohkem</string>
+    <string name="appearance_shortcut_move_up">Liiguta %1$s üles</string>
+    <string name="appearance_shortcut_move_down">Liiguta %1$s alla</string>
+    <string name="home_section_layout">Jaotise paigutus</string>
+    <string name="home_section_carousel">Karussell</string>
+    <string name="home_section_grid">Ruudustik</string>
+    <string name="home_section_compact_list">Kompaktne loend</string>
+    <string name="home_section_add_pin">Kinnita avalehele</string>
+    <string name="home_section_pin_playlist">Kinnita esitusloend</string>
+    <string name="home_section_pin_series">Kinnita audioraamatusari</string>
+    <string name="home_section_unpin">Eemalda avalehelt</string>
+    <string name="home_section_nothing_to_pin">Rohkem pole midagi kinnitada</string>
+    <string name="home_section_open_pin">Ava</string>
 </resources>

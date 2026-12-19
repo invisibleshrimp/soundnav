@@ -1154,4 +1154,20 @@
     <string name="player_repeat_label_off">Повтаряне</string>
     <string name="player_repeat_label_all">Всички</string>
     <string name="player_repeat_label_one">Една</string>
+    <string name="appearance_player_shortcuts">Преки пътища в плейъра</string>
+    <string name="appearance_player_shortcuts_hint">Изберете и подредете бутоните на всеки плейър. Останалите са в Още.</string>
+    <string name="appearance_shortcut_shuffle">Разбъркване</string>
+    <string name="appearance_shortcut_more">Още</string>
+    <string name="appearance_shortcut_move_up">Преместване на %1$s нагоре</string>
+    <string name="appearance_shortcut_move_down">Преместване на %1$s надолу</string>
+    <string name="home_section_layout">Оформление на раздела</string>
+    <string name="home_section_carousel">Въртележка</string>
+    <string name="home_section_grid">Решетка</string>
+    <string name="home_section_compact_list">Компактен списък</string>
+    <string name="home_section_add_pin">Закачане на началния екран</string>
+    <string name="home_section_pin_playlist">Закачане на плейлист</string>
+    <string name="home_section_pin_series">Закачане на поредица аудиокниги</string>
+    <string name="home_section_unpin">Откачане от началния екран</string>
+    <string name="home_section_nothing_to_pin">Няма какво друго да закачите</string>
+    <string name="home_section_open_pin">Отваряне</string>
 </resources>
