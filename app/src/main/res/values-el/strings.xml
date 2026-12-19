@@ -1200,7 +1200,19 @@
     <string name="settings_mini_player_joined">Ενωμένο με την κάτω πλοήγηση</string>
     <string name="settings_mini_player_joined_hint">Το μικρό πρόγραμμα αναπαραγωγής και η κάτω πλοήγηση έχουν κοινό φόντο και χρώμα.</string>
     <string name="settings_home_color_backdrop">Απαλό χρωματικό φόντο</string>
-    <string name="settings_home_color_backdrop_hint">Συνδυάζει χρώματα στο πάνω μέρος της αρχικής οθόνης, ακόμη και πίσω από τη γραμμή κατάστασης.</string>
+    <string name="settings_home_color_backdrop_hint">Συνδυάζει χρώματα στο πάνω μέρος κάθε καρτέλας του κάτω μενού, ακόμη και πίσω από τη γραμμή κατάστασης.</string>
     <string name="settings_home_backdrop_colors">Χρώματα φόντου</string>
     <string name="settings_home_backdrop_variant">Χρωματική παραλλαγή %1$d</string>
+    <string name="settings_layout_common">Κοινές</string>
+    <string name="settings_layout_common_hint">Καρτέλες, αρχική καρτέλα, χρωματικό φόντο, κουμπιά φίλτρων και πεδίο αναζήτησης.</string>
+    <string name="settings_layout_bottom_nav">Κάτω μενού</string>
+    <string name="settings_layout_bottom_nav_hint">Χρώμα, εικονίδια, ετικέτες, ύψος και διαφάνεια.</string>
+    <string name="settings_layout_library">Εμφάνιση βιβλιοθήκης</string>
+    <string name="settings_layout_library_hint">Πυκνότητα, γωνίες εξωφύλλων και στυλ εξωφύλλων σε όλες τις βιβλιοθήκες.</string>
+    <string name="settings_layout_music">Διάταξη μουσικής</string>
+    <string name="settings_layout_music_hint">Μέγεθος εξωφύλλων και προβολή ειδών για τη μουσική.</string>
+    <string name="settings_layout_audiobooks">Διάταξη ηχοβιβλίων</string>
+    <string name="settings_layout_audiobooks_hint">Μέγεθος εξωφύλλων και πρόοδος ακρόασης για τα ηχοβιβλία.</string>
+    <string name="settings_layout_stats">Διάταξη στατιστικών</string>
+    <string name="settings_layout_stats_hint">Χρώματα γραφημάτων στην καρτέλα Στατιστικά.</string>
 </resources>

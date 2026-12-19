@@ -1216,7 +1216,19 @@
     <string name="settings_mini_player_joined">与底部导航栏相连</string>
     <string name="settings_mini_player_joined_hint">迷你播放器和底部导航栏共用相同的背景和颜色。</string>
     <string name="settings_home_color_backdrop">柔和彩色背景</string>
-    <string name="settings_home_color_backdrop_hint">在首页顶部混合色彩，并延伸至状态栏后方。</string>
+    <string name="settings_home_color_backdrop_hint">在底部菜单每个标签页的顶部混合色彩，并延伸至状态栏后方。</string>
     <string name="settings_home_backdrop_colors">背景颜色</string>
     <string name="settings_home_backdrop_variant">颜色方案 %1$d</string>
+    <string name="settings_layout_common">通用</string>
+    <string name="settings_layout_common_hint">标签页、启动标签页、彩色背景、筛选按钮和搜索栏。</string>
+    <string name="settings_layout_bottom_nav">底部菜单</string>
+    <string name="settings_layout_bottom_nav_hint">颜色、图标、标签、高度和透明度。</string>
+    <string name="settings_layout_library">媒体库外观</string>
+    <string name="settings_layout_library_hint">所有媒体库的密度、封面圆角和封面样式。</string>
+    <string name="settings_layout_music">音乐布局</string>
+    <string name="settings_layout_music_hint">音乐的封面大小和流派视图。</string>
+    <string name="settings_layout_audiobooks">有声书布局</string>
+    <string name="settings_layout_audiobooks_hint">有声书的封面大小和收听进度。</string>
+    <string name="settings_layout_stats">统计布局</string>
+    <string name="settings_layout_stats_hint">统计标签页上的图表颜色。</string>
 </resources>

@@ -73,8 +73,6 @@ fun HomeLayoutSettingsCard(
     onLayoutChanged: () -> Unit = {},
 ) {
     val homeSectionConfigStore = container.homeSectionConfigStore
-    val appPreferences = container.appPreferenceStore
-    val appearance by appPreferences.appearanceOptions.collectAsState()
     var sections by remember { mutableStateOf(homeSectionConfigStore.getConfig()) }
     var picker by rememberSaveable { mutableStateOf<HomeSectionId?>(null) }
     val playlistScope = container.homePlaylistScope()
@@ -97,40 +95,6 @@ fun HomeLayoutSettingsCard(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-        }
-        SettingsToggleRow(
-            title = stringResource(R.string.settings_home_color_backdrop),
-            subtitle = stringResource(R.string.settings_home_color_backdrop_hint),
-            checked = appearance.homeColorBackdrop,
-            onCheckedChange = { enabled ->
-                appPreferences.setAppearanceOptions(appPreferences.appearanceOptions.value.copy(homeColorBackdrop = enabled))
-            },
-            showDivider = true,
-        )
-        if (appearance.homeColorBackdrop) {
-            val colors = LocalSoundnavColors.current
-            val accent = SoundnavPurple
-            SettingsGroupContent(showDivider = true) {
-                Box(
-                    modifier = Modifier.fillMaxWidth().height(96.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .homeColorBackdrop(colors.background, colors.isDark, appearance.homeBackdropStyle, accent),
-                )
-            }
-            SettingsFieldBlock(
-                title = stringResource(R.string.settings_home_backdrop_colors),
-                showDivider = true,
-            ) {
-                HomeBackdropStylePicker(
-                    selected = appearance.homeBackdropStyle,
-                    accent = accent,
-                    onSelected = { style ->
-                        appPreferences.setAppearanceOptions(
-                            appPreferences.appearanceOptions.value.copy(homeBackdropStyle = style),
-                        )
-                    },
-                )
-            }
         }
         if (playlistScope != null) {
             SettingsClickRow(
@@ -195,6 +159,49 @@ fun HomeLayoutSettingsCard(
                 picker = null
             },
         )
+    }
+}
+
+/**
+ * Settings → Layout & navigation → Common: the soft colour backdrop shown behind every
+ * bottom-menu tab, with a preview and its colour sets.
+ */
+@Composable
+fun ColorBackdropSettings(container: AppContainer) {
+    val appPreferences = container.appPreferenceStore
+    val appearance by appPreferences.appearanceOptions.collectAsState()
+    SettingsHubSection(title = stringResource(R.string.settings_home_color_backdrop)) {
+        SettingsToggleRow(
+            title = stringResource(R.string.settings_home_color_backdrop),
+            subtitle = stringResource(R.string.settings_home_color_backdrop_hint),
+            checked = appearance.homeColorBackdrop,
+            onCheckedChange = { enabled ->
+                appPreferences.setAppearanceOptions(appPreferences.appearanceOptions.value.copy(homeColorBackdrop = enabled))
+            },
+            showDivider = appearance.homeColorBackdrop,
+        )
+        if (appearance.homeColorBackdrop) {
+            val colors = LocalSoundnavColors.current
+            val accent = SoundnavPurple
+            SettingsGroupContent(showDivider = true) {
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(96.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .homeColorBackdrop(colors.background, colors.isDark, appearance.homeBackdropStyle, accent),
+                )
+            }
+            SettingsFieldBlock(title = stringResource(R.string.settings_home_backdrop_colors)) {
+                HomeBackdropStylePicker(
+                    selected = appearance.homeBackdropStyle,
+                    accent = accent,
+                    onSelected = { style ->
+                        appPreferences.setAppearanceOptions(
+                            appPreferences.appearanceOptions.value.copy(homeBackdropStyle = style),
+                        )
+                    },
+                )
+            }
+        }
     }
 }
 

@@ -1272,7 +1272,19 @@
     <string name="settings_mini_player_joined">Joined to bottom navigation</string>
     <string name="settings_mini_player_joined_hint">The mini player and bottom navigation share the same background and colour.</string>
     <string name="settings_home_color_backdrop">Soft colour backdrop</string>
-    <string name="settings_home_color_backdrop_hint">Blend colours at the top of Home, including behind the status bar.</string>
+    <string name="settings_home_color_backdrop_hint">Blend colours at the top of every tab in the bottom menu, including behind the status bar.</string>
     <string name="settings_home_backdrop_colors">Backdrop colours</string>
     <string name="settings_home_backdrop_variant">Colour variant %1$d</string>
+    <string name="settings_layout_common">Common</string>
+    <string name="settings_layout_common_hint">Tabs, start tab, colour backdrop, filter buttons and search field.</string>
+    <string name="settings_layout_bottom_nav">Bottom menu</string>
+    <string name="settings_layout_bottom_nav_hint">Colour, icons, labels, height and transparency.</string>
+    <string name="settings_layout_library">Library look</string>
+    <string name="settings_layout_library_hint">Density, cover corners and artwork in every library.</string>
+    <string name="settings_layout_music">Music layout</string>
+    <string name="settings_layout_music_hint">Cover size and genre view for music.</string>
+    <string name="settings_layout_audiobooks">Audiobook layout</string>
+    <string name="settings_layout_audiobooks_hint">Cover size and listening progress for audiobooks.</string>
+    <string name="settings_layout_stats">Stats layout</string>
+    <string name="settings_layout_stats_hint">Chart colours on the Stats tab.</string>
 </resources>

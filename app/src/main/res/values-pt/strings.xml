@@ -1200,7 +1200,19 @@
     <string name="settings_mini_player_joined">Unido à navegação inferior</string>
     <string name="settings_mini_player_joined_hint">O minileitor e a navegação inferior partilham o fundo e a cor.</string>
     <string name="settings_home_color_backdrop">Fundo de cores suaves</string>
-    <string name="settings_home_color_backdrop_hint">Mistura as cores no topo da página inicial, incluindo atrás da barra de estado.</string>
+    <string name="settings_home_color_backdrop_hint">Mistura as cores no topo de cada separador do menu inferior, incluindo atrás da barra de estado.</string>
     <string name="settings_home_backdrop_colors">Cores do fundo</string>
     <string name="settings_home_backdrop_variant">Variante de cor %1$d</string>
+    <string name="settings_layout_common">Geral</string>
+    <string name="settings_layout_common_hint">Separadores, separador inicial, fundo colorido, botões de filtro e campo de pesquisa.</string>
+    <string name="settings_layout_bottom_nav">Menu inferior</string>
+    <string name="settings_layout_bottom_nav_hint">Cor, ícones, etiquetas, altura e transparência.</string>
+    <string name="settings_layout_library">Aspeto da biblioteca</string>
+    <string name="settings_layout_library_hint">Densidade, cantos das capas e estilo das capas em todas as bibliotecas.</string>
+    <string name="settings_layout_music">Esquema de música</string>
+    <string name="settings_layout_music_hint">Tamanho das capas e vista de géneros para música.</string>
+    <string name="settings_layout_audiobooks">Esquema de audiolivros</string>
+    <string name="settings_layout_audiobooks_hint">Tamanho das capas e progresso de audição para audiolivros.</string>
+    <string name="settings_layout_stats">Esquema de estatísticas</string>
+    <string name="settings_layout_stats_hint">Cores dos gráficos no separador Estatísticas.</string>
 </resources>

@@ -1200,7 +1200,19 @@
     <string name="settings_mini_player_joined">Unit cu bara de navigare de jos</string>
     <string name="settings_mini_player_joined_hint">Miniplayerul și bara de navigare de jos au același fundal și aceeași culoare.</string>
     <string name="settings_home_color_backdrop">Fundal cu culori estompate</string>
-    <string name="settings_home_color_backdrop_hint">Îmbină culorile în partea de sus a paginii principale, inclusiv în spatele barei de stare.</string>
+    <string name="settings_home_color_backdrop_hint">Îmbină culorile în partea de sus a fiecărei file din meniul de jos, inclusiv în spatele barei de stare.</string>
     <string name="settings_home_backdrop_colors">Culorile fundalului</string>
     <string name="settings_home_backdrop_variant">Variantă de culoare %1$d</string>
+    <string name="settings_layout_common">General</string>
+    <string name="settings_layout_common_hint">File, fila de pornire, fundal colorat, butoane de filtrare și câmp de căutare.</string>
+    <string name="settings_layout_bottom_nav">Meniul de jos</string>
+    <string name="settings_layout_bottom_nav_hint">Culoare, pictograme, etichete, înălțime și transparență.</string>
+    <string name="settings_layout_library">Aspectul bibliotecii</string>
+    <string name="settings_layout_library_hint">Densitate, colțurile copertelor și stilul copertelor în toate bibliotecile.</string>
+    <string name="settings_layout_music">Aspect muzică</string>
+    <string name="settings_layout_music_hint">Dimensiunea copertelor și vizualizarea genurilor pentru muzică.</string>
+    <string name="settings_layout_audiobooks">Aspect cărți audio</string>
+    <string name="settings_layout_audiobooks_hint">Dimensiunea copertelor și progresul ascultării pentru cărțile audio.</string>
+    <string name="settings_layout_stats">Aspect statistici</string>
+    <string name="settings_layout_stats_hint">Culorile graficelor din fila Statistici.</string>
 </resources>

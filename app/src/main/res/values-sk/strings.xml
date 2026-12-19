@@ -1200,7 +1200,19 @@
     <string name="settings_mini_player_joined">Spojený so spodnou navigáciou</string>
     <string name="settings_mini_player_joined_hint">Miniprehrávač a spodná navigácia majú spoločné pozadie a farbu.</string>
     <string name="settings_home_color_backdrop">Jemné farebné pozadie</string>
-    <string name="settings_home_color_backdrop_hint">Prelína farby v hornej časti domovskej stránky aj za stavovým riadkom.</string>
+    <string name="settings_home_color_backdrop_hint">Prelína farby v hornej časti každej karty spodnej ponuky aj za stavovým riadkom.</string>
     <string name="settings_home_backdrop_colors">Farby pozadia</string>
     <string name="settings_home_backdrop_variant">Farebný variant %1$d</string>
+    <string name="settings_layout_common">Spoločné</string>
+    <string name="settings_layout_common_hint">Karty, úvodná karta, farebné pozadie, filtrovacie tlačidlá a vyhľadávacie pole.</string>
+    <string name="settings_layout_bottom_nav">Spodná ponuka</string>
+    <string name="settings_layout_bottom_nav_hint">Farba, ikony, popisy, výška a priehľadnosť.</string>
+    <string name="settings_layout_library">Vzhľad knižnice</string>
+    <string name="settings_layout_library_hint">Hustota, rohy obalov a štýl obalov vo všetkých knižniciach.</string>
+    <string name="settings_layout_music">Rozloženie hudby</string>
+    <string name="settings_layout_music_hint">Veľkosť obalov a zobrazenie žánrov pre hudbu.</string>
+    <string name="settings_layout_audiobooks">Rozloženie audiokníh</string>
+    <string name="settings_layout_audiobooks_hint">Veľkosť obalov a priebeh počúvania pre audioknihy.</string>
+    <string name="settings_layout_stats">Rozloženie štatistík</string>
+    <string name="settings_layout_stats_hint">Farby grafov na karte Štatistiky.</string>
 </resources>

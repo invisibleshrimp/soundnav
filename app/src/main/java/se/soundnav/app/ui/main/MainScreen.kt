@@ -637,7 +637,8 @@ internal fun MainScreen(
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
-    val showHomeColorBackdrop = currentRoute == SoundnavDestination.Home.route &&
+    // The soft colour backdrop shows on every bottom-menu tab (Home, Search, Music, Audiobooks, Stats).
+    val showHomeColorBackdrop = isBottomTabRoute(currentRoute) &&
         LocalAppearanceOptions.current.homeColorBackdrop
     val isHomeBackdropExposed = showHomeColorBackdrop && !showFullScreenPlayer &&
         drawerState.currentValue == DrawerValue.Closed && drawerState.targetValue == DrawerValue.Closed

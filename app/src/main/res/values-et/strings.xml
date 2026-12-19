@@ -1200,7 +1200,19 @@
     <string name="settings_mini_player_joined">Ühendatud alumise ribaga</string>
     <string name="settings_mini_player_joined_hint">Minipleieril ja alumisel navigeerimisribal on ühine taust ja värv.</string>
     <string name="settings_home_color_backdrop">Pehme värvitaust</string>
-    <string name="settings_home_color_backdrop_hint">Hajuta värvid avalehe ülaosas, ka olekuriba taga.</string>
+    <string name="settings_home_color_backdrop_hint">Hajuta värvid alumise menüü iga vahekaardi ülaosas, ka olekuriba taga.</string>
     <string name="settings_home_backdrop_colors">Taustavärvid</string>
     <string name="settings_home_backdrop_variant">Värvivariant %1$d</string>
+    <string name="settings_layout_common">Üldine</string>
+    <string name="settings_layout_common_hint">Vahekaardid, algvahekaart, värvitaust, filtrinupud ja otsinguväli.</string>
+    <string name="settings_layout_bottom_nav">Alumine menüü</string>
+    <string name="settings_layout_bottom_nav_hint">Värv, ikoonid, sildid, kõrgus ja läbipaistvus.</string>
+    <string name="settings_layout_library">Teegi välimus</string>
+    <string name="settings_layout_library_hint">Tihedus, kaanenurgad ja kaanestiil kõigis teekides.</string>
+    <string name="settings_layout_music">Muusika paigutus</string>
+    <string name="settings_layout_music_hint">Kaane suurus ja žanrivaade muusikale.</string>
+    <string name="settings_layout_audiobooks">Audioraamatute paigutus</string>
+    <string name="settings_layout_audiobooks_hint">Kaane suurus ja kuulamise edenemine audioraamatutele.</string>
+    <string name="settings_layout_stats">Statistika paigutus</string>
+    <string name="settings_layout_stats_hint">Diagrammide värvid statistika vahekaardil.</string>
 </resources>

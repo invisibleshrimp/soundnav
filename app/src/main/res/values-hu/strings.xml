@@ -1200,7 +1200,19 @@
     <string name="settings_mini_player_joined">Az alsó navigációhoz kapcsolva</string>
     <string name="settings_mini_player_joined_hint">A minilejátszó és az alsó navigáció háttere és színe közös.</string>
     <string name="settings_home_color_backdrop">Lágy színes háttér</string>
-    <string name="settings_home_color_backdrop_hint">Elmosódó színek a kezdőlap tetején, az állapotsáv mögött is.</string>
+    <string name="settings_home_color_backdrop_hint">Elmosódó színek az alsó menü minden lapjának tetején, az állapotsáv mögött is.</string>
     <string name="settings_home_backdrop_colors">Háttérszínek</string>
     <string name="settings_home_backdrop_variant">Színváltozat %1$d</string>
+    <string name="settings_layout_common">Közös</string>
+    <string name="settings_layout_common_hint">Lapok, kezdőlap, színes háttér, szűrőgombok és keresőmező.</string>
+    <string name="settings_layout_bottom_nav">Alsó menü</string>
+    <string name="settings_layout_bottom_nav_hint">Szín, ikonok, feliratok, magasság és átlátszóság.</string>
+    <string name="settings_layout_library">Könyvtár megjelenése</string>
+    <string name="settings_layout_library_hint">Sűrűség, borítósarkok és borítóstílus minden könyvtárban.</string>
+    <string name="settings_layout_music">Zene elrendezése</string>
+    <string name="settings_layout_music_hint">Borítóméret és műfajnézet a zenékhez.</string>
+    <string name="settings_layout_audiobooks">Hangoskönyvek elrendezése</string>
+    <string name="settings_layout_audiobooks_hint">Borítóméret és hallgatási előrehaladás a hangoskönyvekhez.</string>
+    <string name="settings_layout_stats">Statisztika elrendezése</string>
+    <string name="settings_layout_stats_hint">Diagramszínek a Statisztika lapon.</string>
 </resources>

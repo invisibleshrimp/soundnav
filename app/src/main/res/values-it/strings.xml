@@ -1200,7 +1200,19 @@
     <string name="settings_mini_player_joined">Unito alla navigazione in basso</string>
     <string name="settings_mini_player_joined_hint">Il mini lettore e la navigazione in basso condividono sfondo e colore.</string>
     <string name="settings_home_color_backdrop">Sfondo dai colori tenui</string>
-    <string name="settings_home_color_backdrop_hint">Sfuma i colori nella parte superiore della Home, anche dietro la barra di stato.</string>
+    <string name="settings_home_color_backdrop_hint">Sfuma i colori nella parte superiore di ogni scheda del menu in basso, anche dietro la barra di stato.</string>
     <string name="settings_home_backdrop_colors">Colori dello sfondo</string>
     <string name="settings_home_backdrop_variant">Variante di colore %1$d</string>
+    <string name="settings_layout_common">Generale</string>
+    <string name="settings_layout_common_hint">Schede, scheda iniziale, sfondo colorato, pulsanti filtro e campo di ricerca.</string>
+    <string name="settings_layout_bottom_nav">Menu in basso</string>
+    <string name="settings_layout_bottom_nav_hint">Colore, icone, etichette, altezza e trasparenza.</string>
+    <string name="settings_layout_library">Aspetto della libreria</string>
+    <string name="settings_layout_library_hint">Densità, angoli delle copertine e stile delle copertine in tutte le librerie.</string>
+    <string name="settings_layout_music">Layout musica</string>
+    <string name="settings_layout_music_hint">Dimensione delle copertine e vista dei generi per la musica.</string>
+    <string name="settings_layout_audiobooks">Layout audiolibri</string>
+    <string name="settings_layout_audiobooks_hint">Dimensione delle copertine e avanzamento di ascolto per gli audiolibri.</string>
+    <string name="settings_layout_stats">Layout statistiche</string>
+    <string name="settings_layout_stats_hint">Colori dei grafici nella scheda Statistiche.</string>
 </resources>

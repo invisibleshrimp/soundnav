@@ -1200,7 +1200,19 @@
     <string name="settings_mini_player_joined">Savienots ar apakšējo navigāciju</string>
     <string name="settings_mini_player_joined_hint">Mini atskaņotājam un apakšējai navigācijai ir kopīgs fons un krāsa.</string>
     <string name="settings_home_color_backdrop">Maigs krāsu fons</string>
-    <string name="settings_home_color_backdrop_hint">Sapludini krāsas sākumlapas augšdaļā, arī aiz statusa joslas.</string>
+    <string name="settings_home_color_backdrop_hint">Sapludini krāsas katras apakšējās izvēlnes cilnes augšdaļā, arī aiz statusa joslas.</string>
     <string name="settings_home_backdrop_colors">Fona krāsas</string>
     <string name="settings_home_backdrop_variant">Krāsu variants %1$d</string>
+    <string name="settings_layout_common">Kopīgie</string>
+    <string name="settings_layout_common_hint">Cilnes, sākuma cilne, krāsu fons, filtru pogas un meklēšanas lauks.</string>
+    <string name="settings_layout_bottom_nav">Apakšējā izvēlne</string>
+    <string name="settings_layout_bottom_nav_hint">Krāsa, ikonas, nosaukumi, augstums un caurspīdīgums.</string>
+    <string name="settings_layout_library">Bibliotēkas izskats</string>
+    <string name="settings_layout_library_hint">Blīvums, vāciņu stūri un vāciņu stils visās bibliotēkās.</string>
+    <string name="settings_layout_music">Mūzikas izkārtojums</string>
+    <string name="settings_layout_music_hint">Vāciņu izmērs un žanru skats mūzikai.</string>
+    <string name="settings_layout_audiobooks">Audiogrāmatu izkārtojums</string>
+    <string name="settings_layout_audiobooks_hint">Vāciņu izmērs un klausīšanās progress audiogrāmatām.</string>
+    <string name="settings_layout_stats">Statistikas izkārtojums</string>
+    <string name="settings_layout_stats_hint">Diagrammu krāsas cilnē Statistika.</string>
 </resources>

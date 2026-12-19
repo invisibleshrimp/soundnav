@@ -1200,7 +1200,19 @@
     <string name="settings_mini_player_joined">Połączony z dolną nawigacją</string>
     <string name="settings_mini_player_joined_hint">Miniplayer i dolna nawigacja mają wspólne tło i kolor.</string>
     <string name="settings_home_color_backdrop">Miękkie kolorowe tło</string>
-    <string name="settings_home_color_backdrop_hint">Łączy kolory u góry strony głównej, także za paskiem stanu.</string>
+    <string name="settings_home_color_backdrop_hint">Łączy kolory u góry każdej karty dolnego menu, także za paskiem stanu.</string>
     <string name="settings_home_backdrop_colors">Kolory tła</string>
     <string name="settings_home_backdrop_variant">Wariant kolorów %1$d</string>
+    <string name="settings_layout_common">Wspólne</string>
+    <string name="settings_layout_common_hint">Karty, karta startowa, kolorowe tło, przyciski filtrów i pole wyszukiwania.</string>
+    <string name="settings_layout_bottom_nav">Dolne menu</string>
+    <string name="settings_layout_bottom_nav_hint">Kolor, ikony, etykiety, wysokość i przezroczystość.</string>
+    <string name="settings_layout_library">Wygląd biblioteki</string>
+    <string name="settings_layout_library_hint">Gęstość, rogi okładek i styl okładek we wszystkich bibliotekach.</string>
+    <string name="settings_layout_music">Układ muzyki</string>
+    <string name="settings_layout_music_hint">Rozmiar okładek i widok gatunków dla muzyki.</string>
+    <string name="settings_layout_audiobooks">Układ audiobooków</string>
+    <string name="settings_layout_audiobooks_hint">Rozmiar okładek i postęp słuchania dla audiobooków.</string>
+    <string name="settings_layout_stats">Układ statystyk</string>
+    <string name="settings_layout_stats_hint">Kolory wykresów na karcie Statystyki.</string>
 </resources>

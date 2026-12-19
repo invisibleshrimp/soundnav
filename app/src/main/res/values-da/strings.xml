@@ -1201,7 +1201,19 @@
     <string name="settings_mini_player_joined">Forbundet med bundmenuen</string>
     <string name="settings_mini_player_joined_hint">Miniafspilleren og bundmenuen deler baggrund og farve.</string>
     <string name="settings_home_color_backdrop">Blød farvebaggrund</string>
-    <string name="settings_home_color_backdrop_hint">Lad farverne tone ud øverst på Hjem, også bag statuslinjen.</string>
+    <string name="settings_home_color_backdrop_hint">Lad farverne tone ud øverst på alle faner i bundmenuen, også bag statuslinjen.</string>
     <string name="settings_home_backdrop_colors">Baggrundsfarver</string>
     <string name="settings_home_backdrop_variant">Farvevariant %1$d</string>
+    <string name="settings_layout_common">Fælles</string>
+    <string name="settings_layout_common_hint">Faner, startfane, farvebaggrund, filterknapper og søgefelt.</string>
+    <string name="settings_layout_bottom_nav">Bundmenu</string>
+    <string name="settings_layout_bottom_nav_hint">Farve, ikoner, etiketter, højde og gennemsigtighed.</string>
+    <string name="settings_layout_library">Biblioteksudseende</string>
+    <string name="settings_layout_library_hint">Tæthed, coverhjørner og coverstil i alle biblioteker.</string>
+    <string name="settings_layout_music">Musiklayout</string>
+    <string name="settings_layout_music_hint">Coverstørrelse og genrevisning for musik.</string>
+    <string name="settings_layout_audiobooks">Lydbogslayout</string>
+    <string name="settings_layout_audiobooks_hint">Coverstørrelse og lytteforløb for lydbøger.</string>
+    <string name="settings_layout_stats">Statistiklayout</string>
+    <string name="settings_layout_stats_hint">Diagramfarver på fanen Statistik.</string>
 </resources>

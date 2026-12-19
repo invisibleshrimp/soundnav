@@ -1200,7 +1200,19 @@
     <string name="settings_mini_player_joined">Ceangailte leis an nascleanúint íochtarach</string>
     <string name="settings_mini_player_joined_hint">Tá an cúlra agus an dath céanna ag an mionseinnteoir agus ag an nascleanúint íochtarach.</string>
     <string name="settings_home_color_backdrop">Cúlra le dathanna boga</string>
-    <string name="settings_home_color_backdrop_hint">Cumaisc dathanna ag barr an leathanaigh baile, taobh thiar den bharra stádais freisin.</string>
+    <string name="settings_home_color_backdrop_hint">Cumaisc dathanna ag barr gach cluaisín sa roghchlár íochtair, taobh thiar den bharra stádais freisin.</string>
     <string name="settings_home_backdrop_colors">Dathanna an chúlra</string>
     <string name="settings_home_backdrop_variant">Leagan datha %1$d</string>
+    <string name="settings_layout_common">Coitianta</string>
+    <string name="settings_layout_common_hint">Cluaisíní, cluaisín tosaigh, cúlra daite, cnaipí scagaire agus réimse cuardaigh.</string>
+    <string name="settings_layout_bottom_nav">Roghchlár íochtair</string>
+    <string name="settings_layout_bottom_nav_hint">Dath, deilbhíní, lipéid, airde agus trédhearcacht.</string>
+    <string name="settings_layout_library">Cuma na leabharlainne</string>
+    <string name="settings_layout_library_hint">Dlús, coirnéil clúdach agus stíl clúdach i ngach leabharlann.</string>
+    <string name="settings_layout_music">Leagan amach ceoil</string>
+    <string name="settings_layout_music_hint">Méid clúdach agus amharc seánraí don cheol.</string>
+    <string name="settings_layout_audiobooks">Leagan amach closleabhar</string>
+    <string name="settings_layout_audiobooks_hint">Méid clúdach agus dul chun cinn éisteachta do chloisleabhair.</string>
+    <string name="settings_layout_stats">Leagan amach staitisticí</string>
+    <string name="settings_layout_stats_hint">Dathanna cairteacha ar an gcluaisín Staitisticí.</string>
 </resources>

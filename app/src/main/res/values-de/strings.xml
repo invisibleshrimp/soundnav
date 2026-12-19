@@ -1201,7 +1201,19 @@
     <string name="settings_mini_player_joined">Mit unterer Navigation verbunden</string>
     <string name="settings_mini_player_joined_hint">Miniplayer und untere Navigation haben denselben Hintergrund und dieselbe Farbe.</string>
     <string name="settings_home_color_backdrop">Sanfter Farbhintergrund</string>
-    <string name="settings_home_color_backdrop_hint">Farbverläufe am oberen Rand der Startseite anzeigen, auch hinter der Statusleiste.</string>
+    <string name="settings_home_color_backdrop_hint">Farbverläufe oben auf allen Tabs der unteren Leiste anzeigen, auch hinter der Statusleiste.</string>
     <string name="settings_home_backdrop_colors">Hintergrundfarben</string>
     <string name="settings_home_backdrop_variant">Farbvariante %1$d</string>
+    <string name="settings_layout_common">Allgemein</string>
+    <string name="settings_layout_common_hint">Tabs, Starttab, Farbhintergrund, Filterknöpfe und Suchfeld.</string>
+    <string name="settings_layout_bottom_nav">Untere Leiste</string>
+    <string name="settings_layout_bottom_nav_hint">Farbe, Symbole, Beschriftungen, Höhe und Transparenz.</string>
+    <string name="settings_layout_library">Bibliotheksansicht</string>
+    <string name="settings_layout_library_hint">Dichte, Coverecken und Coverstil in allen Bibliotheken.</string>
+    <string name="settings_layout_music">Musik-Layout</string>
+    <string name="settings_layout_music_hint">Covergröße und Genreansicht für Musik.</string>
+    <string name="settings_layout_audiobooks">Hörbuch-Layout</string>
+    <string name="settings_layout_audiobooks_hint">Covergröße und Hörfortschritt für Hörbücher.</string>
+    <string name="settings_layout_stats">Statistik-Layout</string>
+    <string name="settings_layout_stats_hint">Diagrammfarben im Statistik-Tab.</string>
 </resources>

@@ -1216,7 +1216,19 @@
     <string name="settings_mini_player_joined">Unido a la navegación inferior</string>
     <string name="settings_mini_player_joined_hint">El minirreproductor y la navegación inferior comparten fondo y color.</string>
     <string name="settings_home_color_backdrop">Fondo de colores suaves</string>
-    <string name="settings_home_color_backdrop_hint">Mezcla colores en la parte superior de Inicio, también detrás de la barra de estado.</string>
+    <string name="settings_home_color_backdrop_hint">Mezcla colores en la parte superior de cada pestaña del menú inferior, también detrás de la barra de estado.</string>
     <string name="settings_home_backdrop_colors">Colores del fondo</string>
     <string name="settings_home_backdrop_variant">Variante de color %1$d</string>
+    <string name="settings_layout_common">General</string>
+    <string name="settings_layout_common_hint">Pestañas, pestaña de inicio, fondo de color, botones de filtro y campo de búsqueda.</string>
+    <string name="settings_layout_bottom_nav">Menú inferior</string>
+    <string name="settings_layout_bottom_nav_hint">Color, iconos, etiquetas, altura y transparencia.</string>
+    <string name="settings_layout_library">Aspecto de la biblioteca</string>
+    <string name="settings_layout_library_hint">Densidad, esquinas de portadas y estilo de portadas en todas las bibliotecas.</string>
+    <string name="settings_layout_music">Diseño de música</string>
+    <string name="settings_layout_music_hint">Tamaño de portada y vista de géneros para música.</string>
+    <string name="settings_layout_audiobooks">Diseño de audiolibros</string>
+    <string name="settings_layout_audiobooks_hint">Tamaño de portada y progreso de escucha para audiolibros.</string>
+    <string name="settings_layout_stats">Diseño de estadísticas</string>
+    <string name="settings_layout_stats_hint">Colores de los gráficos en la pestaña Estadísticas.</string>
 </resources>

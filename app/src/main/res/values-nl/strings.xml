@@ -1200,7 +1200,19 @@
     <string name="settings_mini_player_joined">Verbonden met de onderste navigatie</string>
     <string name="settings_mini_player_joined_hint">De minispeler en de onderste navigatie delen dezelfde achtergrond en kleur.</string>
     <string name="settings_home_color_backdrop">Zachte gekleurde achtergrond</string>
-    <string name="settings_home_color_backdrop_hint">Laat kleuren bovenaan Start in elkaar overlopen, ook achter de statusbalk.</string>
+    <string name="settings_home_color_backdrop_hint">Laat kleuren bovenaan elk tabblad van het onderste menu in elkaar overlopen, ook achter de statusbalk.</string>
     <string name="settings_home_backdrop_colors">Achtergrondkleuren</string>
     <string name="settings_home_backdrop_variant">Kleurvariant %1$d</string>
+    <string name="settings_layout_common">Algemeen</string>
+    <string name="settings_layout_common_hint">Tabbladen, starttabblad, gekleurde achtergrond, filterknoppen en zoekveld.</string>
+    <string name="settings_layout_bottom_nav">Onderste menu</string>
+    <string name="settings_layout_bottom_nav_hint">Kleur, pictogrammen, labels, hoogte en transparantie.</string>
+    <string name="settings_layout_library">Bibliotheekweergave</string>
+    <string name="settings_layout_library_hint">Dichtheid, hoeken van hoezen en hoesstijl in alle bibliotheken.</string>
+    <string name="settings_layout_music">Muziekindeling</string>
+    <string name="settings_layout_music_hint">Hoesgrootte en genreweergave voor muziek.</string>
+    <string name="settings_layout_audiobooks">Luisterboekindeling</string>
+    <string name="settings_layout_audiobooks_hint">Hoesgrootte en luistervoortgang voor luisterboeken.</string>
+    <string name="settings_layout_stats">Statistiekindeling</string>
+    <string name="settings_layout_stats_hint">Grafiekkleuren op het tabblad Statistieken.</string>
 </resources>

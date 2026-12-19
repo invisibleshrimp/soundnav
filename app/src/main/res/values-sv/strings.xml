@@ -1263,7 +1263,19 @@
     <string name="settings_mini_player_joined">Sitter ihop med bottenmenyn</string>
     <string name="settings_mini_player_joined_hint">Minispelaren och bottenmenyn bildar en sammanhängande yta med samma färg.</string>
     <string name="settings_home_color_backdrop">Mjuk färgbakgrund</string>
-    <string name="settings_home_color_backdrop_hint">Låt färger tona ut från toppen av Hem och synas bakom statusfältet.</string>
+    <string name="settings_home_color_backdrop_hint">Låt färger tona ut från toppen av alla flikar i bottenmenyn och synas bakom statusfältet.</string>
     <string name="settings_home_backdrop_colors">Bakgrundsfärger</string>
     <string name="settings_home_backdrop_variant">Färgvariant %1$d</string>
+    <string name="settings_layout_common">Gemensamt</string>
+    <string name="settings_layout_common_hint">Flikar, startflik, färgbakgrund, filterknappar och sökfält.</string>
+    <string name="settings_layout_bottom_nav">Bottenmeny</string>
+    <string name="settings_layout_bottom_nav_hint">Färg, ikoner, etiketter, höjd och genomskinlighet.</string>
+    <string name="settings_layout_library">Biblioteksutseende</string>
+    <string name="settings_layout_library_hint">Täthet, omslagshörn och omslagsstil i alla bibliotek.</string>
+    <string name="settings_layout_music">Musiklayout</string>
+    <string name="settings_layout_music_hint">Omslagsstorlek och genrevy för musik.</string>
+    <string name="settings_layout_audiobooks">Ljudbokslayout</string>
+    <string name="settings_layout_audiobooks_hint">Omslagsstorlek och lyssningsförlopp för ljudböcker.</string>
+    <string name="settings_layout_stats">Statistiklayout</string>
+    <string name="settings_layout_stats_hint">Diagramfärger på fliken Statistik.</string>
 </resources>

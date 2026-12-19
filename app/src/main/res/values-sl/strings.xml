@@ -1200,7 +1200,19 @@
     <string name="settings_mini_player_joined">Združen s spodnjo navigacijo</string>
     <string name="settings_mini_player_joined_hint">Mini predvajalnik in spodnja navigacija imata skupno ozadje in barvo.</string>
     <string name="settings_home_color_backdrop">Mehko barvno ozadje</string>
-    <string name="settings_home_color_backdrop_hint">Prelije barve na vrhu začetne strani, tudi za vrstico stanja.</string>
+    <string name="settings_home_color_backdrop_hint">Prelije barve na vrhu vsakega zavihka spodnjega menija, tudi za vrstico stanja.</string>
     <string name="settings_home_backdrop_colors">Barve ozadja</string>
     <string name="settings_home_backdrop_variant">Barvna različica %1$d</string>
+    <string name="settings_layout_common">Skupno</string>
+    <string name="settings_layout_common_hint">Zavihki, začetni zavihek, barvno ozadje, gumbi za filtre in iskalno polje.</string>
+    <string name="settings_layout_bottom_nav">Spodnji meni</string>
+    <string name="settings_layout_bottom_nav_hint">Barva, ikone, oznake, višina in prosojnost.</string>
+    <string name="settings_layout_library">Videz knjižnice</string>
+    <string name="settings_layout_library_hint">Gostota, vogali naslovnic in slog naslovnic v vseh knjižnicah.</string>
+    <string name="settings_layout_music">Postavitev glasbe</string>
+    <string name="settings_layout_music_hint">Velikost naslovnic in pogled zvrsti za glasbo.</string>
+    <string name="settings_layout_audiobooks">Postavitev zvočnih knjig</string>
+    <string name="settings_layout_audiobooks_hint">Velikost naslovnic in napredek poslušanja za zvočne knjige.</string>
+    <string name="settings_layout_stats">Postavitev statistike</string>
+    <string name="settings_layout_stats_hint">Barve grafikonov na zavihku Statistika.</string>
 </resources>

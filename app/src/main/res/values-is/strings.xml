@@ -1200,7 +1200,19 @@
     <string name="settings_mini_player_joined">Tengt neðri valmynd</string>
     <string name="settings_mini_player_joined_hint">Smáspilarinn og neðri valmyndin hafa sama bakgrunn og lit.</string>
     <string name="settings_home_color_backdrop">Mjúkur litabakgrunnur</string>
-    <string name="settings_home_color_backdrop_hint">Blandar litum efst á forsíðunni, einnig á bak við stöðustikuna.</string>
+    <string name="settings_home_color_backdrop_hint">Blandar litum efst á öllum flipum neðri valmyndarinnar, einnig á bak við stöðustikuna.</string>
     <string name="settings_home_backdrop_colors">Bakgrunnslitir</string>
     <string name="settings_home_backdrop_variant">Litaafbrigði %1$d</string>
+    <string name="settings_layout_common">Sameiginlegt</string>
+    <string name="settings_layout_common_hint">Flipar, upphafsflipi, litabakgrunnur, síuhnappar og leitarreitur.</string>
+    <string name="settings_layout_bottom_nav">Neðri valmynd</string>
+    <string name="settings_layout_bottom_nav_hint">Litur, tákn, merkingar, hæð og gegnsæi.</string>
+    <string name="settings_layout_library">Útlit safns</string>
+    <string name="settings_layout_library_hint">Þéttleiki, horn umslaga og umslagsstíll í öllum söfnum.</string>
+    <string name="settings_layout_music">Útlit tónlistar</string>
+    <string name="settings_layout_music_hint">Umslagsstærð og tegundaskjár fyrir tónlist.</string>
+    <string name="settings_layout_audiobooks">Útlit hljóðbóka</string>
+    <string name="settings_layout_audiobooks_hint">Umslagsstærð og hlustunarframvinda fyrir hljóðbækur.</string>
+    <string name="settings_layout_stats">Útlit tölfræði</string>
+    <string name="settings_layout_stats_hint">Litir grafa á tölfræðiflipanum.</string>
 </resources>

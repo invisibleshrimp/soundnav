@@ -1200,7 +1200,19 @@
     <string name="settings_mini_player_joined">Joint à la barre de navigation</string>
     <string name="settings_mini_player_joined_hint">Le mini-lecteur et la barre du bas partagent le même fond et la même couleur.</string>
     <string name="settings_home_color_backdrop">Fond aux couleurs douces</string>
-    <string name="settings_home_color_backdrop_hint">Mélange les couleurs en haut de l’accueil, jusque derrière la barre d’état.</string>
+    <string name="settings_home_color_backdrop_hint">Mélange les couleurs en haut de chaque onglet du menu du bas, jusque derrière la barre d’état.</string>
     <string name="settings_home_backdrop_colors">Couleurs du fond</string>
     <string name="settings_home_backdrop_variant">Variante de couleur %1$d</string>
+    <string name="settings_layout_common">Général</string>
+    <string name="settings_layout_common_hint">Onglets, onglet de démarrage, fond coloré, boutons de filtre et champ de recherche.</string>
+    <string name="settings_layout_bottom_nav">Menu du bas</string>
+    <string name="settings_layout_bottom_nav_hint">Couleur, icônes, libellés, hauteur et transparence.</string>
+    <string name="settings_layout_library">Aspect de la bibliothèque</string>
+    <string name="settings_layout_library_hint">Densité, coins des pochettes et style des pochettes dans toutes les bibliothèques.</string>
+    <string name="settings_layout_music">Disposition de la musique</string>
+    <string name="settings_layout_music_hint">Taille des pochettes et vue des genres pour la musique.</string>
+    <string name="settings_layout_audiobooks">Disposition des livres audio</string>
+    <string name="settings_layout_audiobooks_hint">Taille des pochettes et progression d’écoute des livres audio.</string>
+    <string name="settings_layout_stats">Disposition des statistiques</string>
+    <string name="settings_layout_stats_hint">Couleurs des graphiques dans l’onglet Statistiques.</string>
 </resources>

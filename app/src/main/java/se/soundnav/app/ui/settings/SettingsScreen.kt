@@ -155,7 +155,13 @@ enum class SettingsCategory {
     Appearance,
     Players,
     Layout,
+    LayoutCommon,
     HomeLayout,
+    BottomNavLayout,
+    LibraryLayout,
+    MusicLayout,
+    AudiobookLayout,
+    StatsLayout,
     App,
     Notifications,
     NotificationHistory,
@@ -176,7 +182,13 @@ val SettingsCategory.titleRes: Int
         SettingsCategory.Appearance -> R.string.settings_title_theme_colors
         SettingsCategory.Players -> R.string.settings_section_players
         SettingsCategory.Layout -> R.string.settings_title_layout
+        SettingsCategory.LayoutCommon -> R.string.settings_layout_common
         SettingsCategory.HomeLayout -> R.string.settings_home_layout
+        SettingsCategory.BottomNavLayout -> R.string.settings_layout_bottom_nav
+        SettingsCategory.LibraryLayout -> R.string.settings_layout_library
+        SettingsCategory.MusicLayout -> R.string.settings_layout_music
+        SettingsCategory.AudiobookLayout -> R.string.settings_layout_audiobooks
+        SettingsCategory.StatsLayout -> R.string.settings_layout_stats
         SettingsCategory.App -> R.string.settings_title_app
         SettingsCategory.Notifications -> R.string.settings_title_notifications
         SettingsCategory.NotificationHistory -> R.string.settings_notifications_history
@@ -189,7 +201,14 @@ val SettingsCategory.titleRes: Int
 val SettingsCategory.parent: SettingsCategory?
     get() = when (this) {
         SettingsCategory.DownloadManager -> SettingsCategory.Downloaded
-        SettingsCategory.HomeLayout -> SettingsCategory.Layout
+        SettingsCategory.LayoutCommon,
+        SettingsCategory.HomeLayout,
+        SettingsCategory.BottomNavLayout,
+        SettingsCategory.LibraryLayout,
+        SettingsCategory.MusicLayout,
+        SettingsCategory.AudiobookLayout,
+        SettingsCategory.StatsLayout,
+        -> SettingsCategory.Layout
         SettingsCategory.NotificationHistory -> SettingsCategory.Notifications
         else -> null
     }
@@ -519,7 +538,14 @@ fun SettingsScreen(
             SettingsCategory.Appearance,
             SettingsCategory.Players,
             -> readAppearancePreferences()
-            SettingsCategory.Layout -> {
+            SettingsCategory.Layout,
+            SettingsCategory.LayoutCommon,
+            SettingsCategory.BottomNavLayout,
+            SettingsCategory.LibraryLayout,
+            SettingsCategory.MusicLayout,
+            SettingsCategory.AudiobookLayout,
+            SettingsCategory.StatsLayout,
+            -> {
                 readAppearancePreferences()
                 credentials = credentialsStore.getCredentials()
                 absCredentials = absCredentialsStore.getCredentials()
@@ -1225,17 +1251,56 @@ fun SettingsScreen(
                 }
 
                 SettingsCategory.Layout -> {
-                    val musicTabVisible = musicTabEnabled && credentials != null
-                    val audiobooksTabVisible = audiobooksTabEnabled && absCredentials != null
-                    val canDisableMusicTab = !musicTabVisible || audiobooksTabVisible
-                    val canDisableAudiobooksTab = !audiobooksTabVisible || musicTabVisible
                     SettingsCard {
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_layout_common),
+                            subtitle = stringResource(R.string.settings_layout_common_hint),
+                            onClick = { onOpenCategory(SettingsCategory.LayoutCommon) },
+                            showDivider = true,
+                        )
                         SettingsClickRow(
                             title = stringResource(R.string.settings_home_layout),
                             subtitle = stringResource(R.string.settings_home_layout_hint),
                             onClick = { onOpenCategory(SettingsCategory.HomeLayout) },
+                            showDivider = true,
+                        )
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_layout_bottom_nav),
+                            subtitle = stringResource(R.string.settings_layout_bottom_nav_hint),
+                            onClick = { onOpenCategory(SettingsCategory.BottomNavLayout) },
+                            showDivider = true,
+                        )
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_layout_library),
+                            subtitle = stringResource(R.string.settings_layout_library_hint),
+                            onClick = { onOpenCategory(SettingsCategory.LibraryLayout) },
+                            showDivider = true,
+                        )
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_layout_music),
+                            subtitle = stringResource(R.string.settings_layout_music_hint),
+                            onClick = { onOpenCategory(SettingsCategory.MusicLayout) },
+                            showDivider = true,
+                        )
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_layout_audiobooks),
+                            subtitle = stringResource(R.string.settings_layout_audiobooks_hint),
+                            onClick = { onOpenCategory(SettingsCategory.AudiobookLayout) },
+                            showDivider = true,
+                        )
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_layout_stats),
+                            subtitle = stringResource(R.string.settings_layout_stats_hint),
+                            onClick = { onOpenCategory(SettingsCategory.StatsLayout) },
                         )
                     }
+                }
+
+                SettingsCategory.LayoutCommon -> {
+                    val musicTabVisible = musicTabEnabled && credentials != null
+                    val audiobooksTabVisible = audiobooksTabEnabled && absCredentials != null
+                    val canDisableMusicTab = !musicTabVisible || audiobooksTabVisible
+                    val canDisableAudiobooksTab = !audiobooksTabVisible || musicTabVisible
                     SettingsHubSection(title = stringResource(R.string.settings_section_tabs)) {
                         SettingsToggleRow(
                             title = stringResource(R.string.settings_music_show),
@@ -1288,10 +1353,8 @@ fun SettingsScreen(
                     }
                     SettingsHubSection(title = stringResource(R.string.settings_section_navigation)) {
                         var startupTab by remember { mutableStateOf(appPrefs.getStartupTab()) }
-                        var homeFilter by remember { mutableStateOf(appPrefs.getDefaultHomeFilter()) }
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_startup_tab),
-                            showDivider = true,
                         ) {
                             SettingsDropdown(
                                 selectedLabel = stringResource(startupTab.labelRes),
@@ -1302,9 +1365,35 @@ fun SettingsScreen(
                                 },
                             )
                         }
+                    }
+                    ColorBackdropSettings(container = container)
+                    SettingsHubSection(title = stringResource(R.string.settings_section_filter_pills)) {
+                        FilterPillStyleSettings(
+                            style = filterPillStyle,
+                            onChange = { style ->
+                                filterPillStyle = style
+                                appPrefs.setFilterPillStyle(style)
+                                onFilterPillStyleChanged(style)
+                            },
+                        )
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_search_field)) {
+                        SearchFieldStyleSettings(
+                            style = searchFieldStyle,
+                            onChange = { style ->
+                                searchFieldStyle = style
+                                appPrefs.setSearchFieldStyle(style)
+                                onSearchFieldStyleChanged(style)
+                            },
+                        )
+                    }
+                }
+
+                SettingsCategory.HomeLayout -> {
+                    SettingsCard {
+                        var homeFilter by remember { mutableStateOf(appPrefs.getDefaultHomeFilter()) }
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_default_home_filter),
-                            showDivider = true,
                         ) {
                             SettingsDropdown(
                                 selectedLabel = stringResource(homeFilter.labelRes),
@@ -1316,6 +1405,15 @@ fun SettingsScreen(
                                 },
                             )
                         }
+                    }
+                    HomeLayoutSettingsCard(
+                        container = container,
+                        onLayoutChanged = onHomeLayoutChanged,
+                    )
+                }
+
+                SettingsCategory.BottomNavLayout -> {
+                    SettingsHubSection(title = stringResource(R.string.settings_layout_bottom_nav)) {
                         BottomNavHeightSetting(appearance, appPrefs::setAppearanceOptions)
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_bottom_nav_color),
@@ -1425,26 +1523,9 @@ fun SettingsScreen(
                             )
                         }
                     }
-                    SettingsHubSection(title = stringResource(R.string.settings_section_filter_pills)) {
-                        FilterPillStyleSettings(
-                            style = filterPillStyle,
-                            onChange = { style ->
-                                filterPillStyle = style
-                                appPrefs.setFilterPillStyle(style)
-                                onFilterPillStyleChanged(style)
-                            },
-                        )
-                    }
-                    SettingsHubSection(title = stringResource(R.string.settings_section_search_field)) {
-                        SearchFieldStyleSettings(
-                            style = searchFieldStyle,
-                            onChange = { style ->
-                                searchFieldStyle = style
-                                appPrefs.setSearchFieldStyle(style)
-                                onSearchFieldStyleChanged(style)
-                            },
-                        )
-                    }
+                }
+
+                SettingsCategory.LibraryLayout -> {
                     SettingsHubSection(title = stringResource(R.string.settings_section_library_look)) {
                         // Shared preview for density, cover corners and artwork treatment below.
                         SettingsGroupContent(showDivider = true) {
@@ -1465,17 +1546,6 @@ fun SettingsScreen(
                                 },
                             )
                         }
-                        CoverDensitySetting(
-                            title = stringResource(R.string.appearance_music_density),
-                            selected = appearance.musicDensity,
-                            onSelected = { appPrefs.setAppearanceOptions(appearance.copy(musicDensity = it)) },
-                        )
-                        CoverDensitySetting(
-                            title = stringResource(R.string.appearance_audiobook_density),
-                            selected = appearance.audiobookDensity,
-                            onSelected = { appPrefs.setAppearanceOptions(appearance.copy(audiobookDensity = it)) },
-                        )
-                        AudiobookProgressSettings(appearance, appPrefs::setAppearanceOptions)
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_cover_corner_style),
                             subtitle = stringResource(R.string.settings_cover_corner_style_hint),
@@ -1491,6 +1561,30 @@ fun SettingsScreen(
                                 },
                             )
                         }
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_artwork_treatment),
+                            subtitle = stringResource(R.string.settings_artwork_treatment_hint),
+                            icon = Icons.Default.Image,
+                        ) {
+                            ArtworkTreatmentPicker(
+                                selected = artworkTreatment,
+                                onSelected = { treatment ->
+                                    artworkTreatment = treatment
+                                    appPrefs.setArtworkTreatment(treatment)
+                                    onArtworkTreatmentChanged(treatment)
+                                },
+                            )
+                        }
+                    }
+                }
+
+                SettingsCategory.MusicLayout -> {
+                    SettingsHubSection(title = stringResource(R.string.settings_layout_music)) {
+                        CoverDensitySetting(
+                            title = stringResource(R.string.appearance_music_density),
+                            selected = appearance.musicDensity,
+                            onSelected = { appPrefs.setAppearanceOptions(appearance.copy(musicDensity = it)) },
+                        )
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_genre_layout),
                             subtitle = stringResource(R.string.settings_genre_layout_hint),
@@ -1518,21 +1612,21 @@ fun SettingsScreen(
                             },
                             showDivider = true,
                         )
-                        SettingsFieldBlock(
-                            title = stringResource(R.string.settings_artwork_treatment),
-                            subtitle = stringResource(R.string.settings_artwork_treatment_hint),
-                            icon = Icons.Default.Image,
-                        ) {
-                            ArtworkTreatmentPicker(
-                                selected = artworkTreatment,
-                                onSelected = { treatment ->
-                                    artworkTreatment = treatment
-                                    appPrefs.setArtworkTreatment(treatment)
-                                    onArtworkTreatmentChanged(treatment)
-                                },
-                            )
-                        }
                     }
+                }
+
+                SettingsCategory.AudiobookLayout -> {
+                    SettingsHubSection(title = stringResource(R.string.settings_layout_audiobooks)) {
+                        CoverDensitySetting(
+                            title = stringResource(R.string.appearance_audiobook_density),
+                            selected = appearance.audiobookDensity,
+                            onSelected = { appPrefs.setAppearanceOptions(appearance.copy(audiobookDensity = it)) },
+                        )
+                        AudiobookProgressSettings(appearance, appPrefs::setAppearanceOptions)
+                    }
+                }
+
+                SettingsCategory.StatsLayout -> {
                     SettingsHubSection(title = stringResource(R.string.settings_section_appearance_stats)) {
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_stats_chart_theme),
@@ -1550,11 +1644,6 @@ fun SettingsScreen(
                         }
                     }
                 }
-
-                SettingsCategory.HomeLayout -> HomeLayoutSettingsCard(
-                    container = container,
-                    onLayoutChanged = onHomeLayoutChanged,
-                )
 
                 SettingsCategory.Data -> {
                     BackupSettingsSection(backupService = container.backupService)

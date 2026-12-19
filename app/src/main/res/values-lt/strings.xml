@@ -1200,7 +1200,19 @@
     <string name="settings_mini_player_joined">Sujungtas su apatine naršymo juosta</string>
     <string name="settings_mini_player_joined_hint">Mažasis grotuvas ir apatinė naršymo juosta turi bendrą foną ir spalvą.</string>
     <string name="settings_home_color_backdrop">Švelni spalvota užsklanda</string>
-    <string name="settings_home_color_backdrop_hint">Sujungia spalvas pradžios puslapio viršuje, taip pat už būsenos juostos.</string>
+    <string name="settings_home_color_backdrop_hint">Sujungia spalvas kiekvieno apatinio meniu skirtuko viršuje, taip pat už būsenos juostos.</string>
     <string name="settings_home_backdrop_colors">Fono spalvos</string>
     <string name="settings_home_backdrop_variant">Spalvų variantas %1$d</string>
+    <string name="settings_layout_common">Bendri</string>
+    <string name="settings_layout_common_hint">Skirtukai, pradinis skirtukas, spalvotas fonas, filtrų mygtukai ir paieškos laukas.</string>
+    <string name="settings_layout_bottom_nav">Apatinis meniu</string>
+    <string name="settings_layout_bottom_nav_hint">Spalva, piktogramos, etiketės, aukštis ir skaidrumas.</string>
+    <string name="settings_layout_library">Bibliotekos išvaizda</string>
+    <string name="settings_layout_library_hint">Tankumas, viršelių kampai ir viršelių stilius visose bibliotekose.</string>
+    <string name="settings_layout_music">Muzikos išdėstymas</string>
+    <string name="settings_layout_music_hint">Viršelių dydis ir žanrų rodinys muzikai.</string>
+    <string name="settings_layout_audiobooks">Garsinių knygų išdėstymas</string>
+    <string name="settings_layout_audiobooks_hint">Viršelių dydis ir klausymo eiga garsinėms knygoms.</string>
+    <string name="settings_layout_stats">Statistikos išdėstymas</string>
+    <string name="settings_layout_stats_hint">Diagramų spalvos skirtuke Statistika.</string>
 </resources>
