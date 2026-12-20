@@ -1,10 +1,12 @@
 package se.soundnav.app.playback
 
 import android.content.Context
+import android.media.AudioAttributes
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.media.MediaRouter
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -92,7 +94,19 @@ class AudioOutputMonitor(context: Context) {
     }
 
     private fun resolve(): AudioOutputInfo {
-        val outputs = audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS).toList()
+        // Android 13+: ask the audio policy where media is actually routed. The legacy
+        // MediaRouter keeps reporting a connected Bluetooth device (e.g. a car kit) as the
+        // selected route even when media has been switched back to the phone.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val routed = runCatching {
+                audioManager.getAudioDevicesForAttributes(MEDIA_ATTRIBUTES)
+            }.getOrNull()?.firstOrNull()
+            if (routed != null) return infoForDevice(routed)
+        }
+
+        // Only media-capable sinks count; SCO is the call (hands-free) profile.
+        val outputs = audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+            .filter { it.type != AudioDeviceInfo.TYPE_BLUETOOTH_SCO }
         val route = mediaRouter.getSelectedRoute(MediaRouter.ROUTE_TYPE_LIVE_AUDIO)
         val routeName = route.name?.toString()?.trim().orEmpty()
         val isDefaultRoute = route == mediaRouter.defaultRoute
@@ -101,10 +115,15 @@ class AudioOutputMonitor(context: Context) {
         if (!isDefaultRoute && routeName.isNotBlank()) {
             val matched = matchDeviceToRoute(outputs, routeName)
             if (matched != null) return infoForDevice(matched)
-            return AudioOutputInfo(
-                label = routeName,
-                kind = kindFromRouteName(routeName),
-            )
+            // A Bluetooth route without any media-capable Bluetooth sink means the device is
+            // only connected for calls; media still plays on the phone.
+            val hasMediaBluetooth = outputs.any { it.type in BLUETOOTH_TYPES }
+            if (hasMediaBluetooth || route.deviceType != MediaRouter.RouteInfo.DEVICE_TYPE_BLUETOOTH) {
+                return AudioOutputInfo(
+                    label = routeName,
+                    kind = kindFromRouteName(routeName),
+                )
+            }
         }
 
         // Wired / USB are usually exclusive even when the router still reports default.
@@ -204,6 +223,10 @@ class AudioOutputMonitor(context: Context) {
     }
 
     private companion object {
+        val MEDIA_ATTRIBUTES: AudioAttributes = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+            .build()
         val BLUETOOTH_TYPES = setOf(
             AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
             AudioDeviceInfo.TYPE_BLUETOOTH_SCO,

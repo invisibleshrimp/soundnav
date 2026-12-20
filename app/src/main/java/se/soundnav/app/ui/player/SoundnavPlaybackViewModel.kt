@@ -97,6 +97,14 @@ class SoundnavPlaybackViewModel(
             ) {
                 syncFromPlayer(player)
             }
+            if (events.containsAny(
+                    Player.EVENT_IS_PLAYING_CHANGED,
+                    Player.EVENT_MEDIA_ITEM_TRANSITION,
+                )
+            ) {
+                // Output switches (e.g. car Bluetooth -> phone) don't always raise a callback.
+                audioOutputMonitor.refresh()
+            }
         }
     }
 
