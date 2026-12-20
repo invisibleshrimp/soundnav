@@ -41,6 +41,12 @@ enum class HomeSectionId(val id: String) {
 
     val isPin: Boolean get() = this == PinnedPlaylist || this == PinnedSeries
 
+    internal val isAudiobookSection: Boolean
+        get() = when (this) {
+            ContinueListening, RecentlyAddedAudiobooks, RecentlyAddedSeries, PinnedSeries, NewestAuthors -> true
+            else -> false
+        }
+
     companion object {
         fun fromId(id: String): HomeSectionId? = entries.firstOrNull { it.id == id }
 

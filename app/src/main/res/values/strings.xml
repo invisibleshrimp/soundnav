@@ -271,6 +271,7 @@
     <string name="settings_on_accent_black">Black</string>
     <string name="settings_on_accent_white">White</string>
     <string name="settings_on_accent_grey">Grey</string>
+    <string name="settings_appearance_randomize">Randomize appearance</string>
     <string name="settings_appearance_reset_defaults">Reset to default</string>
     <string name="settings_mini_player">Mini player</string>
     <string name="settings_mini_player_hint">Choose how the mini player appears above the bottom navigation.</string>
@@ -1218,6 +1219,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14170_title">Version 1.4.17</string>
+    <string name="changelog_v14170_body">- Randomize colors, fonts, both players, Home and navigation in one tap under Settings → Customization → Theme &amp; colors.\n- Opening and closing the notification inbox from Home now uses a short fade without shifting the top bar.</string>
     <string name="changelog_v14160_title">Version 1.4.16</string>
     <string name="changelog_v14160_body">- Interrupted crossfades restore local player volume. SoundNav retries audio initialization and write failures.\n- Open More in the full-screen player and choose Restart audio output to reopen the local audio session at the current position.</string>
     <string name="changelog_v14150_title">Version 1.4.15</string>

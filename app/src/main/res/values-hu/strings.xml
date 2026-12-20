@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Korall kiemelés</string>
     <string name="settings_accent_indigo">Indigó kiemelés</string>
     <string name="settings_accent_gold">Arany kiemelés</string>
+    <string name="settings_appearance_randomize">Véletlenszerű megjelenés</string>
     <string name="settings_appearance_reset_defaults">Alapértelmezett visszaállítása</string>
     <string name="settings_mini_player">Mini lejátszó</string>
     <string name="settings_mini_player_hint">Válaszd ki, hogyan jelenjen meg a mini lejátszó az alsó navigáció felett.</string>

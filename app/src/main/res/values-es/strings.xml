@@ -203,6 +203,7 @@
     <string name="settings_accent_coral">Acento coral</string>
     <string name="settings_accent_indigo">Acento índigo</string>
     <string name="settings_accent_gold">Acento dorado</string>
+    <string name="settings_appearance_randomize">Aleatorizar la apariencia</string>
     <string name="settings_appearance_reset_defaults">Restablecer predeterminado</string>
     <string name="settings_mini_player">Minirreproductor</string>
     <string name="settings_mini_player_hint">Elige cómo aparece el minirreproductor sobre la navegación inferior.</string>

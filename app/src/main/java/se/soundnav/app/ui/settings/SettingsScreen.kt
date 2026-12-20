@@ -52,6 +52,7 @@ import androidx.compose.material.icons.filled.Cached
 import androidx.compose.material.icons.filled.QueryStats
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.automirrored.filled.LibraryBooks
 import androidx.compose.material.icons.automirrored.filled.MenuBook
@@ -94,7 +95,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import se.soundnav.app.AppContainer
+import androidx.compose.ui.graphics.luminance
 import se.soundnav.app.R
+import se.soundnav.app.ui.theme.palette
 import se.soundnav.app.data.audiobookshelf.AbsLibrary
 import se.soundnav.app.data.local.BottomNavOpacityLevel
 import se.soundnav.app.data.local.BottomNavSelectionStyle
@@ -113,6 +116,8 @@ import se.soundnav.app.data.local.NowPlayingIndicatorStyle
 import se.soundnav.app.data.local.PlayerColorMode
 import se.soundnav.app.data.local.AccentSource
 import se.soundnav.app.data.local.AppearanceDefaults
+import se.soundnav.app.data.local.RandomNavigation
+import se.soundnav.app.data.local.randomHomeSections
 import se.soundnav.app.data.local.ScreenOrientationLock
 import se.soundnav.app.data.local.AppLanguage
 import se.soundnav.app.data.local.AudiobookSkipIntervalSeconds
@@ -226,6 +231,7 @@ fun SettingsScreen(
     onSleepAtChapterEnd: (() -> Unit)? = null,
     onAudioEffectsChanged: () -> Unit = {},
     onHomeLayoutChanged: () -> Unit = {},
+    onAppearanceRandomized: () -> Unit = {},
     onImportPlaylist: () -> Unit = {},
     onImportSeries: () -> Unit = {},
     onLibraryCacheCleared: () -> Unit = {},
@@ -493,6 +499,45 @@ fun SettingsScreen(
         onCoverCornerStyleChanged(coverCornerStyle)
         onBottomNavLabelModeChanged(bottomNavLabelMode)
         onStatsChartThemeChanged(statsChartTheme)
+    }
+
+    fun randomizeAppearance() {
+        val hasMusic = credentialsStore.hasCredentials()
+        val hasAudiobooks = absCredentialsStore.hasCredentials()
+        val random = kotlin.random.Random.Default
+        val navigation = RandomNavigation.create(hasMusic, hasAudiobooks, random)
+        appPrefs.randomizeAppearance(
+            navigation = navigation,
+            supportsAndroidAccent = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S,
+            onAccentOptions = { accent ->
+                val background = accent.palette().accent.luminance()
+                SoundnavOnAccentColor.entries.filter { option ->
+                    val foreground = accent.palette(option).onAccent.luminance()
+                    (maxOf(background, foreground) + 0.05f) / (minOf(background, foreground) + 0.05f) >= 4.5f
+                }.ifEmpty { listOf(SoundnavOnAccentColor.AUTO) }
+            },
+            random = random,
+        )
+        val sections = container.homeSectionConfigStore
+        sections.saveConfig(randomHomeSections(sections.getConfig(), random))
+        if (hasMusic && musicPrefs.isTabEnabled() != navigation.musicVisible) {
+            musicTabEnabled = navigation.musicVisible
+            musicPrefs.setTabEnabled(musicTabEnabled)
+            onMusicChanged()
+        }
+        if (hasAudiobooks && audiobooksPrefs.isTabEnabled() != navigation.audiobooksVisible) {
+            audiobooksTabEnabled = navigation.audiobooksVisible
+            audiobooksPrefs.setTabEnabled(audiobooksTabEnabled)
+            onAudiobooksChanged()
+        }
+        if (statsPrefs.isTabEnabled() != navigation.statsVisible) {
+            statsTabEnabled = navigation.statsVisible
+            statsPrefs.setTabEnabled(statsTabEnabled)
+            onStatsChanged()
+        }
+        applyAppearancePreferences()
+        onAppearanceRandomized()
+        onHomeLayoutChanged()
     }
 
     LaunchedEffect(category) {
@@ -950,6 +995,14 @@ fun SettingsScreen(
 
                 SettingsCategory.Appearance -> {
                     SettingsThemePreviewCard()
+                    SettingsHubGroup {
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_appearance_randomize),
+                            icon = Icons.Default.Shuffle,
+                            onClick = ::randomizeAppearance,
+                            showChevron = false,
+                        )
+                    }
                     SettingsHubSection(title = stringResource(R.string.settings_section_theme_accent)) {
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_theme),
@@ -2259,6 +2312,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v14170_title to R.string.changelog_v14170_body,
                             R.string.changelog_v14160_title to R.string.changelog_v14160_body,
                             R.string.changelog_v14150_title to R.string.changelog_v14150_body,
                             R.string.changelog_v14140_title to R.string.changelog_v14140_body,

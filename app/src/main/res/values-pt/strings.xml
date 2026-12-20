@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Destaque coral</string>
     <string name="settings_accent_indigo">Destaque índigo</string>
     <string name="settings_accent_gold">Destaque dourado</string>
+    <string name="settings_appearance_randomize">Escolher aparência aleatória</string>
     <string name="settings_appearance_reset_defaults">Repor predefinição</string>
     <string name="settings_mini_player">Mini leitor</string>
     <string name="settings_mini_player_hint">Escolha como o mini leitor aparece acima da navegação inferior.</string>

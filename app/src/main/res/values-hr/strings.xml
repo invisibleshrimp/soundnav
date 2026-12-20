@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Koraljni naglasak</string>
     <string name="settings_accent_indigo">Indigo naglasak</string>
     <string name="settings_accent_gold">Zlatni naglasak</string>
+    <string name="settings_appearance_randomize">Nasumičan izgled</string>
     <string name="settings_appearance_reset_defaults">Vrati na zadano</string>
     <string name="settings_mini_player">Mini reproduktor</string>
     <string name="settings_mini_player_hint">Odaberite kako se mini player prikazuje iznad donje navigacije.</string>

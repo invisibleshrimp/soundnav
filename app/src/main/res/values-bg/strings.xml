@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Коралов акцент</string>
     <string name="settings_accent_indigo">Индиго акцент</string>
     <string name="settings_accent_gold">Златен акцент</string>
+    <string name="settings_appearance_randomize">Случаен външен вид</string>
     <string name="settings_appearance_reset_defaults">Нулирай към подразбиране</string>
     <string name="settings_mini_player">Мини плеър</string>
     <string name="settings_mini_player_hint">Изберете как мини плеърът да се появява над долната навигация.</string>

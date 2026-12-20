@@ -203,6 +203,7 @@
     <string name="settings_accent_coral">कोरल एक्सेंट</string>
     <string name="settings_accent_indigo">इंडिगो एक्सेंट</string>
     <string name="settings_accent_gold">सोना एक्सेंट</string>
+    <string name="settings_appearance_randomize">रूप-रंग को यादृच्छिक करें</string>
     <string name="settings_appearance_reset_defaults">डिफ़ॉल्ट पर रीसेट करें</string>
     <string name="settings_mini_player">मिनी प्लेयर</string>
     <string name="settings_mini_player_hint">चुनें कि मिनी प्लेयर नीचे के नेविगेशन के ऊपर कैसे दिखे।</string>

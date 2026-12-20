@@ -269,6 +269,7 @@
     <string name="settings_on_accent_black">Svart</string>
     <string name="settings_on_accent_white">Vit</string>
     <string name="settings_on_accent_grey">Grå</string>
+    <string name="settings_appearance_randomize">Slumpa utseende</string>
     <string name="settings_appearance_reset_defaults">Återställ standard</string>
     <string name="settings_mini_player">Minispelare</string>
     <string name="settings_mini_player_hint">Välj hur minispelaren visas ovanför bottenmenyn.</string>
@@ -1209,6 +1210,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14170_title">Version 1.4.17</string>
+    <string name="changelog_v14170_body">- Slumpa färger, typsnitt, båda spelarna, Hem och navigering med ett tryck under Inställningar → Anpassning → Tema och färger.\n- Övergången mellan Hem och aviseringsinkorgen tonar kort och toppraden ligger kvar på samma höjd.</string>
     <string name="changelog_v14160_title">Version 1.4.16</string>
     <string name="changelog_v14160_body">- Avbruten crossfade återställer spelarens volym. SoundNav försöker igen när ljudutgången rapporterar start- eller skrivfel.\n- Öppna Mer i helskärmsspelaren och välj Starta om ljudutgången för att öppna en ny ljudsession vid samma position.</string>
     <string name="changelog_v14150_title">Version 1.4.15</string>

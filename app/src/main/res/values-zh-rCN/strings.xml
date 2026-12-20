@@ -203,6 +203,7 @@
     <string name="settings_accent_coral">珊瑚强调色</string>
     <string name="settings_accent_indigo">靛蓝强调色</string>
     <string name="settings_accent_gold">金色强调色</string>
+    <string name="settings_appearance_randomize">随机外观</string>
     <string name="settings_appearance_reset_defaults">恢复默认</string>
     <string name="settings_mini_player">迷你播放器</string>
     <string name="settings_mini_player_hint">选择迷你播放器在底部导航上方的显示方式。</string>

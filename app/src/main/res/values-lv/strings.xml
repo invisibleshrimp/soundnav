@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Koraļļu akcents</string>
     <string name="settings_accent_indigo">Indigo akcents</string>
     <string name="settings_accent_gold">Zelta akcents</string>
+    <string name="settings_appearance_randomize">Nejaušs izskats</string>
     <string name="settings_appearance_reset_defaults">Atiestatīt uz noklusējumu</string>
     <string name="settings_mini_player">Mini atskaņotājs</string>
     <string name="settings_mini_player_hint">Izvēlieties, kā mini atskaņotājs parādās virs apakšējās navigācijas.</string>

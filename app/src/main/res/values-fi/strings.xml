@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Koralli korostus</string>
     <string name="settings_accent_indigo">Indigo korostus</string>
     <string name="settings_accent_gold">Kulta korostus</string>
+    <string name="settings_appearance_randomize">Arvo ulkoasu</string>
     <string name="settings_appearance_reset_defaults">Palauta oletus</string>
     <string name="settings_mini_player">Minisoitin</string>
     <string name="settings_mini_player_hint">Valitse, miten minisoitin näkyy alareunan navigoinnin yläpuolella.</string>

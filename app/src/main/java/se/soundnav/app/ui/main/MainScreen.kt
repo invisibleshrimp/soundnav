@@ -55,6 +55,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Check
@@ -288,6 +289,7 @@ import se.soundnav.app.ui.settings.SettingsHubFooterRow
 import se.soundnav.app.ui.settings.SettingsHubGroup
 import se.soundnav.app.ui.settings.SettingsHubRow
 import se.soundnav.app.ui.settings.SettingsHubSection
+import se.soundnav.app.ui.notifications.NotificationInboxActions
 import se.soundnav.app.ui.notifications.NotificationInboxButton
 import se.soundnav.app.ui.notifications.NotificationInboxScreen
 import se.soundnav.app.ui.settings.SettingsScreen
@@ -325,6 +327,7 @@ internal fun MainScreen(
     context: Context,
     scheduledAppearance: ScheduledAppearance? = null,
     scheduledProfileName: String? = null,
+    onAppearanceRandomized: () -> Unit = {},
     onAccentColorChanged: (SoundnavAccentColor) -> Unit = {},
     onOnAccentColorChanged: (se.soundnav.app.data.local.SoundnavOnAccentColor) -> Unit = {},
     onThemeModeChanged: (SoundnavThemeMode) -> Unit = {},
@@ -648,8 +651,9 @@ internal fun MainScreen(
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
-    // The soft colour backdrop shows on every bottom-menu tab (Home, Search, Music, Audiobooks, Stats).
-    val showHomeColorBackdrop = isBottomTabRoute(currentRoute) &&
+    val isNotificationInbox = currentRoute == SoundnavDestination.NOTIFICATION_INBOX
+    // Keep the shell and its insets stable while Home and the inbox crossfade.
+    val showHomeColorBackdrop = (isBottomTabRoute(currentRoute) || isNotificationInbox) &&
         LocalAppearanceOptions.current.homeColorBackdrop
     val isHomeBackdropExposed = showHomeColorBackdrop && !showFullScreenPlayer &&
         drawerState.currentValue == DrawerValue.Closed && drawerState.targetValue == DrawerValue.Closed
@@ -661,6 +665,13 @@ internal fun MainScreen(
         )
     }
     val showBottomBar = isBottomTabRoute(currentRoute) || isNestedDetailRoute(currentRoute)
+    fun openNotificationSettings() {
+        drawerSettingsCategory = SettingsCategory.Notifications
+        scope.launch { drawerState.open() }
+    }
+
+    val inboxEnter = fadeIn(animationSpec = motionTween(durationMillis = 180))
+    val inboxExit = fadeOut(animationSpec = motionTween(durationMillis = 180))
     var audiobooksTabVisible by remember {
         mutableStateOf(container.isAudiobooksTabVisible())
     }
@@ -691,8 +702,7 @@ internal fun MainScreen(
         }
         if (tab != null) container.appPreferenceStore.setLastBottomTab(tab)
     }
-    val showTopBar = currentRoute != SoundnavDestination.NOTIFICATION_INBOX &&
-        currentRoute != SoundnavDestination.DEVICE_MUSIC &&
+    val showTopBar = currentRoute != SoundnavDestination.DEVICE_MUSIC &&
         currentRoute?.startsWith("playlist/") != true &&
         currentRoute?.startsWith("album/") != true &&
         currentRoute?.startsWith("artist/") != true &&
@@ -3339,6 +3349,7 @@ internal fun MainScreen(
                                             }
                                         },
                                         onHomeLayoutChanged = { homeRefreshToken++ },
+                                        onAppearanceRandomized = onAppearanceRandomized,
                                         onImportPlaylist = {
                                             drawerSettingsCategory = null
                                             scope.launch { drawerState.close() }
@@ -3476,7 +3487,33 @@ internal fun MainScreen(
                                     // Match icon tint to theme (default onSurfaceVariant is muted).
                                     actionIconContentColor = MaterialTheme.colorScheme.onSurface,
                                 )
-                                if (librarySelecting || audiobooksSelecting || searchSelecting) {
+                                val topBarInsets = if (showHomeColorBackdrop) {
+                                    TopAppBarDefaults.windowInsets.union(
+                                        WindowInsets.displayCutout.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+                                    )
+                                } else TopAppBarDefaults.windowInsets
+                                if (isNotificationInbox) {
+                                    TopAppBar(
+                                        title = { Text(stringResource(R.string.settings_title_notifications)) },
+                                        navigationIcon = {
+                                            IconButton(onClick = { navController.popBackStack() }) {
+                                                Icon(
+                                                    Icons.AutoMirrored.Filled.ArrowBack,
+                                                    stringResource(R.string.settings_back),
+                                                )
+                                            }
+                                        },
+                                        actions = {
+                                            NotificationInboxActions(
+                                                store = container.savedNotificationsStore,
+                                                onOpenSettings = ::openNotificationSettings,
+                                            )
+                                        },
+                                        colors = topBarColors,
+                                        expandedHeight = TopBarHeight,
+                                        windowInsets = topBarInsets,
+                                    )
+                                } else if (librarySelecting || audiobooksSelecting || searchSelecting) {
                                     val selectedCount = when {
                                         librarySelecting -> libraryState.selectedCount
                                         audiobooksSelecting -> audiobooksState.selectedCount
@@ -3882,11 +3919,7 @@ internal fun MainScreen(
                                         },
                                         colors = topBarColors,
                                         expandedHeight = TopBarHeight,
-                                        windowInsets = if (showHomeColorBackdrop) {
-                                            TopAppBarDefaults.windowInsets.union(
-                                                WindowInsets.displayCutout.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
-                                            )
-                                        } else TopAppBarDefaults.windowInsets,
+                                        windowInsets = topBarInsets,
                                     )
                                 }
                             }
@@ -3961,17 +3994,29 @@ internal fun MainScreen(
                                     navController = navController,
                                     startDestination = SoundnavDestination.Home.route,
                                 ) {
-                                    composable(SoundnavDestination.NOTIFICATION_INBOX) {
+                                    composable(
+                                        route = SoundnavDestination.NOTIFICATION_INBOX,
+                                        enterTransition = { inboxEnter },
+                                        exitTransition = { inboxExit },
+                                    ) {
                                         NotificationInboxScreen(
                                             store = container.savedNotificationsStore,
-                                            onBack = { navController.popBackStack() },
-                                            onOpenSettings = {
-                                                drawerSettingsCategory = SettingsCategory.Notifications
-                                                scope.launch { drawerState.open() }
-                                            },
+                                            onOpenSettings = ::openNotificationSettings,
                                         )
                                     }
-                                    composable(SoundnavDestination.Home.route) {
+                                    composable(
+                                        route = SoundnavDestination.Home.route,
+                                        enterTransition = {
+                                            inboxEnter.takeIf {
+                                                initialState.destination.route == SoundnavDestination.NOTIFICATION_INBOX
+                                            }
+                                        },
+                                        exitTransition = {
+                                            inboxExit.takeIf {
+                                                targetState.destination.route == SoundnavDestination.NOTIFICATION_INBOX
+                                            }
+                                        },
+                                    ) {
                                         HomeScreen(
                                             container = container,
                                             onSongSelected = onSongTapped,

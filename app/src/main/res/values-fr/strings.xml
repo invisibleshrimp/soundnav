@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Accent corail</string>
     <string name="settings_accent_indigo">Accent indigo</string>
     <string name="settings_accent_gold">Accent or</string>
+    <string name="settings_appearance_randomize">Choisir une apparence aléatoire</string>
     <string name="settings_appearance_reset_defaults">Réinitialiser par défaut</string>
     <string name="settings_mini_player">Mini-lecteur</string>
     <string name="settings_mini_player_hint">Choisissez l\'apparence du mini-lecteur au-dessus de la navigation inférieure.</string>

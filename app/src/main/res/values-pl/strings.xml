@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Koralowy akcent</string>
     <string name="settings_accent_indigo">Indygowy akcent</string>
     <string name="settings_accent_gold">Złoty akcent</string>
+    <string name="settings_appearance_randomize">Losuj wygląd</string>
     <string name="settings_appearance_reset_defaults">Przywróć domyślne</string>
     <string name="settings_mini_player">Mini odtwarzacz</string>
     <string name="settings_mini_player_hint">Wybierz, jak mini odtwarzacz pojawia się nad dolną nawigacją.</string>

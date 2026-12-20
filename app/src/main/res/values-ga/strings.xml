@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Aiceann coiréil</string>
     <string name="settings_accent_indigo">Aiceann indigo</string>
     <string name="settings_accent_gold">Aiceann ór</string>
+    <string name="settings_appearance_randomize">Cuma randamach</string>
     <string name="settings_appearance_reset_defaults">Athshocraigh go réamhshocrú</string>
     <string name="settings_mini_player">Mionseinnteoir</string>
     <string name="settings_mini_player_hint">Roghnaigh conas a thaispeántar an mionseinnteoir os cionn na nascleanúna bun.</string>

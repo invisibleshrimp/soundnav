@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Accent coral</string>
     <string name="settings_accent_indigo">Accent indigo</string>
     <string name="settings_accent_gold">Accent auriu</string>
+    <string name="settings_appearance_randomize">Alege un aspect aleatoriu</string>
     <string name="settings_appearance_reset_defaults">Resetează la implicit</string>
     <string name="settings_mini_player">Mini redare</string>
     <string name="settings_mini_player_hint">Alege cum apare mini playerul deasupra navigării de jos.</string>

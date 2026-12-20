@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Κοραλλί έμφαση</string>
     <string name="settings_accent_indigo">Ινδικό έμφαση</string>
     <string name="settings_accent_gold">Χρυσή έμφαση</string>
+    <string name="settings_appearance_randomize">Τυχαία εμφάνιση</string>
     <string name="settings_appearance_reset_defaults">Επαναφορά στην προεπιλογή</string>
     <string name="settings_mini_player">Μίνι αναπαραγωγέας</string>
     <string name="settings_mini_player_hint">Επιλέξτε πώς εμφανίζεται ο μίνι αναπαραγωγέας πάνω από την κάτω πλοήγηση.</string>

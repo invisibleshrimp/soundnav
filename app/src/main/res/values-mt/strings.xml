@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Aċċent koral</string>
     <string name="settings_accent_indigo">Aċċent indigo</string>
     <string name="settings_accent_gold">Aċċent deheb</string>
+    <string name="settings_appearance_randomize">Dehra każwali</string>
     <string name="settings_appearance_reset_defaults">Irrisettja għad-default</string>
     <string name="settings_mini_player">Mini plejer</string>
     <string name="settings_mini_player_hint">Agħżel kif jidher il-mini player fuq in-navigazzjoni tal-qiegħ.</string>

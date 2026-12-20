@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Korallaksent</string>
     <string name="settings_accent_indigo">Indigoaksent</string>
     <string name="settings_accent_gold">Gullaksent</string>
+    <string name="settings_appearance_randomize">Tilfeldig utseende</string>
     <string name="settings_appearance_reset_defaults">Tilbakestill til standard</string>
     <string name="settings_mini_player">Miniavspiller</string>
     <string name="settings_mini_player_hint">Velg hvordan miniavspilleren vises over bunnnavigasjonen.</string>

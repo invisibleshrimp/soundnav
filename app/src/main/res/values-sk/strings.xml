@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Korálové zvýraznenie</string>
     <string name="settings_accent_indigo">Indigové zvýraznenie</string>
     <string name="settings_accent_gold">Zlaté zvýraznenie</string>
+    <string name="settings_appearance_randomize">Náhodný vzhľad</string>
     <string name="settings_appearance_reset_defaults">Obnoviť predvolené</string>
     <string name="settings_mini_player">Mini prehrávač</string>
     <string name="settings_mini_player_hint">Zvoľte, ako sa mini prehrávač zobrazí nad spodnou navigáciou.</string>

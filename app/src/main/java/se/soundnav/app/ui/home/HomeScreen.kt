@@ -140,17 +140,6 @@ import kotlin.math.roundToInt
 
 private const val CompletedProgressThreshold = 0.995f
 
-private val HomeSectionId.isAudiobookSection: Boolean
-    get() = when (this) {
-        HomeSectionId.ContinueListening,
-        HomeSectionId.RecentlyAddedAudiobooks,
-        HomeSectionId.RecentlyAddedSeries,
-        HomeSectionId.PinnedSeries,
-        HomeSectionId.NewestAuthors,
-        -> true
-        else -> false
-    }
-
 private fun HomeContentFilter.includes(id: HomeSectionId): Boolean = when (this) {
     HomeContentFilter.All -> true
     HomeContentFilter.Music -> !id.isAudiobookSection

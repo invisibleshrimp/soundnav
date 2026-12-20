@@ -116,8 +116,11 @@ class MainActivity : AppCompatActivity() {
             val schedule by preferences.appearanceProfileSchedule.collectAsState()
             val profileRevision by preferences.appearanceProfileRevision.collectAsState()
             val scheduledProfileName = schedule.activeProfileAt(appearanceMinute)
-            val scheduledAppearance = remember(preferences, scheduledProfileName, profileRevision) {
-                scheduledProfileName?.let(preferences::scheduledAppearance)
+            // A manual shuffle takes precedence for the current scheduled window.
+            var shuffledDuringSchedule by remember(schedule, scheduledProfileName) { mutableStateOf(false) }
+            val effectiveProfileName = scheduledProfileName.takeUnless { shuffledDuringSchedule }
+            val scheduledAppearance = remember(preferences, effectiveProfileName, profileRevision) {
+                effectiveProfileName?.let(preferences::scheduledAppearance)
             }
             var accentColor by remember {
                 mutableStateOf(container.appPreferenceStore.getAccentColor())
@@ -217,7 +220,8 @@ class MainActivity : AppCompatActivity() {
                         container = container,
                         context = this@MainActivity,
                         scheduledAppearance = scheduledAppearance,
-                        scheduledProfileName = scheduledProfileName?.takeIf { scheduledAppearance != null },
+                        scheduledProfileName = effectiveProfileName?.takeIf { scheduledAppearance != null },
+                        onAppearanceRandomized = { shuffledDuringSchedule = scheduledProfileName != null },
                         onAccentColorChanged = { accentColor = it },
                         onOnAccentColorChanged = { onAccentColor = it },
                         onThemeModeChanged = { themeMode = it },

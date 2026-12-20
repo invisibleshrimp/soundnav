@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Kóralláhersla</string>
     <string name="settings_accent_indigo">Indigóáhersla</string>
     <string name="settings_accent_gold">Gulláhersla</string>
+    <string name="settings_appearance_randomize">Velja útlit af handahófi</string>
     <string name="settings_appearance_reset_defaults">Endurstilla á sjálfgefið</string>
     <string name="settings_mini_player">Minnisspilari</string>
     <string name="settings_mini_player_hint">Veldu hvernig minnisspilarinn birtist fyrir ofan neðri leiðsögnina.</string>

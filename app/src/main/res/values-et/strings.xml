@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Koralli aktsent</string>
     <string name="settings_accent_indigo">Indigo aktsent</string>
     <string name="settings_accent_gold">Kuldne aktsent</string>
+    <string name="settings_appearance_randomize">Juhuslik välimus</string>
     <string name="settings_appearance_reset_defaults">Lähtesta vaikimisi</string>
     <string name="settings_mini_player">Mini-mängija</string>
     <string name="settings_mini_player_hint">Vali, kuidas mini-mängija ilmub alumise navigeerimise kohal.</string>

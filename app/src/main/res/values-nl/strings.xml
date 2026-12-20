@@ -198,6 +198,7 @@
     <string name="settings_accent_coral">Koraal accent</string>
     <string name="settings_accent_indigo">Indigo-accent</string>
     <string name="settings_accent_gold">Goud accent</string>
+    <string name="settings_appearance_randomize">Willekeurig uiterlijk</string>
     <string name="settings_appearance_reset_defaults">Standaard herstellen</string>
     <string name="settings_mini_player">Minispeler</string>
     <string name="settings_mini_player_hint">Kies hoe de minispeler boven de onderste navigatie verschijnt.</string>

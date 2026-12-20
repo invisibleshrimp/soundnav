@@ -2,6 +2,7 @@ package se.soundnav.app.data.local
 
 import android.content.Context
 import android.content.SharedPreferences
+import kotlin.random.Random
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.encodeToString
@@ -120,6 +121,64 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
 
     fun setAppearanceOptions(options: AppearanceOptions) {
         prefs.edit().putString(KEY_APPEARANCE_OPTIONS, options.encode()).apply()
+        mutableAppearanceOptions.value = options
+    }
+
+    internal fun randomizeAppearance(
+        navigation: RandomNavigation,
+        supportsAndroidAccent: Boolean,
+        onAccentOptions: (SoundnavAccentColor) -> List<SoundnavOnAccentColor>,
+        random: Random = Random.Default,
+    ) {
+        val options = randomAppearanceOptions(appearanceOptions.value.font, supportsAndroidAccent, random)
+        val accent = SoundnavAccentColor.entries.random(random)
+        val matchCover = options.accentSource == AccentSource.PALETTE && random.nextBoolean()
+        val onAccent = if (options.accentSource == AccentSource.PALETTE && !matchCover) {
+            onAccentOptions(accent).random(random)
+        } else SoundnavOnAccentColor.AUTO
+        val navOpacity = BottomNavOpacityLevel.entries.random(random)
+
+        prefs.edit()
+            .putString(KEY_APPEARANCE_OPTIONS, options.encode())
+            .putString(KEY_ACCENT_COLOR, accent.storageValue)
+            .putString(KEY_ON_ACCENT_COLOR, onAccent.storageValue)
+            .putString(KEY_THEME_MODE, SoundnavThemeMode.entries.random(random).storageValue)
+            .putString(KEY_MINI_PLAYER_STYLE, MiniPlayerStyle.entries.random(random).storageValue)
+            .putBoolean(KEY_MINI_PLAYER_COMPACT, random.nextBoolean())
+            .putString(KEY_MINI_PLAYER_PLAY_BUTTON_STYLE, MiniPlayerPlayButtonStyle.entries.random(random).storageValue)
+            .putString(KEY_MINI_PLAYER_COLOR_MODE, PlayerColorMode.entries.random(random).storageValue)
+            .putString(KEY_MINI_PLAYER_SOLID_COLOR, SoundnavAccentColor.entries.random(random).storageValue)
+            .putString(KEY_FULL_PLAYER_COLOR_MODE, PlayerColorMode.entries.random(random).storageValue)
+            .putString(KEY_FULL_PLAYER_SOLID_COLOR, SoundnavAccentColor.entries.random(random).storageValue)
+            .putString(KEY_FULL_PLAYER_LOOK, FullPlayerLookPreset.entries.random(random).storageValue)
+            .putString(KEY_NAV_ICON_HOME, HomeBottomNavIcon.entries.random(random).storageValue)
+            .putString(KEY_NAV_ICON_SEARCH, SearchBottomNavIcon.entries.random(random).storageValue)
+            .putString(KEY_NAV_ICON_MUSIC, MusicBottomNavIcon.entries.random(random).storageValue)
+            .putString(KEY_NAV_ICON_AUDIOBOOKS, AudiobooksBottomNavIcon.entries.random(random).storageValue)
+            .putString(KEY_NAV_ICON_STATS, StatsBottomNavIcon.entries.random(random).storageValue)
+            .putString(KEY_NAV_TAB_ORDER, BottomNavTabId.orderToStorage(BottomNavTabId.entries.shuffled(random)))
+            .putString(KEY_STARTUP_TAB, navigation.startupTab.name)
+            .putString(KEY_DEFAULT_HOME_FILTER, navigation.homeFilter.name)
+            .putString(KEY_BOTTOM_NAV_OPACITY, navOpacity.storageValue)
+            .putBoolean(KEY_TRANSPARENT_BOTTOM_NAV, navOpacity.isTransparent)
+            .putString(KEY_BOTTOM_NAV_SELECTION_STYLE, BottomNavSelectionStyle.entries.random(random).storageValue)
+            .putString(KEY_BOTTOM_NAV_LABEL_MODE, BottomNavLabelMode.entries.random(random).storageValue)
+            .putString(KEY_ARTWORK_TREATMENT, ArtworkTreatment.entries.random(random).storageValue)
+            .putString(KEY_NOW_PLAYING_INDICATOR_STYLE, NowPlayingIndicatorStyle.entries.random(random).storageValue)
+            .putString(KEY_COVER_CORNER_STYLE, CoverCornerStyle.entries.random(random).storageValue)
+            .putString(KEY_LIBRARY_DENSITY, LibraryDensityLevel.entries.random(random).storageValue)
+            .putString(KEY_MOTION_INTENSITY, MotionIntensityLevel.entries.random(random).storageValue)
+            .putString(KEY_STATS_CHART_THEME, StatsChartTheme.entries.random(random).storageValue)
+            .putBoolean(KEY_MATCH_ACCENT_TO_COVER, matchCover)
+            .putBoolean(KEY_COMPACT_GENRE_GRID, random.nextBoolean())
+            .putBoolean(KEY_GENRE_COVERS, random.nextBoolean())
+            .putString(KEY_SEARCH_FIELD_COLOR, SearchFieldColor.entries.random(random).storageValue)
+            .putString(KEY_SEARCH_FIELD_SHAPE, SearchFieldShape.entries.random(random).storageValue)
+            .putString(KEY_SEARCH_FIELD_SHADOW, SearchFieldShadow.entries.random(random).storageValue)
+            .putString(KEY_FILTER_PILL_SHAPE, PillShapeStyle.entries.random(random).storageValue)
+            .putString(KEY_FILTER_PILL_FILL, PillFillStyle.entries.random(random).storageValue)
+            .apply()
+
         mutableAppearanceOptions.value = options
     }
 

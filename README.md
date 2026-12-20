@@ -4,7 +4,7 @@
 
 # Soundnav
 
-Soundnav is an open source Android client for self-hosted music and audiobooks. It connects to a **Navidrome or other Subsonic-compatible** server for music and to **Audiobookshelf** for audiobooks, in one app.
+Soundnav is a free, open-source Android player for self-hosted music and audiobooks with **28 interface languages** and [extensive customization](#appearance). Connect **Navidrome or another Subsonic-compatible server** for music and **Audiobookshelf** for audiobooks. Then make the app your own, from colors and fonts to the players, Home layout and bottom navigation.
 
 - No accounts, ads, analytics or in-app purchases
 - Your media and credentials only go to the servers you configure
@@ -57,20 +57,22 @@ Get the latest signed APK from [Releases](https://github.com/invisibleshrimp/sou
 - **Update check:** optionally looks for a new GitHub release once a day and offers to download it.
 - **Playlist import:** in Music, open Create → Import playlist. Choose a SoundNav export or the Spotify playlist JSON from [Download your data](https://support.spotify.com/article/understanding-your-data/). To import a public or unlisted YouTube or YouTube Music playlist, paste its link and provide your own [YouTube Data API v3 key](https://developers.google.com/youtube/data/getting-started). Missing tracks stay in their original positions in SoundNav. The app searches your connected music library when you open the playlist or choose Match missing tracks again.
 - **Backup:** export settings, local stats, bookmark notes and followed artists/authors to a JSON file and restore them on another install (no passwords included).
-- **Appearance:** extensive customization, see below.
-- **Languages:** English, Swedish and the other Nordic and EU official languages, Simplified Chinese and Hindi.
+## Appearance
 
-### Appearance
-
-Soundnav is built to be shaped to your taste, far beyond what the screenshots show. All options are free and live under Settings → Customization (Theme & colors, Players, Layout & navigation). Use the search field at the top of Settings to jump straight to any option:
+Every customization option is free. Open **Settings → Customization** and use the live previews to tune the app, or try **Randomize appearance** under **Theme & colors** for a fresh combination in one tap.
 
 - **Theme and accent:** light, dark and AMOLED themes; 16 accent colors with selectable contrast color for text and icons on accent backgrounds. The accent can come from the Soundnav palette, current cover, Android system colors (Android 12 or later), or a custom RGB hex color.
 - **Mini player:** floating card, attached full-width bar, accent pill, or a joined bar that shares the bottom navigation background. Other styles have their own color mode. Swipe a floating, attached, or pill mini player aside to minimize it into a play button.
 - **Full player:** independently choose the cover style and background. Music can use a large-cover layout, and audiobooks can emphasize chapters, remaining time and seek buttons. Choose and reorder shortcuts independently for music and audiobooks in the live preview settings. Other shortcuts are available under More. Set the time display separately for music and audiobooks, with chapter or book time remaining available for audiobooks.
 - **Bottom navigation:** pick an icon for each tab, drag tabs into any order, show icons with labels or icons only, choose how the selected tab is highlighted, and choose the bar colour and transparency. Music, Audiobooks and Stats tabs can be hidden. Choose a startup tab and the default Home filter under Layout & navigation.
+- **Home and menus:** reorder or pin Home sections, choose carousels, grids, or compact lists, and control how many items appear. Customize the bottom sheets, search field and filter buttons to match the rest of the app.
 - **Library and covers:** optionally remember the view and sort order per content type. Choose separate cover sizes for music and audiobook grids, with a shared library density as the fallback. The genre grid, cover corners and artwork treatment can also be adjusted.
-- **Readability, motion and charts:** increase the app text size, switch to high contrast, follow Android’s animation setting or turn app animations off, and choose a stats chart theme and now-playing indicator.
+- **Typography, readability and motion:** choose Plus Jakarta Sans, Inter, or Manrope. Adjust text size, high contrast, app animations, the stats chart theme and the now-playing indicator.
 - **Appearance profiles:** save the current appearance under a name and switch profiles without restarting. Under Theme & colors, pick a profile and a daily start and end time. The app uses that profile during the selected hours and returns to your usual appearance afterwards. The JSON backup includes saved profiles and the schedule.
+
+## 28 languages
+
+Choose a language in Settings or follow your Android system language. The interface supports Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hindi, Hungarian, Icelandic, Irish, Italian, Latvian, Lithuanian, Maltese, Norwegian Bokmål, Polish, Portuguese, Romanian, Simplified Chinese, Slovak, Slovenian, Spanish and Swedish.
 
 ## Getting started
 

@@ -71,6 +71,7 @@ val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.settings_download_queue, SettingsCategory.DownloadManager),
     SettingsSearchEntry(R.string.settings_downloaded_clear_all, SettingsCategory.DownloadManager),
     // Theme and colours
+    SettingsSearchEntry(R.string.settings_appearance_randomize, SettingsCategory.Appearance),
     SettingsSearchEntry(R.string.settings_theme, SettingsCategory.Appearance),
     SettingsSearchEntry(R.string.settings_accent_color, SettingsCategory.Appearance),
     SettingsSearchEntry(R.string.settings_on_accent_color, SettingsCategory.Appearance),

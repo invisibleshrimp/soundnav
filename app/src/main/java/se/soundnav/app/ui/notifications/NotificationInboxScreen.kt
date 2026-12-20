@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.Album
@@ -34,7 +33,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -49,7 +47,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import se.soundnav.app.R
 import se.soundnav.app.data.local.SavedNotification
 import se.soundnav.app.data.local.SavedNotificationKind
@@ -76,24 +78,68 @@ internal fun NotificationInboxButton(hasUnread: Boolean, onClick: () -> Unit) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun NotificationInboxActions(
+    store: SavedNotificationsStore,
+    onOpenSettings: () -> Unit,
+) {
+    val notifications by store.items.collectAsStateWithLifecycle()
+    var showClearMenu by remember { mutableStateOf(false) }
+    var showClearConfirmation by rememberSaveable { mutableStateOf(false) }
+
+    IconButton(onClick = onOpenSettings) {
+        Icon(Icons.Outlined.Settings, stringResource(R.string.nav_settings))
+    }
+    if (notifications.isNotEmpty()) {
+        Box {
+            IconButton(onClick = { showClearMenu = true }) {
+                Icon(Icons.Default.MoreVert, stringResource(R.string.player_more_options))
+            }
+            DropdownMenu(expanded = showClearMenu, onDismissRequest = { showClearMenu = false }) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.settings_notifications_clear)) },
+                    onClick = {
+                        showClearMenu = false
+                        showClearConfirmation = true
+                    },
+                )
+            }
+        }
+    }
+
+    if (showClearConfirmation && notifications.isNotEmpty()) {
+        NotificationConfirmation(
+            title = stringResource(R.string.settings_notifications_clear_title),
+            message = stringResource(R.string.settings_notifications_clear_message, notifications.size),
+            action = stringResource(R.string.settings_notifications_clear),
+            onDismiss = { showClearConfirmation = false },
+            onConfirm = {
+                store.clear()
+                showClearConfirmation = false
+            },
+        )
+    }
+}
+
 @Composable
 internal fun NotificationInboxScreen(
     store: SavedNotificationsStore,
-    onBack: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
-    val notifications by store.items.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.RESUMED)
+    val notifications by store.items.collectAsStateWithLifecycle()
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     var newIds by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
     var selectedForRemoval by rememberSaveable { mutableStateOf<String?>(null) }
-    var showClearMenu by remember { mutableStateOf(false) }
-    var showClearConfirmation by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(notifications) {
-        val unread = notifications.filter { it.isUnread }.mapTo(mutableSetOf()) { it.id }
-        if (unread.isNotEmpty()) {
-            val seenOnThisVisit = newIds.toSet() + unread
-            newIds = ArrayList(notifications.map { it.id }.filter { it in seenOnThisVisit })
-            store.markSeen(unread)
+    LaunchedEffect(store, lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            store.items.collect { items ->
+                val unread = items.filter { it.isUnread }.mapTo(mutableSetOf()) { it.id }
+                if (unread.isNotEmpty()) {
+                    val seenOnThisVisit = newIds.toSet() + unread
+                    newIds = ArrayList(items.map { it.id }.filter { it in seenOnThisVisit })
+                    withContext(Dispatchers.IO) { store.markSeen(unread) }
+                }
+            }
         }
     }
     val (new, earlier) = remember(notifications, newIds) {
@@ -104,36 +150,6 @@ internal fun NotificationInboxScreen(
     val listState = rememberLazyListState()
     ReportScrollToTop(listState)
     Column(Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { Text(stringResource(R.string.settings_title_notifications)) },
-            navigationIcon = {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.settings_back))
-                }
-            },
-            actions = {
-                IconButton(onClick = onOpenSettings) {
-                    Icon(Icons.Outlined.Settings, stringResource(R.string.nav_settings))
-                }
-                if (notifications.isNotEmpty()) {
-                    Box {
-                        IconButton(onClick = { showClearMenu = true }) {
-                            Icon(Icons.Default.MoreVert, stringResource(R.string.player_more_options))
-                        }
-                        DropdownMenu(expanded = showClearMenu, onDismissRequest = { showClearMenu = false }) {
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.settings_notifications_clear)) },
-                                onClick = {
-                                    showClearMenu = false
-                                    showClearConfirmation = true
-                                },
-                            )
-                        }
-                    }
-                }
-            },
-        )
-
         val bottomInset = LocalMiniPlayerOverlap.current
         if (notifications.isEmpty()) {
             Box(
@@ -185,19 +201,6 @@ internal fun NotificationInboxScreen(
             onConfirm = {
                 store.remove(toRemove.id)
                 selectedForRemoval = null
-            },
-        )
-    }
-
-    if (showClearConfirmation && notifications.isNotEmpty()) {
-        NotificationConfirmation(
-            title = stringResource(R.string.settings_notifications_clear_title),
-            message = stringResource(R.string.settings_notifications_clear_message, notifications.size),
-            action = stringResource(R.string.settings_notifications_clear),
-            onDismiss = { showClearConfirmation = false },
-            onConfirm = {
-                store.clear()
-                showClearConfirmation = false
             },
         )
     }
