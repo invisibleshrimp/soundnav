@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Skopri l-ġeneri favoriti tiegħek</string>
     <string name="device_music_title">Mużika fuq it-tagħmir</string>
     <string name="device_music_choose_folder">Agħżel fowlder</string>
+    <string name="device_music_unlink_folder">Neħħi l-konnessjoni mal-folder</string>
     <string name="device_music_play_all">Doqq kollox</string>
     <string name="device_music_no_folder">Agħżel fowlder bil-mużika fuq it-tagħmir tiegħek.</string>
     <string name="device_music_no_audio">Ma hemmx fajls tal-awdjo appoġġjati f’dan il-fowlder.</string>

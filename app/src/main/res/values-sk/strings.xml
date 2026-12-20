@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Objavujte obľúbené žánre</string>
     <string name="device_music_title">Hudba v zariadení</string>
     <string name="device_music_choose_folder">Vybrať priečinok</string>
+    <string name="device_music_unlink_folder">Odpojiť priečinok</string>
     <string name="device_music_play_all">Prehrať všetko</string>
     <string name="device_music_no_folder">Vyberte priečinok s hudbou v zariadení.</string>
     <string name="device_music_no_audio">V tomto priečinku nie sú podporované zvukové súbory.</string>

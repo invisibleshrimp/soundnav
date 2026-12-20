@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Fedezd fel kedvenc műfajaidat</string>
     <string name="device_music_title">Zene az eszközön</string>
     <string name="device_music_choose_folder">Mappa kiválasztása</string>
+    <string name="device_music_unlink_folder">Mappa leválasztása</string>
     <string name="device_music_play_all">Összes lejátszása</string>
     <string name="device_music_no_folder">Válassz egy zenét tartalmazó mappát az eszközödön.</string>
     <string name="device_music_no_audio">Ebben a mappában nincsenek támogatott hangfájlok.</string>

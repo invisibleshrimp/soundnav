@@ -1219,6 +1219,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14190_title">Version 1.4.19</string>
+    <string name="changelog_v14190_body">- Use Unlink folder in On-device music to clear the selected folder and release its read access. Your music files stay on the device.</string>
     <string name="changelog_v14180_title">Version 1.4.18</string>
     <string name="changelog_v14180_body">- Randomize appearance keeps the current text size and visible bottom navigation tabs.\n- The search field, mini player and bottom navigation accommodate larger text.\n- The notification inbox slides in from the right, matching Settings.</string>
     <string name="changelog_v14170_title">Version 1.4.17</string>
@@ -1328,6 +1330,7 @@
     <string name="home_genre_discovery">Discover your favorite genres</string>
     <string name="device_music_title">On-device music</string>
     <string name="device_music_choose_folder">Choose folder</string>
+    <string name="device_music_unlink_folder">Unlink folder</string>
     <string name="device_music_play_all">Play all</string>
     <string name="device_music_no_folder">Choose a folder to play music stored on your device.</string>
     <string name="device_music_no_audio">No supported audio files in this folder.</string>

@@ -1243,6 +1243,7 @@
     <string name="home_genre_discovery">Objevujte své oblíbené žánry</string>
     <string name="device_music_title">Hudba v zařízení</string>
     <string name="device_music_choose_folder">Vybrat složku</string>
+    <string name="device_music_unlink_folder">Odpojit složku</string>
     <string name="device_music_play_all">Přehrát vše</string>
     <string name="device_music_no_folder">Vyberte složku s hudbou v zařízení.</string>
     <string name="device_music_no_audio">V této složce nejsou podporované zvukové soubory.</string>

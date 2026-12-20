@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Kannaðu uppáhaldstónlistarstílana þína</string>
     <string name="device_music_title">Tónlist í tækinu</string>
     <string name="device_music_choose_folder">Velja möppu</string>
+    <string name="device_music_unlink_folder">Aftengja möppu</string>
     <string name="device_music_play_all">Spila allt</string>
     <string name="device_music_no_folder">Veldu möppu með tónlist í tækinu þínu.</string>
     <string name="device_music_no_audio">Engar studdar hljóðskrár eru í þessari möppu.</string>

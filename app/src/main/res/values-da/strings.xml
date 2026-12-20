@@ -1243,6 +1243,7 @@
     <string name="home_genre_discovery">Udforsk dine favoritgenrer</string>
     <string name="device_music_title">Musik på enheden</string>
     <string name="device_music_choose_folder">Vælg mappe</string>
+    <string name="device_music_unlink_folder">Frakobl mappe</string>
     <string name="device_music_play_all">Afspil alle</string>
     <string name="device_music_no_folder">Vælg en mappe med musik på din enhed.</string>
     <string name="device_music_no_audio">Mappen indeholder ingen understøttede lydfiler.</string>

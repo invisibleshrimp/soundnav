@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Tutustu suosikkityyleihisi</string>
     <string name="device_music_title">Laitteen musiikki</string>
     <string name="device_music_choose_folder">Valitse kansio</string>
+    <string name="device_music_unlink_folder">Poista kansion linkitys</string>
     <string name="device_music_play_all">Toista kaikki</string>
     <string name="device_music_no_folder">Valitse laitteeltasi musiikkia sisältävä kansio.</string>
     <string name="device_music_no_audio">Kansiossa ei ole tuettuja äänitiedostoja.</string>

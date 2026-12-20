@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Avasta oma lemmikžanre</string>
     <string name="device_music_title">Muusika seadmes</string>
     <string name="device_music_choose_folder">Vali kaust</string>
+    <string name="device_music_unlink_folder">Eemalda kausta seos</string>
     <string name="device_music_play_all">Esita kõik</string>
     <string name="device_music_no_folder">Vali seadmes kaust, kus on muusika.</string>
     <string name="device_music_no_audio">Selles kaustas pole toetatud helifaile.</string>

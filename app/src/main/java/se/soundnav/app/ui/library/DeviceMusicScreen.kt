@@ -5,8 +5,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -34,13 +35,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import se.soundnav.app.R
 import se.soundnav.app.data.local.DeviceMusicLibrary
 import se.soundnav.app.data.network.model.Song
 import se.soundnav.app.ui.common.SoundnavMediaListRow
 import se.soundnav.app.ui.player.LocalMiniPlayerOverlap
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun DeviceMusicScreen(
     library: DeviceMusicLibrary,
@@ -68,18 +71,21 @@ fun DeviceMusicScreen(
     }
     LaunchedEffect(folder, revision) {
         val selected = folder ?: return@LaunchedEffect
+        val scanRevision = revision
         loading = true
         error = false
-        try {
-            songs = library.songs(selected)
+        val scannedSongs = try {
+            library.songs(selected)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            songs = emptyList()
-            error = true
-        } finally {
-            loading = false
+            currentCoroutineContext().ensureActive()
+            null
         }
+        if (folder != selected || revision != scanRevision) return@LaunchedEffect
+        songs = scannedSongs.orEmpty()
+        error = scannedSongs == null
+        loading = false
     }
 
     val title = stringResource(R.string.device_music_title)
@@ -99,7 +105,7 @@ fun DeviceMusicScreen(
                 }
             },
         )
-        Row(
+        FlowRow(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -109,6 +115,17 @@ fun DeviceMusicScreen(
             if (songs.isNotEmpty() && !loading && !error) {
                 TextButton(onClick = { onPlaySongs(songs, 0, title) }) {
                     Text(stringResource(R.string.device_music_play_all))
+                }
+            }
+            if (folder != null) {
+                TextButton(onClick = {
+                    library.clearFolder()
+                    folder = null
+                    songs = emptyList()
+                    error = false
+                    loading = false
+                }) {
+                    Text(stringResource(R.string.device_music_unlink_folder))
                 }
             }
         }

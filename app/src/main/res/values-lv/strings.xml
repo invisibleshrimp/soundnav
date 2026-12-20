@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Atklājiet savus iecienītos žanrus</string>
     <string name="device_music_title">Mūzika ierīcē</string>
     <string name="device_music_choose_folder">Izvēlēties mapi</string>
+    <string name="device_music_unlink_folder">Atsaistīt mapi</string>
     <string name="device_music_play_all">Atskaņot visu</string>
     <string name="device_music_no_folder">Izvēlieties mapi ar mūziku ierīcē.</string>
     <string name="device_music_no_audio">Šajā mapē nav atbalstītu audio failu.</string>

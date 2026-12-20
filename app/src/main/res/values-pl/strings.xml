@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Odkrywaj ulubione gatunki</string>
     <string name="device_music_title">Muzyka na urządzeniu</string>
     <string name="device_music_choose_folder">Wybierz folder</string>
+    <string name="device_music_unlink_folder">Odłącz folder</string>
     <string name="device_music_play_all">Odtwórz wszystko</string>
     <string name="device_music_no_folder">Wybierz folder z muzyką na urządzeniu.</string>
     <string name="device_music_no_audio">W tym folderze nie ma obsługiwanych plików audio.</string>

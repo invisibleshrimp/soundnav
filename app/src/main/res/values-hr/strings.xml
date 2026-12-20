@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Istraži omiljene žanrove</string>
     <string name="device_music_title">Glazba na uređaju</string>
     <string name="device_music_choose_folder">Odaberi mapu</string>
+    <string name="device_music_unlink_folder">Prekini vezu s mapom</string>
     <string name="device_music_play_all">Reproduciraj sve</string>
     <string name="device_music_no_folder">Odaberi mapu s glazbom na uređaju.</string>
     <string name="device_music_no_audio">U ovoj mapi nema podržanih audiodatoteka.</string>

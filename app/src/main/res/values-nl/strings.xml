@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Ontdek je favoriete genres</string>
     <string name="device_music_title">Muziek op het apparaat</string>
     <string name="device_music_choose_folder">Map kiezen</string>
+    <string name="device_music_unlink_folder">Map ontkoppelen</string>
     <string name="device_music_play_all">Alles afspelen</string>
     <string name="device_music_no_folder">Kies een map met muziek op je apparaat.</string>
     <string name="device_music_no_audio">Deze map bevat geen ondersteunde audiobestanden.</string>

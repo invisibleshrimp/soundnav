@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Aimsigh na seánraí is fearr leat</string>
     <string name="device_music_title">Ceol ar an ngléas</string>
     <string name="device_music_choose_folder">Roghnaigh fillteán</string>
+    <string name="device_music_unlink_folder">Dícheangail an fillteán</string>
     <string name="device_music_play_all">Seinn gach ceann</string>
     <string name="device_music_no_folder">Roghnaigh fillteán ceoil ar do ghléas.</string>
     <string name="device_music_no_audio">Níl aon chomhad fuaime tacaithe san fhillteán seo.</string>

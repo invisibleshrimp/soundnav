@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Descobre os teus géneros favoritos</string>
     <string name="device_music_title">Música no dispositivo</string>
     <string name="device_music_choose_folder">Escolher pasta</string>
+    <string name="device_music_unlink_folder">Desvincular pasta</string>
     <string name="device_music_play_all">Reproduzir tudo</string>
     <string name="device_music_no_folder">Escolhe uma pasta com música no dispositivo.</string>
     <string name="device_music_no_audio">Esta pasta não contém ficheiros de áudio suportados.</string>

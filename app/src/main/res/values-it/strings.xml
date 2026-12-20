@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Scopri i tuoi generi preferiti</string>
     <string name="device_music_title">Musica sul dispositivo</string>
     <string name="device_music_choose_folder">Scegli cartella</string>
+    <string name="device_music_unlink_folder">Scollega cartella</string>
     <string name="device_music_play_all">Riproduci tutto</string>
     <string name="device_music_no_folder">Scegli una cartella con musica sul dispositivo.</string>
     <string name="device_music_no_audio">La cartella non contiene file audio supportati.</string>

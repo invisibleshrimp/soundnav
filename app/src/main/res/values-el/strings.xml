@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Ανακαλύψτε τα αγαπημένα σας είδη</string>
     <string name="device_music_title">Μουσική στη συσκευή</string>
     <string name="device_music_choose_folder">Επιλογή φακέλου</string>
+    <string name="device_music_unlink_folder">Αποσύνδεση φακέλου</string>
     <string name="device_music_play_all">Αναπαραγωγή όλων</string>
     <string name="device_music_no_folder">Επιλέξτε έναν φάκελο με μουσική στη συσκευή σας.</string>
     <string name="device_music_no_audio">Ο φάκελος δεν περιέχει υποστηριζόμενα αρχεία ήχου.</string>

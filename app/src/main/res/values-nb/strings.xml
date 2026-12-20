@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Utforsk favorittsjangrene dine</string>
     <string name="device_music_title">Musikk på enheten</string>
     <string name="device_music_choose_folder">Velg mappe</string>
+    <string name="device_music_unlink_folder">Koble fra mappen</string>
     <string name="device_music_play_all">Spill av alle</string>
     <string name="device_music_no_folder">Velg en mappe med musikk på enheten.</string>
     <string name="device_music_no_audio">Mappen inneholder ingen støttede lydfiler.</string>

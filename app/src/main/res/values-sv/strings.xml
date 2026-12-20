@@ -1210,6 +1210,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14190_title">Version 1.4.19</string>
+    <string name="changelog_v14190_body">- Koppla bort mapp i Musik på enheten tar bort mappvalet och återkallar appens läsbehörighet. Musikfilerna ligger kvar på enheten.</string>
     <string name="changelog_v14180_title">Version 1.4.18</string>
     <string name="changelog_v14180_body">- Slumpa utseende behåller aktuell textstorlek och vilka flikar som visas i bottenmenyn.\n- Sökfältet, minispelaren och bottenmenyn ger större text mer utrymme.\n- Aviseringsinkorgen glider in från höger, precis som inställningarna.</string>
     <string name="changelog_v14170_title">Version 1.4.17</string>
@@ -1319,6 +1321,7 @@
     <string name="home_genre_discovery">Upptäck dina favoritgenrer</string>
     <string name="device_music_title">Musik på enheten</string>
     <string name="device_music_choose_folder">Välj mapp</string>
+    <string name="device_music_unlink_folder">Koppla bort mapp</string>
     <string name="device_music_play_all">Spela alla</string>
     <string name="device_music_no_folder">Välj en mapp för att spela musik som finns på enheten.</string>
     <string name="device_music_no_audio">Mappen innehåller inga ljudfiler som stöds.</string>

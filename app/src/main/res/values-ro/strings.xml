@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Explorează genurile preferate</string>
     <string name="device_music_title">Muzică pe dispozitiv</string>
     <string name="device_music_choose_folder">Alege dosarul</string>
+    <string name="device_music_unlink_folder">Deconectează folderul</string>
     <string name="device_music_play_all">Redă tot</string>
     <string name="device_music_no_folder">Alege un dosar cu muzică de pe dispozitiv.</string>
     <string name="device_music_no_audio">Acest dosar nu conține fișiere audio acceptate.</string>

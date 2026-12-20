@@ -1258,6 +1258,7 @@
     <string name="home_genre_discovery">探索喜欢的曲风</string>
     <string name="device_music_title">设备上的音乐</string>
     <string name="device_music_choose_folder">选择文件夹</string>
+    <string name="device_music_unlink_folder">取消关联文件夹</string>
     <string name="device_music_play_all">播放全部</string>
     <string name="device_music_no_folder">选择设备上存放音乐的文件夹。</string>
     <string name="device_music_no_audio">此文件夹中没有受支持的音频文件。</string>

@@ -1243,6 +1243,7 @@
     <string name="home_genre_discovery">Entdecke deine Lieblingsgenres</string>
     <string name="device_music_title">Musik auf dem Gerät</string>
     <string name="device_music_choose_folder">Ordner auswählen</string>
+    <string name="device_music_unlink_folder">Ordnerverknüpfung aufheben</string>
     <string name="device_music_play_all">Alle abspielen</string>
     <string name="device_music_no_folder">Wähle einen Ordner mit Musik auf deinem Gerät.</string>
     <string name="device_music_no_audio">Dieser Ordner enthält keine unterstützten Audiodateien.</string>

@@ -1242,6 +1242,7 @@
     <string name="home_genre_discovery">Atraskite mėgstamus žanrus</string>
     <string name="device_music_title">Muzika įrenginyje</string>
     <string name="device_music_choose_folder">Pasirinkti aplanką</string>
+    <string name="device_music_unlink_folder">Atsieti aplanką</string>
     <string name="device_music_play_all">Leisti viską</string>
     <string name="device_music_no_folder">Pasirinkite įrenginio aplanką su muzika.</string>
     <string name="device_music_no_audio">Šiame aplanke nėra palaikomų garso failų.</string>

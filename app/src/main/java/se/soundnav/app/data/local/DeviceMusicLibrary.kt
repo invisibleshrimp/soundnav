@@ -17,6 +17,7 @@ class DeviceMusicLibrary(context: Context) {
 
     fun selectedFolder(): Uri? = prefs.getString("folder", null)?.let(Uri::parse)
 
+    @Synchronized
     fun selectFolder(uri: Uri) {
         require(uri.scheme == ContentResolver.SCHEME_CONTENT && DocumentsContract.isTreeUri(uri))
         val previous = selectedFolder()
@@ -27,6 +28,13 @@ class DeviceMusicLibrary(context: Context) {
         if (previous != null && previous != uri) {
             runCatching { resolver.releasePersistableUriPermission(previous, read) }
         }
+    }
+
+    @Synchronized
+    fun clearFolder() {
+        val previous = selectedFolder() ?: return
+        prefs.edit().remove("folder").apply()
+        runCatching { resolver.releasePersistableUriPermission(previous, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
     }
 
     suspend fun songs(folder: Uri): List<Song> = withContext(Dispatchers.IO) {

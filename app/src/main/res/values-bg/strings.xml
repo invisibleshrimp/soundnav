@@ -1243,6 +1243,7 @@
     <string name="home_genre_discovery">Открийте любимите си жанрове</string>
     <string name="device_music_title">Музика на устройството</string>
     <string name="device_music_choose_folder">Избор на папка</string>
+    <string name="device_music_unlink_folder">Прекъсване на връзката с папката</string>
     <string name="device_music_play_all">Пускане на всички</string>
     <string name="device_music_no_folder">Изберете папка с музика на устройството.</string>
     <string name="device_music_no_audio">В папката няма поддържани аудиофайлове.</string>
