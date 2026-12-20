@@ -1210,6 +1210,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14210_title">Version 1.4.21</string>
+    <string name="changelog_v14210_body">- Spelaren visar rätt ljudutgång. En bil eller ett headset som är anslutet via Bluetooth visas inte längre som utgång när musiken spelar på telefonen.</string>
     <string name="changelog_v14200_title">Version 1.4.20</string>
     <string name="changelog_v14200_body">- Skivomslag sparas i cachen mellan appstarter i stället för att laddas ner på nytt varje gång, så biblioteket öppnas snabbare och servern får färre anrop.\n- Färre omslag hämtas samtidigt, så stora bibliotek slår inte längre i serverns anropsgräns när du scrollar.\n- Omslagsfärger för spelaren och temat tas från små bilder, vilket sparar minne och batteri.</string>
     <string name="changelog_v14190_title">Version 1.4.19</string>

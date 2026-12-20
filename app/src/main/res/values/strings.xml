@@ -1219,6 +1219,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14210_title">Version 1.4.21</string>
+    <string name="changelog_v14210_body">- The player shows the real audio output. A car or headset connected over Bluetooth is no longer shown as the output while music is playing on the phone.</string>
     <string name="changelog_v14200_title">Version 1.4.20</string>
     <string name="changelog_v14200_body">- Album covers are kept in the cache between app starts instead of being downloaded again each time, so libraries open faster and the server gets fewer requests.\n- Fewer cover downloads run at once, so large libraries no longer hit the server\'s rate limit while scrolling.\n- Cover colours for the player and theme are sampled from small images, which saves memory and battery.</string>
     <string name="changelog_v14190_title">Version 1.4.19</string>
