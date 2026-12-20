@@ -1219,6 +1219,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14200_title">Version 1.4.20</string>
+    <string name="changelog_v14200_body">- Album covers are kept in the cache between app starts instead of being downloaded again each time, so libraries open faster and the server gets fewer requests.\n- Fewer cover downloads run at once, so large libraries no longer hit the server\'s rate limit while scrolling.\n- Cover colours for the player and theme are sampled from small images, which saves memory and battery.</string>
     <string name="changelog_v14190_title">Version 1.4.19</string>
     <string name="changelog_v14190_body">- Use Unlink folder in On-device music to clear the selected folder and release its read access. Your music files stay on the device.</string>
     <string name="changelog_v14180_title">Version 1.4.18</string>

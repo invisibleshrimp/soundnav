@@ -82,7 +82,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.palette.graphics.Palette
-import coil.ImageLoader
+import coil.imageLoader
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import coil.request.SuccessResult
@@ -191,9 +191,10 @@ fun SoundnavMiniPlayer(
         }
         coverAccent = withContext(Dispatchers.IO) {
             runCatching {
-                val loader = ImageLoader(context)
+                val loader = context.imageLoader
                 val request = ImageRequest.Builder(context)
                     .data(uri)
+                    .size(se.soundnav.app.ui.theme.ACCENT_SAMPLE_SIZE_PX)
                     .allowHardware(false)
                     .build()
                 val result = loader.execute(request)

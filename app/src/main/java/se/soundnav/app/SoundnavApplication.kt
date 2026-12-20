@@ -2,8 +2,13 @@ package se.soundnav.app
 
 import android.app.Application
 import android.util.Log
+import coil.ImageLoader
+import coil.ImageLoaderFactory
+import se.soundnav.app.data.image.SoundnavImageLoader
 
-class SoundnavApplication : Application() {
+class SoundnavApplication : Application(), ImageLoaderFactory {
+
+    override fun newImageLoader(): ImageLoader = SoundnavImageLoader.create(this)
 
     lateinit var container: AppContainer
         private set

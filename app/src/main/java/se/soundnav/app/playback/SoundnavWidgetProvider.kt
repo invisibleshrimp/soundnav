@@ -10,7 +10,7 @@ import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
 import android.view.KeyEvent
 import android.widget.RemoteViews
-import coil.ImageLoader
+import coil.imageLoader
 import coil.request.ImageRequest
 import coil.request.SuccessResult
 import kotlinx.coroutines.CoroutineScope
@@ -87,7 +87,7 @@ class SoundnavWidgetProvider : AppWidgetProvider() {
                 .size(256)
                 .allowHardware(false)
                 .build()
-            val result = ImageLoader(context).execute(request) as? SuccessResult
+            val result = context.imageLoader.execute(request) as? SuccessResult
             (result?.drawable as? BitmapDrawable)?.bitmap
         }.getOrNull()
 

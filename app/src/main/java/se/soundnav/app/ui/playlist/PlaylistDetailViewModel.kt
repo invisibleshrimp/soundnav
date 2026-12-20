@@ -332,7 +332,7 @@ class PlaylistDetailViewModel(
             _uiState.update { it.copy(isSaving = true, errorMessage = null) }
             try {
                 repository.uploadPlaylistCover(playlistId, imageBytes, mimeType)
-                val coverUrl = repository.getCoverArtUrl(playlistId)?.let { "$it&t=${System.currentTimeMillis()}" }
+                val coverUrl = repository.getCoverArtUrl(playlistId)?.let { "$it&cb=${System.currentTimeMillis()}" }
                 _uiState.update {
                     it.copy(
                         isSaving = false,

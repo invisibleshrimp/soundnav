@@ -848,6 +848,9 @@ class NavidromeRepository(
                 .get()
                 .build()
             httpClient.newCall(request).execute().use { response ->
+                // 429 means the server is busy, not that the cover is missing: keep the
+                // server cover and ask again next time instead of remembering a miss.
+                if (response.code == 429) return@withContext true
                 response.isSuccessful
             }
         } catch (_: Exception) {
