@@ -1210,6 +1210,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14180_title">Version 1.4.18</string>
+    <string name="changelog_v14180_body">- Slumpa utseende behåller aktuell textstorlek och vilka flikar som visas i bottenmenyn.\n- Sökfältet, minispelaren och bottenmenyn ger större text mer utrymme.\n- Aviseringsinkorgen glider in från höger, precis som inställningarna.</string>
     <string name="changelog_v14170_title">Version 1.4.17</string>
     <string name="changelog_v14170_body">- Slumpa färger, typsnitt, båda spelarna, Hem och navigering med ett tryck under Inställningar → Anpassning → Tema och färger.\n- Övergången mellan Hem och aviseringsinkorgen tonar kort och toppraden ligger kvar på samma höjd.</string>
     <string name="changelog_v14160_title">Version 1.4.16</string>

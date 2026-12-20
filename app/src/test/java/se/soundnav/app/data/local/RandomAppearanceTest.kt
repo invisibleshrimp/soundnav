@@ -10,13 +10,14 @@ import se.soundnav.app.testing.MemoryPreferences
 
 class RandomAppearanceTest {
     @Test
-    fun eachShuffleChangesFontAndUsesSupportedPlayerOptions() {
+    fun eachShuffleChangesFontAtTheSameTextSizeAndUsesSupportedPlayerOptions() {
         val random = Random(31)
-        var current = AppearanceOptions()
+        var current = AppearanceOptions(textSizePercent = 150)
         val sampled = mutableSetOf<AppearanceOptions>()
         repeat(30) {
-            val next = randomAppearanceOptions(current.font, supportsAndroidAccent = false, random)
+            val next = randomAppearanceOptions(current, supportsAndroidAccent = false, random)
             assertNotEquals(current.font, next.font)
+            assertEquals(current.textSizePercent, next.textSizePercent)
             assertNotEquals(AccentSource.ANDROID, next.accentSource)
             assertEquals(next.customAccent, AppearanceOptions.normalizeAccentHex(next.customAccent))
             assertNotEquals(PlayerLayout.CHAPTER_FOCUS, next.musicPlayerLayout)
@@ -35,17 +36,27 @@ class RandomAppearanceTest {
     }
 
     @Test
-    fun shufflingKeepsAConnectedLibraryTabAndCanVaryAllTabChoices() {
+    fun shufflingOnlyChoosesStartupTabsThatAreCurrentlyVisible() {
         val random = Random(19)
-        assertTrue(RandomNavigation.create(hasMusic = true, hasAudiobooks = false, random).musicVisible)
-        assertTrue(RandomNavigation.create(hasMusic = false, hasAudiobooks = true, random).audiobooksVisible)
-        val choices = List(48) { RandomNavigation.create(hasMusic = true, hasAudiobooks = true, random) }
-        assertTrue(choices.all { it.musicVisible || it.audiobooksVisible })
-        assertTrue(choices.any { !it.musicVisible })
-        assertTrue(choices.any { !it.audiobooksVisible })
-        assertTrue(choices.any { !it.statsVisible })
-        assertTrue(choices.none { !it.musicVisible && it.startupTab == StartupTab.Music })
-        assertTrue(choices.none { !it.audiobooksVisible && it.startupTab == StartupTab.Audiobooks })
+        val commonTabs = setOf(StartupTab.Home, StartupTab.LastUsed)
+        val expectedByVisibility = mapOf(
+            (false to false) to commonTabs,
+            (true to false) to commonTabs + StartupTab.Music,
+            (false to true) to commonTabs + StartupTab.Audiobooks,
+            (true to true) to StartupTab.entries.toSet(),
+        )
+        for ((visibility, expected) in expectedByVisibility) {
+            val (musicVisible, audiobooksVisible) = visibility
+            val choices = List(48) {
+                RandomNavigation.create(
+                    hasBothLibraries = true,
+                    musicTabVisible = musicVisible,
+                    audiobooksTabVisible = audiobooksVisible,
+                    random = random,
+                )
+            }
+            assertEquals(expected, choices.map { it.startupTab }.toSet())
+        }
     }
 
     @Test
@@ -72,18 +83,26 @@ class RandomAppearanceTest {
         val schedule = store.appearanceProfileSchedule.value
         val before = preferences.commits
         val random = Random(42)
-        val navigation = RandomNavigation.create(hasMusic = true, hasAudiobooks = true, random)
+        val navigation = RandomNavigation.create(
+            hasBothLibraries = true,
+            musicTabVisible = true,
+            audiobooksTabVisible = true,
+            random = random,
+        )
+        val activeOptions = AppearanceOptions(font = AppFont.INTER, textSizePercent = 130)
         store.randomizeAppearance(
             navigation = navigation,
             supportsAndroidAccent = true,
             onAccentOptions = { listOf(SoundnavOnAccentColor.AUTO) },
             random = random,
+            currentOptions = activeOptions,
         )
 
         val reloaded = AppPreferenceStore(preferences)
         assertEquals(before + 1, preferences.commits)
         assertEquals(store.appearanceOptions.value, reloaded.appearanceOptions.value)
-        assertNotEquals(AppearanceOptions().font, reloaded.appearanceOptions.value.font)
+        assertNotEquals(activeOptions.font, reloaded.appearanceOptions.value.font)
+        assertEquals(activeOptions.textSizePercent, reloaded.appearanceOptions.value.textSizePercent)
         assertEquals(BottomNavTabId.entries.toSet(), reloaded.getBottomNavTabOrder().toSet())
         assertEquals(navigation.startupTab, reloaded.getStartupTab())
         assertEquals(navigation.homeFilter, reloaded.getDefaultHomeFilter())

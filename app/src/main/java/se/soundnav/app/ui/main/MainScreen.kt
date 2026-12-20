@@ -141,10 +141,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -248,8 +247,9 @@ import se.soundnav.app.ui.library.LibrarySourceMode
 import se.soundnav.app.ui.library.LibraryViewModel
 import se.soundnav.app.ui.library.LibraryViewModelFactory
 import se.soundnav.app.ui.library.nextDefaultPlaylistName
+import se.soundnav.app.ui.navigation.BottomNavTabContent
 import se.soundnav.app.ui.navigation.SoundnavDestination
-import se.soundnav.app.ui.navigation.bottomNavSelectedTreatment
+import se.soundnav.app.ui.navigation.bottomNavBarHeight
 import se.soundnav.app.ui.navigation.iconPairFor
 import se.soundnav.app.ui.navigation.isBottomTabRoute
 import se.soundnav.app.ui.navigation.isNestedDetailRoute
@@ -258,11 +258,9 @@ import se.soundnav.app.ui.navigation.soundnavBottomTabs
 import se.soundnav.app.ui.common.HintCalloutOverlay
 import se.soundnav.app.ui.common.HintCalloutPointerDirection
 import se.soundnav.app.ui.player.LocalMiniPlayerOverlap
-import se.soundnav.app.ui.player.MiniPlayerDockedFabSize
 import se.soundnav.app.ui.player.MiniPlayerFloatingMargin
-import se.soundnav.app.ui.player.MiniPlayerHeight
-import se.soundnav.app.ui.player.MiniPlayerCompactHeight
-import se.soundnav.app.ui.player.LocalMiniPlayerHeight
+import se.soundnav.app.ui.player.miniPlayerBarHeight
+import se.soundnav.app.ui.common.soundnavSearchFieldHeight
 import se.soundnav.app.ui.player.SoundnavCastButton
 import se.soundnav.app.ui.player.SoundnavFullScreenPlayer
 import se.soundnav.app.ui.player.bookTrackTiming
@@ -312,14 +310,8 @@ import se.soundnav.app.ui.theme.motionSpring
 import se.soundnav.app.ui.theme.motionTween
 import androidx.navigation.NavType
 
-/** Bottom bar height chosen under Settings → Layout & navigation (low / medium / high). */
-private val BottomBarBodyHeight: androidx.compose.ui.unit.Dp
-    @androidx.compose.runtime.Composable
-    @androidx.compose.runtime.ReadOnlyComposable
-    get() = LocalAppearanceOptions.current.bottomNavHeight.heightDp.dp
 private val TopBarHeight = 48.dp
 private val SearchTopBarBottomPadding = 8.dp
-private val SearchTopBarHeight = TopBarHeight + SearchTopBarBottomPadding
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun MainScreen(
@@ -435,8 +427,8 @@ internal fun MainScreen(
     var miniPlayerStyle by remember { mutableStateOf(container.appPreferenceStore.getMiniPlayerStyle()) }
     var miniPlayerCompact by remember { mutableStateOf(container.appPreferenceStore.isMiniPlayerCompact()) }
     val effectiveMiniPlayerCompact = scheduledAppearance?.miniPlayerCompact ?: miniPlayerCompact
-    val miniBarHeight = if (effectiveMiniPlayerCompact) MiniPlayerCompactHeight else MiniPlayerHeight
     val effectiveMiniPlayerStyle = scheduledAppearance?.miniPlayerStyle ?: miniPlayerStyle
+    val miniBarHeight = miniPlayerBarHeight(effectiveMiniPlayerStyle, effectiveMiniPlayerCompact)
     val miniPlayerCanDock = effectiveMiniPlayerStyle != MiniPlayerStyle.JOINED
     val miniPlayerDocked = dockedMiniPlayer && miniPlayerCanDock
     LaunchedEffect(miniPlayerCanDock) {
@@ -505,6 +497,12 @@ internal fun MainScreen(
     val effectiveBottomNavTabOrder = scheduledAppearance?.bottomNavTabOrder ?: bottomNavTabOrder
     val effectiveMatchAccentToCover = scheduledAppearance?.matchAccentToCover ?: matchAccentToCover
     val effectiveBottomNavLabelMode = scheduledAppearance?.bottomNavLabelMode ?: bottomNavLabelMode
+    val effectiveBottomNavSelectionStyle = LocalBottomNavSelectionStyle.current
+    val bottomBarHeight = bottomNavBarHeight(
+        preferredHeight = LocalAppearanceOptions.current.bottomNavHeight.heightDp.dp,
+        showLabels = effectiveBottomNavLabelMode.showLabels,
+        selectionStyle = effectiveBottomNavSelectionStyle,
+    )
 
     LaunchedEffect(effectiveMatchAccentToCover, playbackState.artworkUri, playbackState.hasActiveTrack) {
         if (!effectiveMatchAccentToCover || !playbackState.hasActiveTrack) {
@@ -652,7 +650,7 @@ internal fun MainScreen(
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
     val isNotificationInbox = currentRoute == SoundnavDestination.NOTIFICATION_INBOX
-    // Keep the shell and its insets stable while Home and the inbox crossfade.
+    // Keep the backdrop and its insets stable while Home and the inbox slide.
     val showHomeColorBackdrop = (isBottomTabRoute(currentRoute) || isNotificationInbox) &&
         LocalAppearanceOptions.current.homeColorBackdrop
     val isHomeBackdropExposed = showHomeColorBackdrop && !showFullScreenPlayer &&
@@ -670,8 +668,6 @@ internal fun MainScreen(
         scope.launch { drawerState.open() }
     }
 
-    val inboxEnter = fadeIn(animationSpec = motionTween(durationMillis = 180))
-    val inboxExit = fadeOut(animationSpec = motionTween(durationMillis = 180))
     var audiobooksTabVisible by remember {
         mutableStateOf(container.isAudiobooksTabVisible())
     }
@@ -2968,7 +2964,6 @@ internal fun MainScreen(
         CompositionLocalProvider(
             LocalLayoutDirection provides LayoutDirection.Rtl,
             LocalSoundnavToastHostState provides toastHostState,
-            LocalMiniPlayerHeight provides miniBarHeight,
             se.soundnav.app.ui.common.LocalFilterPillStyle provides (scheduledAppearance?.filterPillStyle ?: filterPillStyle),
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
@@ -2985,15 +2980,7 @@ internal fun MainScreen(
                         ) {
                             AnimatedContent(
                                 targetState = drawerSettingsCategory,
-                                transitionSpec = {
-                                    if (targetState != null) {
-                                        (slideInHorizontally { it } + fadeIn()) togetherWith
-                                            (slideOutHorizontally { -it / 4 } + fadeOut())
-                                    } else {
-                                        (slideInHorizontally { -it / 4 } + fadeIn()) togetherWith
-                                            (slideOutHorizontally { it } + fadeOut())
-                                    }
-                                },
+                                transitionSpec = { settingsPageTransition(opening = targetState != null) },
                                 label = "drawerSettings",
                                 modifier = Modifier.fillMaxSize(),
                             ) { category ->
@@ -3479,41 +3466,25 @@ internal fun MainScreen(
                         // fall back to black text; keep the theme's text colour instead.
                         contentColor = MaterialTheme.colorScheme.onBackground,
                         topBar = {
-                            if (showTopBar) {
-                                val topBarBackground = if (showHomeColorBackdrop) Color.Transparent else PitchBlack
-                                val topBarColors = TopAppBarDefaults.topAppBarColors(
-                                    containerColor = topBarBackground,
-                                    scrolledContainerColor = topBarBackground,
-                                    // Match icon tint to theme (default onSurfaceVariant is muted).
-                                    actionIconContentColor = MaterialTheme.colorScheme.onSurface,
+                            val topBarBackground = if (showHomeColorBackdrop) Color.Transparent else PitchBlack
+                            val topBarColors = TopAppBarDefaults.topAppBarColors(
+                                containerColor = topBarBackground,
+                                scrolledContainerColor = topBarBackground,
+                                // Match icon tint to theme (default onSurfaceVariant is muted).
+                                actionIconContentColor = MaterialTheme.colorScheme.onSurface,
+                            )
+                            val topBarInsets = if (showHomeColorBackdrop) {
+                                TopAppBarDefaults.windowInsets.union(
+                                    WindowInsets.displayCutout.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
                                 )
-                                val topBarInsets = if (showHomeColorBackdrop) {
-                                    TopAppBarDefaults.windowInsets.union(
-                                        WindowInsets.displayCutout.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
-                                    )
-                                } else TopAppBarDefaults.windowInsets
-                                if (isNotificationInbox) {
-                                    TopAppBar(
-                                        title = { Text(stringResource(R.string.settings_title_notifications)) },
-                                        navigationIcon = {
-                                            IconButton(onClick = { navController.popBackStack() }) {
-                                                Icon(
-                                                    Icons.AutoMirrored.Filled.ArrowBack,
-                                                    stringResource(R.string.settings_back),
-                                                )
-                                            }
-                                        },
-                                        actions = {
-                                            NotificationInboxActions(
-                                                store = container.savedNotificationsStore,
-                                                onOpenSettings = ::openNotificationSettings,
-                                            )
-                                        },
-                                        colors = topBarColors,
-                                        expandedHeight = TopBarHeight,
-                                        windowInsets = topBarInsets,
-                                    )
-                                } else if (librarySelecting || audiobooksSelecting || searchSelecting) {
+                            } else TopAppBarDefaults.windowInsets
+                            val topBarRoute = if (isNotificationInbox) {
+                                navController.previousBackStackEntry?.destination?.route
+                            } else {
+                                currentRoute
+                            }
+                            val regularTopBar: @Composable () -> Unit = {
+                                if (librarySelecting || audiobooksSelecting || searchSelecting) {
                                     val selectedCount = when {
                                         librarySelecting -> libraryState.selectedCount
                                         audiobooksSelecting -> audiobooksState.selectedCount
@@ -3701,12 +3672,12 @@ internal fun MainScreen(
                                         colors = topBarColors,
                                         expandedHeight = TopBarHeight,
                                     )
-                                } else if (currentRoute == SoundnavDestination.Search.route) {
+                                } else if (topBarRoute == SoundnavDestination.Search.route) {
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .windowInsetsPadding(TopAppBarDefaults.windowInsets)
-                                            .height(SearchTopBarHeight)
+                                            .height(soundnavSearchFieldHeight() + SearchTopBarBottomPadding)
                                             .padding(
                                                 start = 16.dp,
                                                 end = 16.dp,
@@ -3739,7 +3710,7 @@ internal fun MainScreen(
                                     var sourceMenuExpanded by remember {
                                         mutableStateOf(false)
                                     }
-                                    val pageTitleRes = when (currentRoute) {
+                                    val pageTitleRes = when (topBarRoute) {
                                         SoundnavDestination.Home.route -> R.string.nav_home
                                         SoundnavDestination.Music.route -> R.string.nav_music
                                         SoundnavDestination.Audiobooks.route -> R.string.nav_audiobooks
@@ -3747,10 +3718,10 @@ internal fun MainScreen(
                                         else -> R.string.app_name
                                     }
                                     val showSourceMenu =
-                                        currentRoute == SoundnavDestination.Music.route ||
-                                            currentRoute == SoundnavDestination.Audiobooks.route
+                                        topBarRoute == SoundnavDestination.Music.route ||
+                                            topBarRoute == SoundnavDestination.Audiobooks.route
                                     val sourceMode = if (
-                                        currentRoute == SoundnavDestination.Audiobooks.route
+                                        topBarRoute == SoundnavDestination.Audiobooks.route
                                     ) {
                                         audiobooksState.sourceMode
                                     } else {
@@ -3810,7 +3781,7 @@ internal fun MainScreen(
                                                             },
                                                             onClick = {
                                                                 sourceMenuExpanded = false
-                                                                if (currentRoute ==
+                                                                if (topBarRoute ==
                                                                     SoundnavDestination.Audiobooks.route
                                                                 ) {
                                                                     audiobooksViewModel.setSourceMode(
@@ -3844,7 +3815,7 @@ internal fun MainScreen(
                                                             },
                                                             onClick = {
                                                                 sourceMenuExpanded = false
-                                                                if (currentRoute ==
+                                                                if (topBarRoute ==
                                                                     SoundnavDestination.Audiobooks.route
                                                                 ) {
                                                                     audiobooksViewModel.setSourceMode(
@@ -3881,8 +3852,8 @@ internal fun MainScreen(
                                                     size = 40.dp,
                                                 )
                                             }
-                                            if (currentRoute == SoundnavDestination.Music.route ||
-                                                currentRoute == SoundnavDestination.Home.route && !musicTabVisible
+                                            if (topBarRoute == SoundnavDestination.Music.route ||
+                                                topBarRoute == SoundnavDestination.Home.route && !musicTabVisible
                                             ) {
                                                 IconButton(onClick = { navController.navigate(SoundnavDestination.DEVICE_MUSIC) }) {
                                                     Icon(
@@ -3891,7 +3862,7 @@ internal fun MainScreen(
                                                     )
                                                 }
                                             }
-                                            if (currentRoute == SoundnavDestination.Home.route) {
+                                            if (topBarRoute == SoundnavDestination.Home.route) {
                                                 val notifications by container.savedNotificationsStore.items.collectAsStateWithLifecycle()
                                                 NotificationInboxButton(
                                                     hasUnread = notifications.any { it.isUnread },
@@ -3923,6 +3894,38 @@ internal fun MainScreen(
                                     )
                                 }
                             }
+                            if (showTopBar) {
+                                AnimatedContent(
+                                    targetState = isNotificationInbox,
+                                    transitionSpec = { settingsPageTransition(opening = targetState) },
+                                    label = "notificationInboxTopBar",
+                                ) { showInboxBar ->
+                                    if (showInboxBar) {
+                                        TopAppBar(
+                                            title = { Text(stringResource(R.string.settings_title_notifications)) },
+                                            navigationIcon = {
+                                                IconButton(onClick = { navController.popBackStack() }) {
+                                                    Icon(
+                                                        Icons.AutoMirrored.Filled.ArrowBack,
+                                                        stringResource(R.string.settings_back),
+                                                    )
+                                                }
+                                            },
+                                            actions = {
+                                                NotificationInboxActions(
+                                                    store = container.savedNotificationsStore,
+                                                    onOpenSettings = ::openNotificationSettings,
+                                                )
+                                            },
+                                            colors = topBarColors,
+                                            expandedHeight = TopBarHeight,
+                                            windowInsets = topBarInsets,
+                                        )
+                                    } else {
+                                        regularTopBar()
+                                    }
+                                }
+                            }
                         },
                         bottomBar = {},
                     ) { innerPadding ->
@@ -3936,7 +3939,7 @@ internal fun MainScreen(
                         val navigationBarsPadding =
                             WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
                         val bottomChrome = if (showBottomBar) {
-                            BottomBarBodyHeight + navigationBarsPadding
+                            bottomBarHeight + navigationBarsPadding
                         } else {
                             0.dp
                         }
@@ -3996,8 +3999,8 @@ internal fun MainScreen(
                                 ) {
                                     composable(
                                         route = SoundnavDestination.NOTIFICATION_INBOX,
-                                        enterTransition = { inboxEnter },
-                                        exitTransition = { inboxExit },
+                                        enterTransition = { settingsPageTransition(opening = true).targetContentEnter },
+                                        exitTransition = { settingsPageTransition(opening = false).initialContentExit },
                                     ) {
                                         NotificationInboxScreen(
                                             store = container.savedNotificationsStore,
@@ -4006,15 +4009,15 @@ internal fun MainScreen(
                                     }
                                     composable(
                                         route = SoundnavDestination.Home.route,
-                                        enterTransition = {
-                                            inboxEnter.takeIf {
-                                                initialState.destination.route == SoundnavDestination.NOTIFICATION_INBOX
-                                            }
+                                        popEnterTransition = {
+                                            if (initialState.destination.route == SoundnavDestination.NOTIFICATION_INBOX) {
+                                                settingsPageTransition(opening = false).targetContentEnter
+                                            } else null
                                         },
                                         exitTransition = {
-                                            inboxExit.takeIf {
-                                                targetState.destination.route == SoundnavDestination.NOTIFICATION_INBOX
-                                            }
+                                            if (targetState.destination.route == SoundnavDestination.NOTIFICATION_INBOX) {
+                                                settingsPageTransition(opening = true).initialContentExit
+                                            } else null
                                         },
                                     ) {
                                         HomeScreen(
@@ -4487,6 +4490,8 @@ internal fun MainScreen(
                                         docked = miniPlayerDocked,
                                         onDockedChange = { dockedMiniPlayer = it },
                                         style = effectiveMiniPlayerStyle,
+                                        compact = effectiveMiniPlayerCompact,
+                                        barHeight = miniBarHeight,
                                         joinedContentColor = bottomNavPalette.content.takeIf { joinedMiniPlayer },
                                         hasFab = miniPlayerFabPresent,
                                         onGestureHintDismissed = {
@@ -4557,13 +4562,7 @@ internal fun MainScreen(
                                         )
                                         .padding(
                                             start = if (pillMiniPlayer) 16.dp else 0.dp,
-                                            bottom = miniBottomPadding +
-                                                (if (pillMiniPlayer) {
-                                                    MiniPlayerDockedFabSize
-                                                } else {
-                                                    miniBarHeight
-                                                }) +
-                                                12.dp,
+                                            bottom = miniBottomPadding + miniBarHeight + 12.dp,
                                         )
                                         .zIndex(40f),
                                 )
@@ -4768,6 +4767,8 @@ internal fun MainScreen(
                                         colors = bottomNavPalette,
                                         drawBackground = !joinedMiniPlayer,
                                         showLabels = effectiveBottomNavLabelMode.showLabels,
+                                        barHeight = bottomBarHeight,
+                                        selectionStyle = effectiveBottomNavSelectionStyle,
                                         onDestinationClick = { destination ->
                                             showCreateSheet = false
                                             navController.navigate(destination.route) {
@@ -4789,7 +4790,7 @@ internal fun MainScreen(
             val navigationBarsPadding =
                 WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
             val toastBottomChrome = if (showBottomBar) {
-                BottomBarBodyHeight + navigationBarsPadding
+                bottomBarHeight + navigationBarsPadding
             } else {
                 navigationBarsPadding
             }
@@ -4883,6 +4884,14 @@ internal fun MainScreen(
         }
 }
 
+private fun settingsPageTransition(opening: Boolean) = if (opening) {
+    (slideInHorizontally { it } + fadeIn()) togetherWith
+        (slideOutHorizontally { -it / 4 } + fadeOut())
+} else {
+    (slideInHorizontally { -it / 4 } + fadeIn()) togetherWith
+        (slideOutHorizontally { it } + fadeOut())
+}
+
 @Composable
 private fun SoundnavBottomBar(
     selectedTabRoute: String?,
@@ -4894,10 +4903,11 @@ private fun SoundnavBottomBar(
     colors: BottomNavColors,
     drawBackground: Boolean,
     showLabels: Boolean = true,
+    barHeight: Dp,
+    selectionStyle: BottomNavSelectionStyle,
     onDestinationClick: (SoundnavDestination) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val selectionStyle = LocalBottomNavSelectionStyle.current
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -4907,7 +4917,7 @@ private fun SoundnavBottomBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(BottomBarBodyHeight)
+                .height(barHeight)
                 .padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -4959,61 +4969,36 @@ private fun BottomBarTab(
         dampingRatio = Spring.DampingRatioNoBouncy,
         stiffness = Spring.StiffnessMedium,
     )
-    val selectedTreatment = Modifier.bottomNavSelectedTreatment(selected, selectionStyle, tint)
-    Column(
-        modifier = modifier
-            .clickable(
-                interactionSource = interaction,
-                indication = null,
-                onClick = {
-                    scope.launch {
-                        if (allowsBounce) {
-                            iconScale.snapTo(0.86f)
-                            iconOffsetY.snapTo(3f)
-                            iconScale.animateTo(targetValue = 1.06f, animationSpec = bounceSpring)
-                            iconOffsetY.animateTo(targetValue = -2f, animationSpec = bounceSpring)
-                            iconScale.animateTo(targetValue = 1f, animationSpec = settleSpring)
-                            iconOffsetY.animateTo(targetValue = 0f, animationSpec = settleSpring)
-                        }
+    BottomNavTabContent(
+        icon = icon,
+        label = label,
+        tint = tint,
+        selected = selected,
+        selectionStyle = selectionStyle,
+        showLabel = showLabel,
+        modifier = modifier.clickable(
+            interactionSource = interaction,
+            indication = null,
+            onClick = {
+                scope.launch {
+                    if (allowsBounce) {
+                        iconScale.snapTo(0.86f)
+                        iconOffsetY.snapTo(3f)
+                        iconScale.animateTo(targetValue = 1.06f, animationSpec = bounceSpring)
+                        iconOffsetY.animateTo(targetValue = -2f, animationSpec = bounceSpring)
+                        iconScale.animateTo(targetValue = 1f, animationSpec = settleSpring)
+                        iconOffsetY.animateTo(targetValue = 0f, animationSpec = settleSpring)
                     }
-                    onClick()
-                },
-            )
-            .padding(vertical = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Column(
-            modifier = selectedTreatment,
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = label,
-                tint = tint,
-                modifier = Modifier
-                    .size(if (showLabel) 28.dp else 30.dp)
-                    .graphicsLayer {
-                        scaleX = iconScale.value
-                        scaleY = iconScale.value
-                        translationY = iconOffsetY.value
-                    },
-            )
-            if (showLabel) {
-                Spacer(modifier = Modifier.height(1.dp))
-                Text(
-                    text = label,
-                    color = tint,
-                    fontSize = 10.sp,
-                    lineHeight = 12.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-        se.soundnav.app.ui.navigation.BottomNavSelectedUnderline(selected, selectionStyle, tint)
-    }
+                }
+                onClick()
+            },
+        ),
+        iconModifier = Modifier.graphicsLayer {
+            scaleX = iconScale.value
+            scaleY = iconScale.value
+            translationY = iconOffsetY.value
+        },
+    )
 }
 
 private fun formatBookmarkTitle(seconds: Double): String {

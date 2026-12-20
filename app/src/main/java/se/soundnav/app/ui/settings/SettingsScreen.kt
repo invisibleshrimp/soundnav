@@ -138,6 +138,7 @@ import se.soundnav.app.data.local.StatsChartTheme
 import se.soundnav.app.data.metadata.SeriesLookupSource
 import se.soundnav.app.ui.common.LocalSoundnavToastHostState
 import se.soundnav.app.ui.player.SleepTimerDialog
+import se.soundnav.app.ui.theme.LocalAppearanceOptions
 import se.soundnav.app.ui.theme.PitchBlack
 import se.soundnav.app.ui.theme.SoundnavSpacing
 import se.soundnav.app.ui.audiobooks.AudiobooksFilter
@@ -279,6 +280,7 @@ fun SettingsScreen(
     val localeStore = container.localePreferenceStore
     val appPrefs = container.appPreferenceStore
     val appearance by appPrefs.appearanceOptions.collectAsState()
+    val activeAppearance = LocalAppearanceOptions.current
     val credentialsStore = container.credentialsStore
     val absCredentialsStore = container.audiobookshelfCredentialsStore
     val audiobooksPrefs = container.audiobooksPreferenceStore
@@ -502,10 +504,13 @@ fun SettingsScreen(
     }
 
     fun randomizeAppearance() {
-        val hasMusic = credentialsStore.hasCredentials()
-        val hasAudiobooks = absCredentialsStore.hasCredentials()
         val random = kotlin.random.Random.Default
-        val navigation = RandomNavigation.create(hasMusic, hasAudiobooks, random)
+        val navigation = RandomNavigation.create(
+            hasBothLibraries = credentialsStore.hasCredentials() && absCredentialsStore.hasCredentials(),
+            musicTabVisible = container.isMusicTabVisible(),
+            audiobooksTabVisible = container.isAudiobooksTabVisible(),
+            random = random,
+        )
         appPrefs.randomizeAppearance(
             navigation = navigation,
             supportsAndroidAccent = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S,
@@ -517,24 +522,10 @@ fun SettingsScreen(
                 }.ifEmpty { listOf(SoundnavOnAccentColor.AUTO) }
             },
             random = random,
+            currentOptions = activeAppearance,
         )
         val sections = container.homeSectionConfigStore
         sections.saveConfig(randomHomeSections(sections.getConfig(), random))
-        if (hasMusic && musicPrefs.isTabEnabled() != navigation.musicVisible) {
-            musicTabEnabled = navigation.musicVisible
-            musicPrefs.setTabEnabled(musicTabEnabled)
-            onMusicChanged()
-        }
-        if (hasAudiobooks && audiobooksPrefs.isTabEnabled() != navigation.audiobooksVisible) {
-            audiobooksTabEnabled = navigation.audiobooksVisible
-            audiobooksPrefs.setTabEnabled(audiobooksTabEnabled)
-            onAudiobooksChanged()
-        }
-        if (statsPrefs.isTabEnabled() != navigation.statsVisible) {
-            statsTabEnabled = navigation.statsVisible
-            statsPrefs.setTabEnabled(statsTabEnabled)
-            onStatsChanged()
-        }
         applyAppearancePreferences()
         onAppearanceRandomized()
         onHomeLayoutChanged()
@@ -2312,6 +2303,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v14180_title to R.string.changelog_v14180_body,
                             R.string.changelog_v14170_title to R.string.changelog_v14170_body,
                             R.string.changelog_v14160_title to R.string.changelog_v14160_body,
                             R.string.changelog_v14150_title to R.string.changelog_v14150_body,

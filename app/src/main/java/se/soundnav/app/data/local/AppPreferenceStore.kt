@@ -129,8 +129,9 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
         supportsAndroidAccent: Boolean,
         onAccentOptions: (SoundnavAccentColor) -> List<SoundnavOnAccentColor>,
         random: Random = Random.Default,
+        currentOptions: AppearanceOptions = appearanceOptions.value,
     ) {
-        val options = randomAppearanceOptions(appearanceOptions.value.font, supportsAndroidAccent, random)
+        val options = randomAppearanceOptions(currentOptions, supportsAndroidAccent, random)
         val accent = SoundnavAccentColor.entries.random(random)
         val matchCover = options.accentSource == AccentSource.PALETTE && random.nextBoolean()
         val onAccent = if (options.accentSource == AccentSource.PALETTE && !matchCover) {

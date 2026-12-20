@@ -26,10 +26,10 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import se.soundnav.app.R
 import androidx.compose.foundation.border
 import androidx.compose.ui.draw.shadow
@@ -41,16 +41,19 @@ import se.soundnav.app.ui.theme.DarkGray
 import se.soundnav.app.ui.theme.LocalSoundnavColors
 import se.soundnav.app.ui.theme.SoundnavPurpleLight
 
-val SoundnavSearchFieldHeight = 48.dp
-
 private val SoundnavSearchFieldCornerRadius = 8.dp
 private val SoundnavSearchFieldOuterVerticalPadding = 4.dp
 private val SoundnavSearchFieldInnerHorizontalPadding = 12.dp
 private val SoundnavSearchFieldIconSize = 20.dp
 private val SoundnavSearchFieldClearIconSize = 18.dp
 private val SoundnavSearchFieldClearButtonSize = 32.dp
-private val SoundnavSearchFieldTextSize = 16.sp
 private val SoundnavSearchFieldElementSpacing = 8.dp
+
+@Composable
+internal fun soundnavSearchFieldHeight() = with(LocalDensity.current) {
+    val lineHeight = MaterialTheme.typography.bodyMedium.lineHeight.toDp()
+    maxOf(48.dp, lineHeight + SoundnavSearchFieldOuterVerticalPadding * 2 + 8.dp)
+}
 
 @Composable
 fun SoundnavSearchField(
@@ -83,10 +86,11 @@ fun SoundnavSearchField(
         MaterialTheme.colorScheme.onSurfaceVariant
     }
     val elevation = (style?.shadow?.elevationDp ?: 0).dp
+    val textStyle = MaterialTheme.typography.bodyMedium
 
     Row(
         modifier = modifier
-            .height(SoundnavSearchFieldHeight)
+            .height(soundnavSearchFieldHeight())
             .padding(vertical = SoundnavSearchFieldOuterVerticalPadding)
             .then(if (elevation > 0.dp) Modifier.shadow(elevation, shape, clip = false) else Modifier)
             .clip(shape)
@@ -108,29 +112,34 @@ fun SoundnavSearchField(
             tint = hintColor,
             modifier = Modifier.size(SoundnavSearchFieldIconSize),
         )
-        Box(modifier = Modifier.weight(1f)) {
-            if (query.isEmpty()) {
-                Text(
-                    text = placeholder,
-                    color = hintColor,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-            BasicTextField(
-                value = query,
-                onValueChange = onQueryChange,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .focusRequester(focusRequester)
-                    .onFocusChanged { onFocusChanged(it.isFocused) },
-                singleLine = true,
-                textStyle = TextStyle(
-                    color = textColor,
-                    fontSize = SoundnavSearchFieldTextSize,
-                ),
-                cursorBrush = SolidColor(SoundnavPurpleLight),
-            )
-        }
+        BasicTextField(
+            value = query,
+            onValueChange = onQueryChange,
+            modifier = Modifier
+                .weight(1f)
+                .focusRequester(focusRequester)
+                .onFocusChanged { onFocusChanged(it.isFocused) },
+            singleLine = true,
+            textStyle = textStyle.copy(color = textColor),
+            cursorBrush = SolidColor(SoundnavPurpleLight),
+            decorationBox = { innerTextField ->
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    if (query.isEmpty()) {
+                        Text(
+                            text = placeholder,
+                            color = hintColor,
+                            style = textStyle,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    innerTextField()
+                }
+            },
+        )
         if (query.isNotEmpty()) {
             IconButton(
                 onClick = clearQuery,

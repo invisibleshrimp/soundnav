@@ -52,9 +52,8 @@ import se.soundnav.app.data.local.StatsChartTheme
 import se.soundnav.app.ui.common.genreGradient
 import se.soundnav.app.ui.common.genreIcon
 import se.soundnav.app.ui.navigation.SoundnavDestination
-import se.soundnav.app.ui.player.MiniPlayerDockedFabSize
 import se.soundnav.app.ui.theme.bottomNavColors
-import se.soundnav.app.ui.player.MiniPlayerHeight
+import se.soundnav.app.ui.player.miniPlayerBarHeight
 import se.soundnav.app.ui.theme.DarkGray
 import se.soundnav.app.ui.theme.DarkSoundnavColors
 import se.soundnav.app.ui.theme.LightSoundnavColors
@@ -410,7 +409,7 @@ private fun MiniPlayerPreviewBar(
     } else {
         CircleShape
     }
-    val height = if (isPill) MiniPlayerDockedFabSize else se.soundnav.app.ui.player.LocalMiniPlayerHeight.current
+    val height = miniPlayerBarHeight(style, compact = false)
     val elevation = when {
         joinedContentColor != null -> 0.dp
         isPill -> 4.dp

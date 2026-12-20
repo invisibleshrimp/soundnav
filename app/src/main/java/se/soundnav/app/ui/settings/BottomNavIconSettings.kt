@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -42,11 +41,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import se.soundnav.app.R
 import se.soundnav.app.data.local.AudiobooksBottomNavIcon
 import se.soundnav.app.data.local.BottomNavIconPreferences
@@ -59,8 +56,8 @@ import se.soundnav.app.data.local.StatsBottomNavIcon
 import se.soundnav.app.data.local.SoundnavAccentColor
 import se.soundnav.app.ui.theme.bottomNavColors
 import se.soundnav.app.ui.common.BottomMenuBarHeight
-import se.soundnav.app.ui.navigation.BottomNavSelectedUnderline
-import se.soundnav.app.ui.navigation.bottomNavSelectedTreatment
+import se.soundnav.app.ui.navigation.BottomNavTabContent
+import se.soundnav.app.ui.navigation.bottomNavBarHeight
 import se.soundnav.app.ui.navigation.iconPair
 import se.soundnav.app.ui.navigation.iconPairFor
 import se.soundnav.app.ui.navigation.toDestination
@@ -188,7 +185,7 @@ private fun ReorderableBottomNavPreview(
                 modifier = Modifier
                     .fillMaxWidth()
                     .onSizeChanged { rowWidthPx = it.width.toFloat() }
-                    .height(barHeight)
+                    .height(bottomNavBarHeight(barHeight, showLabels, selectionStyle))
                     .padding(horizontal = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -199,7 +196,13 @@ private fun ReorderableBottomNavPreview(
                     val isDragging = draggingIndex == index
                     val selected = index == 0
                     val tint = if (selected) palette.selected else palette.unselected
-                    Column(
+                    BottomNavTabContent(
+                        icon = if (selected) icons.filled else icons.outlined,
+                        label = label,
+                        tint = tint,
+                        selected = selected,
+                        selectionStyle = selectionStyle,
+                        showLabel = showLabels,
                         modifier = Modifier
                             .weight(1f)
                             .graphicsLayer {
@@ -240,34 +243,7 @@ private fun ReorderableBottomNavPreview(
                                 )
                             }
                             .clickable { onTabClick(tab) },
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
-                    ) {
-                        Column(
-                            modifier = Modifier.bottomNavSelectedTreatment(selected, selectionStyle, tint),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center,
-                        ) {
-                            Icon(
-                                imageVector = if (selected) icons.filled else icons.outlined,
-                                contentDescription = label,
-                                tint = tint,
-                                modifier = Modifier.size(if (showLabels) 28.dp else 30.dp),
-                            )
-                            if (showLabels) {
-                                Spacer(modifier = Modifier.height(1.dp))
-                                Text(
-                                    text = label,
-                                    color = tint,
-                                    fontSize = 10.sp,
-                                    lineHeight = 12.sp,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                        }
-                        BottomNavSelectedUnderline(selected, selectionStyle, tint)
-                    }
+                    )
                 }
             }
         }

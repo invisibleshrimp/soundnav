@@ -3,39 +3,32 @@ package se.soundnav.app.data.local
 import kotlin.random.Random
 
 internal data class RandomNavigation(
-    val musicVisible: Boolean,
-    val audiobooksVisible: Boolean,
-    val statsVisible: Boolean,
     val startupTab: StartupTab,
     val homeFilter: HomeContentFilter,
 ) {
     companion object {
-        fun create(hasMusic: Boolean, hasAudiobooks: Boolean, random: Random): RandomNavigation {
-            // Keep at least one of the connected libraries accessible in the bottom bar.
-            val bothConnected = hasMusic && hasAudiobooks
-            val hide = if (bothConnected) random.nextInt(3) else 0
-            val musicVisible = hasMusic && hide != 1
-            val audiobooksVisible = hasAudiobooks && hide != 2
-            val statsVisible = random.nextBoolean()
+        fun create(
+            hasBothLibraries: Boolean,
+            musicTabVisible: Boolean,
+            audiobooksTabVisible: Boolean,
+            random: Random,
+        ): RandomNavigation {
             val startupOptions = buildList {
                 add(StartupTab.Home)
                 add(StartupTab.LastUsed)
-                if (musicVisible) add(StartupTab.Music)
-                if (audiobooksVisible) add(StartupTab.Audiobooks)
+                if (musicTabVisible) add(StartupTab.Music)
+                if (audiobooksTabVisible) add(StartupTab.Audiobooks)
             }
             return RandomNavigation(
-                musicVisible = musicVisible,
-                audiobooksVisible = audiobooksVisible,
-                statsVisible = statsVisible,
                 startupTab = startupOptions.random(random),
-                homeFilter = if (bothConnected) HomeContentFilter.entries.random(random) else HomeContentFilter.All,
+                homeFilter = if (hasBothLibraries) HomeContentFilter.entries.random(random) else HomeContentFilter.All,
             )
         }
     }
 }
 
 internal fun randomAppearanceOptions(
-    currentFont: AppFont,
+    current: AppearanceOptions,
     supportsAndroidAccent: Boolean,
     random: Random,
 ): AppearanceOptions {
@@ -47,7 +40,7 @@ internal fun randomAppearanceOptions(
     }
 
     return AppearanceOptions(
-        textSizePercent = AppearanceOptions.textSizes.random(random),
+        textSizePercent = current.textSizePercent,
         highContrast = random.nextBoolean(),
         accentSource = accentSources.random(random),
         customAccent = random.nextInt(0x1000000).toString(16).padStart(6, '0').uppercase(),
@@ -56,7 +49,7 @@ internal fun randomAppearanceOptions(
         audiobookPlayerLayout = listOf(PlayerLayout.STANDARD, PlayerLayout.CHAPTER_FOCUS).random(random),
         musicDensity = densities.random(random),
         audiobookDensity = densities.random(random),
-        font = AppFont.entries.filterNot { it == currentFont }.random(random),
+        font = AppFont.entries.filterNot { it == current.font }.random(random),
         bottomNavHeight = BottomNavHeight.entries.random(random),
         bottomNavColor = (SoundnavAccentColor.entries + null).random(random),
         homeColorBackdrop = random.nextBoolean(),

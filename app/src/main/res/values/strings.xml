@@ -1219,6 +1219,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14180_title">Version 1.4.18</string>
+    <string name="changelog_v14180_body">- Randomize appearance keeps the current text size and visible bottom navigation tabs.\n- The search field, mini player and bottom navigation accommodate larger text.\n- The notification inbox slides in from the right, matching Settings.</string>
     <string name="changelog_v14170_title">Version 1.4.17</string>
     <string name="changelog_v14170_body">- Randomize colors, fonts, both players, Home and navigation in one tap under Settings → Customization → Theme &amp; colors.\n- Opening and closing the notification inbox from Home now uses a short fade without shifting the top bar.</string>
     <string name="changelog_v14160_title">Version 1.4.16</string>

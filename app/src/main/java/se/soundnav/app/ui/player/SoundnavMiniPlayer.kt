@@ -77,6 +77,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.compose.animation.core.rememberInfiniteTransition
@@ -129,6 +130,8 @@ fun SoundnavMiniPlayer(
     docked: Boolean,
     onDockedChange: (Boolean) -> Unit,
     style: MiniPlayerStyle = MiniPlayerStyle.FLOATING,
+    compact: Boolean = false,
+    barHeight: Dp,
     joinedContentColor: Color? = null,
     hasFab: Boolean = false,
     onGestureHintDismissed: () -> Unit = {},
@@ -277,7 +280,7 @@ fun SoundnavMiniPlayer(
                 } else {
                     Modifier
                         .fillMaxWidth()
-                        .height(if (isPillStyle) fabSize else LocalMiniPlayerHeight.current)
+                        .height(barHeight)
                 },
             )
             .graphicsLayer {
@@ -368,6 +371,7 @@ fun SoundnavMiniPlayer(
                     progress = progress,
                     progressAccent = progressAccent,
                     isPillStyle = isPillStyle,
+                    compact = compact && !isPillStyle,
                     colorMode = colorMode,
                     onContentColor = joinedContentColor ?: tintOnColor,
                     joined = joined,
@@ -443,6 +447,7 @@ private fun ExpandedMiniPlayerContent(
     progress: Float,
     progressAccent: Color,
     isPillStyle: Boolean,
+    compact: Boolean,
     colorMode: PlayerColorMode,
     onContentColor: Color,
     joined: Boolean,
@@ -518,7 +523,6 @@ private fun ExpandedMiniPlayerContent(
         Color.Black.copy(alpha = 0.12f)
     }
 
-    val compact = !isPillStyle && LocalMiniPlayerHeight.current < MiniPlayerHeight
     Box(modifier = Modifier.fillMaxSize()) {
         if (showCoverBackdrop) {
             AsyncImage(

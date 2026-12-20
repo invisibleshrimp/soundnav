@@ -104,7 +104,7 @@ import se.soundnav.app.data.local.LibrarySecondaryFilterType
 import se.soundnav.app.data.local.LibrarySortOrder
 import se.soundnav.app.data.local.LibraryViewMode
 import se.soundnav.app.ui.common.SoundnavSearchField
-import se.soundnav.app.ui.common.SoundnavSearchFieldHeight
+import se.soundnav.app.ui.common.soundnavSearchFieldHeight
 import se.soundnav.app.ui.common.PullSearchHintOverlay
 import se.soundnav.app.ui.common.ReportActiveScrollToTop
 import se.soundnav.app.ui.common.rememberDismissKeyboard
@@ -175,7 +175,7 @@ fun LibraryScreen(
     var searchFocused by remember { mutableStateOf(false) }
     var searchRevealArmed by remember { mutableStateOf(false) }
     val searchPinned = uiState.searchQuery.isNotBlank() || searchFocused
-    val searchBarHeightPx = with(density) { SoundnavSearchFieldHeight.toPx() }
+    val searchBarHeightPx = with(density) { soundnavSearchFieldHeight().toPx() }
     val contentAtTop by remember(uiState.viewMode, listState, gridState) {
         derivedStateOf {
             when (uiState.viewMode) {
@@ -1227,7 +1227,7 @@ private fun LibraryPullSearchBar(
     onClear: () -> Unit,
     onFocusChanged: (Boolean) -> Unit,
 ) {
-    val height = SoundnavSearchFieldHeight * reveal.coerceIn(0f, 1f)
+    val height = soundnavSearchFieldHeight() * reveal.coerceIn(0f, 1f)
     if (height < 0.5.dp) return
 
     Box(
