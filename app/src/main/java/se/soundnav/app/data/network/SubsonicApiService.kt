@@ -22,6 +22,9 @@ interface SubsonicApiService {
         @Query("artistOffset") artistOffset: Int = 0,
     ): SubsonicResponseWrapper
 
+    @GET("getSong.view")
+    suspend fun getSong(@QueryMap auth: Map<String, String>, @Query("id") id: String): SubsonicResponseWrapper
+
     @GET("getGenres.view")
     suspend fun getGenres(@QueryMap auth: Map<String, String>): SubsonicResponseWrapper
 

@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Värviline</string>
     <string name="menu_option_small">Väike</string>
     <string name="menu_option_large">Suur</string>
+    <string name="settings_music_exclusions">Välistatud muusika</string>
+    <string name="settings_music_exclusions_hint">Peida valitud žanrid, albumid, lood ja esitajad esitusloenditest ja automaatesitusest. Esita neid otse otsingust.</string>
     <string name="settings_music_autoplay">Jätka sarnase muusikaga</string>
     <string name="settings_music_autoplay_hint">Esitab järjekorra lõppedes kogust sarnaseid lugusid.</string>
     <string name="home_forgotten_favorites">Unustatud lemmikud</string>

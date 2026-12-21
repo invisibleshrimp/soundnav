@@ -60,6 +60,7 @@ import se.soundnav.app.data.export.encodeSoundnavExport
 import se.soundnav.app.data.export.suggestedExportFilename
 import se.soundnav.app.data.network.model.Playlist
 import se.soundnav.app.data.network.model.Song
+import se.soundnav.app.ui.common.rememberMusicExclusions
 import se.soundnav.app.ui.common.CollapsingCollectionHeroScaffold
 import se.soundnav.app.ui.common.BottomMenuActionIconBox
 import se.soundnav.app.ui.common.BottomMenuActionRowHorizontalPadding
@@ -99,6 +100,10 @@ fun PlaylistDetailScreen(
     ),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val exclusions = rememberMusicExclusions(container)
+    val visibleRows = remember(uiState.rows, exclusions) {
+        uiState.rows.filterNot { it is PlaylistRow.Local && exclusions.hides(it.song) }
+    }
     val offlineState by container.offlineLibrary.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var renameDraft by remember(uiState.showRenameDialog, uiState.name) {
@@ -151,7 +156,7 @@ fun PlaylistDetailScreen(
     }
 
     fun launchExport() {
-        val document = buildPlaylistExport(uiState.name, uiState.rows, uiState.sourceUrl)
+        val document = buildPlaylistExport(uiState.name, visibleRows, uiState.sourceUrl)
         pendingExportJson = encodeSoundnavExport(document)
         exportPlaylist.launch(suggestedExportFilename(uiState.name, SoundnavExportType.Playlist))
     }
@@ -179,18 +184,15 @@ fun PlaylistDetailScreen(
                     )
                 }
                 else -> {
-                    val playableSongs = if (offlineOnly) {
-                        uiState.playableSongs.filter { it.id in offlineState.songIds }
-                    } else {
-                        uiState.playableSongs
-                    }
-                    val playIndexByServerIndex = remember(uiState.rows, offlineOnly, offlineState.songIds) {
-                        uiState.rows.filterIsInstance<PlaylistRow.Local>()
+                    val playableRows = remember(visibleRows, offlineOnly, offlineState.songIds) {
+                        visibleRows.filterIsInstance<PlaylistRow.Local>()
                             .filter { !offlineOnly || it.song.id in offlineState.songIds }
-                            .mapIndexed { index, row -> row.serverIndex to index }
-                            .toMap()
                     }
-                    val missingCount = uiState.rows.count { it is PlaylistRow.Missing }
+                    val playableSongs = remember(playableRows) { playableRows.map { it.song } }
+                    val playIndexByServerIndex = remember(playableRows) {
+                        playableRows.mapIndexed { index, row -> row.serverIndex to index }.toMap()
+                    }
+                    val missingCount = visibleRows.count { it is PlaylistRow.Missing }
                     CollapsingCollectionHeroScaffold(
                         modifier = Modifier.fillMaxSize(),
                         title = uiState.name.ifBlank { "Playlist" },
@@ -304,7 +306,7 @@ fun PlaylistDetailScreen(
                             }
                         },
                     ) {
-                            if (uiState.isEmpty) {
+                            if (visibleRows.isEmpty()) {
                                 item {
                                     Column(
                                         modifier = Modifier
@@ -331,7 +333,7 @@ fun PlaylistDetailScreen(
                                 }
                             } else {
                                 itemsIndexed(
-                                    uiState.rows,
+                                    visibleRows,
                                     key = { index, row ->
                                         when (row) {
                                             is PlaylistRow.Local -> "local-${row.song.id}-$index"
@@ -554,7 +556,7 @@ fun PlaylistDetailScreen(
                     val playlistSongIds = remember(uiState.playableSongs) {
                         uiState.playableSongs.map { it.id }.toSet()
                     }
-                    uiState.searchResults.forEach { song ->
+                    uiState.searchResults.filterNot(exclusions::hides).forEach { song ->
                         AddSongSearchRow(
                             song = song,
                             isAdded = song.id in playlistSongIds,

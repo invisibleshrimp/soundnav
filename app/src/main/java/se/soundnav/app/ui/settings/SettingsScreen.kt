@@ -357,6 +357,7 @@ fun SettingsScreen(
     var onlineCoverFallbackEnabled by remember { mutableStateOf(musicPrefs.isOnlineCoverFallbackEnabled()) }
     var lyricsEnabled by remember { mutableStateOf(musicPrefs.isLyricsEnabled()) }
     var lyricsSource by remember { mutableStateOf(musicPrefs.getLyricsSource()) }
+    var showMusicExclusions by remember { mutableStateOf(false) }
     var autoplayEnabled by remember { mutableStateOf(musicPrefs.isAutoplayEnabled()) }
     var crossfadeSeconds by remember { mutableStateOf(musicPrefs.getCrossfadeDurationSeconds()) }
     var followedArtistNotificationsEnabled by remember {
@@ -1912,6 +1913,14 @@ fun SettingsScreen(
                             },
                             showDivider = true,
                         )
+                        SettingsClickRow(
+                            title = stringResource(R.string.settings_music_exclusions),
+                            subtitle = stringResource(R.string.settings_music_exclusions_hint),
+                            icon = Icons.Default.FilterList,
+                            enabled = credentials != null,
+                            showDivider = true,
+                            onClick = { showMusicExclusions = true },
+                        )
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_crossfade),
                             subtitle = stringResource(R.string.settings_crossfade_hint),
@@ -2303,6 +2312,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v14230_title to R.string.changelog_v14230_body,
                             R.string.changelog_v14220_title to R.string.changelog_v14220_body,
                             R.string.changelog_v14210_title to R.string.changelog_v14210_body,
                             R.string.changelog_v14200_title to R.string.changelog_v14200_body,
@@ -2631,6 +2641,10 @@ fun SettingsScreen(
                 }
             },
         )
+    }
+
+    if (showMusicExclusions) {
+        MusicExclusionsDialog(container = container, onDismiss = { showMusicExclusions = false })
     }
 
     if (showHiddenGenresEditor) {

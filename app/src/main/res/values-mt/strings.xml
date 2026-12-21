@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Ikkulurit</string>
     <string name="menu_option_small">Żgħir</string>
     <string name="menu_option_large">Kbir</string>
+    <string name="settings_music_exclusions">Mużika eskluża</string>
+    <string name="settings_music_exclusions_hint">Aħbi l-ġeneri, l-albums, il-kanzunetti u l-artisti magħżula mil-listi u mid-daqq awtomatiku. Ismagħhom direttament mit-tfittxija.</string>
     <string name="settings_music_autoplay">Kompli b’mużika simili</string>
     <string name="settings_music_autoplay_hint">Iddoqq kanzunetti simili mil-librerija tiegħek meta tispiċċa l-kju.</string>
     <string name="home_forgotten_favorites">Favoriti minsija</string>

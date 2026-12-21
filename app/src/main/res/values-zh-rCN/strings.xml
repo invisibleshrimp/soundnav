@@ -1252,6 +1252,8 @@
     <string name="menu_option_colorful">多彩</string>
     <string name="menu_option_small">小</string>
     <string name="menu_option_large">大</string>
+    <string name="settings_music_exclusions">排除的音乐</string>
+    <string name="settings_music_exclusions_hint">在播放列表和自动播放中隐藏选定的曲风、专辑、歌曲和艺人。你仍可从搜索结果直接播放。</string>
     <string name="settings_music_autoplay">继续播放相似音乐</string>
     <string name="settings_music_autoplay_hint">队列播完后，播放媒体库中的相似歌曲。</string>
     <string name="home_forgotten_favorites">遗忘的收藏</string>

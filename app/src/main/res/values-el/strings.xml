@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Πολύχρωμο</string>
     <string name="menu_option_small">Μικρό</string>
     <string name="menu_option_large">Μεγάλο</string>
+    <string name="settings_music_exclusions">Εξαιρούμενη μουσική</string>
+    <string name="settings_music_exclusions_hint">Απόκρυψε επιλεγμένα είδη, άλμπουμ, τραγούδια και καλλιτέχνες από λίστες και αυτόματη αναπαραγωγή. Παίξε τα απευθείας από την αναζήτηση.</string>
     <string name="settings_music_autoplay">Συνέχεια με παρόμοια μουσική</string>
     <string name="settings_music_autoplay_hint">Παίζει παρόμοια τραγούδια από τη βιβλιοθήκη σας όταν τελειώσει η ουρά.</string>
     <string name="home_forgotten_favorites">Ξεχασμένα αγαπημένα</string>

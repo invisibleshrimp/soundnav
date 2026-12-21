@@ -240,7 +240,7 @@ class PlaylistDetailViewModel(
     }
 
     fun addSong(song: Song) {
-        if (_uiState.value.isSaving) return
+        if (_uiState.value.isSaving || container.musicExclusionStore.current().hides(song)) return
         viewModelScope.launch {
             _uiState.update { it.copy(isSaving = true) }
             try {

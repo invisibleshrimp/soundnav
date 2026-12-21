@@ -209,6 +209,7 @@ import se.soundnav.app.data.network.model.Song
 import se.soundnav.app.playback.chapterSleepTarget
 import se.soundnav.app.playback.PlaybackCommands
 import se.soundnav.app.playback.CastState
+import se.soundnav.app.ui.common.rememberMusicExclusions
 import se.soundnav.app.ui.common.BottomMenuBarHeight
 import se.soundnav.app.ui.common.DoneOverlay
 import se.soundnav.app.ui.common.LocalSoundnavToastHostState
@@ -1044,7 +1045,9 @@ internal fun MainScreen(
                 val playlist = container.repository.getPlaylist(playlistId)
                 val name = playlist.name.ifBlank { displayName }
                 val overlay = container.playlistOverlayStore.get(playlistId)
+                val exclusions = container.musicExclusionStore.current()
                 val rows = buildPlaylistRows(playlist.entry, overlay)
+                    .filterNot { it is se.soundnav.app.ui.playlist.PlaylistRow.Local && exclusions.hides(it.song) }
                 pendingExportJson = encodeSoundnavExport(buildPlaylistExport(name, rows, overlay?.sourceUrl))
                 pendingExportSavedRes = R.string.playlist_export_saved
                 pendingExportFailedRes = R.string.playlist_export_failed
@@ -1121,15 +1124,22 @@ internal fun MainScreen(
         }
     }
 
-    val startPlayback: (List<Song>, Int, String) -> Unit = { songs, startIndex, playingFrom ->
+    fun playMusic(songs: List<Song>, startIndex: Int, playingFrom: String, searchSelection: Boolean = false) {
+        val (playable, index) = container.musicExclusionStore.current().playbackSelection(songs, startIndex, searchSelection)
+        if (playable.isEmpty()) {
+            scope.launch { toastHostState.showMessage(context.getString(R.string.item_action_queue_empty)) }
+            return
+        }
         audiobookPlayJob?.cancel()
-        val intent = PlaybackCommands.playSongsIntent(context, songs, startIndex)
+        val intent = PlaybackCommands.playSongsIntent(context, playable, index, searchSelection = searchSelection)
         retryPlaybackRequest = { startPlaybackService(intent) }
         playbackViewModel.beginLoading(playingFrom)
         playbackViewModel.ensureConnected()
         playbackViewModel.setPlayingFrom(playingFrom)
         startPlaybackService(intent)
     }
+
+    val startPlayback: (List<Song>, Int, String) -> Unit = { songs, index, from -> playMusic(songs, index, from) }
 
     fun playAudiobook(
         book: AbsBook,
@@ -1211,7 +1221,8 @@ internal fun MainScreen(
         startPlaybackService(intent)
     }
 
-    fun enqueueSongs(songs: List<Song>) {
+    fun enqueueSongs(requested: List<Song>) {
+        val songs = requested.filterNot(container.musicExclusionStore.current()::hides)
         if (songs.isEmpty()) {
             throw IllegalStateException(context.getString(R.string.item_action_queue_empty))
         }
@@ -1237,17 +1248,19 @@ internal fun MainScreen(
 
     /** Plays [seed] (when given) followed by songs similar to [seedId] from the server. */
     suspend fun startInstantMix(seed: Song?, seedId: String, artistName: String?) {
+        val exclusions = container.musicExclusionStore.current()
         val similar = container.repository.getInstantMix(seedId, artistName)
-            .filter { it.id != seed?.id }
+            .filterNot { it.id == seed?.id || exclusions.hides(it) }
         if (similar.isEmpty()) {
             throw IllegalStateException(context.getString(R.string.instant_mix_empty))
         }
-        val songs = (listOfNotNull(seed) + similar).distinctBy { it.id }
+        val songs = (listOfNotNull(seed) + similar).filterNot(exclusions::hides).distinctBy { it.id }
         playbackViewModel.ensureConnected()
         startPlaybackService(PlaybackCommands.playSongsIntent(context, songs, 0))
     }
 
-    fun playNextSongs(songs: List<Song>) {
+    fun playNextSongs(requested: List<Song>) {
+        val songs = requested.filterNot(container.musicExclusionStore.current()::hides)
         if (songs.isEmpty()) {
             throw IllegalStateException(context.getString(R.string.item_action_queue_empty))
         }
@@ -1298,7 +1311,12 @@ internal fun MainScreen(
     }
 
     fun openPlaylistPicker(songs: List<Song>, fromSelection: Boolean = false) {
-        playlistPickerSongs = songs
+        val allowed = songs.filterNot(container.musicExclusionStore.current()::hides)
+        if (allowed.isEmpty()) {
+            scope.launch { toastHostState.showMessage(context.getString(R.string.item_action_queue_empty)) }
+            return
+        }
+        playlistPickerSongs = allowed
         playlistPickerFromSelection = fromSelection
         pickerLoading = true
         pickerPlaylists = emptyList()
@@ -1318,6 +1336,11 @@ internal fun MainScreen(
     fun createPlaylistForSongs(songs: List<Song>, fromSelection: Boolean) {
         scope.launch {
             try {
+                val allowed = songs.filterNot(container.musicExclusionStore.current()::hides)
+                if (allowed.isEmpty()) {
+                    toastHostState.showMessage(context.getString(R.string.item_action_queue_empty))
+                    return@launch
+                }
                 val playlists = container.repository.getPlaylists()
                 val name = nextDefaultPlaylistName(
                     context.getString(R.string.create_default_playlist_name),
@@ -1326,7 +1349,7 @@ internal fun MainScreen(
                 val playlist = container.repository.createPlaylist(name)
                 container.repository.updatePlaylist(
                     playlistId = playlist.id,
-                    songIdsToAdd = songs.map { it.id },
+                    songIdsToAdd = allowed.map { it.id },
                 )
                 showDoneOverlay()
                 if (fromSelection) {
@@ -2480,9 +2503,14 @@ internal fun MainScreen(
                 onPlaylistChosen = { playlist ->
                     scope.launch {
                         try {
+                            val allowed = songsToAdd.filterNot(container.musicExclusionStore.current()::hides)
+                            if (allowed.isEmpty()) {
+                                toastHostState.showMessage(context.getString(R.string.item_action_queue_empty))
+                                return@launch
+                            }
                             container.repository.updatePlaylist(
                                 playlistId = playlist.id,
-                                songIdsToAdd = songsToAdd.map { it.id },
+                                songIdsToAdd = allowed.map { it.id },
                             )
                             showDoneOverlay()
                             if (pickerOpenedFromSelection) {
@@ -4089,6 +4117,9 @@ internal fun MainScreen(
                                                     context.getString(R.string.search_playing_from),
                                                 )
                                             },
+                                            onExcludedSongSelected = { song ->
+                                                playMusic(listOf(song), 0, context.getString(R.string.search_playing_from), searchSelection = true)
+                                            },
                                             onSongOverflow = { song ->
                                                 overflowTarget = OverflowTarget.SongItem(song)
                                             },
@@ -4621,6 +4652,7 @@ internal fun MainScreen(
                                     val radioTitle = stringResource(R.string.radio_builder_title)
                                     RadioBuilderDialog(
                                         repository = container.repository,
+                                        exclusions = rememberMusicExclusions(container),
                                         onDismiss = { showRadioBuilder = false },
                                         onStart = { songs ->
                                             showRadioBuilder = false

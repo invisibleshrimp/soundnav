@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Šareno</string>
     <string name="menu_option_small">Malo</string>
     <string name="menu_option_large">Veliko</string>
+    <string name="settings_music_exclusions">Isključena glazba</string>
+    <string name="settings_music_exclusions_hint">Sakrij odabrane žanrove, albume, pjesme i izvođače s popisa i iz automatske reprodukcije. Reproduciraj ih izravno iz pretraživanja.</string>
     <string name="settings_music_autoplay">Nastavi sa sličnom glazbom</string>
     <string name="settings_music_autoplay_hint">Reproducira slične pjesme iz zbirke kad se red završi.</string>
     <string name="home_forgotten_favorites">Zaboravljeni favoriti</string>

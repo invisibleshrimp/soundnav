@@ -1252,6 +1252,8 @@
     <string name="menu_option_colorful">Colorido</string>
     <string name="menu_option_small">Pequeño</string>
     <string name="menu_option_large">Grande</string>
+    <string name="settings_music_exclusions">Música excluida</string>
+    <string name="settings_music_exclusions_hint">Oculta los géneros, álbumes, canciones y artistas seleccionados de las listas y la reproducción automática. Reprodúcelos desde la búsqueda.</string>
     <string name="settings_music_autoplay">Continuar con música similar</string>
     <string name="settings_music_autoplay_hint">Reproduce canciones similares de tu biblioteca al terminar la cola.</string>
     <string name="home_forgotten_favorites">Favoritos olvidados</string>

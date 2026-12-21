@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Krāsains</string>
     <string name="menu_option_small">Mazs</string>
     <string name="menu_option_large">Liels</string>
+    <string name="settings_music_exclusions">Izslēgtā mūzika</string>
+    <string name="settings_music_exclusions_hint">Paslēp atlasītos žanrus, albumus, dziesmas un izpildītājus atskaņošanas sarakstos un automātiskajā atskaņošanā. Atskaņo tos no meklēšanas.</string>
     <string name="settings_music_autoplay">Turpināt ar līdzīgu mūziku</string>
     <string name="settings_music_autoplay_hint">Kad rinda beidzas, atskaņo līdzīgas dziesmas no jūsu bibliotēkas.</string>
     <string name="home_forgotten_favorites">Aizmirstās izlases dziesmas</string>

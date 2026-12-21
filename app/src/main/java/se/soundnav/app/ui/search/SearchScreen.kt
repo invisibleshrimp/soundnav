@@ -75,6 +75,7 @@ import se.soundnav.app.R
 import se.soundnav.app.data.audiobookshelf.AbsAuthor
 import se.soundnav.app.data.audiobookshelf.AbsBook
 import se.soundnav.app.data.audiobookshelf.AbsSeries
+import se.soundnav.app.ui.common.rememberMusicExclusions
 import se.soundnav.app.ui.audiobooks.AbsBookListRow
 import se.soundnav.app.data.network.model.Album
 import se.soundnav.app.data.network.model.Artist
@@ -142,6 +143,7 @@ fun SearchScreen(
     useCompactGenreGrid: Boolean = false,
     showGenreCovers: Boolean = false,
     onSongSelected: (List<Song>, Int) -> Unit,
+    onExcludedSongSelected: (Song) -> Unit,
     onSongOverflow: (Song) -> Unit,
     onGenreSelected: (Genre) -> Unit,
     onAlbumSelected: (Album) -> Unit = {},
@@ -157,6 +159,20 @@ fun SearchScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val offlineState by container.offlineLibrary.state.collectAsStateWithLifecycle()
+    val exclusions = rememberMusicExclusions(container)
+    val browseGenres = remember(uiState.genres, exclusions) {
+        uiState.genres.filterNot { exclusions.hidesGenre(it.value) }
+    }
+    val browseItems = remember(uiState.exploreLibraryItems, exclusions) {
+        uiState.exploreLibraryItems.filterNot { item ->
+            when (item) {
+                is ExploreLibraryItem.AlbumItem -> exclusions.hides(item.album)
+                is ExploreLibraryItem.ArtistItem -> exclusions.hides(item.artist)
+                is ExploreLibraryItem.SongItem -> exclusions.hides(item.song)
+                else -> false
+            }
+        }
+    }
     val repository = container.repository
     val dismissKeyboard = rememberDismissKeyboard()
     var recentSearchesExpanded by remember { mutableStateOf(false) }
@@ -240,7 +256,7 @@ fun SearchScreen(
                             }
                         }
                     }
-                    if (uiState.query.isBlank() && uiState.exploreLibraryItems.isNotEmpty()) {
+                    if (uiState.query.isBlank() && browseItems.isNotEmpty()) {
                         item(key = "explore-libraries-header") {
                             SearchSectionHeader(
                                 title = stringResource(R.string.search_explore_libraries),
@@ -249,7 +265,7 @@ fun SearchScreen(
                         }
                         item(key = "explore-libraries-row") {
                             ExploreLibrariesRow(
-                                items = uiState.exploreLibraryItems,
+                                items = browseItems,
                                 onItemClick = { item ->
                                     dismissKeyboard()
                                     when (item) {
@@ -267,7 +283,7 @@ fun SearchScreen(
                             )
                         }
                     }
-                    if (uiState.query.isBlank() && uiState.genres.isNotEmpty()) {
+                    if (uiState.query.isBlank() && browseGenres.isNotEmpty()) {
                         item(key = "explore-genres-header") {
                             SearchSectionHeader(
                                 title = stringResource(R.string.search_explore_genres),
@@ -280,13 +296,13 @@ fun SearchScreen(
                                     LocalGenreCoverSource provides repository.takeIf { showGenreCovers },
                                 ) {
                                     CompactGenreGrid(
-                                        genres = uiState.genres,
+                                        genres = browseGenres,
                                         onGenreSelected = onGenreSelected,
                                     )
                                 }
                             }
                         } else {
-                            items(uiState.genres.chunked(2), key = { genres ->
+                            items(browseGenres.chunked(2), key = { genres ->
                                 genres.joinToString(separator = "-") { it.value }
                             }) { genres ->
                                 androidx.compose.runtime.CompositionLocalProvider(
@@ -323,7 +339,8 @@ fun SearchScreen(
                                     viewModel.toggleSongSelection(song.id)
                                 } else {
                                     dismissKeyboard()
-                                    onSongSelected(uiState.musicResults, index)
+                                    if (exclusions.hides(song)) onExcludedSongSelected(song)
+                                    else onSongSelected(uiState.musicResults, index)
                                 }
                             },
                             onLongClick = {

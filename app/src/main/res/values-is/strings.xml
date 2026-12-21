@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Litríkt</string>
     <string name="menu_option_small">Lítið</string>
     <string name="menu_option_large">Stórt</string>
+    <string name="settings_music_exclusions">Útilokuð tónlist</string>
+    <string name="settings_music_exclusions_hint">Feldu valdar tegundir, plötur, lög og flytjendur á spilunarlistum og í sjálfvirkri spilun. Spilaðu þau beint úr leit.</string>
     <string name="settings_music_autoplay">Halda áfram með svipaða tónlist</string>
     <string name="settings_music_autoplay_hint">Spilar svipuð lög úr safninu þínu þegar biðröðinni lýkur.</string>
     <string name="home_forgotten_favorites">Gleymd eftirlætislög</string>

@@ -41,6 +41,7 @@ import se.soundnav.app.R
 import se.soundnav.app.data.network.model.Song
 import se.soundnav.app.data.offline.OfflineState
 import se.soundnav.app.notifications.FollowedArtistReleaseWorker
+import se.soundnav.app.ui.common.rememberMusicExclusions
 import se.soundnav.app.ui.common.CollapsingCollectionHeroScaffold
 import se.soundnav.app.ui.common.ErrorStateContent
 import se.soundnav.app.ui.common.HeroGlassIconButton
@@ -71,6 +72,8 @@ fun CollectionDetailScreen(
     ),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val exclusions = rememberMusicExclusions(container)
+    val songs = remember(uiState.songs, exclusions) { uiState.songs.filterNot(exclusions::hides) }
     val offlineState by container.offlineLibrary.state.collectAsStateWithLifecycle()
     val miniPlayerOverlap = LocalMiniPlayerOverlap.current
     val scope = rememberCoroutineScope()
@@ -104,7 +107,7 @@ fun CollectionDetailScreen(
                         color = SoundnavPurpleLight,
                     )
                 }
-                uiState.errorMessage != null && uiState.songs.isEmpty() -> {
+                uiState.errorMessage != null && songs.isEmpty() -> {
                     ErrorStateContent(
                         message = uiState.errorMessage.orEmpty(),
                         onRetry = viewModel::refresh,
@@ -113,9 +116,9 @@ fun CollectionDetailScreen(
                 }
                 else -> {
                     val playableSongs = if (offlineOnly) {
-                        uiState.songs.filter { it.id in offlineState.songIds }
+                        songs.filter { it.id in offlineState.songIds }
                     } else {
-                        uiState.songs
+                        songs
                     }
                     val displayName = uiState.name.ifBlank { stringResource(fallbackNameRes) }
                     val heroSubtitle = uiState.subtitle?.takeIf { it.isNotBlank() }
@@ -203,7 +206,7 @@ fun CollectionDetailScreen(
                             }
                         },
                     ) {
-                        if (uiState.songs.isEmpty()) {
+                        if (songs.isEmpty()) {
                             item {
                                 Text(
                                     text = stringResource(emptyMessageRes),
@@ -215,7 +218,7 @@ fun CollectionDetailScreen(
                             }
                         } else {
                             itemsIndexed(
-                                uiState.songs,
+                                songs,
                                 key = { index, song -> "${song.id}-$index" },
                             ) { index, song ->
                                 ArtistSongListRow(

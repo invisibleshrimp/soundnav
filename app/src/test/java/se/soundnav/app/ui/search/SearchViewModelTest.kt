@@ -18,6 +18,9 @@ import org.mockito.Mockito
 import se.soundnav.app.R
 import se.soundnav.app.data.audiobookshelf.AbsBook
 import se.soundnav.app.data.audiobookshelf.AudiobookshelfRepository
+import se.soundnav.app.data.local.MusicExclusion
+import se.soundnav.app.data.local.MusicExclusionKind
+import se.soundnav.app.data.local.MusicExclusions
 import se.soundnav.app.data.local.MusicPreferenceStore
 import se.soundnav.app.data.local.SearchHistoryStore
 import se.soundnav.app.data.local.ServerCredentialsStore
@@ -100,10 +103,32 @@ class SearchViewModelTest {
         } finally { Dispatchers.resetMain() }
     }
 
+    @Test fun exactExcludedGenreCanBeSearchedAndPlayedManually() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        try {
+            val repo = Mockito.mock(NavidromeRepository::class.java)
+            val song = Song("song", "Song", genre = "Jazz")
+            Mockito.`when`(repo.search("Jazz")).thenReturn(emptyList())
+            Mockito.`when`(repo.getSongsByGenre("Jazz")).thenReturn(listOf(song))
+            val dispatcher = StandardTestDispatcher(testScheduler)
+            val index = AudiobookSearchIndex(
+                MemoryPreferences(), { "a" }, { emptyList() }, workScope = backgroundScope,
+                ioDispatcher = dispatcher, computeDispatcher = dispatcher,
+            )
+            val exclusions = MusicExclusions(listOf(MusicExclusion(MusicExclusionKind.Genre, "jazz", "Jazz")))
+            val vm = model(repo, index, exclusions = exclusions)
+            vm.updateQuery("Jazz")
+            advanceTimeBy(351)
+            runCurrent()
+            assertEquals(listOf(song), vm.uiState.value.musicResults)
+        } finally { Dispatchers.resetMain() }
+    }
+
     private suspend fun model(
         repo: NavidromeRepository,
         index: AudiobookSearchIndex,
         history: SearchHistoryStore = defaultHistory(),
+        exclusions: MusicExclusions = MusicExclusions(),
     ): SearchViewModel {
         Mockito.`when`(repo.getGenres()).thenReturn(emptyList())
         Mockito.`when`(repo.getAlbums(300)).thenReturn(emptyList())
@@ -120,7 +145,7 @@ class SearchViewModelTest {
         Mockito.`when`(credentials.hasCredentials()).thenReturn(true)
         val context = Mockito.mock(Context::class.java)
         Mockito.`when`(context.getString(R.string.search_failed)).thenReturn("Search failed")
-        return SearchViewModel(repo, abs, index, prefs, history, credentials, context)
+        return SearchViewModel(repo, abs, index, prefs, { exclusions }, history, credentials, context)
     }
     private fun defaultHistory(): SearchHistoryStore {
         val history = Mockito.mock(SearchHistoryStore::class.java)

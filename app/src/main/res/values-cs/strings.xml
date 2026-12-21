@@ -1237,6 +1237,8 @@
     <string name="menu_option_colorful">Barevné</string>
     <string name="menu_option_small">Malé</string>
     <string name="menu_option_large">Velké</string>
+    <string name="settings_music_exclusions">Vyloučená hudba</string>
+    <string name="settings_music_exclusions_hint">Skryjte vybrané žánry, alba, skladby a interprety ze seznamů a automatického přehrávání. Přehrajete je přímo z vyhledávání.</string>
     <string name="settings_music_autoplay">Pokračovat podobnou hudbou</string>
     <string name="settings_music_autoplay_hint">Po skončení fronty přehrá podobné skladby z vaší knihovny.</string>
     <string name="home_forgotten_favorites">Zapomenuté oblíbené skladby</string>

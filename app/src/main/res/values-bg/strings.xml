@@ -1237,6 +1237,8 @@
     <string name="menu_option_colorful">Цветно</string>
     <string name="menu_option_small">Малък</string>
     <string name="menu_option_large">Голям</string>
+    <string name="settings_music_exclusions">Изключена музика</string>
+    <string name="settings_music_exclusions_hint">Скрийте избраните жанрове, албуми, песни и изпълнители от плейлисти и автоматично възпроизвеждане. Пускайте ги директно от търсенето.</string>
     <string name="settings_music_autoplay">Продължаване с подобна музика</string>
     <string name="settings_music_autoplay_hint">Пуска подобни песни от библиотеката, когато опашката свърши.</string>
     <string name="home_forgotten_favorites">Забравени любими</string>

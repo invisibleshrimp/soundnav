@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Színes</string>
     <string name="menu_option_small">Kicsi</string>
     <string name="menu_option_large">Nagy</string>
+    <string name="settings_music_exclusions">Kizárt zenék</string>
+    <string name="settings_music_exclusions_hint">Rejtsd el a kiválasztott műfajokat, albumokat, dalokat és előadókat a lejátszási listákról és az automatikus lejátszásból. Indítsd őket a keresésből.</string>
     <string name="settings_music_autoplay">Folytatás hasonló zenével</string>
     <string name="settings_music_autoplay_hint">A sor végén hasonló zenéket játszik le a könyvtáradból.</string>
     <string name="home_forgotten_favorites">Elfeledett kedvencek</string>

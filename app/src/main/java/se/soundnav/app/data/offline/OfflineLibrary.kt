@@ -21,6 +21,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import se.soundnav.app.data.local.DownloadPreferenceStore
 import se.soundnav.app.data.local.MusicPreferenceStore
+import se.soundnav.app.data.local.MusicTrackTags
 import se.soundnav.app.data.network.NetworkConnectivity
 import se.soundnav.app.data.network.NavidromeRepository
 import se.soundnav.app.data.network.model.Song
@@ -34,6 +35,7 @@ data class OfflineSongInfo(
     val album: String? = null,
     val coverArt: String? = null,
     val duration: Int? = null,
+    internal val musicTagsJson: String? = null,
 )
 
 enum class OfflineDownloadKind {
@@ -86,6 +88,7 @@ private data class OfflineSongMeta(
     val coverArt: String? = null,
     val fileName: String,
     val downloadedAtMillis: Long = 0L,
+    val musicTagsJson: String? = null,
 )
 
 @Serializable
@@ -159,6 +162,7 @@ class OfflineLibrary(
                 album = it.album,
                 coverArt = it.coverArt,
                 duration = it.duration,
+                musicTagsJson = it.musicTagsJson,
             )
         }
     }
@@ -490,6 +494,7 @@ class OfflineLibrary(
                 coverArt = song.coverArt,
                 fileName = fileName,
                 downloadedAtMillis = System.currentTimeMillis(),
+                musicTagsJson = Json.encodeToString(MusicTrackTags(song)),
             )
             writeIndex(index.copy(songs = index.songs.filterNot { it.id == song.id } + meta))
             refreshState()

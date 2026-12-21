@@ -42,6 +42,7 @@ internal fun homeSectionRequests(
     val music = container.credentialsStore.hasCredentials()
     val abs = container.audiobookshelfRepository.hasConfiguredBackend()
     val repository = container.repository
+    val exclusions = container.musicExclusionStore.current()
     val books = container.audiobookshelfRepository
     val requests = linkedMapOf<HomeSectionId, suspend () -> HomeFeedUpdate>()
     val favoritesMutex = Mutex()
@@ -62,7 +63,11 @@ internal fun homeSectionRequests(
         val update: HomeFeedUpdate = { it.copy(continueListening = updated).withLocalProgress(container.audiobookProgressStore) }; update
     }
     add(HomeSectionId.RecentlyPlayedSongs, music) {
-        val songs = container.lastPlayedSongsStore.recentSongs().take(20).map { it.toSong() }
+        val songs = container.lastPlayedSongsStore.recentSongs().asSequence()
+            .filter { !exclusions.requiresTags || it.musicTagsJson != null }
+            .map { it.toSong() }
+            .filterNot(exclusions::hides)
+            .take(20).toList()
         val update: HomeFeedUpdate = { it.copy(recentlyPlayedSongs = songs) }; update
     }
     add(HomeSectionId.Liked, music) {
@@ -72,18 +77,19 @@ internal fun homeSectionRequests(
     add(HomeSectionId.ForgottenFavorites, music) {
         val favorites = loadFavorites()
         val history = homeMusicHistory(container)
-        val mix = withContext(Dispatchers.Default) { forgottenFavorites(favorites, history) }
+        val mix = withContext(Dispatchers.Default) { forgottenFavorites(favorites.filterNot(exclusions::hides), history) }
         val update: HomeFeedUpdate = { it.copy(forgottenFavorites = mix) }; update
     }
     add(HomeSectionId.GenreDiscovery, music) {
         val favorites = loadFavorites()
         val history = homeMusicHistory(container)
-        val genres = favoriteGenres(favorites, container.musicPreferenceStore.getHiddenGenres())
+        val genres = favoriteGenres(favorites.filterNot(exclusions::hides), container.musicPreferenceStore.getHiddenGenres())
+            .filterNot(exclusions::hidesGenre)
         val candidates = coroutineScope {
             genres.map { genre -> async { repository.getSongsByGenre(genre, count = 120) } }
                 .awaitAll().flatten()
         }
-        val mix = genreDiscovery(candidates, favorites.mapTo(mutableSetOf()) { it.id }, history.keys)
+        val mix = genreDiscovery(candidates.filterNot(exclusions::hides), favorites.mapTo(mutableSetOf()) { it.id }, history.keys)
         val update: HomeFeedUpdate = { it.copy(genreDiscovery = mix) }; update
     }
     add(HomeSectionId.RecentlyAddedSongs, music) {

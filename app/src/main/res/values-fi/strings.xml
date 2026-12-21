@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Värikäs</string>
     <string name="menu_option_small">Pieni</string>
     <string name="menu_option_large">Suuri</string>
+    <string name="settings_music_exclusions">Pois rajattu musiikki</string>
+    <string name="settings_music_exclusions_hint">Piilota valitut genret, albumit, kappaleet ja artistit soittolistoilta ja automaattisesta toistosta. Toista niitä suoraan hausta.</string>
     <string name="settings_music_autoplay">Jatka samankaltaisella musiikilla</string>
     <string name="settings_music_autoplay_hint">Toistaa kirjastosi samankaltaisia kappaleita jonon päätyttyä.</string>
     <string name="home_forgotten_favorites">Unohdetut suosikit</string>

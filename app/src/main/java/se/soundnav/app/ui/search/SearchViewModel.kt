@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import se.soundnav.app.data.audiobookshelf.AbsBook
 import se.soundnav.app.data.audiobookshelf.AudiobookshelfRepository
+import se.soundnav.app.data.local.MusicExclusionKind
+import se.soundnav.app.data.local.MusicExclusions
 import se.soundnav.app.data.local.MusicPreferenceStore
 import se.soundnav.app.data.local.SearchHistoryStore
 import se.soundnav.app.data.local.ServerCredentialsStore
@@ -55,6 +57,7 @@ class SearchViewModel(
     private val audiobookshelfRepository: AudiobookshelfRepository,
     private val audiobookSearchIndex: AudiobookSearchIndex,
     private val musicPreferenceStore: MusicPreferenceStore,
+    private val musicExclusions: () -> MusicExclusions,
     private val searchHistoryStore: SearchHistoryStore,
     private val credentialsStore: ServerCredentialsStore,
     private val appContext: Context,
@@ -136,7 +139,24 @@ class SearchViewModel(
             if (debounce) delay(350)
             try {
                 val songs = repository.search(query)
-                publish(query, token) { it.copy(musicResults = songs, musicLoading = false) }
+                val matchingRules = musicExclusions().rules.filter {
+                    it.kind != MusicExclusionKind.Song && it.title.equals(query.trim(), ignoreCase = true)
+                }
+                val matchingExcludedSongs = matchingRules.flatMap { rule ->
+                    try {
+                        when (rule.kind) {
+                            MusicExclusionKind.Genre -> repository.getSongsByGenre(rule.title)
+                            MusicExclusionKind.Album -> repository.getAlbumSongs(rule.id)
+                            MusicExclusionKind.Artist -> repository.getArtistSongs(rule.id)
+                            MusicExclusionKind.Song -> emptyList()
+                        }
+                    } catch (error: CancellationException) {
+                        throw error
+                    } catch (_: Exception) {
+                        emptyList()
+                    }
+                }
+                publish(query, token) { it.copy(musicResults = (matchingExcludedSongs + songs).distinctBy(Song::id), musicLoading = false) }
             } catch (error: CancellationException) { throw error }
             catch (_: Exception) { publish(query, token) { it.copy(musicLoading = false, musicError = appContext.getString(R.string.search_failed)) } }
         }

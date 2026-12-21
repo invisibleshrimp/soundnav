@@ -78,6 +78,7 @@ import se.soundnav.app.data.network.model.Album
 import se.soundnav.app.data.network.model.Artist
 import se.soundnav.app.data.network.model.Playlist
 import se.soundnav.app.data.network.model.Song
+import se.soundnav.app.ui.common.rememberMusicExclusions
 import se.soundnav.app.ui.common.ErrorStateContent
 import se.soundnav.app.ui.common.FilterClearPill
 import se.soundnav.app.ui.common.FilterSelectionPill
@@ -162,6 +163,10 @@ fun LibraryScreen(
     viewModel: LibraryViewModel = viewModel(factory = LibraryViewModelFactory(container)),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val exclusions = rememberMusicExclusions(container)
+    val visibleSongs = remember(uiState.displayedSongs, exclusions) { uiState.displayedSongs.filterNot(exclusions::hides) }
+    val visibleAlbums = remember(uiState.displayedAlbums, exclusions) { uiState.displayedAlbums.filterNot(exclusions::hides) }
+    val visibleArtists = remember(uiState.displayedArtists, exclusions) { uiState.displayedArtists.filterNot(exclusions::hides) }
     val offlineState by container.offlineLibrary.state.collectAsStateWithLifecycle()
     val repository = container.repository
     val listState = rememberLazyListState()
@@ -338,18 +343,18 @@ fun LibraryScreen(
                 val hiddenGenres = container.musicPreferenceStore.getHiddenGenres()
                 when (uiState.filter) {
                     null, LibraryFilter.Songs -> {
-                        val values = secondaryFilterValuesForSongs(uiState.displayedSongs, type)
+                        val values = secondaryFilterValuesForSongs(visibleSongs, type)
                         if (
                             hiddenGenres.isNotEmpty() &&
                             (type == LibrarySecondaryFilterType.GENRE || type == LibrarySecondaryFilterType.TAG)
                         ) {
-                            values.filter { it.trim().lowercase() !in hiddenGenres }
+                            values.filter { it.trim().lowercase() !in hiddenGenres && !exclusions.hidesGenre(it) }
                         } else {
                             values
                         }
                     }
                     LibraryFilter.Albums ->
-                        secondaryFilterValuesForAlbums(uiState.displayedAlbums, type)
+                        secondaryFilterValuesForAlbums(visibleAlbums, type)
                     else -> emptyList()
                 }
             },
@@ -390,35 +395,35 @@ fun LibraryScreen(
                     }).let { sortPlaylists(it, uiState.sortOrder, alphabeticalCollator) }
                     val songs = filterSongsBySecondary(
                         if (downloadedOnly) {
-                            uiState.displayedSongs.filter { it.id in offlineState.songIds }
+                            visibleSongs.filter { it.id in offlineState.songIds }
                         } else {
-                            uiState.displayedSongs
+                            visibleSongs
                         },
                         uiState.secondaryFilterType,
                         uiState.secondaryFilterValue,
                     ).let { sortSongs(it, uiState.sortOrder, alphabeticalCollator) }
                     val albums = filterAlbumsBySecondary(
                         if (downloadedOnly) {
-                            uiState.displayedAlbums.filter { album ->
+                            visibleAlbums.filter { album ->
                                 downloadedMetas.any { meta ->
                                     metaMatchesAlbum(meta, album)
                                 }
                             }
                         } else {
-                            uiState.displayedAlbums
+                            visibleAlbums
                         },
                         uiState.secondaryFilterType,
                         uiState.secondaryFilterValue,
                     ).let { sortAlbums(it, uiState.sortOrder, alphabeticalCollator) }
                     val artists = (if (downloadedOnly) {
-                        uiState.displayedArtists.filter { artist ->
+                        visibleArtists.filter { artist ->
                             downloadedMetas.any { meta ->
                                 !meta.artist.isNullOrBlank() &&
                                     meta.artist.equals(artist.name, ignoreCase = true)
                             }
                         }
                     } else {
-                        uiState.displayedArtists
+                        visibleArtists
                     }).let { list ->
                         val type = uiState.secondaryFilterType
                         val value = uiState.secondaryFilterValue

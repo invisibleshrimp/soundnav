@@ -32,6 +32,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import se.soundnav.app.R
+import se.soundnav.app.data.local.MusicExclusions
 import se.soundnav.app.data.network.NavidromeRepository
 import se.soundnav.app.data.network.model.Artist
 import se.soundnav.app.data.network.model.Song
@@ -39,6 +40,7 @@ import se.soundnav.app.data.network.model.Song
 @Composable
 fun RadioBuilderDialog(
     repository: NavidromeRepository,
+    exclusions: MusicExclusions,
     onDismiss: () -> Unit,
     onStart: (List<Song>) -> Unit,
 ) {
@@ -54,11 +56,13 @@ fun RadioBuilderDialog(
         artists.filter { it.name.contains(query.trim(), ignoreCase = true) }
     }
 
-    LaunchedEffect(repository, revision) {
+    LaunchedEffect(repository, revision, exclusions) {
         loading = true
         error = null
         try {
-            artists = repository.getArtists().distinctBy(Artist::id).sortedBy { it.name.lowercase() }
+            artists = repository.getArtists().filterNot(exclusions::hides)
+                .distinctBy(Artist::id).sortedBy { it.name.lowercase() }
+            selected = selected.intersect(artists.mapTo(hashSetOf(), Artist::id))
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
@@ -121,7 +125,7 @@ fun RadioBuilderDialog(
                         val seeds = artists.filter { it.id in selected }
                         scope.launch {
                             try {
-                                val songs = buildRadioMix(repository, seeds)
+                                val songs = buildRadioMix(repository, seeds, exclusions)
                                 if (songs.isEmpty()) error = R.string.radio_builder_empty else onStart(songs)
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
@@ -141,7 +145,11 @@ fun RadioBuilderDialog(
     )
 }
 
-private suspend fun buildRadioMix(repository: NavidromeRepository, artists: List<Artist>): List<Song> =
+private suspend fun buildRadioMix(
+    repository: NavidromeRepository,
+    artists: List<Artist>,
+    exclusions: MusicExclusions,
+): List<Song> =
     coroutineScope {
         val lists = artists.map { artist ->
             async {
@@ -152,7 +160,9 @@ private suspend fun buildRadioMix(repository: NavidromeRepository, artists: List
                 } catch (_: Exception) {
                     emptyList()
                 }
-                similar.ifEmpty { repository.getArtistSongs(artist.id).shuffled().take(10) }
+                similar.filterNot(exclusions::hides).ifEmpty {
+                    repository.getArtistSongs(artist.id).filterNot(exclusions::hides).shuffled().take(10)
+                }
             }
         }.awaitAll()
         (0 until 10).flatMap { index -> lists.mapNotNull { it.getOrNull(index) } }.distinctBy(Song::id)

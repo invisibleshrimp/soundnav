@@ -6,6 +6,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import se.soundnav.app.data.audiobookshelf.AudiobookshelfRepository
+import se.soundnav.app.data.local.MusicExclusions
 import se.soundnav.app.data.local.PendingPlaylistTrack
 import se.soundnav.app.data.local.YouTubeImportPreferences
 import se.soundnav.app.data.network.YouTubePlaylistClient
@@ -31,6 +32,7 @@ internal class CollectionExportImportService(
     private val youtubeClient: YouTubePlaylistClient,
     private val youtubePreferences: YouTubeImportPreferences,
     private val serverScope: () -> String?,
+    private val musicExclusions: () -> MusicExclusions,
 ) {
     private val playlistChanges = Mutex()
 
@@ -81,8 +83,9 @@ internal class CollectionExportImportService(
         )
         withContext(Dispatchers.IO) { playlistOverlayStore.save(overlay, scope) }
         val occurrences = mutableMapOf<String, Int>()
+        val exclusions = musicExclusions()
         val pending = matches.mapIndexedNotNull { index, song ->
-            song ?: return@mapIndexedNotNull null
+            if (song == null || exclusions.hides(song)) return@mapIndexedNotNull null
             val occurrence = occurrences.getOrDefault(song.id, 0) + 1
             occurrences[song.id] = occurrence
             index to PendingPlaylistTrack(song.id, occurrence)
@@ -123,7 +126,12 @@ internal class CollectionExportImportService(
                 (slot as? PlaylistOverlaySlot.Missing)?.pending?.let { index to it }
             }
             if (pending.isNotEmpty()) {
-                overlay = appendMatches(current, overlay, pending, scope)
+                val exclusions = musicExclusions()
+                val eligible = if (exclusions.rules.isEmpty()) pending else {
+                    val library = navidromeRepository.getLibrarySongs().associateBy { it.id }
+                    pending.filter { (_, match) -> library[match.songId]?.let { !exclusions.hides(it) } == true }
+                }
+                overlay = appendMatches(current, overlay, eligible, scope)
                 current = navidromeRepository.getPlaylist(current.id)
             }
             fetched = try {
@@ -143,8 +151,9 @@ internal class CollectionExportImportService(
             if (candidates.isNotEmpty()) {
                 val matcher = PlaylistTrackMatcher(navidromeRepository.getLibrarySongs())
                 val occurrences = current.entry.groupingBy { it.id }.eachCount().toMutableMap()
+                val exclusions = musicExclusions()
                 val matches = candidates.mapNotNull { (index, item) ->
-                    val song = matcher.match(item) ?: return@mapNotNull null
+                    val song = matcher.match(item)?.takeUnless(exclusions::hides) ?: return@mapNotNull null
                     val occurrence = occurrences.getOrDefault(song.id, 0) + 1
                     occurrences[song.id] = occurrence
                     index to PendingPlaylistTrack(song.id, occurrence)

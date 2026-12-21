@@ -16,6 +16,7 @@ import se.soundnav.app.data.local.DeviceMusicLibrary
 import se.soundnav.app.data.local.LastPlayedSongsStore
 import se.soundnav.app.data.local.LocalListeningStatsStore
 import se.soundnav.app.data.local.LocalePreferenceStore
+import se.soundnav.app.data.local.MusicExclusionStore
 import se.soundnav.app.data.local.MusicPreferenceStore
 import se.soundnav.app.data.local.PlaylistOverlayStore
 import se.soundnav.app.data.local.SearchHistoryStore
@@ -71,6 +72,7 @@ class AppContainer(context: Context) {
     val followedArtistsStore = FollowedArtistsStore(context.applicationContext)
     val followedAuthorsStore = FollowedAuthorsStore(context.applicationContext)
     val savedNotificationsStore = SavedNotificationsStore(context.applicationContext)
+    val musicExclusionStore = MusicExclusionStore(applicationContext, ::homePlaylistScope)
     val repository = NavidromeRepository(credentialsStore, musicPreferenceStore)
     val lrcLibClient = LrcLibClient(
         userAgent = "Soundnav/${BuildConfig.VERSION_NAME} (Android)",
@@ -112,6 +114,7 @@ class AppContainer(context: Context) {
     internal val collectionImport = se.soundnav.app.data.export.CollectionExportImportService(
         repository, audiobookshelfRepository, playlistOverlayStore,
         se.soundnav.app.data.network.YouTubePlaylistClient(), youtubeImportPreferences, ::homePlaylistScope,
+        musicExclusionStore::current,
     )
     val backupService = se.soundnav.app.data.backup.BackupService(context.applicationContext)
     val updatePreferenceStore = se.soundnav.app.data.local.UpdatePreferenceStore(context.applicationContext)

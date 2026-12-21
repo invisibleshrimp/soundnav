@@ -45,6 +45,7 @@ import androidx.lifecycle.viewModelScope
 import se.soundnav.app.AppContainer
 import se.soundnav.app.R
 import se.soundnav.app.data.network.model.Song
+import se.soundnav.app.ui.common.rememberMusicExclusions
 import se.soundnav.app.ui.common.SoundnavListRowDensity
 import se.soundnav.app.ui.common.SoundnavMediaListRow
 import se.soundnav.app.ui.common.ErrorStateContent
@@ -114,6 +115,8 @@ fun GenreDetailScreen(
     ),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val exclusions = rememberMusicExclusions(container)
+    val songs = remember(uiState.songs, exclusions) { uiState.songs.filterNot(exclusions::hides) }
     val offlineState by container.offlineLibrary.state.collectAsStateWithLifecycle()
     val miniPlayerOverlap = LocalMiniPlayerOverlap.current
     val listState = rememberLazyListState()
@@ -133,8 +136,8 @@ fun GenreDetailScreen(
                     }
                 },
                 actions = {
-                    if (uiState.songs.isNotEmpty()) {
-                        IconButton(onClick = { onPlaySongs(uiState.songs, 0, genre) }) {
+                    if (songs.isNotEmpty()) {
+                        IconButton(onClick = { onPlaySongs(songs, 0, genre) }) {
                             Icon(
                                 imageVector = Icons.Default.PlayArrow,
                                 contentDescription = stringResource(R.string.common_play),
@@ -165,7 +168,7 @@ fun GenreDetailScreen(
                     onRetry = viewModel::refresh,
                 )
             }
-            uiState.songs.isEmpty() -> Box(
+            songs.isEmpty() -> Box(
                 modifier = Modifier.fillMaxSize().padding(padding),
                 contentAlignment = Alignment.Center,
             ) {
@@ -179,7 +182,7 @@ fun GenreDetailScreen(
                 modifier = Modifier.fillMaxSize().padding(padding),
                 contentPadding = PaddingValues(bottom = miniPlayerOverlap),
             ) {
-                itemsIndexed(uiState.songs, key = { _, song -> song.id }) { index, song ->
+                itemsIndexed(songs, key = { _, song -> song.id }) { index, song ->
                     SoundnavMediaListRow(
                         title = song.displayTitle,
                         subtitle = listOfNotNull(song.artist, song.album).joinToString(" · "),
@@ -189,7 +192,7 @@ fun GenreDetailScreen(
                         showOfflineIndicator = true,
                         downloaded = song.id in offlineState.songIds,
                         downloadProgress = offlineState.songProgress[song.id],
-                        onClick = { onSongSelected(uiState.songs, index, genre) },
+                        onClick = { onSongSelected(songs, index, genre) },
                         onOverflow = { onSongOverflow(song) },
                     )
                 }

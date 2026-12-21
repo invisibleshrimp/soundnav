@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Kolorowe</string>
     <string name="menu_option_small">Mały</string>
     <string name="menu_option_large">Duży</string>
+    <string name="settings_music_exclusions">Wykluczona muzyka</string>
+    <string name="settings_music_exclusions_hint">Ukryj wybrane gatunki, albumy, utwory i wykonawców na playlistach i w odtwarzaniu automatycznym. Odtwarzaj je bezpośrednio z wyszukiwania.</string>
     <string name="settings_music_autoplay">Kontynuuj odtwarzanie podobnej muzyki</string>
     <string name="settings_music_autoplay_hint">Po zakończeniu kolejki odtwarza podobne utwory z biblioteki.</string>
     <string name="home_forgotten_favorites">Zapomniane ulubione</string>

@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Pisano</string>
     <string name="menu_option_small">Majhno</string>
     <string name="menu_option_large">Veliko</string>
+    <string name="settings_music_exclusions">Izločena glasba</string>
+    <string name="settings_music_exclusions_hint">Skrij izbrane zvrsti, albume, skladbe in izvajalce s seznamov in iz samodejnega predvajanja. Predvajaj jih neposredno iz iskanja.</string>
     <string name="settings_music_autoplay">Nadaljuj s podobno glasbo</string>
     <string name="settings_music_autoplay_hint">Po koncu čakalne vrste predvaja podobne skladbe iz knjižnice.</string>
     <string name="home_forgotten_favorites">Pozabljene priljubljene skladbe</string>

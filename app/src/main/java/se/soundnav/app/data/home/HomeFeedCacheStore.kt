@@ -5,10 +5,16 @@ import android.content.SharedPreferences
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import se.soundnav.app.data.local.HomeSectionId
 import se.soundnav.app.data.local.createEncryptedSharedPreferences
 
 @Serializable
-private data class CachedHomeFeed(val scope: String, val savedAt: Long, val feed: HomeFeed)
+private data class CachedHomeFeed(
+    val scope: String,
+    val savedAt: Long,
+    val feed: HomeFeed,
+    val includesMusicTags: Boolean = false,
+)
 
 /** ABS cover URLs can contain tokens: never fall back to plaintext when encryption fails. */
 class HomeFeedCacheStore internal constructor(
@@ -25,11 +31,15 @@ class HomeFeedCacheStore internal constructor(
         runCatching {
             prefs?.getString("feed", null)?.let { json.decodeFromString<CachedHomeFeed>(it) }
         }.getOrNull()
-            ?.takeIf { it.scope == scope && clock() - it.savedAt in 0..MAX_AGE_MS }?.feed
+            ?.takeIf { it.scope == scope && clock() - it.savedAt in 0..MAX_AGE_MS }
+            ?.let {
+                if (it.includesMusicTags) it.feed
+                else it.feed.retainSections(HomeSectionId.entries.filter { id -> id.isAudiobookSection }.toSet())
+            }
     }
 
     fun save(scope: String, feed: HomeFeed) = synchronized(lock) {
-        runCatching { prefs?.edit()?.putString("feed", json.encodeToString(CachedHomeFeed(scope, clock(), feed.cachePreview())))?.commit() }
+        runCatching { prefs?.edit()?.putString("feed", json.encodeToString(CachedHomeFeed(scope, clock(), feed.cachePreview(), includesMusicTags = true)))?.commit() }
         Unit
     }
 

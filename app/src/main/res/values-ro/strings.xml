@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Colorat</string>
     <string name="menu_option_small">Mic</string>
     <string name="menu_option_large">Mare</string>
+    <string name="settings_music_exclusions">Muzică exclusă</string>
+    <string name="settings_music_exclusions_hint">Ascunde genurile, albumele, melodiile și artiștii selectați din liste și din redarea automată. Redă-le direct din căutare.</string>
     <string name="settings_music_autoplay">Continuă cu muzică similară</string>
     <string name="settings_music_autoplay_hint">Redă melodii similare din bibliotecă atunci când se termină coada.</string>
     <string name="home_forgotten_favorites">Favorite uitate</string>

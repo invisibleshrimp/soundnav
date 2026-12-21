@@ -1252,6 +1252,8 @@
     <string name="menu_option_colorful">रंगीन</string>
     <string name="menu_option_small">छोटा</string>
     <string name="menu_option_large">बड़ा</string>
+    <string name="settings_music_exclusions">शामिल न किया गया संगीत</string>
+    <string name="settings_music_exclusions_hint">चुनी हुई शैलियाँ, एल्बम, गाने और कलाकार प्लेलिस्ट और अपने आप चलने वाले संगीत से हटाएँ। उन्हें खोज से सीधे चलाएँ।</string>
     <string name="settings_music_autoplay">मिलता-जुलता संगीत चलाते रहें</string>
     <string name="settings_music_autoplay_hint">कतार खत्म होने पर अपनी लाइब्रेरी से मिलते-जुलते गाने चलाएँ।</string>
     <string name="home_forgotten_favorites">भूले हुए पसंदीदा गाने</string>

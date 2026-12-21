@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Kleurrijk</string>
     <string name="menu_option_small">Klein</string>
     <string name="menu_option_large">Groot</string>
+    <string name="settings_music_exclusions">Uitgesloten muziek</string>
+    <string name="settings_music_exclusions_hint">Verberg geselecteerde genres, albums, nummers en artiesten in afspeellijsten en bij automatisch afspelen. Speel ze rechtstreeks vanuit Zoeken.</string>
     <string name="settings_music_autoplay">Doorgaan met vergelijkbare muziek</string>
     <string name="settings_music_autoplay_hint">Speelt vergelijkbare nummers uit je bibliotheek als de wachtrij eindigt.</string>
     <string name="home_forgotten_favorites">Vergeten favorieten</string>

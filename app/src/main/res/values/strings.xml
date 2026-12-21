@@ -1219,6 +1219,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14230_title">Version 1.4.23</string>
+    <string name="changelog_v14230_body">- Exclude genres, albums, songs and artists in Settings → Music → Music exclusions.\n- Excluded music is skipped in playlists, shuffle, autoplay and queues. To play an excluded song, select it directly in Search.</string>
     <string name="changelog_v14220_title">Version 1.4.22</string>
     <string name="changelog_v14220_body">- Works with Audiobookshelf 3.0. ABS 3.0 no longer accepts the old sign-in token, so audiobooks stopped loading. Soundnav now uses the new short-lived tokens and renews them automatically, also during long playback and downloads.\n- Older Audiobookshelf servers keep working with their old tokens.\n- An account saved before the update signs in again by itself with the saved password.</string>
     <string name="changelog_v14210_title">Version 1.4.21</string>
@@ -1330,6 +1332,8 @@
     <string name="menu_option_colorful">Colourful</string>
     <string name="menu_option_small">Small</string>
     <string name="menu_option_large">Large</string>
+    <string name="settings_music_exclusions">Music exclusions</string>
+    <string name="settings_music_exclusions_hint">Keep selected genres, albums, songs and artists out of playlists and automatic playback. Play them directly from Search.</string>
     <string name="settings_music_autoplay">Continue with similar music</string>
     <string name="settings_music_autoplay_hint">Play similar songs from your library when the queue ends.</string>
     <string name="home_forgotten_favorites">Forgotten favorites</string>

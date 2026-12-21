@@ -59,6 +59,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.draw.shadow
 import androidx.core.text.HtmlCompat
+import se.soundnav.app.ui.common.rememberMusicExclusions
 import se.soundnav.app.ui.theme.extractCoverAccentColor
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -166,6 +167,8 @@ fun HomeScreen(
 ) {
     val cacheScope = container.homeConnectionScope()
     var feed by remember(cacheScope) { mutableStateOf(container.homeFeedCacheStore.load(cacheScope) ?: HomeFeed()) }
+    val exclusions = rememberMusicExclusions(container)
+    val visibleFeed = remember(feed, exclusions) { feed.withMusicExclusions(exclusions) }
     var isLoading by remember(cacheScope) { mutableStateOf(feed.isEmpty) }
     var loadingSections by remember(cacheScope) { mutableStateOf(emptySet<HomeSectionId>()) }
     var failedSections by remember(cacheScope) { mutableStateOf(emptySet<HomeSectionId>()) }
@@ -258,7 +261,7 @@ fun HomeScreen(
         }
     }
 
-    LaunchedEffect(cacheScope, refreshToken) {
+    LaunchedEffect(cacheScope, refreshToken, exclusions) {
         sectionConfig = container.homeSectionConfigStore.getConfig()
         loadHome(fullScreenSpinner = feed.isEmpty)
     }
@@ -418,7 +421,7 @@ fun HomeScreen(
                             onRetrySection = { id -> scope.launch { loadHome(false, id) } },
                             isEditMode = isEditMode,
                             editCallbacks = editCallbacks,
-                            feed = feed,
+                            feed = visibleFeed,
                             repository = repository,
                             context = context,
                             currentTrackId = currentTrackId,

@@ -7,6 +7,7 @@ import se.soundnav.app.data.audiobookshelf.AbsSeries
 import se.soundnav.app.data.network.model.Song
 import se.soundnav.app.data.network.model.Album
 import se.soundnav.app.data.local.HomeSectionId
+import se.soundnav.app.data.local.MusicExclusions
 
 @kotlinx.serialization.Serializable
 data class HomeFeed(
@@ -24,6 +25,18 @@ data class HomeFeed(
     val recentlyAddedSeries: List<AbsSeries> = emptyList(),
     val newestAuthors: List<AbsAuthor> = emptyList(),
 ) {
+    fun withMusicExclusions(exclusions: MusicExclusions) = if (exclusions.rules.isEmpty()) this else copy(
+        liked = liked.filterNot(exclusions::hides),
+        forgottenFavorites = forgottenFavorites.filterNot(exclusions::hides),
+        genreDiscovery = genreDiscovery.filterNot(exclusions::hides),
+        recentlyAddedSongs = recentlyAddedSongs.filterNot(exclusions::hides),
+        recentlyPlayedSongs = recentlyPlayedSongs.filterNot(exclusions::hides),
+        favorites = favorites.filterNot(exclusions::hides),
+        topRated = topRated.filterNot(exclusions::hides),
+        recentlyAdded = recentlyAdded.filterNot(exclusions::hides),
+        recentlyPlayed = recentlyPlayed.filterNot(exclusions::hides),
+    )
+
     fun cachePreview() = copy(
         forgottenFavorites = forgottenFavorites.take(20), genreDiscovery = genreDiscovery.take(20),
         liked = liked.take(20), recentlyAddedSongs = recentlyAddedSongs.take(20),

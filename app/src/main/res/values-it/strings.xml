@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Colorato</string>
     <string name="menu_option_small">Piccolo</string>
     <string name="menu_option_large">Grande</string>
+    <string name="settings_music_exclusions">Musica esclusa</string>
+    <string name="settings_music_exclusions_hint">Nascondi i generi, gli album, i brani e gli artisti selezionati dalle playlist e dalla riproduzione automatica. Riproducili dalla ricerca.</string>
     <string name="settings_music_autoplay">Continua con musica simile</string>
     <string name="settings_music_autoplay_hint">Riproduce brani simili dalla tua libreria al termine della coda.</string>
     <string name="home_forgotten_favorites">Preferiti dimenticati</string>

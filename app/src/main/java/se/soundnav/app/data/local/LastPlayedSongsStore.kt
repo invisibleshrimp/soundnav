@@ -2,6 +2,8 @@ package se.soundnav.app.data.local
 
 import android.content.Context
 import android.content.SharedPreferences
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import org.json.JSONArray
 import org.json.JSONObject
 import se.soundnav.app.data.network.model.Song
@@ -13,6 +15,7 @@ data class LastPlayedSongEntry(
     val coverArt: String?,
     val album: String?,
     val playedAt: Long,
+    internal val musicTagsJson: String? = null,
 ) {
     fun toSong(): Song = Song(
         id = id,
@@ -20,7 +23,10 @@ data class LastPlayedSongEntry(
         artist = artist,
         album = album,
         coverArt = coverArt,
-    )
+    ).let { song ->
+        musicTagsJson?.let { runCatching { Json.decodeFromString<MusicTrackTags>(it) }.getOrNull() }
+            ?.applyTo(song) ?: song
+    }
 }
 
 class LastPlayedSongsStore(context: Context) {
@@ -51,6 +57,7 @@ class LastPlayedSongsStore(context: Context) {
             coverArt = song.coverArt,
             album = song.album,
             playedAt = System.currentTimeMillis(),
+            musicTagsJson = Json.encodeToString(MusicTrackTags(song)),
         )
         val entries = (listOf(entry) + recentSongs().filterNot { it.id == song.id })
             .take(MAX_RECENT_SONGS)
@@ -66,6 +73,7 @@ class LastPlayedSongsStore(context: Context) {
             coverArt = obj.optString(KEY_COVER_ART).ifBlank { null },
             album = obj.optString(KEY_ALBUM).ifBlank { null },
             playedAt = obj.optLong(KEY_PLAYED_AT, 0L),
+            musicTagsJson = obj.optString(KEY_MUSIC_TAGS).ifBlank { null },
         )
     }
 
@@ -79,6 +87,7 @@ class LastPlayedSongsStore(context: Context) {
                         entry.artist?.let { put(KEY_ARTIST, it) }
                         entry.coverArt?.let { put(KEY_COVER_ART, it) }
                         entry.album?.let { put(KEY_ALBUM, it) }
+                        entry.musicTagsJson?.let { put(KEY_MUSIC_TAGS, it) }
                         put(KEY_PLAYED_AT, entry.playedAt)
                     },
                 )
@@ -95,6 +104,7 @@ class LastPlayedSongsStore(context: Context) {
         const val KEY_ARTIST = "artist"
         const val KEY_COVER_ART = "coverArt"
         const val KEY_ALBUM = "album"
+        const val KEY_MUSIC_TAGS = "musicTags"
         const val KEY_PLAYED_AT = "playedAt"
         const val MAX_RECENT_SONGS = 50
     }

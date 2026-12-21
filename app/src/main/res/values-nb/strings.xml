@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Fargerik</string>
     <string name="menu_option_small">Liten</string>
     <string name="menu_option_large">Stor</string>
+    <string name="settings_music_exclusions">Utelatt musikk</string>
+    <string name="settings_music_exclusions_hint">Skjul valgte sjangre, album, låter og artister fra spillelister og automatisk avspilling. Spill dem direkte fra søket.</string>
     <string name="settings_music_autoplay">Fortsett med lignende musikk</string>
     <string name="settings_music_autoplay_hint">Spill lignende låter fra biblioteket når køen er slutt.</string>
     <string name="home_forgotten_favorites">Glemte favoritter</string>

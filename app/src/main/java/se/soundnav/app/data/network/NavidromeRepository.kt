@@ -37,6 +37,7 @@ import se.soundnav.app.data.network.model.Genre
 import se.soundnav.app.data.network.model.LyricsList
 import se.soundnav.app.data.network.model.Playlist
 import se.soundnav.app.data.network.model.PlaylistSerializer
+import se.soundnav.app.data.network.model.SearchResult3
 import se.soundnav.app.data.network.model.Song
 import se.soundnav.app.data.network.model.SubsonicResponse
 import se.soundnav.app.data.network.model.SubsonicResponseWrapper
@@ -151,6 +152,14 @@ class NavidromeRepository(
         return response.searchResult3?.song.orEmpty()
     }
 
+    suspend fun getSong(id: String): Song? =
+        unwrap(api().getSong(authParams(), id).response).song
+
+    suspend fun searchMusicEntities(query: String): SearchResult3 =
+        unwrap(api().search3(
+            auth = authParams(), query = query, songCount = 40, albumCount = 40, artistCount = 40,
+        ).response).searchResult3 ?: SearchResult3()
+
     suspend fun getGenres(): List<Genre> {
         val response = unwrap(api().getGenres(authParams()).response)
         return response.genres?.genre.orEmpty()
@@ -195,7 +204,9 @@ class NavidromeRepository(
     suspend fun getSongsByGenre(genre: String, count: Int = 500): List<Song> {
         if (genre.isBlank()) return emptyList()
         val response = unwrap(api().getSongsByGenre(authParams(), genre, count).response)
-        return response.songsByGenre?.song.orEmpty()
+        return response.songsByGenre?.song.orEmpty().map { song ->
+            if (song.genre.isNullOrBlank() && song.genres.isEmpty()) song.copy(genre = genre) else song
+        }
     }
 
     suspend fun getPlaylists(): List<Playlist> = withContext(Dispatchers.IO) {
@@ -371,6 +382,10 @@ class NavidromeRepository(
                     .ifBlank { null },
                 album = softString(obj["album"]).ifBlank { softString(nested?.get("album")) }
                     .ifBlank { null },
+                albumId = softString(obj["albumId"]).ifBlank { softString(nested?.get("albumId")) }.ifBlank { null },
+                artistId = softString(obj["artistId"]).ifBlank { softString(nested?.get("artistId")) }.ifBlank { null },
+                albumArtist = softString(obj["albumArtist"]).ifBlank { softString(nested?.get("albumArtist")) }.ifBlank { null },
+                genre = softString(obj["genre"]).ifBlank { softString(nested?.get("genre")) }.ifBlank { null },
                 coverArt = softString(obj["coverArt"]).ifBlank { softString(nested?.get("coverArt")) }
                     .ifBlank { mediaId },
                 duration = se.soundnav.app.data.network.model.softInt(obj["duration"])
@@ -640,7 +655,10 @@ class NavidromeRepository(
 
     suspend fun getAlbumSongs(albumId: String): List<Song> {
         val response = unwrap(api().getAlbum(authParams(), albumId).response)
-        return response.album?.song.orEmpty()
+        val album = response.album ?: return emptyList()
+        return album.song.map {
+            it.copy(albumId = it.albumId ?: albumId, albumArtist = it.albumArtist ?: album.artist)
+        }
     }
 
     suspend fun getAlbum(albumId: String): Album? {

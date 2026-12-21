@@ -1237,6 +1237,8 @@
     <string name="menu_option_colorful">Farverig</string>
     <string name="menu_option_small">Lille</string>
     <string name="menu_option_large">Stor</string>
+    <string name="settings_music_exclusions">Udelukket musik</string>
+    <string name="settings_music_exclusions_hint">Skjul valgte genrer, album, numre og kunstnere fra spillelister og automatisk afspilning. Afspil dem direkte fra søgning.</string>
     <string name="settings_music_autoplay">Fortsæt med lignende musik</string>
     <string name="settings_music_autoplay_hint">Afspil lignende numre fra dit bibliotek, når køen slutter.</string>
     <string name="home_forgotten_favorites">Glemte favoritter</string>

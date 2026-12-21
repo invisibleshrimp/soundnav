@@ -205,6 +205,18 @@ object SongSerializer : KSerializer<Song> {
                 value.artist?.let { put("artist", it) }
                 value.artistId?.let { put("artistId", it) }
                 value.album?.let { put("album", it) }
+                value.albumId?.let { put("albumId", it) }
+                value.albumArtist?.let { put("albumArtist", it) }
+                value.genre?.let { put("genre", it) }
+                if (value.genres.isNotEmpty()) put("genres", JsonArray(value.genres.map { genre ->
+                    buildJsonObject { put("name", genre) }
+                }))
+                if (value.contributors.isNotEmpty()) put("artists", JsonArray(value.contributors.map { artist ->
+                    buildJsonObject {
+                        put("id", artist.id)
+                        put("name", artist.name)
+                    }
+                }))
                 value.duration?.let { put("duration", it) }
                 value.coverArt?.let { put("coverArt", it) }
                 value.created?.let { put("created", it) }
@@ -237,6 +249,18 @@ internal fun parseSong(element: JsonElement): Song? {
         artist = softString(obj["artist"]).ifBlank { null },
         artistId = softString(obj["artistId"]).ifBlank { null },
         album = softString(obj["album"]).ifBlank { null },
+        albumId = softString(obj["albumId"]).ifBlank { null },
+        albumArtist = softString(obj["albumArtist"]).ifBlank { null },
+        genres = (obj["genres"] as? JsonArray).orEmpty().mapNotNull { item ->
+            softString((item as? JsonObject)?.get("name") ?: item).ifBlank { null }
+        },
+        contributors = listOf("artists", "albumArtists").flatMap { key ->
+            (obj[key] as? JsonArray).orEmpty().mapNotNull { item ->
+                val artist = item as? JsonObject ?: return@mapNotNull null
+                val name = softString(artist["name"]).ifBlank { return@mapNotNull null }
+                Artist(softString(artist["id"]), name)
+            }
+        },
         duration = softInt(obj["duration"]),
         coverArt = softString(obj["coverArt"]).ifBlank { null },
         isDir = (obj["isDir"] as? JsonPrimitive)?.contentOrNull?.toBooleanStrictOrNull(),
@@ -347,6 +371,7 @@ data class SubsonicResponse(
     val artists: ArtistsContainer? = null,
     val genres: GenresContainer? = null,
     val songsByGenre: SongsByGenreContainer? = null,
+    val song: Song? = null,
     /** getSimilarSongs2 result; same `{ song: [] }` shape as songsByGenre. */
     val similarSongs2: SongsByGenreContainer? = null,
     /** getTopSongs result; same `{ song: [] }` shape as songsByGenre. */
@@ -488,6 +513,10 @@ data class Song(
     val replayAlbumGain: Float? = null,
     val replayTrackPeak: Float? = null,
     val replayAlbumPeak: Float? = null,
+    val albumId: String? = null,
+    val albumArtist: String? = null,
+    val genres: List<String> = emptyList(),
+    val contributors: List<Artist> = emptyList(),
 ) {
     val displayTitle: String
         get() = title.ifBlank { name.orEmpty() }
@@ -507,10 +536,15 @@ data class Album(
     @Serializable(with = SoftNullableIntSerializer::class)
     val year: Int? = null,
     val created: String? = null,
+    val genre: String? = null,
+    val genres: List<AlbumGenre> = emptyList(),
 ) {
     val displayTitle: String
         get() = name.ifBlank { "Album" }
 }
+
+@Serializable
+data class AlbumGenre(val name: String = "")
 
 @Serializable
 data class AlbumDetail(

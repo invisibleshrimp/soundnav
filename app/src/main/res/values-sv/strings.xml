@@ -1210,6 +1210,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14230_title">Version 1.4.23</string>
+    <string name="changelog_v14230_body">- Exkludera genrer, album, låtar och artister under Inställningar → Musik → Exkluderad musik.\n- SoundNav hoppar över den musiken i spellistor, vid slumpning och autoplay samt i spelkön. Välj en exkluderad låt direkt i Sök för att spela den.</string>
     <string name="changelog_v14220_title">Version 1.4.22</string>
     <string name="changelog_v14220_body">- Fungerar med Audiobookshelf 3.0. ABS 3.0 tar inte längre emot den gamla inloggningsnyckeln, så ljudböckerna slutade laddas. Soundnav använder nu de nya kortlivade nycklarna och förnyar dem automatiskt, även under lång uppspelning och nedladdning.\n- Äldre Audiobookshelf-servrar fungerar som förut med sina gamla nycklar.\n- Ett konto som sparades före uppdateringen loggar in igen av sig självt med det sparade lösenordet.</string>
     <string name="changelog_v14210_title">Version 1.4.21</string>
@@ -1321,6 +1323,8 @@
     <string name="menu_option_colorful">Färgglad</string>
     <string name="menu_option_small">Liten</string>
     <string name="menu_option_large">Stor</string>
+    <string name="settings_music_exclusions">Exkluderad musik</string>
+    <string name="settings_music_exclusions_hint">Dölj valda genrer, album, låtar och artister från spellistor och automatisk uppspelning. Spela dem direkt från Sök.</string>
     <string name="settings_music_autoplay">Fortsätt med liknande musik</string>
     <string name="settings_music_autoplay_hint">Spela liknande låtar från ditt bibliotek när kön tar slut.</string>
     <string name="home_forgotten_favorites">Glömda favoriter</string>

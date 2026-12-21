@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Spalvinga</string>
     <string name="menu_option_small">Mažas</string>
     <string name="menu_option_large">Didelis</string>
+    <string name="settings_music_exclusions">Neįtraukiama muzika</string>
+    <string name="settings_music_exclusions_hint">Paslėpkite pasirinktus žanrus, albumus, kūrinius ir atlikėjus grojaraščiuose ir automatiniame atkūrime. Paleiskite juos tiesiai iš paieškos.</string>
     <string name="settings_music_autoplay">Tęsti su panašia muzika</string>
     <string name="settings_music_autoplay_hint">Pasibaigus eilei leidžia panašias dainas iš jūsų bibliotekos.</string>
     <string name="home_forgotten_favorites">Pamiršti mėgstamiausi</string>

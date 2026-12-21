@@ -1237,6 +1237,8 @@
     <string name="menu_option_colorful">Bunt</string>
     <string name="menu_option_small">Klein</string>
     <string name="menu_option_large">Groß</string>
+    <string name="settings_music_exclusions">Ausgeschlossene Musik</string>
+    <string name="settings_music_exclusions_hint">Blende ausgewählte Genres, Alben, Titel und Künstler in Playlists und bei der automatischen Wiedergabe aus. Spiele sie direkt aus der Suche ab.</string>
     <string name="settings_music_autoplay">Mit ähnlicher Musik fortfahren</string>
     <string name="settings_music_autoplay_hint">Spielt ähnliche Titel aus deiner Bibliothek, wenn die Warteschlange endet.</string>
     <string name="home_forgotten_favorites">Vergessene Favoriten</string>

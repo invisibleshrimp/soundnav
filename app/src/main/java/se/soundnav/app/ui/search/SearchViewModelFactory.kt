@@ -15,6 +15,7 @@ class SearchViewModelFactory(
                 audiobookshelfRepository = container.audiobookshelfRepository,
                 audiobookSearchIndex = container.audiobookSearchIndex,
                 musicPreferenceStore = container.musicPreferenceStore,
+                musicExclusions = container.musicExclusionStore::current,
                 searchHistoryStore = container.searchHistoryStore,
                 credentialsStore = container.credentialsStore,
                 appContext = container.applicationContext,

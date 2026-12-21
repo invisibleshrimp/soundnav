@@ -1236,6 +1236,8 @@
     <string name="menu_option_colorful">Ildaite</string>
     <string name="menu_option_small">Beag</string>
     <string name="menu_option_large">Mór</string>
+    <string name="settings_music_exclusions">Ceol eisiata</string>
+    <string name="settings_music_exclusions_hint">Folaigh na seánraí, albaim, amhráin agus ealaíontóirí roghnaithe ó sheinnliostaí agus ó uathsheinm. Seinn iad go díreach ón gcuardach.</string>
     <string name="settings_music_autoplay">Lean ar aghaidh le ceol cosúil leis</string>
     <string name="settings_music_autoplay_hint">Seinn amhráin chosúla ó do leabharlann nuair a chríochnaíonn an scuaine.</string>
     <string name="home_forgotten_favorites">Ceanáin dhearmadta</string>

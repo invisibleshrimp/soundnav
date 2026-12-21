@@ -67,6 +67,8 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.yield
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
@@ -88,6 +90,8 @@ import se.soundnav.app.data.local.LastPlayedSongsStore
 import se.soundnav.app.data.local.isDeviceMusicTrack
 import se.soundnav.app.data.local.LocalListeningKind
 import se.soundnav.app.data.local.LocalListeningStatsStore
+import se.soundnav.app.data.local.MusicExclusionStore
+import se.soundnav.app.data.local.MusicTrackTags
 import se.soundnav.app.data.local.MusicPreferenceStore
 import se.soundnav.app.data.local.ServerCredentialsStore
 import se.soundnav.app.data.local.SleepTimerMode
@@ -161,6 +165,7 @@ class SoundnavMusicService : MediaLibraryService() {
     private var absPlaybackSessionScope: String? = null
     private var absSessionLastSyncElapsedMs: Long = 0L
 
+    private lateinit var musicExclusions: MusicExclusionStore
     private val queue = ArrayList<Song>()
     private var currentIndex = -1
 
@@ -217,6 +222,7 @@ class SoundnavMusicService : MediaLibraryService() {
             sleepTimerPreferences = app.container.sleepTimerPreferenceStore
             audiobooksPreferenceStore = app.container.audiobooksPreferenceStore
             musicPreferenceStore = app.container.musicPreferenceStore
+            musicExclusions = app.container.musicExclusionStore
             appPreferenceStore = app.container.appPreferenceStore
             audiobooksVisible = app.container.isAudiobooksTabVisible()
 
@@ -241,6 +247,7 @@ class SoundnavMusicService : MediaLibraryService() {
                     flushLocalListening(continueIfPlaying = false)
                     submitPendingMusicScrobble()
                     syncCurrentIndex(mediaItem?.mediaId)
+                    scheduleMusicQueuePrune()
                     val song = queue.getOrNull(currentIndex)
                         ?: mediaItem?.let(::songFromMediaItem)
                     recordLastPlayedMusicSong(song)
@@ -355,7 +362,13 @@ class SoundnavMusicService : MediaLibraryService() {
                             Player.EVENT_REPEAT_MODE_CHANGED,
                         )
                     ) {
-                        updatePlayerCustomLayout()
+                        serviceScope.launch {
+                musicExclusions.revision.collect {
+                    autoSearchCache.clear()
+                    pruneExcludedQueue()
+                }
+            }
+            updatePlayerCustomLayout()
                     }
                     if (events.containsAny(
                             Player.EVENT_IS_PLAYING_CHANGED,
@@ -447,7 +460,10 @@ class SoundnavMusicService : MediaLibraryService() {
                                 val startIndex = intent.getIntExtra(EXTRA_START_INDEX, 0)
                                 val startPositionMs =
                                     intent.getLongExtra(EXTRA_START_POSITION_MS, 0L)
-                                playSongs(songs, startIndex, startPositionMs)
+                                playSongs(
+                                    songs, startIndex, startPositionMs,
+                                    searchSelection = intent.getBooleanExtra(EXTRA_SEARCH_SELECTION, false),
+                                )
                             }
                             ACTION_ADD_TO_QUEUE -> {
                                 val songs = parseSongsFromIntent(intent)
@@ -499,6 +515,7 @@ class SoundnavMusicService : MediaLibraryService() {
         val albumGains = intent.getFloatArrayExtra(EXTRA_SONG_ALBUM_GAINS)
         val trackPeaks = intent.getFloatArrayExtra(EXTRA_SONG_TRACK_PEAKS)
         val albumPeaks = intent.getFloatArrayExtra(EXTRA_SONG_ALBUM_PEAKS)
+        val musicTags = intent.getStringArrayExtra(EXTRA_MUSIC_TAGS)
         fun FloatArray?.valueAt(index: Int): Float? = this?.getOrNull(index)?.takeIf { !it.isNaN() }
         return ids.mapIndexed { index, id ->
             Song(
@@ -514,7 +531,7 @@ class SoundnavMusicService : MediaLibraryService() {
                 replayAlbumGain = albumGains.valueAt(index),
                 replayTrackPeak = trackPeaks.valueAt(index),
                 replayAlbumPeak = albumPeaks.valueAt(index),
-            )
+            ).let { song -> parseMusicTags(musicTags?.getOrNull(index))?.applyTo(song) ?: song }
         }
     }
 
@@ -600,6 +617,7 @@ class SoundnavMusicService : MediaLibraryService() {
         songs: List<Song>,
         startIndex: Int = 0,
         startPositionMs: Long = 0L,
+        searchSelection: Boolean = false,
     ) {
         if (songs.isEmpty() || !::exoPlayer.isInitialized) return
         serviceScope.launch {
@@ -609,7 +627,7 @@ class SoundnavMusicService : MediaLibraryService() {
                 disconnectCast()
             }
             crossfadeController?.onQueueReplaced()
-            val playback = syncQueue(songs, startIndex, startPositionMs)
+            val playback = syncQueue(songs, startIndex, startPositionMs, searchSelection)
             if (playback.mediaItems.isEmpty()) return@launch
             recordLastPlayedMusicSong(queue.getOrNull(currentIndex))
             beginMusicScrobbleCandidate(queue.getOrNull(currentIndex))
@@ -619,7 +637,7 @@ class SoundnavMusicService : MediaLibraryService() {
                 // When casting, rebuild items with Cast-appropriate URLs so the receiver
                 // can actually stream them. Plain local-URL items sent to CastPlayer are
                 // silently ignored by the Google Home receiver.
-                val castItems = buildMediaItems(songs, preferRemote = true, forCast = true)
+                val castItems = buildMediaItems(queue, preferRemote = true, forCast = true)
                 if (castItems.isNotEmpty()) {
                     activePlayer.setMediaItems(castItems, playback.startIndex, playback.startPositionMs)
                     activePlayer.prepare()
@@ -627,13 +645,44 @@ class SoundnavMusicService : MediaLibraryService() {
                 }
             } else {
                 activePlayer.setMediaItems(playback.mediaItems, playback.startIndex, playback.startPositionMs)
-                applyPlaybackSpeedForQueue(songs, activePlayer)
+                applyPlaybackSpeedForQueue(queue, activePlayer)
                 activePlayer.prepare()
                 activePlayer.play()
                 scheduleArtworkEmbedding(playback.startIndex)
             }
+            if (searchSelection && musicExclusions.current().hides(queue[playback.startIndex])) {
+                activePlayer.repeatMode = Player.REPEAT_MODE_OFF
+            }
             scheduleSleepTimer()
         }
+    }
+
+    private fun scheduleMusicQueuePrune() {
+        if (musicExclusions.current().rules.isEmpty()) return
+        serviceScope.launch {
+            yield()
+            pruneExcludedQueue()
+        }
+    }
+
+    private fun pruneExcludedQueue() {
+        val exclusions = musicExclusions.current()
+        if (exclusions.rules.isEmpty()) return
+        val player = activePlayer()
+        val current = player.currentMediaItemIndex
+        for (index in player.mediaItemCount - 1 downTo 0) {
+            val item = player.getMediaItemAt(index)
+            val song = queue.getOrNull(index)?.takeIf { it.id == item.mediaId }
+                ?: songCache[item.mediaId] ?: songFromMediaItem(item)
+            if (!exclusions.hides(song)) continue
+            if (index == current) {
+                if (player.repeatMode != Player.REPEAT_MODE_OFF) player.repeatMode = Player.REPEAT_MODE_OFF
+            } else {
+                if (usingCastPlayer && queue.getOrNull(index)?.id == item.mediaId) queue.removeAt(index)
+                player.removeMediaItem(index)
+            }
+        }
+        syncInternalQueueFromPlayer(player)
     }
 
     private fun continueWithSimilarMusic(player: Player) {
@@ -644,14 +693,15 @@ class SoundnavMusicService : MediaLibraryService() {
         val credentials = credentialsStore.getCredentials() ?: return
         val finished = player.currentMediaItem ?: return
         val seed = songCache[finished.mediaId] ?: songFromMediaItem(finished)
-        if (isDeviceMusicTrack(seed.id) || audiobookshelfRepository.isAbsTrackId(seed.id)) return
+        val exclusions = musicExclusions.current()
+        if (isDeviceMusicTrack(seed.id) || audiobookshelfRepository.isAbsTrackId(seed.id) || exclusions.hides(seed)) return
 
         val timeline = player.currentTimeline
         val queuedIds = (0 until player.mediaItemCount).mapTo(mutableSetOf()) { player.getMediaItemAt(it).mediaId }
         val recentlyPlayed = lastPlayedSongsStore.recentSongs().mapTo(mutableSetOf()) { it.id }
         autoplayJob = serviceScope.launch {
             val recommendations = try {
-                repository.getInstantMix(seed.id, seed.artist).filterNot { it.id in queuedIds || it.id in recentlyPlayed }
+                repository.getInstantMix(seed.id, seed.artist).filterNot { it.id in queuedIds || it.id in recentlyPlayed || exclusions.hides(it) }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
@@ -661,7 +711,7 @@ class SoundnavMusicService : MediaLibraryService() {
             val candidates = if (recommendations.isEmpty() && !seed.genre.isNullOrBlank()) {
                 try {
                     repository.getSongsByGenre(seed.genre, count = 80)
-                        .filterNot { it.id in queuedIds || it.id in recentlyPlayed }
+                        .filterNot { it.id in queuedIds || it.id in recentlyPlayed || exclusions.hides(it) }
                         .shuffled()
                 } catch (cancelled: CancellationException) {
                     throw cancelled
@@ -677,7 +727,7 @@ class SoundnavMusicService : MediaLibraryService() {
                 !musicPreferenceStore.isAutoplayEnabled() || credentialsStore.getCredentials() != credentials ||
                 sleepFadeInProgress || sleepPauseInProgress
             ) return@launch
-            val songs = candidates.distinctBy(Song::id).take(12)
+            val songs = candidates.filterNot(musicExclusions.current()::hides).distinctBy(Song::id).take(12)
             val items = buildMediaItems(songs, preferRemote = usingCastPlayer, forCast = usingCastPlayer)
             if (items.isEmpty()) return@launch
             val playableIds = items.mapTo(mutableSetOf()) { it.mediaId }
@@ -709,15 +759,22 @@ class SoundnavMusicService : MediaLibraryService() {
         songs: List<Song>,
         startIndex: Int = 0,
         startPositionMs: Long = 0L,
+        searchSelection: Boolean = false,
     ): QueuePlayback {
+        val (allowed, allowedIndex) = musicExclusions.current().playbackSelection(songs, startIndex, searchSelection)
+        if (allowed.isEmpty()) return QueuePlayback(emptyList(), 0, 0)
+        val requestedId = songs.getOrNull(startIndex)?.id
+        val position = if (requestedId == allowed[allowedIndex].id) startPositionMs.coerceAtLeast(0L) else 0L
+        val mediaItems = buildMediaItems(allowed)
+        if (mediaItems.isEmpty()) return QueuePlayback(emptyList(), 0, 0)
+        val playableIds = mediaItems.mapTo(hashSetOf(), MediaItem::mediaId)
         saveCurrentAudiobookProgress(mediaLibrarySession?.player ?: exoPlayer)
         // Queue swaps fire REMOVE/INTERNAL discontinuities that must not write stale progress.
         suppressAudiobookProgressSaves = true
         queue.clear()
-        queue.addAll(songs)
-        songs.forEach { cacheSong(it) }
-        currentIndex = startIndex.coerceIn(0, songs.lastIndex.coerceAtLeast(0))
-        val mediaItems = buildMediaItems(songs)
+        queue.addAll(allowed.filter { it.id in playableIds })
+        queue.forEach { cacheSong(it) }
+        currentIndex = allowed.take(allowedIndex).count { it.id in playableIds }.coerceAtMost(queue.lastIndex)
         serviceScope.launch {
             // Re-enable after ExoPlayer has finished applying the replacement timeline.
             delay(750)
@@ -726,7 +783,7 @@ class SoundnavMusicService : MediaLibraryService() {
         return QueuePlayback(
             mediaItems = mediaItems,
             startIndex = currentIndex,
-            startPositionMs = startPositionMs.coerceAtLeast(0L),
+            startPositionMs = if (queue[currentIndex].id == allowed[allowedIndex].id) position else 0L,
         )
     }
 
@@ -746,8 +803,10 @@ class SoundnavMusicService : MediaLibraryService() {
         }
     }
 
-    fun addToQueue(songs: List<Song>) {
-        if (songs.isEmpty() || !::exoPlayer.isInitialized) return
+    fun addToQueue(requested: List<Song>) {
+        if (requested.isEmpty() || !::exoPlayer.isInitialized) return
+        val songs = requested.filterNot(musicExclusions.current()::hides)
+        if (songs.isEmpty()) return
         if (queue.isEmpty()) {
             playSongs(songs, startIndex = 0)
             return
@@ -764,8 +823,10 @@ class SoundnavMusicService : MediaLibraryService() {
         }
     }
 
-    fun playNext(songs: List<Song>) {
-        if (songs.isEmpty() || !::exoPlayer.isInitialized) return
+    fun playNext(requested: List<Song>) {
+        if (requested.isEmpty() || !::exoPlayer.isInitialized) return
+        val songs = requested.filterNot(musicExclusions.current()::hides)
+        if (songs.isEmpty()) return
         if (queue.isEmpty()) {
             playSongs(songs, startIndex = 0)
             return
@@ -1110,6 +1171,7 @@ class SoundnavMusicService : MediaLibraryService() {
                                     flushLocalListening(continueIfPlaying = false)
                                     submitPendingMusicScrobble()
                                     syncCurrentIndex(mediaItem?.mediaId)
+                                    scheduleMusicQueuePrune()
                                     val song = queue.getOrNull(currentIndex)
                                         ?: mediaItem?.let(::songFromMediaItem)
                                     recordLastPlayedMusicSong(song)
@@ -2296,6 +2358,7 @@ class SoundnavMusicService : MediaLibraryService() {
             .setArtist(song.artist)
             .setAlbumTitle(song.album)
         val extras = Bundle()
+        extras.putString(EXTRA_MUSIC_TAGS, Json.encodeToString(MusicTrackTags(song)))
         song.artistId?.let { artistId ->
             extras.putString(EXTRA_ARTIST_ID, artistId)
         }
@@ -2702,8 +2765,11 @@ class SoundnavMusicService : MediaLibraryService() {
             duration = extras?.getInt(EXTRA_DURATION_SECONDS, -1)?.takeIf { it > 0 },
             coverArt = metadata.artworkUri?.toString(),
             path = item.localConfiguration?.uri?.toString(),
-        )
+        ).let { song -> parseMusicTags(extras?.getString(EXTRA_MUSIC_TAGS))?.applyTo(song) ?: song }
     }
+
+    private fun parseMusicTags(value: String?): MusicTrackTags? =
+        value?.let { runCatching { Json.decodeFromString<MusicTrackTags>(it) }.getOrNull() }
 
     private fun paginate(items: List<MediaItem>, page: Int, pageSize: Int): List<MediaItem> {
         if (pageSize <= 0) return items
@@ -3013,7 +3079,21 @@ class SoundnavMusicService : MediaLibraryService() {
                         )
                         return@launch
                     }
+                    if (mediaId.startsWith(PREFIX_SEARCH_SONG)) {
+                        val id = mediaId.removePrefix(PREFIX_SEARCH_SONG)
+                        val song = songCache[id] ?: withContext(Dispatchers.IO) { repository.getSong(id) }
+                        if (song != null) {
+                            future.set(LibraryResult.ofItem(searchBrowseSong(song, excluded = true), null))
+                        } else {
+                            future.set(LibraryResult.ofError(LibraryResult.RESULT_ERROR_BAD_VALUE))
+                        }
+                        return@launch
+                    }
                     val cachedSong = songCache[mediaId]
+                    if (cachedSong != null && musicExclusions.current().hides(cachedSong)) {
+                        future.set(LibraryResult.ofError(LibraryResult.RESULT_ERROR_BAD_VALUE))
+                        return@launch
+                    }
                     if (cachedSong != null) {
                         val playable = runCatching {
                             songToBrowsableItem(
@@ -3057,14 +3137,11 @@ class SoundnavMusicService : MediaLibraryService() {
             val future = SettableFuture.create<MediaSession.MediaItemsWithStartPosition>()
             serviceScope.launch {
                 try {
-                    val result = withContext(Dispatchers.IO) {
-                        resolvePlaybackResumption(isForPlayback = true)
-                    }
-                    future.set(result)
+                    future.set(resolvePlaybackResumption(isForPlayback = true))
                 } catch (error: Exception) {
                     Log.w(TAG, "Playback resumption failed", error)
                     val player = mediaLibrarySession?.player ?: exoPlayer
-                    if (player.mediaItemCount > 0) {
+                    if (player.mediaItemCount > 0 && musicExclusions.current().rules.isEmpty()) {
                         future.set(
                             MediaSession.MediaItemsWithStartPosition(
                                 buildMediaItems(queue).toMutableList(),
@@ -3168,6 +3245,7 @@ class SoundnavMusicService : MediaLibraryService() {
                         songs = playback.songs,
                         startIndex = playback.startIndex,
                         startPositionMs = playback.startPositionMs,
+                        searchSelection = playback.searchSelection,
                     )
                     if (queuePlayback.mediaItems.isEmpty()) {
                         throw IllegalStateException(
@@ -3228,8 +3306,12 @@ class SoundnavMusicService : MediaLibraryService() {
                             built
                         } else {
                             val song = withContext(Dispatchers.IO) {
-                                hydrateSongForPlayback(Song(id = id, title = id))
-                            }
+                                songCache[id] ?: if (musicExclusions.current().rules.isNotEmpty() &&
+                                    !audiobookshelfRepository.isAbsTrackId(id)
+                                ) {
+                                    repository.getSong(id) ?: return@withContext null
+                                } else hydrateSongForPlayback(Song(id = id, title = id))
+                            } ?: return@runCatching null
                             val built = syncQueue(listOf(song), 0, 0L)
                             if (built.mediaItems.isEmpty()) return@runCatching null
                             startLocalPlayback(built)
@@ -3267,6 +3349,7 @@ class SoundnavMusicService : MediaLibraryService() {
         val songs: List<Song>,
         val startIndex: Int,
         val startPositionMs: Long,
+        val searchSelection: Boolean = false,
     )
 
     private suspend fun resolvePlaybackRequest(
@@ -3291,6 +3374,11 @@ class SoundnavMusicService : MediaLibraryService() {
         }
 
         return when {
+            firstId.startsWith(PREFIX_SEARCH_SONG) && mediaItems.size == 1 -> {
+                val id = firstId.removePrefix(PREFIX_SEARCH_SONG)
+                val song = songCache[id] ?: repository.getSong(id)
+                PlaybackRequest(listOfNotNull(song), 0, 0L, searchSelection = !shuffle && rawMediaId == firstId)
+            }
             firstId.startsWith(PREFIX_DOWNLOADED_BOOK) -> {
                 val bookId = firstId.removePrefix(PREFIX_DOWNLOADED_BOOK)
                 val tracks = offlineLibrary.offlineBookTracks(bookId)
@@ -3358,14 +3446,17 @@ class SoundnavMusicService : MediaLibraryService() {
                         allSongs.forEach { cacheSong(it, parentId) }
                         val selectedId = mediaItems.first().mediaId
                         val selectedIndex = allSongs.indexOfFirst { it.id == selectedId }
-                            .coerceAtLeast(0)
-                        return shuffledIfNeeded(allSongs, selectedIndex)
+                        if (selectedIndex >= 0) return shuffledIfNeeded(allSongs, selectedIndex)
                     }
                 }
                 val songs = mediaItems.map { item ->
-                    val cached = songCache[item.mediaId]
-                    hydrateSongForPlayback(cached ?: songFromMediaItem(item))
-                }
+                    val id = item.mediaId.removePrefix(PREFIX_SEARCH_SONG)
+                    val cached = songCache[id]
+                    val song = cached ?: songFromMediaItem(item).copy(id = id)
+                    if (cached == null && musicExclusions.current().requiresTags &&
+                        !audiobookshelfRepository.isAbsTrackId(song.id) && !isDeviceMusicTrack(song.id)
+                    ) repository.getSong(song.id) else hydrateSongForPlayback(song)
+                }.filterNotNull()
                 songs.forEach { cacheSong(it) }
                 PlaybackRequest(
                     songs = songs,
@@ -3394,9 +3485,7 @@ class SoundnavMusicService : MediaLibraryService() {
                 repository.getArtistSongs(parentId.removePrefix(PREFIX_ARTIST))
             parentId == SONGS_ID || parentId == DOWNLOADED_MUSIC_ID ->
                 if (parentId == DOWNLOADED_MUSIC_ID) {
-                    offlineLibrary.downloadedSongs()
-                        .filterNot { it.id.startsWith("abs:") }
-                        .map(::offlineSongInfoToSong)
+                    downloadedMusicForPlayback()
                 } else {
                     repository.getLibrarySongs()
                 }
@@ -3444,7 +3533,12 @@ class SoundnavMusicService : MediaLibraryService() {
     }
 
     private suspend fun resolvePlayableMediaItem(item: MediaItem): MediaItem {
-        val song = songFromMediaItem(item)
+        val exclusions = musicExclusions.current()
+        val candidate = songFromMediaItem(item)
+        val song = if (exclusions.requiresTags && !audiobookshelfRepository.isAbsTrackId(candidate.id) &&
+            !isDeviceMusicTrack(candidate.id)
+        ) songCache[candidate.id] ?: requireNotNull(repository.getSong(candidate.id)) else candidate
+        check(!exclusions.hides(song))
         if (audiobookshelfRepository.isAbsTrackId(song.id)) {
             val bookId = audiobookshelfRepository.bookIdFromTrackId(song.id)
             if (bookId != null && song.path.isNullOrBlank() && offlineLibrary.localUriForSong(song.id) == null) {
@@ -3520,18 +3614,26 @@ class SoundnavMusicService : MediaLibraryService() {
         isForPlayback: Boolean,
     ): MediaSession.MediaItemsWithStartPosition {
         val player = mediaLibrarySession?.player ?: exoPlayer
+        val exclusions = musicExclusions.current()
         if (player.mediaItemCount > 0) {
-            return MediaSession.MediaItemsWithStartPosition(
-                buildMediaItems(queue).toMutableList(),
-                player.currentMediaItemIndex.coerceAtLeast(0),
-                if (isForPlayback) player.currentPosition.coerceAtLeast(0L) else C.TIME_UNSET,
-            )
+            val current = player.currentMediaItemIndex
+            val (allowed, index) = exclusions.playbackSelection(queue, current)
+            if (allowed.isNotEmpty()) {
+                return MediaSession.MediaItemsWithStartPosition(
+                    buildMediaItems(allowed).toMutableList(), index,
+                    if (!isForPlayback) C.TIME_UNSET
+                    else if (allowed[index].id == queue.getOrNull(current)?.id) player.currentPosition.coerceAtLeast(0L)
+                    else 0L,
+                )
+            }
         }
 
-        val lastSong = lastPlayedSongsStore.recentSongs().firstOrNull()
+        val lastSong = lastPlayedSongsStore.recentSongs().asSequence()
+            .filter { !exclusions.requiresTags || it.musicTagsJson != null }
+            .map { it.toSong() }
+            .firstOrNull { !exclusions.hides(it) }
         if (lastSong != null && credentialsStore.hasCredentials()) {
-            val song = lastSong.toSong()
-            val mediaItems = buildMediaItems(listOf(song))
+            val mediaItems = buildMediaItems(listOf(lastSong))
             return MediaSession.MediaItemsWithStartPosition(
                 mediaItems.toMutableList(),
                 0,
@@ -3633,6 +3735,15 @@ class SoundnavMusicService : MediaLibraryService() {
         val offset = (page.toLong() * pageSize)
             .coerceAtMost(Int.MAX_VALUE.toLong())
             .toInt()
+        val exclusions = musicExclusions.current()
+        if (exclusions.rules.isNotEmpty()) {
+            when (parentId) {
+                ALBUMS_ID -> return repository.getAlbums().asSequence().filterNot(exclusions::hides)
+                    .drop(offset).take(pageSize).toList().map { albumToBrowsableItem(it) }
+                SONGS_ID -> return repository.getLibrarySongs().asSequence().filterNot(exclusions::hides)
+                    .drop(offset).take(pageSize).toList().map { songToBrowsableItem(it, SONGS_ID) }
+            }
+        }
         val items = when (parentId) {
             ALBUMS_ID -> repository.getAlbumsPage(offset = offset, size = pageSize)
                 .map { albumToBrowsableItem(it) }
@@ -3733,19 +3844,25 @@ class SoundnavMusicService : MediaLibraryService() {
     private suspend fun loadLatestChildren(): List<MediaItem> {
         val items = mutableListOf<MediaItem>()
         if (credentialsStore.hasCredentials()) {
+            val exclusions = musicExclusions.current()
             val playedSongsTitle = getString(R.string.home_recently_played_songs)
             items += lastPlayedSongsStore.recentSongs()
+                .filter { !exclusions.requiresTags || it.musicTagsJson != null }
+                .map { it.toSong() }
+                .filterNot(exclusions::hides)
                 .take(AUTO_HOME_SECTION_SIZE)
-                .map { songToBrowsableItem(it.toSong()).withGroupTitle(playedSongsTitle) }
+                .map { songToBrowsableItem(it).withGroupTitle(playedSongsTitle) }
 
             val playedAlbumsTitle = getString(R.string.home_recently_played)
             items += runCatching { repository.getRecentlyPlayedAlbums(AUTO_HOME_SECTION_SIZE) }
                 .getOrDefault(emptyList())
+                .filterNot(exclusions::hides)
                 .map { albumToBrowsableItem(it).withGroupTitle(playedAlbumsTitle) }
 
             val addedAlbumsTitle = getString(R.string.home_recently_added)
             items += runCatching { repository.getRecentlyAddedAlbums(AUTO_HOME_SECTION_SIZE) }
                 .getOrDefault(emptyList())
+                .filterNot(exclusions::hides)
                 .map { albumToBrowsableItem(it).withGroupTitle(addedAlbumsTitle) }
 
             val addedSongsTitle = getString(R.string.home_recently_added_songs)
@@ -3753,6 +3870,7 @@ class SoundnavMusicService : MediaLibraryService() {
                 repository.getRecentlyAddedSongs(AUTO_HOME_SECTION_SIZE, AUTO_HOME_SECTION_SIZE)
             }
                 .getOrDefault(emptyList())
+                .filterNot(exclusions::hides)
                 .map { songToBrowsableItem(it).withGroupTitle(addedSongsTitle) }
         }
         if (audiobooksVisible) {
@@ -3812,10 +3930,16 @@ class SoundnavMusicService : MediaLibraryService() {
         return children
     }
 
-    private suspend fun loadDownloadedMusic(): List<MediaItem> {
+    private fun downloadedMusicForPlayback(): List<Song> {
+        val exclusions = musicExclusions.current()
         return offlineLibrary.downloadedSongs()
-            .filterNot { it.id.startsWith("abs:") }
-            .map { songToBrowsableItem(offlineSongInfoToSong(it), DOWNLOADED_MUSIC_ID) }
+            .filter { !it.id.startsWith("abs:") && (!exclusions.requiresTags || it.musicTagsJson != null) }
+            .map(::offlineSongInfoToSong)
+            .filterNot(exclusions::hides)
+    }
+
+    private suspend fun loadDownloadedMusic(): List<MediaItem> {
+        return downloadedMusicForPlayback().map { songToBrowsableItem(it, DOWNLOADED_MUSIC_ID) }
     }
 
     private suspend fun loadDownloadedAudiobooks(): List<MediaItem> {
@@ -3860,7 +3984,7 @@ class SoundnavMusicService : MediaLibraryService() {
             album = info.album,
             coverArt = info.coverArt,
             duration = info.duration,
-        )
+        ).let { song -> parseMusicTags(info.musicTagsJson)?.applyTo(song) ?: song }
     }
 
     private suspend fun searchLibrary(query: String): List<MediaItem> {
@@ -3881,9 +4005,14 @@ class SoundnavMusicService : MediaLibraryService() {
             val books = booksDeferred.await()
             val musicTitle = getString(R.string.nav_music)
             val booksTitle = getString(R.string.nav_audiobooks)
-            music.map { songToBrowsableItem(it).withGroupTitle(musicTitle) } +
+            music.map { searchBrowseSong(it).withGroupTitle(musicTitle) } +
                 books.map { bookToPlayableItem(it).withGroupTitle(booksTitle) }
         }
+    }
+
+    private suspend fun searchBrowseSong(song: Song, excluded: Boolean = musicExclusions.current().hides(song)): MediaItem {
+        val item = songToBrowsableItem(song)
+        return if (excluded) item.buildUpon().setMediaId("$PREFIX_SEARCH_SONG${song.id}").build() else item
     }
 
     private suspend fun loadPlaylists(): List<MediaItem> {
@@ -3891,16 +4020,19 @@ class SoundnavMusicService : MediaLibraryService() {
     }
 
     private suspend fun loadAlbums(): List<MediaItem> {
-        return repository.getAlbums(AUTO_LIBRARY_PAGE_SIZE).map { albumToBrowsableItem(it) }
+        val exclusions = musicExclusions.current()
+        return repository.getAlbums(AUTO_LIBRARY_PAGE_SIZE)
+            .filterNot(exclusions::hides).map { albumToBrowsableItem(it) }
     }
 
     private suspend fun loadArtists(): List<MediaItem> {
-        return repository.getArtists().map { artistToBrowsableItem(it) }
+        return repository.getArtists().filterNot(musicExclusions.current()::hides).map { artistToBrowsableItem(it) }
     }
 
     private suspend fun loadLibrarySongs(): List<MediaItem> {
         // Play / Shuffle are chrome browse actions on the Songs node — not giant grid tiles.
         return repository.getLibrarySongs(AUTO_LIBRARY_PAGE_SIZE)
+            .filterNot(musicExclusions.current()::hides)
             .map { songToBrowsableItem(it, SONGS_ID) }
     }
 
@@ -3936,18 +4068,22 @@ class SoundnavMusicService : MediaLibraryService() {
 
     private suspend fun loadNestedChildren(parentId: String): List<MediaItem> {
         val resolvedParentId = stripCollectionActionSuffix(parentId)
+        val exclusions = musicExclusions.current()
         val childItems = when {
             resolvedParentId.startsWith(PREFIX_PLAYLIST) -> {
                 val playlistId = resolvedParentId.removePrefix(PREFIX_PLAYLIST)
-                repository.getPlaylist(playlistId).entry.map { songToBrowsableItem(it, resolvedParentId) }
+                repository.getPlaylist(playlistId).entry.filterNot(exclusions::hides)
+                    .map { songToBrowsableItem(it, resolvedParentId) }
             }
             resolvedParentId.startsWith(PREFIX_ALBUM) -> {
                 val albumId = resolvedParentId.removePrefix(PREFIX_ALBUM)
-                repository.getAlbumSongs(albumId).map { songToBrowsableItem(it, resolvedParentId) }
+                repository.getAlbumSongs(albumId).filterNot(exclusions::hides)
+                    .map { songToBrowsableItem(it, resolvedParentId) }
             }
             resolvedParentId.startsWith(PREFIX_ARTIST) -> {
                 val artistId = resolvedParentId.removePrefix(PREFIX_ARTIST)
-                repository.getArtistSongs(artistId).map { songToBrowsableItem(it, resolvedParentId) }
+                repository.getArtistSongs(artistId).filterNot(exclusions::hides)
+                    .map { songToBrowsableItem(it, resolvedParentId) }
             }
             resolvedParentId.startsWith(PREFIX_ABS_SERIES) -> {
                 val seriesId = resolvedParentId.removePrefix(PREFIX_ABS_SERIES)
@@ -3991,6 +4127,7 @@ class SoundnavMusicService : MediaLibraryService() {
         const val ABS_CONTINUE_ID = "abs:continue"
         const val ABS_BOOKS_ID = "abs:books"
         const val ABS_SERIES_ID = "abs:series"
+        private const val PREFIX_SEARCH_SONG = "search-song:"
         private const val PREFIX_ALBUM = "album:"
         private const val PREFIX_ARTIST = "artist:"
         private const val PREFIX_PLAYLIST = "playlist:"
@@ -4022,6 +4159,7 @@ class SoundnavMusicService : MediaLibraryService() {
             "androidx.media.utils.extras.KEY_CUSTOM_BROWSER_ACTION_RESULT_SHOW_PLAYING_ITEM"
         private const val EXTRA_BROWSE_PARENT_ID = "browse_parent_id"
         const val EXTRA_ARTIST_ID = "artist_id"
+        const val EXTRA_MUSIC_TAGS = "music_tags"
         private const val EXTRA_DURATION_SECONDS = "duration_seconds"
         private const val EXTRA_MEDIA_ID = "media_id"
         private const val AUTO_LIBRARY_PAGE_SIZE = 100
@@ -4043,6 +4181,7 @@ class SoundnavMusicService : MediaLibraryService() {
         const val ACTION_PHONE_INTERACTION = "se.soundnav.app.action.PHONE_INTERACTION"
         const val ACTION_DISCONNECT_CAST = "se.soundnav.app.action.DISCONNECT_CAST"
         const val EXTRA_SONG_IDS = "extra_song_ids"
+        const val EXTRA_SEARCH_SELECTION = "extra_search_selection"
         const val EXTRA_SONGS_TOKEN = "extra_songs_token"
         const val EXTRA_SONG_TITLES = "extra_song_titles"
         const val EXTRA_SONG_ARTISTS = "extra_song_artists"
@@ -4105,10 +4244,12 @@ object PlaybackCommands {
         songs: List<Song>,
         startIndex: Int = 0,
         startPositionMs: Long = 0L,
+        searchSelection: Boolean = false,
     ): Intent {
         return songsIntent(context, SoundnavMusicService.ACTION_PLAY_SONGS, songs).apply {
             putExtra(SoundnavMusicService.EXTRA_START_INDEX, startIndex)
             putExtra(SoundnavMusicService.EXTRA_START_POSITION_MS, startPositionMs)
+            putExtra(SoundnavMusicService.EXTRA_SEARCH_SELECTION, searchSelection)
         }
     }
 
@@ -4166,6 +4307,7 @@ object PlaybackCommands {
             // Small lists also travel as extras, as a fallback if the in-memory copy is gone.
             if (songs.size > MAX_INLINE_SONGS) return@apply
             putExtra(SoundnavMusicService.EXTRA_SONG_IDS, songs.map { it.id }.toTypedArray())
+            putExtra(SoundnavMusicService.EXTRA_MUSIC_TAGS, songs.map { Json.encodeToString(MusicTrackTags(it)) }.toTypedArray())
             putExtra(SoundnavMusicService.EXTRA_SONG_TITLES, songs.map { it.displayTitle }.toTypedArray())
             putExtra(
                 SoundnavMusicService.EXTRA_SONG_ARTISTS,

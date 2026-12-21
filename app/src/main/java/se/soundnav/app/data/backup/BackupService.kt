@@ -176,6 +176,7 @@ class BackupService(
             "soundnav_app_prefs",
             "soundnav_locale_prefs",
             "soundnav_music_prefs",
+            "soundnav_music_exclusions",
             "soundnav_audiobooks_prefs",
             "soundnav_stats_prefs",
             "soundnav_download_prefs",
