@@ -1214,6 +1214,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14280_title">Version 1.4.28</string>
+    <string name="changelog_v14280_body">- Utseendeprofiler under Tema och färger har mer luft, en tydlig knapp för Använd profil och Radera profil bredvid.\n- På sidan Spelare är Musik och Ljudböcker nu en tydlig växlare som visar vilken spelare du ändrar.\n- Snyggare lista med spelargenvägar med mellanrum mellan ikon och namn.</string>
     <string name="changelog_v14270_title">Version 1.4.27</string>
     <string name="changelog_v14270_body">- Serverstatuskortet högst upp i Inställningar är borttaget. Anslutningsstatus visas på sidan Servrar.\n- Diagramfärger för statistik har flyttats från Layout och navigering till sidan Statistik.\n- Sidan Ljudböcker är uppdelad i Bibliotek och Uppspelning, och Hämta saknade omslag online har flyttats till Bibliotek på sidan Musik.\n- Sidan Spelare är uppdelad i Minispelare, Helskärmsspelare och Indikator för det som spelas.</string>
     <string name="changelog_v14260_title">Version 1.4.26</string>

@@ -1223,6 +1223,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14280_title">Version 1.4.28</string>
+    <string name="changelog_v14280_body">- Appearance profiles under Theme &amp; colors have more spacing, a clear Apply button and Delete next to it.\n- On the Players page, Music and Audiobooks are now a clear switch that shows which player you are editing.\n- Tidier player shortcut list with spacing between icon and name.</string>
     <string name="changelog_v14270_title">Version 1.4.27</string>
     <string name="changelog_v14270_body">- The server status card at the top of Settings is gone. Connection status is shown on the Servers page.\n- Stats chart colours moved from Layout &amp; navigation to the Stats page.\n- The Audiobooks page is split into Library and Playback, and Fetch missing covers online moved to Library on the Music page.\n- The Players page is split into Mini player, Full-screen player and Now-playing indicator.</string>
     <string name="changelog_v14260_title">Version 1.4.26</string>
