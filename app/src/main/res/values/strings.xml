@@ -1223,6 +1223,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14270_title">Version 1.4.27</string>
+    <string name="changelog_v14270_body">- The server status card at the top of Settings is gone. Connection status is shown on the Servers page.\n- Stats chart colours moved from Layout &amp; navigation to the Stats page.\n- The Audiobooks page is split into Library and Playback, and Fetch missing covers online moved to Library on the Music page.\n- The Players page is split into Mini player, Full-screen player and Now-playing indicator.</string>
     <string name="changelog_v14260_title">Version 1.4.26</string>
     <string name="changelog_v14260_body">- New installations start with recommended settings. Updating keeps your current settings.\n- A built-in Default profile under Theme &amp; colors restores the recommended settings and keeps hidden genres, library filters, playback speeds and pinned Home sections. Reset to defaults uses the same look.\n- Tighter spacing on the Search page.</string>
     <string name="changelog_v14250_title">Version 1.4.25</string>
