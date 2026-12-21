@@ -85,8 +85,6 @@
     <string name="library_search_all">Søk i musikk</string>
     <string name="library_search_no_results">Ingen treff</string>
     <string name="pull_search_hint">Trekk ned øverst på siden for å søke.</string>
-    <string name="library_songs_count">%d sanger</string>
-    <string name="library_albums_count">%d album</string>
     <string name="library_owner">av %1$s</string>
     <string name="library_updated">Oppdatert %1$s</string>
     <string name="library_empty">Ingen spillelister ennå. Trykk for å prøve igjen.</string>
@@ -376,7 +374,6 @@
     <string name="series_delete_message">Slett “%1$s”? Bøkene blir værende i biblioteket ditt.</string>
     <string name="series_delete_deleting">Sletter…</string>
     <string name="playlist_track_not_found">Ikke funnet lokalt</string>
-    <string name="playlist_song_count">%1$d sanger</string>
     <string name="playlist_song_count_with_missing">%1$d sanger · %2$d ikke funnet</string>
     <string name="item_actions_menu">Flere alternativer</string>
     <string name="item_action_add_to_queue">Legg til i avspillingskø</string>
@@ -484,7 +481,6 @@
     <string name="audiobooks_empty_author_content">Ingen bøker eller serier funnet for denne forfatteren</string>
     <string name="audiobooks_author_books">Bøker</string>
     <string name="audiobooks_author_series">Serier</string>
-    <string name="audiobooks_books_count">%d bøker</string>
     <string name="audiobooks_setup_title">Audiobookshelf er ikke konfigurert</string>
     <string name="audiobooks_setup_hint">Legg til en Audiobookshelf-server under Innstillinger for å bla i lydbøker.</string>
     <string name="audiobooks_open_settings">Åpne innstillinger</string>
@@ -1274,4 +1270,25 @@
     <string name="playlist_rematch_done">Sjekket etter manglende låter</string>
     <string name="playlist_youtube_source">Åpne på YouTube</string>
     <string name="playlist_youtube_unavailable">YouTube-låten er utilgjengelig</string>
+    <string name="common_undo">Angre</string>
+    <string name="common_show_all">Vis alle</string>
+    <string name="player_queue_removed">Fjernet fra køen</string>
+    <string name="player_queue_reorder">Dra for å endre rekkefølge</string>
+    <string name="player_paused">Satt på pause</string>
+    <string name="sleep_timer_custom">Egendefinert tid</string>
+    <string name="item_action_open_album">Åpne album</string>
+    <string name="playlist_name_label">Navn</string>
+    <string name="playlist_rename_title">Gi spillelisten nytt navn</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d sang</item>
+        <item quantity="other">%1$d sanger</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="other">%1$d album</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d bok</item>
+        <item quantity="other">%1$d bøker</item>
+    </plurals>
 </resources>

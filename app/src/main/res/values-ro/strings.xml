@@ -85,8 +85,6 @@
     <string name="library_search_all">Caută muzică</string>
     <string name="library_search_no_results">Nicio potrivire</string>
     <string name="pull_search_hint">Trageți în jos în partea de sus a paginii pentru a căuta.</string>
-    <string name="library_songs_count">%d melodii</string>
-    <string name="library_albums_count">%d albume</string>
     <string name="library_owner">de %1$s</string>
     <string name="library_updated">Actualizat %1$s</string>
     <string name="library_empty">Niciun playlist încă. Atinge pentru a reîncerca.</string>
@@ -375,7 +373,6 @@
     <string name="series_delete_message">Ștergi „%1$s”? Cărțile vor rămâne în bibliotecă.</string>
     <string name="series_delete_deleting">Se șterge…</string>
     <string name="playlist_track_not_found">Negăsit local</string>
-    <string name="playlist_song_count">%1$d melodii</string>
     <string name="playlist_song_count_with_missing">%1$d melodii · %2$d negăsite</string>
     <string name="item_actions_menu">Mai multe opțiuni</string>
     <string name="item_action_add_to_queue">Adaugă în coada de redare</string>
@@ -483,7 +480,6 @@
     <string name="audiobooks_empty_author_content">Nicio carte sau serie găsită pentru acest autor</string>
     <string name="audiobooks_author_books">Cărți</string>
     <string name="audiobooks_author_series">Serii</string>
-    <string name="audiobooks_books_count">%d cărți</string>
     <string name="audiobooks_setup_title">Audiobookshelf nu este configurat</string>
     <string name="audiobooks_setup_hint">Adaugă un server Audiobookshelf în Setări pentru a răsfoi audiobookuri.</string>
     <string name="audiobooks_open_settings">Deschide Setări</string>
@@ -1274,4 +1270,28 @@
     <string name="playlist_rematch_done">Melodiile lipsă au fost verificate</string>
     <string name="playlist_youtube_source">Deschide pe YouTube</string>
     <string name="playlist_youtube_unavailable">Melodie YouTube indisponibilă</string>
+    <string name="common_undo">Anulează</string>
+    <string name="common_show_all">Afișează tot</string>
+    <string name="player_queue_removed">Eliminat din coadă</string>
+    <string name="player_queue_reorder">Trage pentru a reordona</string>
+    <string name="player_paused">În pauză</string>
+    <string name="sleep_timer_custom">Timp personalizat</string>
+    <string name="item_action_open_album">Deschide albumul</string>
+    <string name="playlist_name_label">Nume</string>
+    <string name="playlist_rename_title">Redenumește playlistul</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d melodie</item>
+        <item quantity="few">%1$d melodii</item>
+        <item quantity="other">%1$d de melodii</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="few">%1$d albume</item>
+        <item quantity="other">%1$d de albume</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d carte</item>
+        <item quantity="few">%1$d cărți</item>
+        <item quantity="other">%1$d de cărți</item>
+    </plurals>
 </resources>

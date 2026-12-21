@@ -33,6 +33,7 @@ data class QueueTrack(
     val id: String,
     val title: String,
     val artist: String,
+    val artworkUri: String? = null,
 )
 
 data class PlaybackUiState(
@@ -290,6 +291,7 @@ class SoundnavPlaybackViewModel(
                 id = item.mediaId,
                 title = meta.title?.toString().orEmpty().ifBlank { "Unknown" },
                 artist = meta.artist?.toString().orEmpty(),
+                artworkUri = meta.artworkUri?.toString(),
             )
         }
     }
@@ -388,14 +390,9 @@ class SoundnavPlaybackViewModel(
         controller.seekTo(target)
     }
 
-    fun cyclePlaybackSpeed() {
+    fun setPlaybackSpeed(speed: Float) {
         ensureConnected()
-        val controller = mediaController ?: return
-        val speeds = floatArrayOf(0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
-        val current = controller.playbackParameters.speed
-        val nextIndex = speeds.indexOfFirst { kotlin.math.abs(it - current) < 0.01f }
-            .let { if (it == -1) 1 else (it + 1) % speeds.size }
-        controller.setPlaybackSpeed(speeds[nextIndex])
+        mediaController?.setPlaybackSpeed(speed.coerceIn(MIN_PLAYBACK_SPEED, MAX_PLAYBACK_SPEED))
     }
 
     fun playQueueIndex(index: Int) {

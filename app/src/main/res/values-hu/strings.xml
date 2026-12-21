@@ -85,8 +85,6 @@
     <string name="library_search_all">Zene keresése</string>
     <string name="library_search_no_results">Nincs találat</string>
     <string name="pull_search_hint">A kereséshez húzza le az oldal tetején.</string>
-    <string name="library_songs_count">%d dal</string>
-    <string name="library_albums_count">%d album</string>
     <string name="library_owner">%1$s által</string>
     <string name="library_updated">Frissítve: %1$s</string>
     <string name="library_empty">Még nincsenek lejátszási listák. Koppints az újrapróbáláshoz.</string>
@@ -375,7 +373,6 @@
     <string name="series_delete_message">Törlöd: „%1$s”? A könyvek a könyvtáradban maradnak.</string>
     <string name="series_delete_deleting">Törlés…</string>
     <string name="playlist_track_not_found">Helyileg nem található</string>
-    <string name="playlist_song_count">%1$d dal</string>
     <string name="playlist_song_count_with_missing">%1$d dal · %2$d nem található</string>
     <string name="item_actions_menu">További lehetőségek</string>
     <string name="item_action_add_to_queue">Hozzáadás a lejátszási sorhoz</string>
@@ -483,7 +480,6 @@
     <string name="audiobooks_empty_author_content">Nem találhatók könyvek vagy sorozatok ehhez a szerzőhöz</string>
     <string name="audiobooks_author_books">Könyvek</string>
     <string name="audiobooks_author_series">Sorozatok</string>
-    <string name="audiobooks_books_count">%d könyv</string>
     <string name="audiobooks_setup_title">Az Audiobookshelf nincs beállítva</string>
     <string name="audiobooks_setup_hint">Adj hozzá egy Audiobookshelf kiszolgálót a Beállításokban a hangoskönyvek böngészéséhez.</string>
     <string name="audiobooks_open_settings">Beállítások megnyitása</string>
@@ -1274,4 +1270,25 @@
     <string name="playlist_rematch_done">Hiányzó dalok ellenőrizve</string>
     <string name="playlist_youtube_source">Megnyitás a YouTube-on</string>
     <string name="playlist_youtube_unavailable">A YouTube-dal nem érhető el</string>
+    <string name="common_undo">Visszavonás</string>
+    <string name="common_show_all">Összes megjelenítése</string>
+    <string name="player_queue_removed">Eltávolítva a sorból</string>
+    <string name="player_queue_reorder">Húzd az átrendezéshez</string>
+    <string name="player_paused">Szüneteltetve</string>
+    <string name="sleep_timer_custom">Egyéni idő</string>
+    <string name="item_action_open_album">Album megnyitása</string>
+    <string name="playlist_name_label">Név</string>
+    <string name="playlist_rename_title">Lejátszási lista átnevezése</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d dal</item>
+        <item quantity="other">%1$d dal</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="other">%1$d album</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d könyv</item>
+        <item quantity="other">%1$d könyv</item>
+    </plurals>
 </resources>

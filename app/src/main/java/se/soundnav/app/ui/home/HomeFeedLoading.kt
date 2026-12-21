@@ -38,6 +38,7 @@ internal suspend fun refreshHomeSections(
 internal fun homeSectionRequests(
     container: AppContainer,
     visible: Set<HomeSectionId>,
+    itemLimit: Int = 20,
 ): Map<HomeSectionId, suspend () -> HomeFeedUpdate> {
     val music = container.credentialsStore.hasCredentials()
     val abs = container.audiobookshelfRepository.hasConfiguredBackend()
@@ -67,7 +68,7 @@ internal fun homeSectionRequests(
             .filter { !exclusions.requiresTags || it.musicTagsJson != null }
             .map { it.toSong() }
             .filterNot(exclusions::hides)
-            .take(20).toList()
+            .take(itemLimit).toList()
         val update: HomeFeedUpdate = { it.copy(recentlyPlayedSongs = songs) }; update
     }
     add(HomeSectionId.Liked, music) {
@@ -93,7 +94,8 @@ internal fun homeSectionRequests(
         val update: HomeFeedUpdate = { it.copy(genreDiscovery = mix) }; update
     }
     add(HomeSectionId.RecentlyAddedSongs, music) {
-        val songs = repository.getRecentlyAddedSongs(20, 20)
+        // Every album is one request, so the long list reads more songs per album instead.
+        val songs = repository.getRecentlyAddedSongs(albumCount = 20, limit = itemLimit)
         val update: HomeFeedUpdate = { it.copy(recentlyAddedSongs = songs) }; update
     }
     add(HomeSectionId.Favorites, music) {
@@ -101,27 +103,27 @@ internal fun homeSectionRequests(
         val update: HomeFeedUpdate = { it.copy(favorites = albums) }; update
     }
     add(HomeSectionId.TopRated, music) {
-        val albums = repository.getTopRatedAlbums(20)
+        val albums = repository.getTopRatedAlbums(itemLimit)
         val update: HomeFeedUpdate = { it.copy(topRated = albums) }; update
     }
     add(HomeSectionId.RecentlyAddedAlbums, music) {
-        val albums = repository.getRecentlyAddedAlbums(20)
+        val albums = repository.getRecentlyAddedAlbums(itemLimit)
         val update: HomeFeedUpdate = { it.copy(recentlyAdded = albums) }; update
     }
     add(HomeSectionId.RecentlyPlayedAlbums, music) {
-        val albums = repository.getRecentlyPlayedAlbums(20)
+        val albums = repository.getRecentlyPlayedAlbums(itemLimit)
         val update: HomeFeedUpdate = { it.copy(recentlyPlayed = albums) }; update
     }
     add(HomeSectionId.RecentlyAddedAudiobooks, abs) {
-        val items = books.getRecentlyAddedBooks(20)
+        val items = books.getRecentlyAddedBooks(itemLimit)
         val update: HomeFeedUpdate = { it.copy(recentlyAddedAudiobooks = items) }; update
     }
     add(HomeSectionId.RecentlyAddedSeries, abs) {
-        val items = books.getRecentlyAddedSeries(20)
+        val items = books.getRecentlyAddedSeries(itemLimit)
         val update: HomeFeedUpdate = { it.copy(recentlyAddedSeries = items) }; update
     }
     add(HomeSectionId.NewestAuthors, abs) {
-        val items = books.getNewestAuthors(20)
+        val items = books.getNewestAuthors(itemLimit)
         val update: HomeFeedUpdate = { it.copy(newestAuthors = items) }; update
     }
     return requests

@@ -89,8 +89,6 @@
     <string name="library_search_all">搜索音乐</string>
     <string name="library_search_no_results">无匹配结果</string>
     <string name="pull_search_hint">页面顶部下拉进行搜索。</string>
-    <string name="library_songs_count">%d 首歌曲</string>
-    <string name="library_albums_count">%d 张专辑</string>
     <string name="library_owner">来自 %1$s</string>
     <string name="library_updated">更新于 %1$s</string>
     <string name="library_empty">暂无播放列表。点击重试。</string>
@@ -376,7 +374,6 @@
     <string name="series_delete_message">删除「%1$s」？书籍将保留在你的媒体库中。</string>
     <string name="series_delete_deleting">删除中…</string>
     <string name="playlist_track_not_found">本地未找到</string>
-    <string name="playlist_song_count">%1$d 首歌曲</string>
     <string name="playlist_song_count_with_missing">%1$d 首歌曲 · %2$d 首未找到</string>
     <string name="item_actions_menu">更多选项</string>
     <string name="item_action_add_to_queue">添加到播放队列</string>
@@ -485,7 +482,6 @@
     <string name="audiobooks_empty_author_content">未找到该作者的书籍或系列</string>
     <string name="audiobooks_author_books">书籍</string>
     <string name="audiobooks_author_series">系列</string>
-    <string name="audiobooks_books_count">%d 本书</string>
     <string name="audiobooks_setup_title">未配置 Audiobookshelf</string>
     <string name="audiobooks_setup_hint">在设置中添加 Audiobookshelf 服务器以浏览有声书。</string>
     <string name="audiobooks_open_settings">打开设置</string>
@@ -1290,4 +1286,22 @@
     <string name="playlist_rematch_done">已检查缺少的歌曲</string>
     <string name="playlist_youtube_source">在 YouTube 中打开</string>
     <string name="playlist_youtube_unavailable">YouTube 曲目不可用</string>
+    <string name="common_undo">撤销</string>
+    <string name="common_show_all">显示全部</string>
+    <string name="player_queue_removed">已从队列中移除</string>
+    <string name="player_queue_reorder">拖动以重新排序</string>
+    <string name="player_paused">已暂停</string>
+    <string name="sleep_timer_custom">自定义时间</string>
+    <string name="item_action_open_album">打开专辑</string>
+    <string name="playlist_name_label">名称</string>
+    <string name="playlist_rename_title">重命名播放列表</string>
+    <plurals name="songs_count">
+        <item quantity="other">%1$d 首歌曲</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="other">%1$d 张专辑</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="other">%1$d 本书</item>
+    </plurals>
 </resources>

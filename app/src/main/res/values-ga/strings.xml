@@ -85,8 +85,6 @@
     <string name="library_search_all">Cuardaigh ceol</string>
     <string name="library_search_no_results">Gan aon mheaitseálacha</string>
     <string name="pull_search_hint">Tarraing anuas ag barr an leathanaigh chun cuardach a dhéanamh.</string>
-    <string name="library_songs_count">%d amhrán</string>
-    <string name="library_albums_count">%d albam</string>
     <string name="library_owner">le %1$s</string>
     <string name="library_updated">Nuashonraithe %1$s</string>
     <string name="library_empty">Níl aon seinnliostaí fós. Tapáil chun iarracht eile a dhéanamh.</string>
@@ -375,7 +373,6 @@
     <string name="series_delete_message">Scrios “%1$s”? Fanfaidh na leabhair i do leabharlann.</string>
     <string name="series_delete_deleting">Á scriosadh…</string>
     <string name="playlist_track_not_found">Gan aimsiú go háitiúil</string>
-    <string name="playlist_song_count">%1$d amhrán</string>
     <string name="playlist_song_count_with_missing">%1$d amhrán · %2$d gan aimsiú</string>
     <string name="item_actions_menu">Tuilleadh roghanna</string>
     <string name="item_action_add_to_queue">Cuir leis an scuaine seinnte</string>
@@ -483,7 +480,6 @@
     <string name="audiobooks_empty_author_content">Níor aimsíodh aon leabhair ná sraitheanna don údar seo</string>
     <string name="audiobooks_author_books">Leabhair</string>
     <string name="audiobooks_author_series">Sraitheanna</string>
-    <string name="audiobooks_books_count">%d leabhar</string>
     <string name="audiobooks_setup_title">Níl Audiobookshelf cumraithe</string>
     <string name="audiobooks_setup_hint">Cuir freastalaí Audiobookshelf leis sna Socruithe chun closleabhair a bhrabhsáil.</string>
     <string name="audiobooks_open_settings">Oscail Socruithe</string>
@@ -1274,4 +1270,34 @@
     <string name="playlist_rematch_done">Seiceáladh na rianta in easnamh</string>
     <string name="playlist_youtube_source">Oscail ar YouTube</string>
     <string name="playlist_youtube_unavailable">Níl an rian YouTube ar fáil</string>
+    <string name="common_undo">Cealaigh</string>
+    <string name="common_show_all">Taispeáin gach rud</string>
+    <string name="player_queue_removed">Bainte den scuaine</string>
+    <string name="player_queue_reorder">Tarraing chun atheagrú</string>
+    <string name="player_paused">Ar sos</string>
+    <string name="sleep_timer_custom">Am saincheaptha</string>
+    <string name="item_action_open_album">Oscail an t-albam</string>
+    <string name="playlist_name_label">Ainm</string>
+    <string name="playlist_rename_title">Athainmnigh an seinnliosta</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d amhrán</item>
+        <item quantity="two">%1$d amhrán</item>
+        <item quantity="few">%1$d amhrán</item>
+        <item quantity="many">%1$d n-amhrán</item>
+        <item quantity="other">%1$d amhrán</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d albam</item>
+        <item quantity="two">%1$d albam</item>
+        <item quantity="few">%1$d albam</item>
+        <item quantity="many">%1$d n-albam</item>
+        <item quantity="other">%1$d albam</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d leabhar</item>
+        <item quantity="two">%1$d leabhar</item>
+        <item quantity="few">%1$d leabhar</item>
+        <item quantity="many">%1$d leabhar</item>
+        <item quantity="other">%1$d leabhar</item>
+    </plurals>
 </resources>

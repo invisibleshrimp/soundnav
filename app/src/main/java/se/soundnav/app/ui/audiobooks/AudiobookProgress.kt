@@ -19,11 +19,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import se.soundnav.app.R
 import se.soundnav.app.data.audiobookshelf.AbsBook
 import se.soundnav.app.data.audiobookshelf.AbsChapter
 import androidx.compose.foundation.layout.size
@@ -234,11 +236,14 @@ internal fun AbsBook.remainingTimeSeconds(): Double? {
     return (duration - elapsed).coerceAtLeast(0.0)
 }
 
+@Composable
 internal fun Double.toTimeLeftLabel(): String {
-    val remainingMinutes = (this / 60.0).roundToInt().coerceAtLeast(0)
-    val hours = remainingMinutes / 60
-    val minutes = remainingMinutes % 60
-    return if (hours > 0) "${hours}h ${minutes}m left" else "${minutes}m left"
+    val (hours, minutes) = toRemainingDurationParts()
+    return if (hours > 0) {
+        stringResource(R.string.home_continue_remaining_hours, hours, minutes)
+    } else {
+        stringResource(R.string.home_continue_remaining_minutes, minutes)
+    }
 }
 
 internal fun Double.toRemainingDurationParts(): Pair<Int, Int> {

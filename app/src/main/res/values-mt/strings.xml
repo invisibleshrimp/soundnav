@@ -85,8 +85,6 @@
     <string name="library_search_all">Fittex mużika</string>
     <string name="library_search_no_results">L-ebda qabbiliet</string>
     <string name="pull_search_hint">Iġbed \'l isfel fin-naħa ta\' fuq tal-paġna biex tfittex.</string>
-    <string name="library_songs_count">%d kanzunetti</string>
-    <string name="library_albums_count">%d album</string>
     <string name="library_owner">minn %1$s</string>
     <string name="library_updated">Aġġornat %1$s</string>
     <string name="library_empty">Għad m\'hemmx playlists. Agħfas biex terġa\' tipprova.</string>
@@ -375,7 +373,6 @@
     <string name="series_delete_message">Ħassar “%1$s”? Il-kotba jibqgħu fil-librerija tiegħek.</string>
     <string name="series_delete_deleting">Qed jitħassar…</string>
     <string name="playlist_track_not_found">Ma nstabx lokalment</string>
-    <string name="playlist_song_count">%1$d kanzunetti</string>
     <string name="playlist_song_count_with_missing">%1$d kanzunetti · %2$d ma nstabux</string>
     <string name="item_actions_menu">Aktar għażliet</string>
     <string name="item_action_add_to_queue">Żid mal-play queue</string>
@@ -483,7 +480,6 @@
     <string name="audiobooks_empty_author_content">Ma nstabu l-ebda kotba jew serje għal dan l-awtur</string>
     <string name="audiobooks_author_books">Kotba</string>
     <string name="audiobooks_author_series">Serje</string>
-    <string name="audiobooks_books_count">%d kotba</string>
     <string name="audiobooks_setup_title">Audiobookshelf mhux ikkonfigurat</string>
     <string name="audiobooks_setup_hint">Żid server Audiobookshelf fis-Settings biex tħares il-kotba awdjo.</string>
     <string name="audiobooks_open_settings">Iftaħ is-Settings</string>
@@ -1274,4 +1270,34 @@
     <string name="playlist_rematch_done">Tfittxija għall-kanzunetti neqsin lesta</string>
     <string name="playlist_youtube_source">Iftaħ fuq YouTube</string>
     <string name="playlist_youtube_unavailable">Il-kanzunetta ta’ YouTube mhijiex disponibbli</string>
+    <string name="common_undo">Ħassar l-aħħar bidla</string>
+    <string name="common_show_all">Uri kollox</string>
+    <string name="player_queue_removed">Tneħħiet mill-kju</string>
+    <string name="player_queue_reorder">Iġbed biex terġa\' tordna</string>
+    <string name="player_paused">Pawżat</string>
+    <string name="sleep_timer_custom">Ħin personalizzat</string>
+    <string name="item_action_open_album">Iftaħ l-album</string>
+    <string name="playlist_name_label">Isem</string>
+    <string name="playlist_rename_title">Semmi l-playlist mill-ġdid</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d kanzunetta</item>
+        <item quantity="two">%1$d kanzunetti</item>
+        <item quantity="few">%1$d kanzunetti</item>
+        <item quantity="many">%1$d kanzunetta</item>
+        <item quantity="other">%1$d kanzunetta</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="two">%1$d albums</item>
+        <item quantity="few">%1$d albums</item>
+        <item quantity="many">%1$d album</item>
+        <item quantity="other">%1$d album</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d ktieb</item>
+        <item quantity="two">%1$d kotba</item>
+        <item quantity="few">%1$d kotba</item>
+        <item quantity="many">%1$d ktieb</item>
+        <item quantity="other">%1$d ktieb</item>
+    </plurals>
 </resources>

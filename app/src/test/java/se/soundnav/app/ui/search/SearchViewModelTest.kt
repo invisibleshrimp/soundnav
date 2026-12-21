@@ -25,6 +25,10 @@ import se.soundnav.app.data.local.MusicPreferenceStore
 import se.soundnav.app.data.local.SearchHistoryStore
 import se.soundnav.app.data.local.ServerCredentialsStore
 import se.soundnav.app.data.network.NavidromeRepository
+import se.soundnav.app.data.network.model.Album
+import se.soundnav.app.data.network.model.Artist
+import se.soundnav.app.data.network.model.Playlist
+import se.soundnav.app.data.network.model.SearchResult3
 import se.soundnav.app.data.network.model.Song
 import se.soundnav.app.data.search.AudiobookSearchIndex
 import se.soundnav.app.testing.MemoryPreferences
@@ -76,7 +80,58 @@ class SearchViewModelTest {
         } finally { Dispatchers.resetMain() }
     }
 
-    @Test fun disablingHistoryHidesRecentQueriesAndCancelsPendingWrites() = runTest {
+    @Test fun historyOnlyStoresCommittedQueries() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        try {
+            val repo = Mockito.mock(NavidromeRepository::class.java)
+            Mockito.`when`(repo.search("ter")).thenReturn(emptyList())
+            Mockito.`when`(repo.search("term")).thenReturn(emptyList())
+            val history = defaultHistory()
+            val dispatcher = StandardTestDispatcher(testScheduler)
+            val index = AudiobookSearchIndex(MemoryPreferences(), { "a" }, { emptyList() },
+                workScope = backgroundScope, ioDispatcher = dispatcher, computeDispatcher = dispatcher)
+            val vm = model(repo, index, history)
+            vm.updateQuery("ter")
+            advanceTimeBy(1_000); runCurrent()
+            vm.updateQuery("term")
+            advanceTimeBy(1_000); runCurrent()
+            Mockito.verify(history, Mockito.never()).add("ter")
+            Mockito.verify(history, Mockito.never()).add("term")
+            vm.commitQuery()
+            Mockito.verify(history).add("term")
+            assertEquals(listOf("term"), vm.uiState.value.recentQueries)
+        } finally { Dispatchers.resetMain() }
+    }
+
+    @Test fun searchFindsCollectionsAndClearingTheQueryResetsThem() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        try {
+            val repo = Mockito.mock(NavidromeRepository::class.java)
+            Mockito.`when`(repo.search("term")).thenReturn(emptyList())
+            Mockito.`when`(repo.searchMusicEntities("term")).thenReturn(
+                SearchResult3(album = listOf(Album("album", "Term album")), artist = listOf(Artist("artist", "Term artist"))),
+            )
+            val dispatcher = StandardTestDispatcher(testScheduler)
+            val index = AudiobookSearchIndex(MemoryPreferences(), { "a" }, { emptyList() },
+                workScope = backgroundScope, ioDispatcher = dispatcher, computeDispatcher = dispatcher)
+            val vm = model(repo, index)
+            Mockito.`when`(repo.getPlaylists()).thenReturn(listOf(Playlist("match", "My TERMS"), Playlist("other", "Other")))
+            vm.updateQuery("term")
+            advanceTimeBy(351); runCurrent()
+            val found = vm.uiState.value
+            assertEquals("album", found.albumResults.single().id)
+            assertEquals("artist", found.artistResults.single().id)
+            assertEquals("match", found.playlistResults.single().id)
+            vm.selectResultFilter(SearchResultFilter.Songs)
+            assertFalse(vm.uiState.value.hasResults)
+            vm.updateQuery("")
+            assertNull(vm.uiState.value.resultFilter)
+            assertTrue(vm.uiState.value.albumResults.isEmpty())
+            assertFalse(vm.uiState.value.isLoading)
+        } finally { Dispatchers.resetMain() }
+    }
+
+    @Test fun disablingHistoryHidesRecentQueriesAndBlocksWrites() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         try {
             val repo = Mockito.mock(NavidromeRepository::class.java)
@@ -99,6 +154,7 @@ class SearchViewModelTest {
             runCurrent()
             assertTrue(vm.uiState.value.recentQueries.isEmpty())
             assertEquals("song", vm.uiState.value.musicResults.single().id)
+            vm.commitQuery()
             Mockito.verify(history, Mockito.never()).add("term")
         } finally { Dispatchers.resetMain() }
     }

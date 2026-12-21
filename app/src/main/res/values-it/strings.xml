@@ -85,8 +85,6 @@
     <string name="library_search_all">Cerca musica</string>
     <string name="library_search_no_results">Nessuna corrispondenza</string>
     <string name="pull_search_hint">Scorri verso il basso nella parte superiore della pagina per cercare.</string>
-    <string name="library_songs_count">%d brani</string>
-    <string name="library_albums_count">%d album</string>
     <string name="library_owner">di %1$s</string>
     <string name="library_updated">Aggiornata %1$s</string>
     <string name="library_empty">Nessuna playlist. Tocca per riprovare.</string>
@@ -376,7 +374,6 @@
     <string name="series_delete_message">Eliminare “%1$s”? I libri resteranno nella libreria.</string>
     <string name="series_delete_deleting">Eliminazione…</string>
     <string name="playlist_track_not_found">Non trovato in locale</string>
-    <string name="playlist_song_count">%1$d brani</string>
     <string name="playlist_song_count_with_missing">%1$d brani · %2$d non trovati</string>
     <string name="item_actions_menu">Altre opzioni</string>
     <string name="item_action_add_to_queue">Aggiungi alla coda</string>
@@ -484,7 +481,6 @@
     <string name="audiobooks_empty_author_content">Nessun libro o serie trovato per questo autore</string>
     <string name="audiobooks_author_books">Libri</string>
     <string name="audiobooks_author_series">Serie</string>
-    <string name="audiobooks_books_count">%d libri</string>
     <string name="audiobooks_setup_title">Audiobookshelf non configurato</string>
     <string name="audiobooks_setup_hint">Aggiungi un server Audiobookshelf in Impostazioni per sfogliare gli audiolibri.</string>
     <string name="audiobooks_open_settings">Apri impostazioni</string>
@@ -1274,4 +1270,28 @@
     <string name="playlist_rematch_done">Ricerca dei brani mancanti completata</string>
     <string name="playlist_youtube_source">Apri su YouTube</string>
     <string name="playlist_youtube_unavailable">Brano di YouTube non disponibile</string>
+    <string name="common_undo">Annulla</string>
+    <string name="common_show_all">Mostra tutto</string>
+    <string name="player_queue_removed">Rimosso dalla coda</string>
+    <string name="player_queue_reorder">Trascina per riordinare</string>
+    <string name="player_paused">In pausa</string>
+    <string name="sleep_timer_custom">Tempo personalizzato</string>
+    <string name="item_action_open_album">Apri album</string>
+    <string name="playlist_name_label">Nome</string>
+    <string name="playlist_rename_title">Rinomina playlist</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d brano</item>
+        <item quantity="many">%1$d di brani</item>
+        <item quantity="other">%1$d brani</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="many">%1$d di album</item>
+        <item quantity="other">%1$d album</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d libro</item>
+        <item quantity="many">%1$d di libri</item>
+        <item quantity="other">%1$d libri</item>
+    </plurals>
 </resources>

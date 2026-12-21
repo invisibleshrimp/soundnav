@@ -92,8 +92,6 @@
     <string name="library_search_artists">Search artists</string>
     <string name="library_search_all">Search music</string>
     <string name="library_search_no_results">No matches</string>
-    <string name="library_songs_count">%d songs</string>
-    <string name="library_albums_count">%d albums</string>
     <string name="library_owner">by %1$s</string>
     <string name="library_updated">Updated %1$s</string>
     <string name="library_empty">No playlists yet. Tap to retry.</string>
@@ -520,7 +518,6 @@
     <string name="series_delete_message">Delete “%1$s”? The books will remain in your library.</string>
     <string name="series_delete_deleting">Deleting…</string>
     <string name="playlist_track_not_found">Not found locally</string>
-    <string name="playlist_song_count">%1$d songs</string>
     <string name="playlist_song_count_with_missing">%1$d songs · %2$d not found</string>
     <string name="item_actions_menu">More options</string>
     <string name="item_action_add_to_queue">Add to play queue</string>
@@ -630,7 +627,6 @@
     <string name="audiobooks_empty_author_content">No books or series found for this author</string>
     <string name="audiobooks_author_books">Books</string>
     <string name="audiobooks_author_series">Series</string>
-    <string name="audiobooks_books_count">%d books</string>
     <string name="audiobooks_setup_title">Audiobookshelf not configured</string>
     <string name="audiobooks_setup_hint">Add an Audiobookshelf server in Settings to browse audiobooks.</string>
     <string name="audiobooks_open_settings">Open Settings</string>
@@ -1230,6 +1226,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v15000_title">Version 1.5.0</string>
+    <string name="changelog_v15000_body">- Search finds artists, albums, playlists, series and authors, with buttons to show one type at a time. Only searches you use are saved to the history.\n- The queue has its own panel with covers: drag to reorder, swipe to remove and undo.\n- Pick the playback speed with a slider, from 0.5x to 3x.\n- The sleep timer shows the time left. Add five minutes or choose your own time.\n- Long-press a card on Home for its menu, and tap Show all to see more of a section. Song menus can open the album and artist.\n- Pull the full-screen player down to close it and swipe the cover to change song.\n- The mini player skips back and forward in audiobooks. Chapters are in the full-screen player.\n- Landscape and tablets: tabs at the side, and the player shows the cover next to the controls.\n- Lyrics with timestamps follow the song. Tap a line to jump there.\n- Larger buttons above the library lists, with the current sort order in text.\n- Correct singular and plural in every language, and translations for several texts that were always in English.</string>
     <string name="changelog_v14290_title">Version 1.4.29</string>
     <string name="changelog_v14290_body">- Continue on another device: Soundnav saves your music queue on your Navidrome server. When you open the app on another device, a banner offers to continue the song from where you left off.\n- The same works for audiobooks: if you last listened on another device, Soundnav offers to continue from there.\n- Turn it off under Settings → Music and Settings → Audiobooks.</string>
     <string name="changelog_v14280_title">Version 1.4.28</string>
@@ -1382,4 +1380,25 @@
     <string name="playlist_rematch_done">Checked for missing tracks</string>
     <string name="playlist_youtube_source">Open on YouTube</string>
     <string name="playlist_youtube_unavailable">YouTube track unavailable</string>
+    <string name="common_undo">Undo</string>
+    <string name="common_show_all">Show all</string>
+    <string name="player_queue_removed">Removed from queue</string>
+    <string name="player_queue_reorder">Drag to reorder</string>
+    <string name="player_paused">Paused</string>
+    <string name="sleep_timer_custom">Custom time</string>
+    <string name="item_action_open_album">Open album</string>
+    <string name="playlist_name_label">Name</string>
+    <string name="playlist_rename_title">Rename playlist</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d song</item>
+        <item quantity="other">%1$d songs</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="other">%1$d albums</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d book</item>
+        <item quantity="other">%1$d books</item>
+    </plurals>
 </resources>

@@ -85,8 +85,6 @@
     <string name="library_search_all">Hľadať hudbu</string>
     <string name="library_search_no_results">Žiadne zhody</string>
     <string name="pull_search_hint">Ak chcete hľadať, potiahnite nadol v hornej časti stránky.</string>
-    <string name="library_songs_count">%d skladieb</string>
-    <string name="library_albums_count">%d albumov</string>
     <string name="library_owner">od %1$s</string>
     <string name="library_updated">Aktualizované %1$s</string>
     <string name="library_empty">Zatiaľ žiadne playlisty. Ťuknutím skúste znova.</string>
@@ -375,7 +373,6 @@
     <string name="series_delete_message">Odstrániť „%1$s“? Knihy zostanú v knižnici.</string>
     <string name="series_delete_deleting">Odstraňovanie…</string>
     <string name="playlist_track_not_found">Lokálne nenájdené</string>
-    <string name="playlist_song_count">%1$d skladieb</string>
     <string name="playlist_song_count_with_missing">%1$d skladieb · nenájdené: %2$d</string>
     <string name="item_actions_menu">Ďalšie možnosti</string>
     <string name="item_action_add_to_queue">Pridať do fronty</string>
@@ -483,7 +480,6 @@
     <string name="audiobooks_empty_author_content">Pre tohto autora sa nenašli žiadne knihy ani série</string>
     <string name="audiobooks_author_books">Knihy</string>
     <string name="audiobooks_author_series">Série</string>
-    <string name="audiobooks_books_count">%d kníh</string>
     <string name="audiobooks_setup_title">Audiobookshelf nie je nakonfigurovaný</string>
     <string name="audiobooks_setup_hint">Pridajte server Audiobookshelf v Nastaveniach na prehliadanie audiokníh.</string>
     <string name="audiobooks_open_settings">Otvoriť nastavenia</string>
@@ -1274,4 +1270,31 @@
     <string name="playlist_rematch_done">Kontrola chýbajúcich skladieb dokončená</string>
     <string name="playlist_youtube_source">Otvoriť na YouTube</string>
     <string name="playlist_youtube_unavailable">Skladba z YouTube nie je dostupná</string>
+    <string name="common_undo">Späť</string>
+    <string name="common_show_all">Zobraziť všetko</string>
+    <string name="player_queue_removed">Odstránené z poradia</string>
+    <string name="player_queue_reorder">Potiahnutím zmeníte poradie</string>
+    <string name="player_paused">Pozastavené</string>
+    <string name="sleep_timer_custom">Vlastný čas</string>
+    <string name="item_action_open_album">Otvoriť album</string>
+    <string name="playlist_name_label">Názov</string>
+    <string name="playlist_rename_title">Premenovať playlist</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d skladba</item>
+        <item quantity="few">%1$d skladby</item>
+        <item quantity="many">%1$d skladby</item>
+        <item quantity="other">%1$d skladieb</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="few">%1$d albumy</item>
+        <item quantity="many">%1$d albumu</item>
+        <item quantity="other">%1$d albumov</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d kniha</item>
+        <item quantity="few">%1$d knihy</item>
+        <item quantity="many">%1$d knihy</item>
+        <item quantity="other">%1$d kníh</item>
+    </plurals>
 </resources>

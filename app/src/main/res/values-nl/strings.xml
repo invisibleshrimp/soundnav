@@ -85,8 +85,6 @@
     <string name="library_search_all">Muziek zoeken</string>
     <string name="library_search_no_results">Geen overeenkomsten</string>
     <string name="pull_search_hint">Trek bovenaan de pagina naar beneden om te zoeken.</string>
-    <string name="library_songs_count">%d nummers</string>
-    <string name="library_albums_count">%d album</string>
     <string name="library_owner">door %1$s</string>
     <string name="library_updated">Bijgewerkt %1$s</string>
     <string name="library_empty">Nog geen afspeellijsten. Tik om opnieuw te proberen.</string>
@@ -376,7 +374,6 @@
     <string name="series_delete_message">“%1$s” verwijderen? De boeken blijven in je bibliotheek.</string>
     <string name="series_delete_deleting">Bezig met verwijderen…</string>
     <string name="playlist_track_not_found">Lokaal niet gevonden</string>
-    <string name="playlist_song_count">%1$d nummers</string>
     <string name="playlist_song_count_with_missing">%1$d nummers · %2$d niet gevonden</string>
     <string name="item_actions_menu">Meer opties</string>
     <string name="item_action_add_to_queue">Toevoegen aan afspeelwachtrij</string>
@@ -484,7 +481,6 @@
     <string name="audiobooks_empty_author_content">Geen boeken of reeksen gevonden voor deze auteur</string>
     <string name="audiobooks_author_books">Boeken</string>
     <string name="audiobooks_author_series">Reeksen</string>
-    <string name="audiobooks_books_count">%d boeken</string>
     <string name="audiobooks_setup_title">Audiobookshelf niet geconfigureerd</string>
     <string name="audiobooks_setup_hint">Voeg in Instellingen een Audiobookshelf-server toe om luisterboeken te bekijken.</string>
     <string name="audiobooks_open_settings">Instellingen openen</string>
@@ -1274,4 +1270,25 @@
     <string name="playlist_rematch_done">Ontbrekende nummers gecontroleerd</string>
     <string name="playlist_youtube_source">Openen op YouTube</string>
     <string name="playlist_youtube_unavailable">YouTube-nummer niet beschikbaar</string>
+    <string name="common_undo">Ongedaan maken</string>
+    <string name="common_show_all">Alles tonen</string>
+    <string name="player_queue_removed">Verwijderd uit wachtrij</string>
+    <string name="player_queue_reorder">Sleep om te ordenen</string>
+    <string name="player_paused">Gepauzeerd</string>
+    <string name="sleep_timer_custom">Aangepaste tijd</string>
+    <string name="item_action_open_album">Album openen</string>
+    <string name="playlist_name_label">Naam</string>
+    <string name="playlist_rename_title">Afspeellijst hernoemen</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d nummer</item>
+        <item quantity="other">%1$d nummers</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="other">%1$d albums</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d boek</item>
+        <item quantity="other">%1$d boeken</item>
+    </plurals>
 </resources>

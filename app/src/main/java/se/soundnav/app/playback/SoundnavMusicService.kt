@@ -453,6 +453,7 @@ class SoundnavMusicService : MediaLibraryService() {
                 ACTION_PLAY_SONGS,
                 ACTION_ADD_TO_QUEUE,
                 ACTION_PLAY_NEXT,
+                ACTION_RESTORE_QUEUE_ITEM,
                 ACTION_REFRESH_SLEEP_TIMER,
                 ACTION_REFRESH_AUDIO_EFFECTS,
                 ACTION_RESTART_AUDIO_OUTPUT,
@@ -484,6 +485,10 @@ class SoundnavMusicService : MediaLibraryService() {
                                 val songs = parseSongsFromIntent(intent)
                                 playNext(songs)
                             }
+                            ACTION_RESTORE_QUEUE_ITEM -> restoreQueueItem(
+                                mediaId = intent.getStringExtra(EXTRA_MEDIA_ID).orEmpty(),
+                                index = intent.getIntExtra(EXTRA_START_INDEX, 0),
+                            )
                             ACTION_REFRESH_SLEEP_TIMER -> {
                                 if (sleepFadeInProgress) {
                                     sleepTimerJob?.cancel()
@@ -824,6 +829,7 @@ class SoundnavMusicService : MediaLibraryService() {
             return
         }
         queue.addAll(songs)
+        songs.forEach { cacheSong(it) }
         serviceScope.launch {
             val activePlayer = mediaLibrarySession?.player ?: exoPlayer
             val insertIndex = activePlayer.mediaItemCount
@@ -854,6 +860,24 @@ class SoundnavMusicService : MediaLibraryService() {
                 scheduleArtworkEmbedding(insertIndex)
             }
         }
+    }
+
+    /**
+     * Undo for a track removed from the queue. Adding it through the media session would go via
+     * onAddMediaItems, which replaces the internal queue, so the service inserts it itself.
+     */
+    private fun restoreQueueItem(mediaId: String, index: Int) {
+        val song = songCache[mediaId] ?: return
+        if (queue.isEmpty()) {
+            playSongs(listOf(song), startIndex = 0)
+            return
+        }
+        val player = activePlayer()
+        val item = buildMediaItems(listOf(song), preferRemote = usingCastPlayer, forCast = usingCastPlayer)
+            .firstOrNull() ?: return
+        val insertIndex = index.coerceIn(0, player.mediaItemCount)
+        queue.add(insertIndex.coerceAtMost(queue.size), song)
+        player.addMediaItem(insertIndex, item)
     }
 
     private fun scheduleSleepTimer() {
@@ -4220,7 +4244,7 @@ class SoundnavMusicService : MediaLibraryService() {
         const val EXTRA_ARTIST_ID = "artist_id"
         const val EXTRA_MUSIC_TAGS = "music_tags"
         private const val EXTRA_DURATION_SECONDS = "duration_seconds"
-        private const val EXTRA_MEDIA_ID = "media_id"
+        const val EXTRA_MEDIA_ID = "media_id"
         private const val AUTO_LIBRARY_PAGE_SIZE = 100
         private const val AUTO_HOME_SECTION_SIZE = 12
         private const val AUTO_SEARCH_LIMIT = 40
@@ -4236,7 +4260,8 @@ class SoundnavMusicService : MediaLibraryService() {
         const val ACTION_PLAY_SONGS = "se.soundnav.app.action.PLAY_SONGS"
         const val ACTION_ADD_TO_QUEUE = "se.soundnav.app.action.ADD_TO_QUEUE"
         const val ACTION_PLAY_NEXT = "se.soundnav.app.action.PLAY_NEXT"
-        const val ACTION_REFRESH_SLEEP_TIMER = "se.soundnav.app.action.REFRESH_SLEEP_TIMER"
+        const val ACTION_RESTORE_QUEUE_ITEM = "se.soundnav.app.action.RESTORE_QUEUE_ITEM"
+        const val ACTION_REFRESH_SLEEP_TIMER ="se.soundnav.app.action.REFRESH_SLEEP_TIMER"
         const val ACTION_PHONE_INTERACTION = "se.soundnav.app.action.PHONE_INTERACTION"
         const val ACTION_DISCONNECT_CAST = "se.soundnav.app.action.DISCONNECT_CAST"
         const val EXTRA_SONG_IDS = "extra_song_ids"
@@ -4322,6 +4347,13 @@ object PlaybackCommands {
         context: android.content.Context,
         songs: List<Song>,
     ): Intent = songsIntent(context, SoundnavMusicService.ACTION_PLAY_NEXT, songs)
+
+    /** Puts a track that was just removed from the queue back at [index]. */
+    fun restoreQueueItemIntent(context: android.content.Context, mediaId: String, index: Int): Intent =
+        Intent(context, SoundnavMusicService::class.java)
+            .setAction(SoundnavMusicService.ACTION_RESTORE_QUEUE_ITEM)
+            .putExtra(SoundnavMusicService.EXTRA_MEDIA_ID, mediaId)
+            .putExtra(SoundnavMusicService.EXTRA_START_INDEX, index)
 
     /** Re-read ReplayGain and equalizer settings and apply them to playback. */
     fun refreshAudioEffectsIntent(context: android.content.Context): Intent {

@@ -85,8 +85,6 @@
     <string name="library_search_all">Otsi muusikat</string>
     <string name="library_search_no_results">Vastuseid pole</string>
     <string name="pull_search_hint">Otsimiseks tõmmake lehe ülaosas alla.</string>
-    <string name="library_songs_count">%d lugu</string>
-    <string name="library_albums_count">%d albumit</string>
     <string name="library_owner">autor: %1$s</string>
     <string name="library_updated">Uuendatud %1$s</string>
     <string name="library_empty">Esitusloendeid pole veel. Puuduta uuesti proovimiseks.</string>
@@ -375,7 +373,6 @@
     <string name="series_delete_message">Kustuta „%1$s”? Raamatud jäävad sinu teeki.</string>
     <string name="series_delete_deleting">Kustutamine…</string>
     <string name="playlist_track_not_found">Kohalikult ei leitud</string>
-    <string name="playlist_song_count">%1$d lugu</string>
     <string name="playlist_song_count_with_missing">%1$d lugu · %2$d ei leitud</string>
     <string name="item_actions_menu">Rohkem valikuid</string>
     <string name="item_action_add_to_queue">Lisa esitusjärjekorda</string>
@@ -483,7 +480,6 @@
     <string name="audiobooks_empty_author_content">Selle autori raamatuid ega sarju ei leitud</string>
     <string name="audiobooks_author_books">Raamatud</string>
     <string name="audiobooks_author_series">Sarjad</string>
-    <string name="audiobooks_books_count">%d raamatut</string>
     <string name="audiobooks_setup_title">Audiobookshelf pole seadistatud</string>
     <string name="audiobooks_setup_hint">Lisa Audiobookshelf server Seadetes, et sirvida heliraamatuid.</string>
     <string name="audiobooks_open_settings">Ava Seaded</string>
@@ -1274,4 +1270,25 @@
     <string name="playlist_rematch_done">Puuduvad lood kontrollitud</string>
     <string name="playlist_youtube_source">Ava YouTube’is</string>
     <string name="playlist_youtube_unavailable">YouTube’i lugu pole saadaval</string>
+    <string name="common_undo">Võta tagasi</string>
+    <string name="common_show_all">Näita kõiki</string>
+    <string name="player_queue_removed">Järjekorrast eemaldatud</string>
+    <string name="player_queue_reorder">Lohista järjestamiseks</string>
+    <string name="player_paused">Peatatud</string>
+    <string name="sleep_timer_custom">Kohandatud aeg</string>
+    <string name="item_action_open_album">Ava album</string>
+    <string name="playlist_name_label">Nimi</string>
+    <string name="playlist_rename_title">Nimeta esitusloend ümber</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d lugu</item>
+        <item quantity="other">%1$d lugu</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="other">%1$d albumit</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d raamat</item>
+        <item quantity="other">%1$d raamatut</item>
+    </plurals>
 </resources>

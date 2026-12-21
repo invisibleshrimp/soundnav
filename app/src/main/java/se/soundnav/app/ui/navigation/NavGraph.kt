@@ -41,6 +41,10 @@ sealed class SoundnavDestination(
         const val ARTIST_DETAIL = "artist/{artistId}?name={name}"
         const val NOTIFICATION_INBOX = "notification-inbox"
         const val DEVICE_MUSIC = "device-music"
+        const val HOME_SECTION = "home-section/{section}"
+
+        fun homeSection(sectionId: String): String = "home-section/$sectionId"
+
         const val GENRE_DETAIL = "genre/{genre}"
         const val SERIES_DETAIL = "series/{seriesId}?name={name}"
         const val COLLECTION_DETAIL = "audiobook-collection/{collectionId}?name={name}"
@@ -124,6 +128,7 @@ private val nestedDetailRoutePrefixes = listOf(
     "audiobook-collection/",
     "audiobook-author/",
     "audiobook/",
+    "home-section/",
 )
 
 /** Routes where the bottom bar stays visible on nested detail screens. */

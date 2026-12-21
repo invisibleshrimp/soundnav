@@ -89,8 +89,6 @@
     <string name="library_search_all">संगीत खोजें</string>
     <string name="library_search_no_results">कोई मिलान नहीं</string>
     <string name="pull_search_hint">खोजने के लिए पृष्ठ के शीर्ष को नीचे खींचें.</string>
-    <string name="library_songs_count">%d गाने</string>
-    <string name="library_albums_count">%d एल्बम</string>
     <string name="library_owner">%1$s द्वारा</string>
     <string name="library_updated">अपडेट %1$s</string>
     <string name="library_empty">अभी तक कोई प्लेलिस्ट नहीं। पुनः प्रयास करने के लिए टैप करें।</string>
@@ -376,7 +374,6 @@
     <string name="series_delete_message">“%1$s” हटाएँ? पुस्तकें आपकी लाइब्रेरी में रहेंगी।</string>
     <string name="series_delete_deleting">हटाया जा रहा है…</string>
     <string name="playlist_track_not_found">स्थानीय रूप से नहीं मिला</string>
-    <string name="playlist_song_count">%1$d गाने</string>
     <string name="playlist_song_count_with_missing">%1$d गाने · %2$d नहीं मिले</string>
     <string name="item_actions_menu">और विकल्प</string>
     <string name="item_action_add_to_queue">प्ले कतार में जोड़ें</string>
@@ -485,7 +482,6 @@
     <string name="audiobooks_empty_author_content">इस लेखक की कोई पुस्तक या श्रृंखला नहीं मिली</string>
     <string name="audiobooks_author_books">पुस्तकें</string>
     <string name="audiobooks_author_series">श्रृंखलाएँ</string>
-    <string name="audiobooks_books_count">%d पुस्तकें</string>
     <string name="audiobooks_setup_title">Audiobookshelf कॉन्फ़िगर नहीं</string>
     <string name="audiobooks_setup_hint">ऑडियोबुक देखने के लिए सेटिंग्स में Audiobookshelf सर्वर जोड़ें।</string>
     <string name="audiobooks_open_settings">सेटिंग्स खोलें</string>
@@ -1290,4 +1286,25 @@
     <string name="playlist_rematch_done">नहीं मिले गानों की जाँच पूरी हुई</string>
     <string name="playlist_youtube_source">YouTube पर खोलें</string>
     <string name="playlist_youtube_unavailable">YouTube गाना उपलब्ध नहीं है</string>
+    <string name="common_undo">पूर्ववत करें</string>
+    <string name="common_show_all">सभी दिखाएं</string>
+    <string name="player_queue_removed">कतार से हटाया गया</string>
+    <string name="player_queue_reorder">क्रम बदलने के लिए खींचें</string>
+    <string name="player_paused">रुका हुआ</string>
+    <string name="sleep_timer_custom">कस्टम समय</string>
+    <string name="item_action_open_album">एल्बम खोलें</string>
+    <string name="playlist_name_label">नाम</string>
+    <string name="playlist_rename_title">प्लेलिस्ट का नाम बदलें</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d गाना</item>
+        <item quantity="other">%1$d गाने</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d एल्बम</item>
+        <item quantity="other">%1$d एल्बम</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d पुस्तक</item>
+        <item quantity="other">%1$d पुस्तकें</item>
+    </plurals>
 </resources>

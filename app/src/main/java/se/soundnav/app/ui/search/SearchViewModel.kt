@@ -23,14 +23,37 @@ import se.soundnav.app.data.local.MusicPreferenceStore
 import se.soundnav.app.data.local.SearchHistoryStore
 import se.soundnav.app.data.local.ServerCredentialsStore
 import se.soundnav.app.data.network.NavidromeRepository
+import se.soundnav.app.data.audiobookshelf.AbsAuthor
+import se.soundnav.app.data.audiobookshelf.AbsSeries
+import se.soundnav.app.data.network.model.Album
+import se.soundnav.app.data.network.model.Artist
 import se.soundnav.app.data.network.model.Genre
+import se.soundnav.app.data.network.model.Playlist
 import se.soundnav.app.data.network.model.Song
 import se.soundnav.app.R
 
+/** Result types the user can narrow a search to. */
+enum class SearchResultFilter(val labelRes: Int, val isMusic: Boolean) {
+    Songs(R.string.library_filter_songs, true),
+    Albums(R.string.library_filter_albums, true),
+    Artists(R.string.library_filter_artists, true),
+    Playlists(R.string.library_filter_playlists, true),
+    Books(R.string.audiobooks_filter_books, false),
+    Series(R.string.audiobooks_filter_series, false),
+    Authors(R.string.audiobooks_filter_authors, false),
+}
+
 data class SearchUiState(
     val query: String = "",
+    /** Null shows every result type. */
+    val resultFilter: SearchResultFilter? = null,
     val musicResults: List<Song> = emptyList(),
     val audiobookResults: List<AbsBook> = emptyList(),
+    val albumResults: List<Album> = emptyList(),
+    val artistResults: List<Artist> = emptyList(),
+    val playlistResults: List<Playlist> = emptyList(),
+    val seriesResults: List<AbsSeries> = emptyList(),
+    val authorResults: List<AbsAuthor> = emptyList(),
     val recentQueries: List<String> = emptyList(),
     val genres: List<Genre> = emptyList(),
     val exploreLibraryItems: List<ExploreLibraryItem> = emptyList(),
@@ -41,13 +64,27 @@ data class SearchUiState(
     val booksEnabled: Boolean = false,
     val musicLoading: Boolean = false,
     val booksLoading: Boolean = false,
+    /** Albums, artists, playlists, series and authors are still loading. */
+    val collectionsLoading: Boolean = false,
     val musicError: String? = null,
     val booksError: String? = null,
     val savedBooks: Boolean = false,
     val isRefreshing: Boolean = false,
     val errorMessage: String? = null,
 ) {
-    val hasResults: Boolean get() = musicResults.isNotEmpty() || audiobookResults.isNotEmpty()
+    fun resultCount(filter: SearchResultFilter): Int = when (filter) {
+        SearchResultFilter.Songs -> musicResults.size
+        SearchResultFilter.Albums -> albumResults.size
+        SearchResultFilter.Artists -> artistResults.size
+        SearchResultFilter.Playlists -> playlistResults.size
+        SearchResultFilter.Books -> audiobookResults.size
+        SearchResultFilter.Series -> seriesResults.size
+        SearchResultFilter.Authors -> authorResults.size
+    }
+
+    /** Whether the types currently shown (all, or the chosen filter) have any result. */
+    val hasResults: Boolean
+        get() = resultFilter?.let { resultCount(it) > 0 } ?: SearchResultFilter.entries.any { resultCount(it) > 0 }
     val isSelectionMode: Boolean get() = selectedSongIds.isNotEmpty() || selectedBookIds.isNotEmpty()
     val selectedCount: Int get() = selectedSongIds.size + selectedBookIds.size
 }
@@ -83,14 +120,21 @@ class SearchViewModel(
 
     private var musicJob: Job? = null
     private var booksJob: Job? = null
+    private var collectionsJob: Job? = null
     private var generation = 0L
-    private var historyJob: Job? = null
+
+    /** Full lists the servers cannot search; kept per connection and reloaded on refresh. */
+    private class CollectionCache(val identity: String) {
+        var playlists: List<Playlist>? = null
+        var series: List<AbsSeries>? = null
+        var authors: List<AbsAuthor>? = null
+    }
+    private var collectionCache: CollectionCache? = null
 
     init {
         viewModelScope.launch { refreshBrowseContent() }
         viewModelScope.launch {
-            searchHistoryStore.enabled.collect { enabled ->
-                if (!enabled) historyJob?.cancel()
+            searchHistoryStore.enabled.collect {
                 _uiState.update { it.copy(recentQueries = searchHistoryStore.recentQueries()) }
             }
         }
@@ -121,14 +165,76 @@ class SearchViewModel(
             startSearch(query, force = true, debounce = false)
             _uiState.update { it.copy(isRefreshing = true) }
             val current = generation
-            val jobs = listOfNotNull(musicJob, booksJob)
+            val jobs = listOfNotNull(musicJob, booksJob, collectionsJob)
             viewModelScope.launch { jobs.joinAll(); if (generation == current) _uiState.update { it.copy(isRefreshing = false) } }
         }
     }
 
     private fun publish(query: String, token: Long, update: (SearchUiState) -> SearchUiState) {
         if (generation != token || _uiState.value.query != query) return
-        _uiState.update { state -> update(state).let { it.copy(isLoading = it.musicLoading || it.booksLoading) } }
+        _uiState.update { state -> update(state).let { it.copy(isLoading = it.musicLoading || it.booksLoading || it.collectionsLoading) } }
+    }
+
+    /** A failed collection lookup only hides that type; songs and books report connection errors. */
+    private suspend fun <T> loadOrEmpty(load: suspend () -> List<T>): List<T> = try {
+        load()
+    } catch (error: CancellationException) {
+        throw error
+    } catch (_: Exception) {
+        emptyList()
+    }
+
+    private fun startCollections(query: String, token: Long, force: Boolean, debounce: Boolean) {
+        collectionsJob?.cancel()
+        val music = credentialsStore.hasCredentials()
+        val books = audiobookshelfRepository.hasConfiguredBackend()
+        if (!music && !books) return
+        val identity = connectionIdentity()
+        val cache = collectionCache?.takeIf { it.identity == identity && !force }
+            ?: CollectionCache(identity).also { collectionCache = it }
+        val needle = query.trim()
+        publish(query, token) { it.copy(collectionsLoading = true) }
+        collectionsJob = viewModelScope.launch {
+            if (debounce) delay(350)
+            coroutineScope {
+                if (music) {
+                    launch {
+                        try {
+                            val found = repository.searchMusicEntities(needle)
+                            publish(query, token) { it.copy(albumResults = found.album, artistResults = found.artist) }
+                        } catch (error: CancellationException) {
+                            throw error
+                        } catch (_: Exception) {
+                            // The song search shows the connection error.
+                        }
+                    }
+                    launch {
+                        val playlists = cache.playlists
+                            ?: loadOrEmpty { repository.getPlaylists().also { cache.playlists = it } }
+                        publish(query, token) { state ->
+                            state.copy(playlistResults = playlists.filter { it.name.contains(needle, ignoreCase = true) })
+                        }
+                    }
+                }
+                if (books) {
+                    launch {
+                        val series = cache.series
+                            ?: loadOrEmpty { audiobookshelfRepository.getSeries().also { cache.series = it } }
+                        publish(query, token) { state ->
+                            state.copy(seriesResults = series.filter { it.name.contains(needle, ignoreCase = true) })
+                        }
+                    }
+                    launch {
+                        val authors = cache.authors
+                            ?: loadOrEmpty { audiobookshelfRepository.getAuthors().also { cache.authors = it } }
+                        publish(query, token) { state ->
+                            state.copy(authorResults = authors.filter { it.name.contains(needle, ignoreCase = true) })
+                        }
+                    }
+                }
+            }
+            publish(query, token) { it.copy(collectionsLoading = false) }
+        }
     }
 
     private fun startMusic(query: String, token: Long, debounce: Boolean) {
@@ -178,30 +284,47 @@ class SearchViewModel(
     fun retryAudiobooks() = startBooks(_uiState.value.query, generation, true, false)
 
     private fun startSearch(value: String, force: Boolean, debounce: Boolean) {
-        musicJob?.cancel(); booksJob?.cancel(); historyJob?.cancel()
+        musicJob?.cancel(); booksJob?.cancel(); collectionsJob?.cancel()
         val token = ++generation
         val identity = connectionIdentity()
         val sameConnection = identity == searchIdentity
         searchIdentity = identity
         val music = credentialsStore.hasCredentials()
         val books = audiobookshelfRepository.hasConfiguredBackend()
-        _uiState.update { it.copy(query = value, selectedSongIds = emptySet(), selectedBookIds = emptySet(),
-            musicEnabled = music, booksEnabled = books, musicLoading = music && value.isNotBlank(),
-            booksLoading = books && value.isNotBlank(), isLoading = value.isNotBlank() && (music || books),
-            musicError = null, booksError = null, errorMessage = null, savedBooks = false, isRefreshing = false,
-            musicResults = if (value == it.query && sameConnection) it.musicResults else emptyList(),
-            audiobookResults = if (value == it.query && sameConnection) it.audiobookResults else emptyList()) }
-        if (value.isBlank()) return
-        if (searchHistoryStore.enabled.value) {
-            historyJob = viewModelScope.launch {
-                delay(350)
-                publish(value, token) { it.copy(recentQueries = searchHistoryStore.add(value)) }
-            }
+        val searching = value.isNotBlank()
+        _uiState.update {
+            val keep = value == it.query && sameConnection
+            it.copy(query = value, selectedSongIds = emptySet(), selectedBookIds = emptySet(),
+                resultFilter = it.resultFilter.takeIf { searching && sameConnection },
+                musicEnabled = music, booksEnabled = books, musicLoading = music && searching,
+                booksLoading = books && searching, collectionsLoading = searching && (music || books),
+                isLoading = searching && (music || books),
+                musicError = null, booksError = null, errorMessage = null, savedBooks = false, isRefreshing = false,
+                musicResults = if (keep) it.musicResults else emptyList(),
+                audiobookResults = if (keep) it.audiobookResults else emptyList(),
+                albumResults = if (keep) it.albumResults else emptyList(),
+                artistResults = if (keep) it.artistResults else emptyList(),
+                playlistResults = if (keep) it.playlistResults else emptyList(),
+                seriesResults = if (keep) it.seriesResults else emptyList(),
+                authorResults = if (keep) it.authorResults else emptyList())
         }
+        if (!searching) return
         startMusic(value, token, debounce)
         startBooks(value, token, force, debounce)
+        startCollections(value, token, force, debounce)
     }
     fun updateQuery(value: String) = startSearch(value, false, true)
+
+    fun selectResultFilter(filter: SearchResultFilter?) {
+        _uiState.update { it.copy(resultFilter = filter, selectedSongIds = emptySet(), selectedBookIds = emptySet()) }
+    }
+
+    /** Saves the query once the user acts on it, so half-typed words never reach the history. */
+    fun commitQuery() {
+        val query = _uiState.value.query
+        if (query.isBlank() || !searchHistoryStore.enabled.value) return
+        _uiState.update { it.copy(recentQueries = searchHistoryStore.add(query)) }
+    }
 
     fun removeRecentQuery(query: String) {
         _uiState.update { it.copy(recentQueries = searchHistoryStore.remove(query)) }

@@ -75,6 +75,7 @@ import se.soundnav.app.ui.common.OverflowTarget
 import se.soundnav.app.ui.common.ReportScrollToTop
 import se.soundnav.app.ui.common.SoundnavListRowDensity
 import se.soundnav.app.ui.common.SoundnavMediaListRow
+import se.soundnav.app.ui.common.booksCountLabel
 import se.soundnav.app.ui.common.isAudiobookTrackForBook
 import se.soundnav.app.ui.common.userFacingError
 import se.soundnav.app.ui.create.AddBooksToCollectionDialog
@@ -476,7 +477,7 @@ fun AudiobookAuthorDetailScreen(
                 title = displayName,
                 coverImageUrl = uiState.coverImageUrl,
                 subtitle = if (uiState.books.isNotEmpty()) {
-                    stringResource(R.string.audiobooks_books_count, uiState.books.size)
+                    booksCountLabel(uiState.books.size)
                 } else {
                     null
                 },
@@ -572,7 +573,7 @@ fun AudiobookAuthorDetailScreen(
                         SoundnavMediaListRow(
                             title = series.name,
                             subtitle = if (series.bookCount > 0) {
-                                stringResource(R.string.audiobooks_books_count, series.bookCount)
+                                booksCountLabel(series.bookCount)
                             } else {
                                 null
                             },

@@ -9,7 +9,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 
 /**
- * Fetches plain lyrics from [lrclib.net](https://lrclib.net/docs).
+ * Fetches lyrics, timed when available, from [lrclib.net](https://lrclib.net/docs).
  * No API key required; identify the client with a descriptive User-Agent.
  */
 class LrcLibClient(
@@ -22,11 +22,11 @@ class LrcLibClient(
         coerceInputValues = true
     }
 
-    suspend fun getPlainLyrics(
+    suspend fun getLyrics(
         artist: String?,
         title: String?,
         durationSeconds: Int? = null,
-    ): String? = withContext(Dispatchers.IO) {
+    ): SongLyrics? =withContext(Dispatchers.IO) {
         val artistName = artist?.trim().orEmpty()
         val trackName = title?.trim().orEmpty()
         if (artistName.isBlank() || trackName.isBlank()) return@withContext null
@@ -57,10 +57,7 @@ class LrcLibClient(
                 json.decodeFromString(LrcLibRecord.serializer(), body)
             }.getOrNull() ?: return@withContext null
             if (record.instrumental) return@withContext null
-            val plain = record.plainLyrics?.takeIf { it.isNotBlank() }
-                ?: record.syncedLyrics?.takeIf { it.isNotBlank() }
-                ?: return@withContext null
-            LyricsText.normalize(plain).ifBlank { null }
+            record.syncedLyrics?.let(LyricsText::parse) ?: record.plainLyrics?.let(LyricsText::parse)
         }
     }
 

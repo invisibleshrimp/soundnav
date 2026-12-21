@@ -112,7 +112,10 @@ val BottomMenuSheetDividerVerticalPadding = 8.dp
 
 val BottomMenuBarHeight = 56.dp
 
-internal val LocalSoundnavSheetDismiss = staticCompositionLocalOf<(() -> Unit)?> { null }
+/** True on wide screens, where the tabs sit at the side and nothing covers the bottom edge. */
+val LocalSideNavigation = staticCompositionLocalOf { false }
+
+internal val LocalSoundnavSheetDismiss= staticCompositionLocalOf<(() -> Unit)?> { null }
 
 private const val SheetEnterDurationMs = 320
 private const val SheetExitDurationMs = 240
@@ -123,7 +126,7 @@ private const val ScrimExitDurationMs = 200
 fun rememberBottomChromeInset(bottomBarVisible: Boolean): Dp {
     val navigationBarsPadding =
         WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    return if (bottomBarVisible) {
+    return if (bottomBarVisible && !LocalSideNavigation.current) {
         BottomMenuBarHeight + navigationBarsPadding
     } else {
         navigationBarsPadding

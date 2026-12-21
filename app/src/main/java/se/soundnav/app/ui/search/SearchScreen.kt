@@ -21,7 +21,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -82,6 +84,12 @@ import se.soundnav.app.data.network.model.Artist
 import se.soundnav.app.data.network.model.Song
 import se.soundnav.app.data.network.model.Genre
 import se.soundnav.app.data.network.model.Playlist
+import se.soundnav.app.ui.common.CoverArtKind
+import se.soundnav.app.ui.common.FilterSelectionPill
+import se.soundnav.app.ui.common.OverflowTarget
+import se.soundnav.app.ui.common.albumsCountLabel
+import se.soundnav.app.ui.common.booksCountLabel
+import se.soundnav.app.ui.common.songsCountLabel
 import se.soundnav.app.ui.common.ErrorStateContent
 import se.soundnav.app.ui.common.LibrarySkeletonListPlaceholder
 import se.soundnav.app.ui.common.ReportScrollToTop
@@ -153,6 +161,7 @@ fun SearchScreen(
     onAudiobookSeriesSelected: (AbsSeries) -> Unit = {},
     onAudiobookSelected: (AbsBook) -> Unit,
     onAudiobookOverflow: (AbsBook) -> Unit = {},
+    onCollectionOverflow: (OverflowTarget) -> Unit = {},
     currentTrackId: String? = null,
     isPlaying: Boolean = false,
     viewModel: SearchViewModel = viewModel(factory = SearchViewModelFactory(container)),
@@ -180,8 +189,15 @@ fun SearchScreen(
     val listState = rememberLazyListState()
     ReportScrollToTop(listState = listState)
 
-    BackHandler(enabled = uiState.isSelectionMode) {
-        viewModel.clearSelection()
+    LaunchedEffect(uiState.resultFilter) { listState.scrollToItem(0) }
+    fun openResult(open: () -> Unit) {
+        dismissKeyboard()
+        viewModel.commitQuery()
+        open()
+    }
+
+    BackHandler(enabled = uiState.isSelectionMode || uiState.resultFilter != null) {
+        if (uiState.isSelectionMode) viewModel.clearSelection() else viewModel.selectResultFilter(null)
     }
 
     PullToRefreshBox(
@@ -243,7 +259,10 @@ fun SearchScreen(
                         items(visibleRecentQueries, key = { query -> "recent-$query" }) { query ->
                             RecentSearchRow(
                                 query = query,
-                                onClick = { viewModel.updateQuery(query) },
+                                onClick = {
+                                    viewModel.updateQuery(query)
+                                    viewModel.commitQuery()
+                                },
                                 onRemove = { viewModel.removeRecentQuery(query) },
                             )
                         }
@@ -313,13 +332,72 @@ fun SearchScreen(
                             }
                         }
                     }
-                    if (uiState.musicEnabled) {
-                        item(key = "music-header") {
+                    if (uiState.query.isNotBlank()) {
+                    val activeFilter = uiState.resultFilter
+                    val shownAlbums = uiState.albumResults.filterNot(exclusions::hides)
+                    val shownArtists = uiState.artistResults.filterNot(exclusions::hides)
+                    fun <T> LazyListScope.section(
+                        filter: SearchResultFilter,
+                        results: List<T>,
+                        id: (T) -> String,
+                        row: @Composable (Int, T) -> Unit,
+                    ) = searchResultSection(
+                        filter = filter,
+                        activeFilter = activeFilter,
+                        results = results,
+                        id = id,
+                        onShowAll = { viewModel.selectResultFilter(filter) },
+                        row = row,
+                    )
+                    item(key = "result-filters") {
+                        SearchResultFilterPills(
+                            filters = SearchResultFilter.entries.filter {
+                                if (it.isMusic) uiState.musicEnabled else uiState.booksEnabled
+                            },
+                            selected = activeFilter,
+                            onSelected = viewModel::selectResultFilter,
+                        )
+                    }
+                    if (uiState.musicEnabled && activeFilter?.isMusic != false &&
+                        (uiState.musicLoading || uiState.musicError != null)
+                    ) {
+                        item(key = "music-status") {
                             SearchSourceStatus(stringResource(R.string.search_section_music), uiState.musicLoading,
                                 uiState.musicError, false, viewModel::retryMusic)
                         }
                     }
-                    itemsIndexed(uiState.musicResults, key = { _, song -> song.id }) { index, song ->
+                    section(SearchResultFilter.Artists, shownArtists, Artist::id) { _, artist ->
+                        SoundnavMediaListRow(
+                            title = artist.name,
+                            subtitle = artist.albumCount.takeIf { it > 0 }?.let { albumsCountLabel(it) },
+                            coverUrl = repository.getCoverArtUrl(artist.coverArt ?: artist.id),
+                            circularCover = true,
+                            density = SoundnavListRowDensity.Search,
+                            onOverflow = { onCollectionOverflow(OverflowTarget.ArtistItem(artist)) },
+                            onClick = { openResult { onArtistSelected(artist) } },
+                        )
+                    }
+                    section(SearchResultFilter.Albums, shownAlbums, Album::id) { _, album ->
+                        SoundnavMediaListRow(
+                            title = album.displayTitle,
+                            subtitle = album.artist,
+                            coverUrl = repository.getCoverArtUrl(album.coverArt ?: album.id),
+                            density = SoundnavListRowDensity.Search,
+                            onOverflow = { onCollectionOverflow(OverflowTarget.AlbumItem(album)) },
+                            onClick = { openResult { onAlbumSelected(album) } },
+                        )
+                    }
+                    section(SearchResultFilter.Playlists, uiState.playlistResults, Playlist::id) { _, playlist ->
+                        SoundnavMediaListRow(
+                            title = playlist.name,
+                            subtitle = songsCountLabel(playlist.songCount),
+                            coverUrl = repository.getCoverArtUrl(playlist.coverArt ?: playlist.id),
+                            density = SoundnavListRowDensity.Search,
+                            onOverflow = { onCollectionOverflow(OverflowTarget.PlaylistItem(playlist)) },
+                            onClick = { openResult { onPlaylistSelected(playlist) } },
+                        )
+                    }
+                    section(SearchResultFilter.Songs, uiState.musicResults, Song::id) { index, song ->
                         val coverUrl = remember(song.coverArt, song.id) {
                             runCatching {
                                 repository.getCoverArtUrl(song.coverArt ?: song.id)
@@ -338,9 +416,10 @@ fun SearchScreen(
                                 if (uiState.isSelectionMode) {
                                     viewModel.toggleSongSelection(song.id)
                                 } else {
-                                    dismissKeyboard()
-                                    if (exclusions.hides(song)) onExcludedSongSelected(song)
-                                    else onSongSelected(uiState.musicResults, index)
+                                    openResult {
+                                        if (exclusions.hides(song)) onExcludedSongSelected(song)
+                                        else onSongSelected(uiState.musicResults, index)
+                                    }
                                 }
                             },
                             onLongClick = {
@@ -353,18 +432,15 @@ fun SearchScreen(
                             onOverflow = { onSongOverflow(song) },
                         )
                     }
-                    if (uiState.booksEnabled) {
-                        item(key = "audiobooks-header") {
+                    if (uiState.booksEnabled && activeFilter?.isMusic != true &&
+                        (uiState.booksLoading || uiState.booksError != null || uiState.savedBooks)
+                    ) {
+                        item(key = "audiobooks-status") {
                             SearchSourceStatus(stringResource(R.string.search_section_audiobooks), uiState.booksLoading,
                                 uiState.booksError, uiState.savedBooks, viewModel::retryAudiobooks)
                         }
                     }
-                    if (!uiState.isLoading && !uiState.hasResults && uiState.musicError == null && uiState.booksError == null) {
-                        item(key = "empty-search") {
-                            Text(stringResource(R.string.search_no_results), modifier = Modifier.padding(16.dp))
-                        }
-                    }
-                    items(uiState.audiobookResults, key = { book -> book.id }) { book ->
+                    section(SearchResultFilter.Books, uiState.audiobookResults, AbsBook::id) { _, book ->
                         AbsBookListRow(
                             book = book,
                             downloaded = container.offlineLibrary.isAbsBookDownloaded(book.id),
@@ -378,8 +454,7 @@ fun SearchScreen(
                                 if (uiState.isSelectionMode) {
                                     viewModel.toggleBookSelection(book.id)
                                 } else {
-                                    dismissKeyboard()
-                                    onAudiobookSelected(book)
+                                    openResult { onAudiobookSelected(book) }
                                 }
                             },
                             onLongClick = {
@@ -392,10 +467,108 @@ fun SearchScreen(
                             onOverflow = { onAudiobookOverflow(book) },
                         )
                     }
+                    section(SearchResultFilter.Series, uiState.seriesResults, AbsSeries::id) { _, series ->
+                        SoundnavMediaListRow(
+                            title = series.name,
+                            subtitle = series.bookCount.takeIf { it > 0 }?.let { booksCountLabel(it) },
+                            coverUrl = series.coverUrl,
+                            coverKind = CoverArtKind.Book,
+                            density = SoundnavListRowDensity.Search,
+                            onOverflow = { onCollectionOverflow(OverflowTarget.AbsSeriesItem(series)) },
+                            onClick = { openResult { onAudiobookSeriesSelected(series) } },
+                        )
+                    }
+                    section(SearchResultFilter.Authors, uiState.authorResults, AbsAuthor::id) { _, author ->
+                        SoundnavMediaListRow(
+                            title = author.name,
+                            subtitle = author.bookCount.takeIf { it > 0 }?.let { booksCountLabel(it) },
+                            coverUrl = author.imageUrl,
+                            circularCover = true,
+                            density = SoundnavListRowDensity.Search,
+                            onClick = { openResult { onAudiobookAuthorSelected(author) } },
+                        )
+                    }
+                    if (!uiState.isLoading && !uiState.hasResults && uiState.musicError == null && uiState.booksError == null) {
+                        item(key = "empty-search") {
+                            Text(stringResource(R.string.search_no_results), modifier = Modifier.padding(16.dp))
+                        }
+                    }
+                    }
                     }
                     }
                 }
             }
+        }
+    }
+}
+
+private const val COLLECTION_PREVIEW_COUNT = 3
+private const val ITEM_PREVIEW_COUNT = 6
+
+/** One result type: a short preview while all types are shown, everything once it is chosen. */
+private fun <T> LazyListScope.searchResultSection(
+    filter: SearchResultFilter,
+    activeFilter: SearchResultFilter?,
+    results: List<T>,
+    id: (T) -> String,
+    onShowAll: () -> Unit,
+    row: @Composable (Int, T) -> Unit,
+) {
+    if (results.isEmpty() || (activeFilter != null && activeFilter != filter)) return
+    val previewCount = when (filter) {
+        SearchResultFilter.Songs, SearchResultFilter.Books -> ITEM_PREVIEW_COUNT
+        else -> COLLECTION_PREVIEW_COUNT
+    }
+    val shown = if (activeFilter == null) results.take(previewCount) else results
+    if (activeFilter == null) {
+        item(key = "header-${filter.name}") {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .padding(start = 16.dp, end = SoundnavSpacing.Sm),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(filter.labelRes),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                if (results.size > shown.size) {
+                    TextButton(onClick = onShowAll) {
+                        Text("${stringResource(R.string.common_show_all)} (${results.size})")
+                    }
+                }
+            }
+        }
+    }
+    itemsIndexed(shown, key = { _, item -> "${filter.name}-${id(item)}" }) { index, item -> row(index, item) }
+}
+
+@Composable
+private fun SearchResultFilterPills(
+    filters: List<SearchResultFilter>,
+    selected: SearchResultFilter?,
+    onSelected: (SearchResultFilter?) -> Unit,
+) {
+    LazyRow(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        item(key = "all") {
+            FilterSelectionPill(
+                label = stringResource(R.string.library_source_all),
+                selected = selected == null,
+                onClick = { onSelected(null) },
+            )
+        }
+        items(filters, key = { it.name }) { filter ->
+            FilterSelectionPill(
+                label = stringResource(filter.labelRes),
+                selected = selected == filter,
+                onClick = { onSelected(filter) },
+            )
         }
     }
 }
@@ -870,6 +1043,7 @@ fun SearchTopBarField(
     autoFocus: Boolean = false,
     onAutoFocusConsumed: () -> Unit = {},
     style: se.soundnav.app.data.local.SearchFieldStyle? = null,
+    onSearch: () -> Unit = {},
 ) {
     val focusRequester = remember { FocusRequester() }
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -891,6 +1065,10 @@ fun SearchTopBarField(
         focusRequester = focusRequester,
         modifier = modifier.fillMaxHeight(),
         style = style,
+        onSearch = {
+            keyboardController?.hide()
+            onSearch()
+        },
     )
 }
 

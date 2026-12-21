@@ -33,6 +33,8 @@ def parse_strings(text: str) -> dict[str, str]:
         if 'translatable="false"' in m.group(0):
             continue
         out[m.group(1)] = m.group(2)
+    for m in re.finditer(r'<plurals\s+name="([^"]+)">(.*?)</plurals>', text, re.DOTALL):
+        out[m.group(1)] = m.group(2)
     return out
 
 

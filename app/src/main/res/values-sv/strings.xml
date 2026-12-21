@@ -94,8 +94,6 @@
     <string name="library_search_all">Sök musik</string>
     <string name="library_search_no_results">Inga träffar</string>
     <string name="pull_search_hint">Dra ner längst upp på sidan för att söka.</string>
-    <string name="library_songs_count">%d låtar</string>
-    <string name="library_albums_count">%d album</string>
     <string name="library_owner">av %1$s</string>
     <string name="library_updated">Uppdaterad %1$s</string>
     <string name="library_empty">Inga spellistor ännu. Tryck för att försöka igen.</string>
@@ -511,7 +509,6 @@
     <string name="series_delete_message">Ta bort “%1$s”? Böckerna finns kvar i biblioteket.</string>
     <string name="series_delete_deleting">Tar bort…</string>
     <string name="playlist_track_not_found">Hittades inte lokalt</string>
-    <string name="playlist_song_count">%1$d låtar</string>
     <string name="playlist_song_count_with_missing">%1$d låtar · %2$d saknas</string>
     <string name="item_actions_menu">Fler alternativ</string>
     <string name="item_action_add_to_queue">Lägg till i kön</string>
@@ -620,7 +617,6 @@
     <string name="audiobooks_empty_author_content">Inga böcker eller serier hittades för den här författaren</string>
     <string name="audiobooks_author_books">Böcker</string>
     <string name="audiobooks_author_series">Serier</string>
-    <string name="audiobooks_books_count">%d böcker</string>
     <string name="audiobooks_setup_title">Audiobookshelf är inte konfigurerat</string>
     <string name="audiobooks_setup_hint">Lägg till en Audiobookshelf-server i Inställningar för att bläddra bland ljudböcker.</string>
     <string name="audiobooks_open_settings">Öppna Inställningar</string>
@@ -1221,6 +1217,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v15000_title">Version 1.5.0</string>
+    <string name="changelog_v15000_body">- Sök hittar artister, album, spellistor, serier och författare, med knappar för att visa en typ i taget. Bara sökningar du använder sparas i historiken.\n- Kön har en egen panel med omslag: dra för att ändra ordning, svep för att ta bort och ångra.\n- Välj uppspelningshastighet med ett reglage, från 0,5x till 3x.\n- Sovtimern visar tiden som är kvar. Lägg till fem minuter eller välj en egen tid.\n- Håll in ett kort på startsidan för att öppna dess meny, och tryck på Visa alla för att se mer av en sektion. Låtmenyn kan öppna albumet och artisten.\n- Dra ner helskärmsspelaren för att stänga den och svep på omslaget för att byta låt.\n- Minispelaren hoppar bakåt och framåt i ljudböcker. Kapitlen finns i helskärmsspelaren.\n- Liggande läge och surfplattor: flikarna ligger på sidan och spelaren visar omslaget bredvid knapparna.\n- Låttexter med tidsangivelser följer låten. Tryck på en rad för att hoppa dit.\n- Större knappar ovanför bibliotekets listor, med vald sortering i text.\n- Rätt singular och plural på alla språk, och flera texter som alltid visades på engelska är översatta.</string>
     <string name="changelog_v14290_title">Version 1.4.29</string>
     <string name="changelog_v14290_body">- Fortsätt på en annan enhet: Soundnav sparar musikkön på din Navidrome-server. När du öppnar appen på en annan enhet visas en banner som erbjuder att fortsätta låten där du slutade.\n- Samma sak fungerar för ljudböcker: om du senast lyssnade på en annan enhet erbjuder Soundnav att fortsätta därifrån.\n- Stäng av det under Inställningar → Musik och Inställningar → Ljudböcker.</string>
     <string name="changelog_v14280_title">Version 1.4.28</string>
@@ -1373,4 +1371,25 @@
     <string name="playlist_rematch_done">Kontrollerade om saknade låtar finns</string>
     <string name="playlist_youtube_source">Öppna på YouTube</string>
     <string name="playlist_youtube_unavailable">YouTube-spåret är otillgängligt</string>
+    <string name="common_undo">Ångra</string>
+    <string name="common_show_all">Visa alla</string>
+    <string name="player_queue_removed">Borttagen från kön</string>
+    <string name="player_queue_reorder">Dra för att ändra ordning</string>
+    <string name="player_paused">Pausad</string>
+    <string name="sleep_timer_custom">Egen tid</string>
+    <string name="item_action_open_album">Öppna album</string>
+    <string name="playlist_name_label">Namn</string>
+    <string name="playlist_rename_title">Byt namn på spellista</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d låt</item>
+        <item quantity="other">%1$d låtar</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="other">%1$d album</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d bok</item>
+        <item quantity="other">%1$d böcker</item>
+    </plurals>
 </resources>

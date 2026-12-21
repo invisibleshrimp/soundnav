@@ -28,20 +28,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -93,7 +89,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import se.soundnav.app.R
-import se.soundnav.app.data.audiobookshelf.AbsChapter
 import se.soundnav.app.data.local.MiniPlayerPlayButtonStyle
 import se.soundnav.app.data.local.MiniPlayerStyle
 import se.soundnav.app.data.local.PlayerColorMode
@@ -125,8 +120,9 @@ fun SoundnavMiniPlayer(
     onPlayPause: () -> Unit,
     onSkipPrevious: () -> Unit,
     onSkipNext: () -> Unit,
-    chapters: List<AbsChapter> = emptyList(),
-    onChapterSelected: (AbsChapter) -> Unit = {},
+    skipBackSeconds: Int = 10,
+    skipForwardSeconds: Int = 10,
+    onSeekRelative: (Long) -> Unit = {},
     docked: Boolean,
     onDockedChange: (Boolean) -> Unit,
     style: MiniPlayerStyle = MiniPlayerStyle.FLOATING,
@@ -138,8 +134,6 @@ fun SoundnavMiniPlayer(
     modifier: Modifier = Modifier,
 ) {
     if (!uiState.hasActiveTrack) return
-    var showChapters by remember { mutableStateOf(false) }
-
     val joined = joinedContentColor != null
     val canDock = style != MiniPlayerStyle.JOINED
     val isFloating = style == MiniPlayerStyle.FLOATING
@@ -380,8 +374,9 @@ fun SoundnavMiniPlayer(
                     onPlayPauseHaptic = triggerTapHaptic,
                     onSkipPrevious = onSkipPrevious,
                     onSkipNext = onSkipNext,
-                    chaptersAvailable = chapters.isNotEmpty() && uiState.currentTrackId?.startsWith("abs:") == true,
-                    onOpenChapters = { showChapters = true },
+                    skipBackSeconds = skipBackSeconds,
+                    skipForwardSeconds = skipForwardSeconds,
+                    onSeekRelative = onSeekRelative,
                     onGestureHintDismissed = onGestureHintDismissed,
                 )
             }
@@ -419,26 +414,6 @@ fun SoundnavMiniPlayer(
         }
 
     }
-    if (showChapters) {
-        ModalBottomSheet(onDismissRequest = { showChapters = false }) {
-            Text(
-                stringResource(R.string.player_chapters),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
-            )
-            androidx.compose.foundation.lazy.LazyColumn(modifier = Modifier.height(420.dp)) {
-                items(chapters.size) { index ->
-                    val chapter = chapters[index]
-                    TextButton(onClick = {
-                        onChapterSelected(chapter)
-                        showChapters = false
-                    }, modifier = Modifier.fillMaxWidth()) {
-                        Text(chapter.title.ifBlank { "${index + 1}" })
-                    }
-                }
-            }
-        }
-    }
 }
 
 @Composable
@@ -456,8 +431,9 @@ private fun ExpandedMiniPlayerContent(
     onPlayPauseHaptic: () -> Unit,
     onSkipPrevious: () -> Unit,
     onSkipNext: () -> Unit,
-    chaptersAvailable: Boolean,
-    onOpenChapters: () -> Unit,
+    skipBackSeconds: Int,
+    skipForwardSeconds: Int,
+    onSeekRelative: (Long) -> Unit,
     onGestureHintDismissed: () -> Unit,
 ) {
     val isDarkTheme = LocalSoundnavColors.current.isDark
@@ -628,23 +604,26 @@ private fun ExpandedMiniPlayerContent(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (chaptersAvailable) {
-                    IconButton(onClick = onOpenChapters, modifier = Modifier.size(SoundnavIconSize.Touch)) {
+                // Books jump a few seconds; chapters live in the full player where there is room.
+                val isAudiobook = uiState.currentTrackId?.startsWith("abs:") == true
+                IconButton(
+                    onClick = if (isAudiobook) {
+                        { onSeekRelative(-skipBackSeconds * 1_000L) }
+                    } else {
+                        onSkipPrevious
+                    },
+                    modifier = Modifier.size(SoundnavIconSize.Touch),
+                ) {
+                    if (isAudiobook) {
+                        SkipIntervalIcon(skipBackSeconds, forward = false, tint = primaryContent, size = 26.dp)
+                    } else {
                         Icon(
-                            Icons.Default.AutoStories,
-                            contentDescription = stringResource(R.string.player_chapters),
+                            imageVector = Icons.Default.SkipPrevious,
+                            contentDescription = stringResource(R.string.player_skip_previous),
                             tint = primaryContent,
-                            modifier = Modifier.size(22.dp),
+                            modifier = Modifier.size(24.dp),
                         )
                     }
-                }
-                IconButton(onClick = onSkipPrevious, modifier = Modifier.size(SoundnavIconSize.Touch)) {
-                    Icon(
-                        imageVector = Icons.Default.SkipPrevious,
-                        contentDescription = stringResource(R.string.player_skip_previous),
-                        tint = primaryContent,
-                        modifier = Modifier.size(24.dp),
-                    )
                 }
                 IconButton(
                     onClick = {
@@ -668,13 +647,24 @@ private fun ExpandedMiniPlayerContent(
                         modifier = Modifier.size(28.dp),
                     )
                 }
-                IconButton(onClick = onSkipNext, modifier = Modifier.size(SoundnavIconSize.Touch)) {
-                    Icon(
-                        imageVector = Icons.Default.SkipNext,
-                        contentDescription = stringResource(R.string.player_skip_next),
-                        tint = primaryContent,
-                        modifier = Modifier.size(24.dp),
-                    )
+                IconButton(
+                    onClick = if (isAudiobook) {
+                        { onSeekRelative(skipForwardSeconds * 1_000L) }
+                    } else {
+                        onSkipNext
+                    },
+                    modifier = Modifier.size(SoundnavIconSize.Touch),
+                ) {
+                    if (isAudiobook) {
+                        SkipIntervalIcon(skipForwardSeconds, forward = true, tint = primaryContent, size = 26.dp)
+                    } else {
+                        Icon(
+                            imageVector = Icons.Default.SkipNext,
+                            contentDescription = stringResource(R.string.player_skip_next),
+                            tint = primaryContent,
+                            modifier = Modifier.size(24.dp),
+                        )
+                    }
                 }
             }
         }

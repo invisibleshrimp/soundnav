@@ -85,8 +85,6 @@
     <string name="library_search_all">Pesquisar música</string>
     <string name="library_search_no_results">Sem correspondências</string>
     <string name="pull_search_hint">Puxe para baixo na parte superior da página para pesquisar.</string>
-    <string name="library_songs_count">%d músicas</string>
-    <string name="library_albums_count">%d álbuns</string>
     <string name="library_owner">por %1$s</string>
     <string name="library_updated">Atualizado %1$s</string>
     <string name="library_empty">Ainda sem listas de reprodução. Toque para tentar novamente.</string>
@@ -376,7 +374,6 @@
     <string name="series_delete_message">Eliminar “%1$s”? Os livros permanecerão na sua biblioteca.</string>
     <string name="series_delete_deleting">A eliminar…</string>
     <string name="playlist_track_not_found">Não encontrado localmente</string>
-    <string name="playlist_song_count">%1$d músicas</string>
     <string name="playlist_song_count_with_missing">%1$d músicas · %2$d não encontradas</string>
     <string name="item_actions_menu">Mais opções</string>
     <string name="item_action_add_to_queue">Adicionar à fila de reprodução</string>
@@ -484,7 +481,6 @@
     <string name="audiobooks_empty_author_content">Nenhum livro ou série encontrado para este autor</string>
     <string name="audiobooks_author_books">Livros</string>
     <string name="audiobooks_author_series">Séries</string>
-    <string name="audiobooks_books_count">%d livros</string>
     <string name="audiobooks_setup_title">Audiobookshelf não configurado</string>
     <string name="audiobooks_setup_hint">Adicione um servidor Audiobookshelf nas Definições para navegar em audiolivros.</string>
     <string name="audiobooks_open_settings">Abrir Definições</string>
@@ -1274,4 +1270,28 @@
     <string name="playlist_rematch_done">Faixas em falta verificadas</string>
     <string name="playlist_youtube_source">Abrir no YouTube</string>
     <string name="playlist_youtube_unavailable">Faixa do YouTube indisponível</string>
+    <string name="common_undo">Anular</string>
+    <string name="common_show_all">Mostrar tudo</string>
+    <string name="player_queue_removed">Removida da fila</string>
+    <string name="player_queue_reorder">Arraste para reordenar</string>
+    <string name="player_paused">Em pausa</string>
+    <string name="sleep_timer_custom">Tempo personalizado</string>
+    <string name="item_action_open_album">Abrir álbum</string>
+    <string name="playlist_name_label">Nome</string>
+    <string name="playlist_rename_title">Mudar o nome da playlist</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d música</item>
+        <item quantity="many">%1$d de músicas</item>
+        <item quantity="other">%1$d músicas</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d álbum</item>
+        <item quantity="many">%1$d de álbuns</item>
+        <item quantity="other">%1$d álbuns</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d livro</item>
+        <item quantity="many">%1$d de livros</item>
+        <item quantity="other">%1$d livros</item>
+    </plurals>
 </resources>

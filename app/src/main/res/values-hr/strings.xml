@@ -85,8 +85,6 @@
     <string name="library_search_all">Pretraži glazbu</string>
     <string name="library_search_no_results">Nema podudaranja</string>
     <string name="pull_search_hint">Povucite prema dolje na vrhu stranice za pretraživanje.</string>
-    <string name="library_songs_count">%d pjesama</string>
-    <string name="library_albums_count">%d albuma</string>
     <string name="library_owner">od %1$s</string>
     <string name="library_updated">Ažurirano %1$s</string>
     <string name="library_empty">Još nema popisa za reprodukciju. Dodirnite za ponovni pokušaj.</string>
@@ -375,7 +373,6 @@
     <string name="series_delete_message">Izbrisati “%1$s”? Knjige će ostati u knjižnici.</string>
     <string name="series_delete_deleting">Brisanje…</string>
     <string name="playlist_track_not_found">Nije pronađeno lokalno</string>
-    <string name="playlist_song_count">%1$d pjesama</string>
     <string name="playlist_song_count_with_missing">%1$d pjesama · nije pronađeno: %2$d</string>
     <string name="item_actions_menu">Više opcija</string>
     <string name="item_action_add_to_queue">Dodaj u red reprodukcije</string>
@@ -483,7 +480,6 @@
     <string name="audiobooks_empty_author_content">Nema pronađenih knjiga ili serija za ovog autora</string>
     <string name="audiobooks_author_books">Knjige</string>
     <string name="audiobooks_author_series">Serije</string>
-    <string name="audiobooks_books_count">%d knjiga</string>
     <string name="audiobooks_setup_title">Audiobookshelf nije konfiguriran</string>
     <string name="audiobooks_setup_hint">Dodajte poslužitelj Audiobookshelf u Postavkama za pregledavanje audioknjiga.</string>
     <string name="audiobooks_open_settings">Otvori postavke</string>
@@ -1274,4 +1270,28 @@
     <string name="playlist_rematch_done">Provjerene su pjesme koje nedostaju</string>
     <string name="playlist_youtube_source">Otvori na YouTubeu</string>
     <string name="playlist_youtube_unavailable">Pjesma s YouTubea nije dostupna</string>
+    <string name="common_undo">Poništi</string>
+    <string name="common_show_all">Prikaži sve</string>
+    <string name="player_queue_removed">Uklonjeno iz reda</string>
+    <string name="player_queue_reorder">Povucite za promjenu redoslijeda</string>
+    <string name="player_paused">Pauzirano</string>
+    <string name="sleep_timer_custom">Prilagođeno vrijeme</string>
+    <string name="item_action_open_album">Otvori album</string>
+    <string name="playlist_name_label">Naziv</string>
+    <string name="playlist_rename_title">Preimenuj popis</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d pjesma</item>
+        <item quantity="few">%1$d pjesme</item>
+        <item quantity="other">%1$d pjesama</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="few">%1$d albuma</item>
+        <item quantity="other">%1$d albuma</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d knjiga</item>
+        <item quantity="few">%1$d knjige</item>
+        <item quantity="other">%1$d knjiga</item>
+    </plurals>
 </resources>

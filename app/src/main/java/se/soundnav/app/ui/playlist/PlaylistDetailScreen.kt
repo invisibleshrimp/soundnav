@@ -73,6 +73,7 @@ import se.soundnav.app.ui.common.HeroGlassIconButton
 import se.soundnav.app.ui.common.OverflowTarget
 import se.soundnav.app.ui.common.SoundnavListRowDensity
 import se.soundnav.app.ui.common.SoundnavMediaListRow
+import se.soundnav.app.ui.common.songsCountLabel
 import se.soundnav.app.ui.player.LocalMiniPlayerOverlap
 import se.soundnav.app.ui.theme.DownloadedGreen
 import se.soundnav.app.ui.theme.LocalSoundnavColors
@@ -195,7 +196,7 @@ fun PlaylistDetailScreen(
                     val missingCount = visibleRows.count { it is PlaylistRow.Missing }
                     CollapsingCollectionHeroScaffold(
                         modifier = Modifier.fillMaxSize(),
-                        title = uiState.name.ifBlank { "Playlist" },
+                        title = uiState.name.ifBlank { stringResource(R.string.search_explore_type_playlist) },
                         coverImageUrl = uiState.coverArtUrl,
                         subtitle = if (missingCount > 0) {
                             stringResource(
@@ -204,7 +205,7 @@ fun PlaylistDetailScreen(
                                 missingCount,
                             )
                         } else {
-                            stringResource(R.string.playlist_song_count, playableSongs.size)
+                            songsCountLabel(playableSongs.size)
                         },
                         showPlay = playableSongs.isNotEmpty(),
                         showShuffle = playableSongs.isNotEmpty(),
@@ -502,24 +503,24 @@ fun PlaylistDetailScreen(
     if (uiState.showRenameDialog) {
         AlertDialog(
             onDismissRequest = viewModel::dismissRenameDialog,
-            title = { Text("Rename playlist") },
+            title = { Text(stringResource(R.string.playlist_rename_title)) },
             text = {
                 OutlinedTextField(
                     value = renameDraft,
                     onValueChange = { renameDraft = it },
                     singleLine = true,
-                    label = { Text("Name") },
+                    label = { Text(stringResource(R.string.playlist_name_label)) },
                     modifier = Modifier.fillMaxWidth(),
                 )
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.rename(renameDraft) }) {
-                    Text("Save")
+                    Text(stringResource(R.string.common_save))
                 }
             },
             dismissButton = {
                 TextButton(onClick = viewModel::dismissRenameDialog) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.common_cancel))
                 }
             },
         )
@@ -529,7 +530,7 @@ fun PlaylistDetailScreen(
         BottomMenuSheet(
             onDismiss = viewModel::dismissAddSongs,
             bottomBarVisible = true,
-            title = "Add songs",
+            title = stringResource(R.string.playlist_add_song),
         ) {
             Column(
                 modifier = Modifier
@@ -544,7 +545,7 @@ fun PlaylistDetailScreen(
                     onValueChange = viewModel::updateSearchQuery,
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    label = { Text("Search library") },
+                    label = { Text(stringResource(R.string.library_search_songs)) },
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 if (uiState.isSearching) {

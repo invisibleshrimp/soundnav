@@ -2,9 +2,11 @@ package se.soundnav.app.ui.home
 
 import android.content.Context
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -108,7 +110,11 @@ import se.soundnav.app.ui.audiobooks.currentChapterAt
 import se.soundnav.app.ui.audiobooks.currentPlaybackSeconds
 import se.soundnav.app.ui.audiobooks.remainingTimeSeconds
 import se.soundnav.app.ui.audiobooks.toRemainingDurationParts
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import se.soundnav.app.ui.common.CoverArtKind
+import se.soundnav.app.ui.common.LocalSoundnavHaptics
+import se.soundnav.app.ui.common.OverflowTarget
+import se.soundnav.app.ui.common.booksCountLabel
 import se.soundnav.app.ui.common.ErrorStateContent
 import se.soundnav.app.ui.common.HomeSkeletonPlaceholder
 import se.soundnav.app.ui.common.ReportScrollToTop
@@ -158,6 +164,8 @@ fun HomeScreen(
     onPlayAudiobook: (AbsBook) -> Unit = {},
     onAudiobookSeriesSelected: (AbsSeries) -> Unit = {},
     onAudiobookAuthorSelected: (AbsAuthor) -> Unit = {},
+    onOverflow: (OverflowTarget) -> Unit = {},
+    onShowAll: (HomeSectionId) -> Unit = {},
     onMessage: (String) -> Unit = {},
     refreshToken: Int = 0,
     onRefreshAudiobooks: suspend () -> Unit = {},
@@ -419,6 +427,8 @@ fun HomeScreen(
                             onAudiobookSeriesSelected = onAudiobookSeriesSelected,
                             onAudiobookAuthorSelected = onAudiobookAuthorSelected,
                             onAlbumSelected = onAlbumSelected,
+                            onOverflow = onOverflow,
+                            onShowAll = onShowAll,
                             pinnedSection = { entry ->
                                 PinnedHomeSection(
                                     entry = entry,
@@ -427,6 +437,7 @@ fun HomeScreen(
                                     currentTrackId = currentTrackId,
                                     isPlaying = isPlaying,
                                     onOpen = { onOpenPinnedSection(entry) },
+                                    onOverflow = onOverflow,
                                     onPlaySongs = { songs, index ->
                                         dismissKeyboard()
                                         onSongSelected(songs, index, entry.pin?.title.orEmpty())
@@ -500,6 +511,8 @@ private fun LazyListScope.homeFeedSections(
     onAudiobookSeriesSelected: (AbsSeries) -> Unit,
     onAudiobookAuthorSelected: (AbsAuthor) -> Unit,
     onAlbumSelected: (Album) -> Unit,
+    onOverflow: (OverflowTarget) -> Unit,
+    onShowAll: (HomeSectionId) -> Unit,
     pinnedSection: @Composable (HomeSectionEntry) -> Unit,
 ) {
     sections.forEach { entry ->
@@ -551,6 +564,7 @@ private fun LazyListScope.homeFeedSections(
                                     dismissKeyboard()
                                     onSongSelected(songs, index, title)
                                 },
+                                onLongClick = { onOverflow(OverflowTarget.SongItem(song)) },
                             )
                         }
                     }
@@ -572,6 +586,7 @@ private fun LazyListScope.homeFeedSections(
                             items = feed.liked,
                             itemLimit = entry.displayedItemLimit,
                             itemKey = { _, song -> "liked-${song.id}" },
+                            onShowAll = { onShowAll(entry.id) },
                         ) { index, song ->
                             MediaCard(
                                 title = song.displayTitle,
@@ -588,6 +603,7 @@ private fun LazyListScope.homeFeedSections(
                                         context.getString(R.string.home_playing_liked),
                                     )
                                 },
+                                onLongClick = { onOverflow(OverflowTarget.SongItem(song)) },
                             )
                         }
                     }
@@ -609,6 +625,7 @@ private fun LazyListScope.homeFeedSections(
                             items = feed.recentlyAddedSongs,
                             itemLimit = entry.displayedItemLimit,
                             itemKey = { _, song -> "added-song-${song.id}" },
+                            onShowAll = { onShowAll(entry.id) },
                         ) { index, song ->
                             MediaCard(
                                 title = song.displayTitle,
@@ -625,6 +642,7 @@ private fun LazyListScope.homeFeedSections(
                                         context.getString(R.string.home_playing_added_songs),
                                     )
                                 },
+                                onLongClick = { onOverflow(OverflowTarget.SongItem(song)) },
                             )
                         }
                     }
@@ -646,6 +664,7 @@ private fun LazyListScope.homeFeedSections(
                             items = feed.recentlyPlayedSongs,
                             itemLimit = entry.displayedItemLimit,
                             itemKey = { _, song -> "played-song-${song.id}" },
+                            onShowAll = { onShowAll(entry.id) },
                         ) { index, song ->
                             MediaCard(
                                 title = song.displayTitle,
@@ -662,6 +681,7 @@ private fun LazyListScope.homeFeedSections(
                                         context.getString(R.string.home_playing_played_songs),
                                     )
                                 },
+                                onLongClick = { onOverflow(OverflowTarget.SongItem(song)) },
                             )
                         }
                     }
@@ -683,6 +703,7 @@ private fun LazyListScope.homeFeedSections(
                             items = feed.favorites,
                             itemLimit = entry.displayedItemLimit,
                             itemKey = { _, item -> "fav-${item.id}" },
+                            onShowAll = { onShowAll(entry.id) },
                         ) { _, album ->
                             MediaCard(
                                 title = album.displayTitle,
@@ -690,6 +711,7 @@ private fun LazyListScope.homeFeedSections(
                                 imageUrl = repository.getCoverArtUrl(album.coverArt ?: album.id),
                                 enabled = !isEditMode,
                                 onClick = { onAlbumSelected(album) },
+                                onLongClick = { onOverflow(OverflowTarget.AlbumItem(album)) },
                             )
                         }
                     }
@@ -711,6 +733,7 @@ private fun LazyListScope.homeFeedSections(
                             items = feed.topRated,
                             itemLimit = entry.displayedItemLimit,
                             itemKey = { _, item -> "top-${item.id}" },
+                            onShowAll = { onShowAll(entry.id) },
                         ) { _, album ->
                             MediaCard(
                                 title = album.displayTitle,
@@ -718,6 +741,7 @@ private fun LazyListScope.homeFeedSections(
                                 imageUrl = repository.getCoverArtUrl(album.coverArt ?: album.id),
                                 enabled = !isEditMode,
                                 onClick = { onAlbumSelected(album) },
+                                onLongClick = { onOverflow(OverflowTarget.AlbumItem(album)) },
                             )
                         }
                     }
@@ -739,6 +763,7 @@ private fun LazyListScope.homeFeedSections(
                             items = feed.recentlyAdded,
                             itemLimit = entry.displayedItemLimit,
                             itemKey = { _, item -> "added-${item.id}" },
+                            onShowAll = { onShowAll(entry.id) },
                         ) { _, album ->
                             MediaCard(
                                 title = album.displayTitle,
@@ -746,6 +771,7 @@ private fun LazyListScope.homeFeedSections(
                                 imageUrl = repository.getCoverArtUrl(album.coverArt ?: album.id),
                                 enabled = !isEditMode,
                                 onClick = { onAlbumSelected(album) },
+                                onLongClick = { onOverflow(OverflowTarget.AlbumItem(album)) },
                             )
                         }
                     }
@@ -767,6 +793,7 @@ private fun LazyListScope.homeFeedSections(
                             items = feed.recentlyPlayed,
                             itemLimit = entry.displayedItemLimit,
                             itemKey = { _, item -> "played-${item.id}" },
+                            onShowAll = { onShowAll(entry.id) },
                         ) { _, album ->
                             MediaCard(
                                 title = album.displayTitle,
@@ -774,6 +801,7 @@ private fun LazyListScope.homeFeedSections(
                                 imageUrl = repository.getCoverArtUrl(album.coverArt ?: album.id),
                                 enabled = !isEditMode,
                                 onClick = { onAlbumSelected(album) },
+                                onLongClick = { onOverflow(OverflowTarget.AlbumItem(album)) },
                             )
                         }
                     }
@@ -807,6 +835,7 @@ private fun LazyListScope.homeFeedSections(
                                         dismissKeyboard()
                                         onAudiobookSelected(book)
                                     },
+                                    onLongClick = { onOverflow(OverflowTarget.AbsBookItem(book)) },
                                 )
                             } else {
                                 HomeSection(
@@ -829,6 +858,7 @@ private fun LazyListScope.homeFeedSections(
                                             dismissKeyboard()
                                             onPlayAudiobook(item)
                                         },
+                                        onLongClick = { onOverflow(OverflowTarget.AbsBookItem(item)) },
                                     )
                                 }
                             }
@@ -852,6 +882,7 @@ private fun LazyListScope.homeFeedSections(
                             items = feed.recentlyAddedAudiobooks,
                             itemLimit = entry.displayedItemLimit,
                             itemKey = { _, item -> "audiobook-${item.id}" },
+                            onShowAll = { onShowAll(entry.id) },
                         ) { _, book ->
                             MediaCard(
                                 title = book.title,
@@ -869,6 +900,7 @@ private fun LazyListScope.homeFeedSections(
                                     dismissKeyboard()
                                     onAudiobookSelected(book)
                                 },
+                                onLongClick = { onOverflow(OverflowTarget.AbsBookItem(book)) },
                             )
                         }
                     }
@@ -890,19 +922,18 @@ private fun LazyListScope.homeFeedSections(
                             items = feed.recentlyAddedSeries,
                             itemLimit = entry.displayedItemLimit,
                             itemKey = { _, item -> "series-${item.id}" },
+                            onShowAll = { onShowAll(entry.id) },
                         ) { _, series ->
                             MediaCard(
                                 title = series.name,
-                                subtitle = stringResource(
-                                    R.string.audiobooks_books_count,
-                                    series.bookCount,
-                                ),
+                                subtitle = booksCountLabel(series.bookCount),
                                 imageUrl = series.coverUrl,
                                 progress = series.playProgress,
                                 isFinished = series.isFinished,
                                 enabled = !isEditMode,
                                 coverKind = CoverArtKind.Book,
                                 onClick = { onAudiobookSeriesSelected(series) },
+                                onLongClick = { onOverflow(OverflowTarget.AbsSeriesItem(series)) },
                             )
                         }
                     }
@@ -924,13 +955,11 @@ private fun LazyListScope.homeFeedSections(
                             items = feed.newestAuthors,
                             itemLimit = entry.displayedItemLimit,
                             itemKey = { _, item -> "author-${item.id}" },
+                            onShowAll = { onShowAll(entry.id) },
                         ) { _, author ->
                             MediaCard(
                                 title = author.name,
-                                subtitle = stringResource(
-                                    R.string.audiobooks_books_count,
-                                    author.bookCount,
-                                ),
+                                subtitle = booksCountLabel(author.bookCount),
                                 imageUrl = author.imageUrl,
                                 enabled = !isEditMode,
                                 coverKind = CoverArtKind.Person,
@@ -1127,6 +1156,7 @@ internal fun <T> HomeSection(
     itemKey: (Int, T) -> String,
     itemLimit: Int? = null,
     onOpen: (() -> Unit)? = null,
+    onShowAll: (() -> Unit)? = null,
     content: @Composable (Int, T) -> Unit,
 ) {
     val displayedItems = if (itemLimit == null) items else items.take(itemLimit)
@@ -1138,6 +1168,8 @@ internal fun <T> HomeSection(
             Text(text = title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
             if (onOpen != null) {
                 TextButton(onClick = onOpen) { Text(stringResource(R.string.home_section_open_pin)) }
+            } else if (onShowAll != null) {
+                TextButton(onClick = onShowAll) { Text(stringResource(R.string.common_show_all)) }
             }
         }
         CompositionLocalProvider(LocalHomeSectionLayout provides layout) {
@@ -1178,6 +1210,7 @@ internal fun <T> HomeSection(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun LastPlayedAudiobookSection(
     detail: AbsBookDetail,
@@ -1187,7 +1220,9 @@ private fun LastPlayedAudiobookSection(
     enabled: Boolean = true,
     onPlay: () -> Unit,
     onDetails: () -> Unit,
+    onLongClick: () -> Unit = {},
 ) {
+    val haptics = LocalSoundnavHaptics.current
     val book = detail.book
     val displayProgress = book.playProgress?.coerceIn(0f, 1f)?.takeIf { value ->
         !book.isFinished &&
@@ -1250,7 +1285,13 @@ private fun LastPlayedAudiobookSection(
                 .background(cardBackground)
                 .then(
                     if (enabled) {
-                        Modifier.clickable(onClick = onDetails)
+                        Modifier.combinedClickable(
+                            onClick = onDetails,
+                            onLongClick = {
+                                haptics.perform(HapticFeedbackType.LongPress)
+                                onLongClick()
+                            },
+                        )
                     } else {
                         Modifier
                     },
@@ -1494,6 +1535,7 @@ private fun buildContinueSecondaryInfoLine(
     return listOfNotNull(narratorLabel, seriesLabel).joinToString(" · ").takeIf { it.isNotBlank() }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun MediaCard(
     title: String,
@@ -1507,7 +1549,15 @@ internal fun MediaCard(
     enabled: Boolean = true,
     coverKind: CoverArtKind = CoverArtKind.Music,
     onClick: () -> Unit,
+    onLongClick: (() -> Unit)? = null,
 ) {
+    val haptics = LocalSoundnavHaptics.current
+    val longClick: (() -> Unit)? = onLongClick?.let { open ->
+        {
+            haptics.perform(HapticFeedbackType.LongPress)
+            open()
+        }
+    }
     if (LocalHomeSectionLayout.current == HomeSectionLayout.CompactList) {
         SoundnavMediaListRow(
             title = title,
@@ -1523,6 +1573,7 @@ internal fun MediaCard(
             isPlaying = isPlaying,
             enabled = enabled,
             onClick = onClick,
+            onLongClick = longClick,
         )
         return
     }
@@ -1533,7 +1584,7 @@ internal fun MediaCard(
             .width(cardWidth)
             .then(
                 if (enabled) {
-                    Modifier.clickable(onClick = onClick)
+                    Modifier.combinedClickable(onClick = onClick, onLongClick = longClick)
                 } else {
                     Modifier
                 },

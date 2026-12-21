@@ -25,7 +25,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import se.soundnav.app.R
 import se.soundnav.app.data.local.NowPlayingIndicatorStyle
 import se.soundnav.app.ui.theme.LocalAppearanceOptions
 import se.soundnav.app.ui.theme.LocalNowPlayingIndicatorStyle
@@ -100,7 +102,7 @@ fun NowPlayingIndicator(
         Box(modifier = borderedModifier, contentAlignment = Alignment.Center) {
             Icon(
                 imageVector = Icons.Default.PlayArrow,
-                contentDescription = "Paused",
+                contentDescription = stringResource(R.string.player_paused),
                 tint = color,
                 modifier = Modifier.size(14.dp),
             )

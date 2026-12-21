@@ -85,8 +85,6 @@
     <string name="library_search_all">Hae musiikkia</string>
     <string name="library_search_no_results">Ei osumia</string>
     <string name="pull_search_hint">Hae vetämällä alas sivun yläreunasta.</string>
-    <string name="library_songs_count">%d kappaletta</string>
-    <string name="library_albums_count">%d albumia</string>
     <string name="library_owner">tekijä %1$s</string>
     <string name="library_updated">Päivitetty %1$s</string>
     <string name="library_empty">Ei vielä soittolistoja. Napauta yrittääksesi uudelleen.</string>
@@ -376,7 +374,6 @@
     <string name="series_delete_message">Poistetaanko “%1$s”? Kirjat jäävät kirjastoosi.</string>
     <string name="series_delete_deleting">Poistetaan…</string>
     <string name="playlist_track_not_found">Ei löytynyt paikallisesti</string>
-    <string name="playlist_song_count">%1$d kappaletta</string>
     <string name="playlist_song_count_with_missing">%1$d kappaletta · %2$d ei löytynyt</string>
     <string name="item_actions_menu">Lisää vaihtoehtoja</string>
     <string name="item_action_add_to_queue">Lisää toistojonoon</string>
@@ -484,7 +481,6 @@
     <string name="audiobooks_empty_author_content">Tälle kirjailijalle ei löytynyt kirjoja tai sarjoja</string>
     <string name="audiobooks_author_books">Kirjat</string>
     <string name="audiobooks_author_series">Sarjat</string>
-    <string name="audiobooks_books_count">%d kirjaa</string>
     <string name="audiobooks_setup_title">Audiobookshelfia ei ole määritetty</string>
     <string name="audiobooks_setup_hint">Lisää Audiobookshelf-palvelin Asetuksissa selataksesi äänikirjoja.</string>
     <string name="audiobooks_open_settings">Avaa asetukset</string>
@@ -1274,4 +1270,25 @@
     <string name="playlist_rematch_done">Puuttuvat kappaleet tarkistettu</string>
     <string name="playlist_youtube_source">Avaa YouTubessa</string>
     <string name="playlist_youtube_unavailable">YouTube-kappale ei ole saatavilla</string>
+    <string name="common_undo">Kumoa</string>
+    <string name="common_show_all">Näytä kaikki</string>
+    <string name="player_queue_removed">Poistettu jonosta</string>
+    <string name="player_queue_reorder">Järjestä vetämällä</string>
+    <string name="player_paused">Keskeytetty</string>
+    <string name="sleep_timer_custom">Oma aika</string>
+    <string name="item_action_open_album">Avaa albumi</string>
+    <string name="playlist_name_label">Nimi</string>
+    <string name="playlist_rename_title">Nimeä soittolista uudelleen</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d kappale</item>
+        <item quantity="other">%1$d kappaletta</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d albumi</item>
+        <item quantity="other">%1$d albumia</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d kirja</item>
+        <item quantity="other">%1$d kirjaa</item>
+    </plurals>
 </resources>

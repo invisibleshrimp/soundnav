@@ -30,6 +30,7 @@ import se.soundnav.app.data.local.HomeSectionId
 import se.soundnav.app.data.network.model.Song
 import se.soundnav.app.ui.audiobooks.remainingTimeSeconds
 import se.soundnav.app.ui.common.CoverArtKind
+import se.soundnav.app.ui.common.OverflowTarget
 import se.soundnav.app.ui.common.isAudiobookTrackForBook
 import se.soundnav.app.ui.theme.SoundnavSpacing
 
@@ -46,6 +47,7 @@ internal fun PinnedHomeSection(
     currentTrackId: String?,
     isPlaying: Boolean,
     onOpen: () -> Unit,
+    onOverflow: (OverflowTarget) -> Unit,
     onPlaySongs: (List<Song>, Int) -> Unit,
     onOpenBook: (AbsBook) -> Unit,
 ) {
@@ -85,6 +87,7 @@ internal fun PinnedHomeSection(
                 isCurrent = currentTrackId == song.id,
                 isPlaying = isPlaying,
                 onClick = { onPlaySongs(loaded.songs, index) },
+                onLongClick = { onOverflow(OverflowTarget.SongItem(song)) },
             )
         }
         is PinnedContent.Series -> HomeSection(
@@ -106,6 +109,7 @@ internal fun PinnedHomeSection(
                 isPlaying = isPlaying,
                 coverKind = CoverArtKind.Book,
                 onClick = { onOpenBook(book) },
+                onLongClick = { onOverflow(OverflowTarget.AbsBookItem(book)) },
             )
         }
         null -> Column {

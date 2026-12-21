@@ -48,6 +48,7 @@ import se.soundnav.app.ui.common.HeroGlassIconButton
 import se.soundnav.app.ui.common.OverflowTarget
 import se.soundnav.app.ui.common.SoundnavListRowDensity
 import se.soundnav.app.ui.common.SoundnavMediaListRow
+import se.soundnav.app.ui.common.songsCountLabel
 import se.soundnav.app.ui.player.LocalMiniPlayerOverlap
 import se.soundnav.app.ui.theme.PitchBlack
 import se.soundnav.app.ui.theme.SoundnavIconSize
@@ -123,7 +124,7 @@ fun CollectionDetailScreen(
                     val displayName = uiState.name.ifBlank { stringResource(fallbackNameRes) }
                     val heroSubtitle = uiState.subtitle?.takeIf { it.isNotBlank() }
                         ?: playableSongs.size.takeIf { it > 0 }?.let {
-                            stringResource(R.string.playlist_song_count, it)
+                            songsCountLabel(it)
                         }
 
                     CollapsingCollectionHeroScaffold(

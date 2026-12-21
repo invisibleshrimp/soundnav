@@ -85,8 +85,6 @@
     <string name="library_search_all">Търсене на музика</string>
     <string name="library_search_no_results">Няма съвпадения</string>
     <string name="pull_search_hint">Издърпайте надолу в горната част на страницата, за да търсите.</string>
-    <string name="library_songs_count">%d песни</string>
-    <string name="library_albums_count">%d албума</string>
     <string name="library_owner">от %1$s</string>
     <string name="library_updated">Обновено %1$s</string>
     <string name="library_empty">Все още няма плейлисти. Докоснете за нов опит.</string>
@@ -375,7 +373,6 @@
     <string name="series_delete_message">Изтриване на „%1$s“? Книгите ще останат в библиотеката ви.</string>
     <string name="series_delete_deleting">Изтриване…</string>
     <string name="playlist_track_not_found">Не е намерена локално</string>
-    <string name="playlist_song_count">%1$d песни</string>
     <string name="playlist_song_count_with_missing">%1$d песни · %2$d не са намерени</string>
     <string name="item_actions_menu">Още опции</string>
     <string name="item_action_add_to_queue">Добави към опашката</string>
@@ -483,7 +480,6 @@
     <string name="audiobooks_empty_author_content">Няма намерени книги или поредици за този автор</string>
     <string name="audiobooks_author_books">Книги</string>
     <string name="audiobooks_author_series">Поредици</string>
-    <string name="audiobooks_books_count">%d книги</string>
     <string name="audiobooks_setup_title">Audiobookshelf не е конфигуриран</string>
     <string name="audiobooks_setup_hint">Добавете сървър Audiobookshelf в Настройки, за да разглеждате аудиокниги.</string>
     <string name="audiobooks_open_settings">Отвори Настройки</string>
@@ -1275,4 +1271,25 @@
     <string name="playlist_rematch_done">Проверката приключи</string>
     <string name="playlist_youtube_source">Отваряне в YouTube</string>
     <string name="playlist_youtube_unavailable">Песента от YouTube е недостъпна</string>
+    <string name="common_undo">Отмяна</string>
+    <string name="common_show_all">Покажи всички</string>
+    <string name="player_queue_removed">Премахнато от опашката</string>
+    <string name="player_queue_reorder">Плъзнете за пренареждане</string>
+    <string name="player_paused">На пауза</string>
+    <string name="sleep_timer_custom">Друго време</string>
+    <string name="item_action_open_album">Отваряне на албума</string>
+    <string name="playlist_name_label">Име</string>
+    <string name="playlist_rename_title">Преименуване на плейлиста</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d песен</item>
+        <item quantity="other">%1$d песни</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d албум</item>
+        <item quantity="other">%1$d албума</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d книга</item>
+        <item quantity="other">%1$d книги</item>
+    </plurals>
 </resources>

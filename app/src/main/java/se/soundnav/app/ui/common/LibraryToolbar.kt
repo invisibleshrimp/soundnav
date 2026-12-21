@@ -50,9 +50,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import se.soundnav.app.R
 import se.soundnav.app.data.local.LibrarySecondaryFilterType
@@ -60,8 +62,8 @@ import se.soundnav.app.data.local.LibrarySortOrder
 import se.soundnav.app.data.local.LibraryViewMode
 import se.soundnav.app.ui.theme.SoundnavPurple
 
-private val LibraryToolbarRowContentHeight = 28.dp
-private val LibraryToolbarIconSize = 20.dp
+private val LibraryToolbarTouchSize = 48.dp
+private val LibraryToolbarIconSize = 22.dp
 
 private enum class LibraryToolbarSheet {
     Sort,
@@ -97,8 +99,8 @@ fun LibraryToolbarRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+            // The 48 dp touch targets have their own inner margin; 4 dp keeps the icons on the 16 dp grid.
+            .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         LibraryToolbarIcon(
@@ -111,37 +113,77 @@ fun LibraryToolbarRow(
             },
         )
 
-        LibraryToolbarIcon(
-            imageVector = Icons.AutoMirrored.Filled.Sort,
-            contentDescription = stringResource(R.string.library_toolbar_sort),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            onClick = {
-                haptics.perform(HapticFeedbackType.TextHandleMove)
-                openSheet = LibraryToolbarSheet.Sort
-            },
-        )
+        val sortDescription = stringResource(R.string.library_toolbar_sort)
+        val sortLabel = stringResource(sortOrderLabel(sortOrder))
+        Row(
+            modifier = Modifier
+                .heightIn(min = LibraryToolbarTouchSize)
+                .clip(RoundedCornerShape(8.dp))
+                .clickable(role = Role.Button) {
+                    haptics.perform(HapticFeedbackType.TextHandleMove)
+                    openSheet = LibraryToolbarSheet.Sort
+                }
+                .clearAndSetSemantics {
+                    contentDescription = "$sortDescription: $sortLabel"
+                    role = Role.Button
+                }
+                .padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.Sort,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(LibraryToolbarIconSize),
+            )
+            Text(
+                text = sortLabel,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
 
         Box(modifier = Modifier.weight(1f)) {
             if (secondaryFilterType != null && secondaryFilterValue != null) {
-                Row(
+                Box(
                     modifier = Modifier
                         .align(Alignment.CenterEnd)
-                        .heightIn(min = LibraryToolbarRowContentHeight)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(SoundnavPurple.copy(alpha = 0.14f))
-                        .clickable {
+                        .heightIn(min = LibraryToolbarTouchSize)
+                        .clickable(
+                            onClickLabel = stringResource(R.string.library_toolbar_filter_clear),
+                            role = Role.Button,
+                        ) {
                             onSecondaryFilterChange(null, null)
-                        }
-                        .padding(horizontal = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        },
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Text(
-                        text = secondaryFilterDisplayLabel(secondaryFilterType, secondaryFilterValue),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = SoundnavPurple,
-                        maxLines = 1,
-                    )
+                    Row(
+                        modifier = Modifier
+                            .heightIn(min = 32.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(SoundnavPurple.copy(alpha = 0.14f))
+                            .padding(horizontal = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            text = secondaryFilterDisplayLabel(secondaryFilterType, secondaryFilterValue),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = SoundnavPurple,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false),
+                        )
+                        Icon(
+                            imageVector = Icons.Default.Clear,
+                            contentDescription = null,
+                            tint = SoundnavPurple,
+                            modifier = Modifier.size(14.dp),
+                        )
+                    }
                 }
             }
         }
@@ -257,7 +299,7 @@ private fun LibraryToolbarIcon(
 ) {
     Box(
         modifier = Modifier
-            .size(LibraryToolbarRowContentHeight)
+            .size(LibraryToolbarTouchSize)
             .clip(RoundedCornerShape(8.dp))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics {

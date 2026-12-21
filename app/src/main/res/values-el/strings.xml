@@ -85,8 +85,6 @@
     <string name="library_search_all">Αναζήτηση μουσικής</string>
     <string name="library_search_no_results">Δεν υπάρχουν αντιστοιχίες</string>
     <string name="pull_search_hint">Τραβήξτε προς τα κάτω στο επάνω μέρος της σελίδας για αναζήτηση.</string>
-    <string name="library_songs_count">%d τραγούδια</string>
-    <string name="library_albums_count">%d άλμπουμ</string>
     <string name="library_owner">από %1$s</string>
     <string name="library_updated">Ενημερώθηκε %1$s</string>
     <string name="library_empty">Δεν υπάρχουν ακόμη λίστες. Πατήστε για επανάληψη.</string>
@@ -375,7 +373,6 @@
     <string name="series_delete_message">Διαγραφή «%1$s»; Τα βιβλία θα παραμείνουν στη βιβλιοθήκη σας.</string>
     <string name="series_delete_deleting">Διαγραφή…</string>
     <string name="playlist_track_not_found">Δεν βρέθηκε τοπικά</string>
-    <string name="playlist_song_count">%1$d τραγούδια</string>
     <string name="playlist_song_count_with_missing">%1$d τραγούδια · %2$d δεν βρέθηκαν</string>
     <string name="item_actions_menu">Περισσότερες επιλογές</string>
     <string name="item_action_add_to_queue">Προσθήκη στην ουρά</string>
@@ -483,7 +480,6 @@
     <string name="audiobooks_empty_author_content">Δεν βρέθηκαν βιβλία ή σειρές για αυτόν τον συγγραφέα</string>
     <string name="audiobooks_author_books">Βιβλία</string>
     <string name="audiobooks_author_series">Σειρές</string>
-    <string name="audiobooks_books_count">%d βιβλία</string>
     <string name="audiobooks_setup_title">Το Audiobookshelf δεν έχει ρυθμιστεί</string>
     <string name="audiobooks_setup_hint">Προσθέστε διακομιστή Audiobookshelf στις Ρυθμίσεις για περιήγηση σε ηχητικά βιβλία.</string>
     <string name="audiobooks_open_settings">Άνοιγμα Ρυθμίσεων</string>
@@ -1274,4 +1270,25 @@
     <string name="playlist_rematch_done">Ο έλεγχος ολοκληρώθηκε</string>
     <string name="playlist_youtube_source">Άνοιγμα στο YouTube</string>
     <string name="playlist_youtube_unavailable">Το τραγούδι του YouTube δεν είναι διαθέσιμο</string>
+    <string name="common_undo">Αναίρεση</string>
+    <string name="common_show_all">Εμφάνιση όλων</string>
+    <string name="player_queue_removed">Αφαιρέθηκε από την ουρά</string>
+    <string name="player_queue_reorder">Σύρετε για αλλαγή σειράς</string>
+    <string name="player_paused">Σε παύση</string>
+    <string name="sleep_timer_custom">Προσαρμοσμένος χρόνος</string>
+    <string name="item_action_open_album">Άνοιγμα άλμπουμ</string>
+    <string name="playlist_name_label">Όνομα</string>
+    <string name="playlist_rename_title">Μετονομασία playlist</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d τραγούδι</item>
+        <item quantity="other">%1$d τραγούδια</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d άλμπουμ</item>
+        <item quantity="other">%1$d άλμπουμ</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d βιβλίο</item>
+        <item quantity="other">%1$d βιβλία</item>
+    </plurals>
 </resources>

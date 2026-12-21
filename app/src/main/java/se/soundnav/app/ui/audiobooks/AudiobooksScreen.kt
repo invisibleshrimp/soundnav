@@ -106,6 +106,7 @@ import se.soundnav.app.ui.common.LibraryToolbarRow
 import se.soundnav.app.ui.common.LocalSoundnavHaptics
 import se.soundnav.app.ui.common.audiobooksSecondaryFiltersForFilter
 import se.soundnav.app.ui.common.audiobooksSortOrdersForFilter
+import se.soundnav.app.ui.common.booksCountLabel
 import se.soundnav.app.ui.common.buildScrollSections
 import se.soundnav.app.ui.common.filterBooksBySecondary
 import se.soundnav.app.ui.common.secondaryFilterValuesForBooks
@@ -1233,7 +1234,7 @@ private fun SeriesRow(
     SoundnavMediaListRow(
         title = series.name,
         subtitle = if (series.bookCount > 0) {
-            stringResource(R.string.audiobooks_books_count, series.bookCount)
+            booksCountLabel(series.bookCount)
         } else {
             null
         },
@@ -1262,7 +1263,7 @@ private fun CollectionRow(
     SoundnavMediaListRow(
         title = collection.name,
         subtitle = collection.description?.takeIf { it.isNotBlank() }
-            ?: stringResource(R.string.audiobooks_books_count, collection.bookCount),
+            ?: booksCountLabel(collection.bookCount),
         subtitleMaxLines = 2,
         coverUrl = collection.coverUrl,
         coverPlaceholder = Icons.Default.Headset,
@@ -1277,7 +1278,7 @@ private fun AuthorRow(author: AbsAuthor, onClick: () -> Unit) {
     SoundnavMediaListRow(
         title = author.name,
         subtitle = if (author.bookCount > 0) {
-            stringResource(R.string.audiobooks_books_count, author.bookCount)
+            booksCountLabel(author.bookCount)
         } else {
             null
         },

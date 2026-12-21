@@ -113,6 +113,8 @@ import se.soundnav.app.data.offline.OfflineSongInfo
 import se.soundnav.app.ui.common.OverflowTarget
 import se.soundnav.app.ui.common.SoundnavListRowDivider
 import se.soundnav.app.ui.common.SoundnavMediaListRow
+import se.soundnav.app.ui.common.albumsCountLabel
+import se.soundnav.app.ui.common.songsCountLabel
 import se.soundnav.app.ui.player.LocalMiniPlayerOverlap
 import se.soundnav.app.ui.theme.DarkGray
 import se.soundnav.app.ui.theme.SoundnavPurple
@@ -1413,7 +1415,7 @@ private fun LibraryAlbumRow(
             album.artist?.takeIf { it.isNotBlank() }?.let { append(it) }
             if (album.songCount > 0) {
                 if (isNotEmpty()) append(" · ")
-                append(stringResource(R.string.library_songs_count, album.songCount))
+                append(songsCountLabel(album.songCount))
             }
         },
         titleStyle = MaterialTheme.typography.titleMedium,
@@ -1435,7 +1437,7 @@ private fun LibraryArtistRow(
     SoundnavMediaListRow(
         title = artist.name,
         subtitle = if (artist.albumCount > 0) {
-            stringResource(R.string.library_albums_count, artist.albumCount)
+            albumsCountLabel(artist.albumCount)
         } else {
             null
         },
@@ -1452,7 +1454,7 @@ private fun LibraryArtistRow(
 @Composable
 private fun buildPlaylistMeta(playlist: Playlist): String {
     val parts = mutableListOf<String>()
-    parts += stringResource(R.string.library_songs_count, playlist.songCount)
+    parts += songsCountLabel(playlist.songCount)
     formatDuration(playlist.duration)?.let { parts += it }
     playlist.owner?.takeIf { it.isNotBlank() }?.let {
         parts += stringResource(R.string.library_owner, it)

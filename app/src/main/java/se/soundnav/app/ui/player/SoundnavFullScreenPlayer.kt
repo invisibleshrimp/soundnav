@@ -4,39 +4,42 @@ import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
@@ -54,7 +57,6 @@ import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Forward10
 import androidx.compose.material.icons.filled.Forward30
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Lyrics
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Pause
@@ -63,6 +65,7 @@ import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.RepeatOne
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Replay10
 import androidx.compose.material.icons.filled.Replay30
 import androidx.compose.material.icons.filled.Shuffle
@@ -90,8 +93,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -100,8 +105,14 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
@@ -114,6 +125,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.Player
 import androidx.palette.graphics.Palette
@@ -129,6 +141,7 @@ import se.soundnav.app.R
 import se.soundnav.app.data.local.isDeviceMusicTrack
 import se.soundnav.app.data.audiobookshelf.AbsBookmark
 import se.soundnav.app.data.audiobookshelf.AbsChapter
+import se.soundnav.app.data.network.SongLyrics
 import se.soundnav.app.data.local.PlayerBackdrop
 import se.soundnav.app.data.local.PlayerColorMode
 import se.soundnav.app.data.local.PlayerLayout
@@ -152,14 +165,48 @@ import androidx.compose.ui.graphics.Shape
 
 private val PlayButtonColorDark = Color(0xFF171419)
 
-private fun skipBackIcon(seconds: Int) = when (seconds) {
-    30 -> Icons.Default.Replay30
-    else -> Icons.Default.Replay10
-}
-
-private fun skipForwardIcon(seconds: Int) = when (seconds) {
-    30 -> Icons.Default.Forward30
-    else -> Icons.Default.Forward10
+/** Skip arrow with its number of seconds. Material only draws 10 and 30, so other intervals add the text. */
+@Composable
+internal fun SkipIntervalIcon(
+    seconds: Int,
+    forward: Boolean,
+    tint: Color,
+    size: Dp,
+) {
+    val description = stringResource(
+        if (forward) R.string.player_skip_forward_seconds else R.string.player_skip_back_seconds,
+        seconds,
+    )
+    val numbered = when (seconds) {
+        10 -> if (forward) Icons.Default.Forward10 else Icons.Default.Replay10
+        30 -> if (forward) Icons.Default.Forward30 else Icons.Default.Replay30
+        else -> null
+    }
+    if (numbered != null) {
+        Icon(numbered, contentDescription = description, tint = tint, modifier = Modifier.size(size))
+        return
+    }
+    Box(
+        modifier = Modifier.size(size).clearAndSetSemantics { contentDescription = description },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = Icons.Default.Replay,
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(size).graphicsLayer { scaleX = if (forward) -1f else 1f },
+        )
+        Text(
+            text = seconds.toString(),
+            color = tint,
+            fontWeight = FontWeight.Bold,
+            fontSize = with(LocalDensity.current) { (size * 0.27f).toSp() },
+            lineHeight = with(LocalDensity.current) { (size * 0.27f).toSp() },
+            maxLines = 1,
+            // The arrow's circle sits slightly below the centre of the icon.
+            modifier = Modifier.padding(top = size * 0.09f),
+        )
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -170,6 +217,8 @@ internal fun SoundnavFullScreenPlayer(
     isDownloaded: Boolean,
     downloadProgress: Float?,
     sleepTimerMinutes: Int?,
+    sleepRemainingMillis: Long? = null,
+    onSleepTimerExtend: () -> Unit = {},
     chapterSleepActive: Boolean = false,
     onSleepAtChapterEnd: (() -> Unit)? = null,
     chapters: List<AbsChapter> = emptyList(),
@@ -185,7 +234,7 @@ internal fun SoundnavFullScreenPlayer(
         artist: String,
         title: String,
         durationSeconds: Int?,
-    ) -> String? = { _, _, _, _ -> null },
+    ) -> SongLyrics? = { _, _, _, _ -> null },
     onDismiss: () -> Unit,
     onPlayPause: () -> Unit,
     onSeek: (String, Long) -> Unit,
@@ -194,9 +243,10 @@ internal fun SoundnavFullScreenPlayer(
     onSkipNext: () -> Unit,
     onToggleShuffle: () -> Unit,
     onCycleRepeat: () -> Unit,
-    onCyclePlaybackSpeed: () -> Unit,
+    onPlaybackSpeedChange: (Float) -> Unit,
     onPlayQueueIndex: (Int) -> Unit,
     onRemoveQueueItem: (Int) -> Unit,
+    onRestoreQueueItem: (QueueTrack, Int) -> Unit,
     onMoveQueueItem: (Int, Int) -> Unit,
     onClearUpcomingQueue: () -> Unit,
     onClearAllQueue: () -> Unit,
@@ -220,7 +270,8 @@ internal fun SoundnavFullScreenPlayer(
     BackHandler(onBack = onDismiss)
     val context = LocalContext.current
     val haptics = LocalSoundnavHaptics.current
-    var queueExpanded by remember { mutableStateOf(false) }
+    var showQueueSheet by remember { mutableStateOf(false) }
+    var showSpeedSheet by remember { mutableStateOf(false) }
     var showOverflowMenu by remember { mutableStateOf(false) }
     var showSleepTimerDialog by remember { mutableStateOf(false) }
     var showChaptersSheet by remember { mutableStateOf(false) }
@@ -232,7 +283,6 @@ internal fun SoundnavFullScreenPlayer(
     var showLyricsSheet by remember { mutableStateOf(false) }
     var showClearUpcomingConfirm by remember { mutableStateOf(false) }
     var showClearAllConfirm by remember { mutableStateOf(false) }
-    val queueListState = rememberLazyListState()
     val isDeviceTrack = isDeviceMusicTrack(uiState.currentTrackId)
     val isAudiobook = uiState.currentTrackId?.startsWith("abs:") == true
     val appearance = LocalAppearanceOptions.current
@@ -240,9 +290,12 @@ internal fun SoundnavFullScreenPlayer(
     val animationsEnabled = LocalAnimationsEnabled.current
     val layout = if (isAudiobook) appearance.audiobookPlayerLayout else appearance.musicPlayerLayout
     val chapterFocus = isAudiobook && layout == PlayerLayout.CHAPTER_FOCUS
+    val screenWidth = LocalConfiguration.current.screenWidthDp
     val screenHeight = LocalConfiguration.current.screenHeightDp
-    val scrollPlayer = LocalDensity.current.fontScale > 1.15f ||
-        screenHeight < 680 || queueExpanded || layout == PlayerLayout.LARGE_ARTWORK
+    // Landscape phones and tablets: cover on the left, controls on the right.
+    val wideLayout = screenWidth >= 560 && screenWidth > screenHeight
+    val scrollPlayer = wideLayout || LocalDensity.current.fontScale > 1.15f ||
+        screenHeight < 680 || layout == PlayerLayout.LARGE_ARTWORK
     val coverMaxWidth = (screenHeight * 0.6f).dp
     val chaptersAvailable = isAudiobook && chapters.isNotEmpty()
     val lyricsAvailable = lyricsEnabled &&
@@ -258,10 +311,43 @@ internal fun SoundnavFullScreenPlayer(
         uiState.artist.isNotBlank() &&
         onArtistClick != null
 
-    LaunchedEffect(queueExpanded, uiState.currentQueueIndex, animationsEnabled) {
-        if (queueExpanded && uiState.currentQueueIndex >= 0) {
-            if (animationsEnabled) queueListState.animateScrollToItem(uiState.currentQueueIndex)
-            else queueListState.scrollToItem(uiState.currentQueueIndex)
+    val gestureScope = rememberCoroutineScope()
+    val dismissThresholdPx = with(LocalDensity.current) { 120.dp.toPx() }
+    val coverSwipeThresholdPx = with(LocalDensity.current) { 72.dp.toPx() }
+    var dismissOffset by remember { mutableFloatStateOf(0f) }
+    var coverOffset by remember { mutableFloatStateOf(0f) }
+    val latestSkipNext by rememberUpdatedState(onSkipNext)
+    val latestSkipPrevious by rememberUpdatedState(onSkipPrevious)
+    val latestDismiss by rememberUpdatedState(onDismiss)
+    fun settle(from: Float, update: (Float) -> Unit) {
+        if (!animationsEnabled) update(0f)
+        else gestureScope.launch { animate(from, 0f) { value, _ -> update(value) } }
+    }
+    fun releaseDismissDrag() {
+        if (dismissOffset >= dismissThresholdPx) latestDismiss()
+        else settle(dismissOffset) { dismissOffset = it }
+    }
+    // When the player itself scrolls, pulling down past its top drags the whole player away.
+    val dismissScrollConnection = remember {
+        object : NestedScrollConnection {
+            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                if (dismissOffset <= 0f || available.y >= 0f) return Offset.Zero
+                val used = available.y.coerceAtLeast(-dismissOffset)
+                dismissOffset += used
+                return Offset(0f, used)
+            }
+
+            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+                if (source != NestedScrollSource.UserInput || available.y <= 0f) return Offset.Zero
+                dismissOffset += available.y
+                return Offset(0f, available.y)
+            }
+
+            override suspend fun onPreFling(available: Velocity): Velocity {
+                if (dismissOffset <= 0f) return Velocity.Zero
+                releaseDismissDrag()
+                return available
+            }
         }
     }
 
@@ -359,6 +445,7 @@ internal fun SoundnavFullScreenPlayer(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .graphicsLayer { translationY = dismissOffset }
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -389,15 +476,7 @@ internal fun SoundnavFullScreenPlayer(
             )
         }
 
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(WindowInsets.statusBars)
-                .then(if (scrollPlayer) Modifier.verticalScroll(rememberScrollState()) else Modifier)
-                .padding(horizontal = 24.dp)
-                .padding(top = 8.dp, bottom = 20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
+        val header: @Composable () -> Unit = {
             PlayerHeader(
                 playingFrom = uiState.playingFrom,
                 onDismiss = onDismiss,
@@ -416,18 +495,32 @@ internal fun SoundnavFullScreenPlayer(
                 canUndoSeek = canUndoSeek,
                 onUndoSeek = onUndoSeek,
             )
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            Box(
-                modifier = Modifier.widthIn(max = coverMaxWidth).fillMaxWidth(
-                    when {
-                        chapterFocus -> 0.46f
-                        queueExpanded -> 0.62f
-                        layout == PlayerLayout.LARGE_ARTWORK -> 1f
-                        else -> 0.88f
+        }
+        // Swiping the cover changes song. Not for books, where a slip would lose the place.
+        val coverSwipe = if (isAudiobook) {
+            Modifier
+        } else {
+            Modifier.pointerInput(uiState.currentTrackId) {
+                detectHorizontalDragGestures(
+                    onDragCancel = { settle(coverOffset) { coverOffset = it } },
+                    onDragEnd = {
+                        val offset = coverOffset
+                        if (offset <= -coverSwipeThresholdPx) latestSkipNext()
+                        if (offset >= coverSwipeThresholdPx) latestSkipPrevious()
+                        settle(offset) { coverOffset = it }
                     },
-                ),
+                    onHorizontalDrag = { change, amount ->
+                        change.consume()
+                        coverOffset += amount
+                    },
+                )
+            }
+        }
+        val artwork: @Composable (Modifier) -> Unit = { artworkModifier ->
+            Box(
+                modifier = artworkModifier
+                    .graphicsLayer { translationX = coverOffset }
+                    .then(coverSwipe),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(
@@ -441,7 +534,6 @@ internal fun SoundnavFullScreenPlayer(
                     model = uiState.artworkUri,
                     contentDescription = uiState.title,
                     modifier = Modifier
-                        .fillMaxWidth()
                         .aspectRatio(1f)
                         .shadow(
                             elevation = 24.dp,
@@ -453,9 +545,8 @@ internal fun SoundnavFullScreenPlayer(
                     contentScale = ContentScale.Crop,
                 )
             }
-
-            Spacer(modifier = Modifier.height(24.dp))
-
+        }
+        val details: @Composable ColumnScope.() -> Unit = {
             Text(
                 text = uiState.title,
                 style = MaterialTheme.typography.titleLarge,
@@ -514,122 +605,6 @@ internal fun SoundnavFullScreenPlayer(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            AnimatedVisibility(
-                visible = queueExpanded && uiState.queue.isNotEmpty(),
-                enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically(),
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 4.dp, bottom = 8.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End,
-                    ) {
-                        val hasUpcoming = uiState.currentQueueIndex >= 0 &&
-                            uiState.currentQueueIndex < uiState.queue.lastIndex
-                        if (hasUpcoming) {
-                            TextButton(onClick = { showClearUpcomingConfirm = true }) {
-                                Text(
-                                    stringResource(R.string.player_queue_clear_upcoming),
-                                    color = secondaryText,
-                                )
-                            }
-                        }
-                        TextButton(onClick = { showClearAllConfirm = true }) {
-                            Text(
-                                stringResource(R.string.player_queue_clear_all),
-                                color = secondaryText,
-                            )
-                        }
-                    }
-                    LazyColumn(
-                        state = queueListState,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(max = 180.dp),
-                    ) {
-                        itemsIndexed(uiState.queue, key = { index, track -> "${track.id}-$index" }) { index, track ->
-                            val isCurrent = index == uiState.currentQueueIndex
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(
-                                        if (isCurrent) {
-                                            SoundnavPurple.copy(alpha = 0.12f)
-                                        } else {
-                                            Color.Transparent
-                                        },
-                                    )
-                                    .clickable { onPlayQueueIndex(index) }
-                                    .padding(vertical = 6.dp, horizontal = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Column(modifier = Modifier.weight(1f).padding(horizontal = 4.dp)) {
-                                    Text(
-                                        text = track.title,
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        color = if (isCurrent) SoundnavPurpleLight else primaryText,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                    if (track.artist.isNotBlank()) {
-                                        Text(
-                                            text = track.artist,
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = if (isCurrent) {
-                                                SoundnavPurpleLight.copy(alpha = 0.75f)
-                                            } else {
-                                                secondaryText
-                                            },
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                    }
-                                }
-                                if (index > 0) {
-                                    IconButton(
-                                        onClick = { onMoveQueueItem(index, index - 1) },
-                                        modifier = Modifier.size(48.dp),
-                                    ) {
-                                        Icon(
-                                            Icons.Default.KeyboardArrowUp,
-                                            contentDescription = stringResource(R.string.player_queue_move_up),
-                                            tint = secondaryText,
-                                        )
-                                    }
-                                }
-                                if (index < uiState.queue.lastIndex) {
-                                    IconButton(
-                                        onClick = { onMoveQueueItem(index, index + 1) },
-                                        modifier = Modifier.size(48.dp),
-                                    ) {
-                                        Icon(
-                                            Icons.Default.KeyboardArrowDown,
-                                            contentDescription = stringResource(R.string.player_queue_move_down),
-                                            tint = secondaryText,
-                                        )
-                                    }
-                                }
-                                IconButton(
-                                    onClick = { onRemoveQueueItem(index) },
-                                    modifier = Modifier.size(48.dp),
-                                ) {
-                                    Icon(
-                                        Icons.Default.Close,
-                                        contentDescription = stringResource(R.string.player_queue_remove),
-                                        tint = secondaryText,
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
             Spacer(modifier = if (scrollPlayer) Modifier.height(12.dp) else Modifier.weight(1f))
 
             PlayerTransportRow(
@@ -656,19 +631,19 @@ internal fun SoundnavFullScreenPlayer(
             PlayerUtilityRow(
                 playbackSpeed = uiState.playbackSpeed,
                 sleepTimerActive = sleepTimerMinutes != null || chapterSleepActive,
+                sleepTimerLabel = sleepRemainingMillis?.let(::formatPlaybackTime),
                 shuffleEnabled = uiState.shuffleEnabled,
                 repeatMode = uiState.repeatMode,
                 isAudiobook = isAudiobook,
                 shortcuts = shortcuts,
                 queueAvailable = uiState.queue.isNotEmpty(),
-                queueExpanded = queueExpanded,
                 chaptersAvailable = chaptersAvailable,
                 lyricsAvailable = lyricsAvailable,
-                onCyclePlaybackSpeed = onCyclePlaybackSpeed,
+                onSpeedClick = { showSpeedSheet = true },
                 onSleepClick = { showSleepTimerDialog = true },
                 onToggleShuffle = onToggleShuffle,
                 onCycleRepeat = onCycleRepeat,
-                onToggleQueue = { queueExpanded = !queueExpanded },
+                onQueueClick = { showQueueSheet = true },
                 onChaptersClick = { showChaptersSheet = true },
                 onBookmarksClick = { showBookmarksSheet = true },
                 onLyricsClick = { showLyricsSheet = true },
@@ -683,12 +658,100 @@ internal fun SoundnavFullScreenPlayer(
                 onToggleLike = onToggleLike,
             )
         }
+
+        val contentModifier = Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+            )
+            .pointerInput(Unit) {
+                detectVerticalDragGestures(
+                    onDragCancel = { settle(dismissOffset) { dismissOffset = it } },
+                    onDragEnd = { releaseDismissDrag() },
+                    onVerticalDrag = { _, amount -> dismissOffset = (dismissOffset + amount).coerceAtLeast(0f) },
+                )
+            }
+            .nestedScroll(dismissScrollConnection)
+        if (wideLayout) {
+            Row(
+                modifier = contentModifier.padding(horizontal = 24.dp),
+                horizontalArrangement = Arrangement.spacedBy(32.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier.weight(0.8f).fillMaxHeight().padding(vertical = 24.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    artwork(Modifier)
+                }
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .verticalScroll(rememberScrollState())
+                        .padding(top = 8.dp, bottom = 20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    header()
+                    Spacer(modifier = Modifier.height(12.dp))
+                    details()
+                }
+            }
+        } else {
+            Column(
+                modifier = contentModifier
+                    .then(if (scrollPlayer) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                    .padding(horizontal = 24.dp)
+                    .padding(top = 8.dp, bottom = 20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                header()
+                Spacer(modifier = Modifier.height(20.dp))
+                artwork(
+                    Modifier.widthIn(max = coverMaxWidth).fillMaxWidth(
+                        when {
+                            chapterFocus -> 0.46f
+                            layout == PlayerLayout.LARGE_ARTWORK -> 1f
+                            else -> 0.88f
+                        },
+                    ),
+                )
+                Spacer(modifier = Modifier.height(24.dp))
+                details()
+            }
+        }
+    }
+
+    if (showQueueSheet && uiState.queue.isNotEmpty()) {
+        PlayerQueueSheet(
+            queue = uiState.queue,
+            currentIndex = uiState.currentQueueIndex,
+            isPlaying = uiState.isPlaying,
+            onPlayIndex = onPlayQueueIndex,
+            onRemove = onRemoveQueueItem,
+            onRestore = onRestoreQueueItem,
+            onMove = onMoveQueueItem,
+            onClearUpcoming = { showClearUpcomingConfirm = true },
+            onClearAll = { showClearAllConfirm = true },
+            onDismiss = { showQueueSheet = false },
+        )
+    }
+
+    if (showSpeedSheet) {
+        PlaybackSpeedSheet(
+            speed = uiState.playbackSpeed,
+            onSpeedChange = onPlaybackSpeedChange,
+            onDismiss = { showSpeedSheet = false },
+        )
     }
 
     if (showSleepTimerDialog) {
         SleepTimerDialog(
             selectedMinutes = sleepTimerMinutes,
             chapterActive = chapterSleepActive,
+            remainingMillis = sleepRemainingMillis,
+            onExtend = onSleepTimerExtend,
             onSelectChapter = onSleepAtChapterEnd?.let { select ->
                 {
                     showSleepTimerDialog = false
@@ -917,7 +980,9 @@ internal fun SoundnavFullScreenPlayer(
             artist = uiState.artist,
             title = uiState.title,
             durationSeconds = (uiState.durationMs / 1000L).toInt().takeIf { it > 0 },
+            positionMs = uiState.positionMs,
             onFetchLyrics = onFetchLyrics,
+            onSeek = { position -> uiState.currentTrackId?.let { onSeek(it, position) } },
             onDismiss = { showLyricsSheet = false },
         )
     }
@@ -955,7 +1020,7 @@ internal fun SoundnavFullScreenPlayer(
                     onClick = {
                         onClearAllQueue()
                         showClearAllConfirm = false
-                        queueExpanded = false
+                        showQueueSheet = false
                     },
                 ) {
                     Text(stringResource(R.string.player_queue_clear_all))
@@ -1079,7 +1144,7 @@ private fun PlayerHeader(
                 textAlign = TextAlign.Center,
             )
             Text(
-                text = playingFrom.ifBlank { "Queue" },
+                text = playingFrom.ifBlank { stringResource(PlayerShortcut.QUEUE.labelRes) },
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -1195,8 +1260,6 @@ private fun PlayerTransportRow(
     onSkipNextChapter: () -> Unit,
     onPlayPause: () -> Unit,
 ) {
-    val skipBackDescription = stringResource(R.string.player_skip_back_seconds, skipBackSeconds)
-    val skipForwardDescription = stringResource(R.string.player_skip_forward_seconds, skipForwardSeconds)
     val playButtonTint = if (LocalSoundnavColors.current.isDark) {
         PlayButtonColorDark
     } else {
@@ -1210,11 +1273,11 @@ private fun PlayerTransportRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButtonLite(onClick = { onSeekRelative(-skipBackSeconds * 1_000L) }, size = skipButtonSize) {
-            Icon(
-                imageVector = skipBackIcon(skipBackSeconds),
-                contentDescription = skipBackDescription,
+            SkipIntervalIcon(
+                seconds = skipBackSeconds,
+                forward = false,
                 tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(skipIconSize),
+                size = skipIconSize,
             )
         }
 
@@ -1279,11 +1342,11 @@ private fun PlayerTransportRow(
         }
 
         IconButtonLite(onClick = { onSeekRelative(skipForwardSeconds * 1_000L) }, size = skipButtonSize) {
-            Icon(
-                imageVector = skipForwardIcon(skipForwardSeconds),
-                contentDescription = skipForwardDescription,
+            SkipIntervalIcon(
+                seconds = skipForwardSeconds,
+                forward = true,
                 tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(skipIconSize),
+                size = skipIconSize,
             )
         }
     }
@@ -1418,19 +1481,19 @@ private data class PlayerUtilityAction(
 private fun PlayerUtilityRow(
     playbackSpeed: Float,
     sleepTimerActive: Boolean,
+    sleepTimerLabel: String?,
     shuffleEnabled: Boolean,
     repeatMode: Int,
     isAudiobook: Boolean,
     shortcuts: List<PlayerShortcut>,
     queueAvailable: Boolean,
-    queueExpanded: Boolean,
     chaptersAvailable: Boolean,
     lyricsAvailable: Boolean,
-    onCyclePlaybackSpeed: () -> Unit,
+    onSpeedClick: () -> Unit,
     onSleepClick: () -> Unit,
     onToggleShuffle: () -> Unit,
     onCycleRepeat: () -> Unit,
-    onToggleQueue: () -> Unit,
+    onQueueClick: () -> Unit,
     onChaptersClick: () -> Unit,
     onBookmarksClick: () -> Unit,
     onLyricsClick: () -> Unit,
@@ -1444,9 +1507,11 @@ private fun PlayerUtilityRow(
         when (shortcut) {
             PlayerShortcut.SPEED -> PlayerUtilityAction(
                 formatPlaybackSpeed(playbackSpeed), active = playbackSpeed != 1f,
-                contentDescription = label, onClick = onCyclePlaybackSpeed,
+                contentDescription = label, onClick = onSpeedClick,
             )
-            PlayerShortcut.SLEEP -> PlayerUtilityAction(label, sleepTimerActive, onClick = onSleepClick)
+            PlayerShortcut.SLEEP -> PlayerUtilityAction(
+                sleepTimerLabel ?: label, sleepTimerActive, contentDescription = label, onClick = onSleepClick,
+            )
             PlayerShortcut.SHUFFLE -> PlayerUtilityAction(
                 stringResource(if (shuffleEnabled) R.string.player_shuffle_on else R.string.player_shuffle_off),
                 active = shuffleEnabled, contentDescription = label, onClick = onToggleShuffle,
@@ -1473,7 +1538,7 @@ private fun PlayerUtilityRow(
             PlayerShortcut.BOOKMARKS -> PlayerUtilityAction(label, onClick = onBookmarksClick)
             PlayerShortcut.LYRICS -> PlayerUtilityAction(label, onClick = onLyricsClick)
             PlayerShortcut.QUEUE -> PlayerUtilityAction(
-                label, active = queueExpanded, enabled = queueAvailable, onClick = onToggleQueue,
+                label, enabled = queueAvailable, onClick = onQueueClick,
             )
         }
     }
@@ -1626,99 +1691,8 @@ private fun PlayerFooterRow(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun PlayerLyricsSheet(
-    trackId: String,
-    artist: String,
-    title: String,
-    durationSeconds: Int?,
-    onFetchLyrics: suspend (
-        trackId: String,
-        artist: String,
-        title: String,
-        durationSeconds: Int?,
-    ) -> String?,
-    onDismiss: () -> Unit,
-) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var isLoading by remember(trackId) { mutableStateOf(true) }
-    var lyricsText by remember(trackId) { mutableStateOf<String?>(null) }
-    var loadFailed by remember(trackId) { mutableStateOf(false) }
-
-    LaunchedEffect(trackId, artist, title, durationSeconds) {
-        isLoading = true
-        loadFailed = false
-        lyricsText = null
-        val result = runCatching {
-            onFetchLyrics(trackId, artist, title, durationSeconds)
-        }
-        lyricsText = result.getOrNull()?.takeIf { it.isNotBlank() }
-        loadFailed = result.isFailure || lyricsText.isNullOrBlank()
-        isLoading = false
-    }
-
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-    ) {
-        Text(
-            text = stringResource(R.string.player_lyrics),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-        )
-        when {
-            isLoading -> {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 160.dp)
-                        .padding(24.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    CircularProgressIndicator(color = SoundnavPurpleLight)
-                }
-            }
-            loadFailed || lyricsText.isNullOrBlank() -> {
-                Text(
-                    text = stringResource(R.string.player_lyrics_unavailable),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 20.dp, vertical = 24.dp),
-                )
-            }
-            else -> {
-                Text(
-                    text = lyricsText.orEmpty(),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 480.dp)
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 20.dp)
-                        .padding(bottom = 28.dp),
-                )
-            }
-        }
-    }
-}
-
 private fun formatChapterClock(startSeconds: Double): String {
     return formatPlaybackTime((startSeconds.coerceAtLeast(0.0) * 1000.0).toLong())
-}
-
-private fun formatPlaybackSpeed(speed: Float): String {
-    val normalized = ((speed * 100).toInt()) / 100f
-    val numeric = if (normalized == normalized.toLong().toFloat()) {
-        normalized.toLong().toString()
-    } else {
-        "%.2f".format(normalized).trimEnd('0').trimEnd('.')
-    }
-    return "${numeric}x"
 }
 
 private fun extractAccent(bitmap: Bitmap, fallback: Color): Color {

@@ -188,7 +188,8 @@ fun ItemActionsSheet(
                 .padding(
                     horizontal = BottomMenuSheetContentHorizontalPadding,
                     vertical = BottomMenuSheetContentVerticalPadding,
-                ),
+                )
+                .verticalScroll(rememberScrollState()),
         ) {
             actions.forEachIndexed { index, action ->
                 ItemActionRow(
@@ -283,10 +284,7 @@ fun PlaylistPickerSheet(
                             icon = Icons.AutoMirrored.Filled.PlaylistAdd,
                             label = playlist.name,
                             firstInList = index == 0 && onCreatePlaylist == null,
-                            subtitle = stringResource(
-                                R.string.playlist_song_count,
-                                playlist.songCount,
-                            ),
+                            subtitle = songsCountLabel(playlist.songCount),
                             onClick = {
                                 onPlaylistChosen(playlist)
                                 onDismiss()

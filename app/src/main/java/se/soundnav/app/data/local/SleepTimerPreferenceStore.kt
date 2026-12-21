@@ -286,6 +286,28 @@ class SleepTimerPreferenceStore(context: Context) {
         }
     }
 
+    /** Time left for display only. Unlike [remainingMillis] this never starts an armed, waiting timer. */
+    fun displayRemainingMillis(nowMillis: Long = System.currentTimeMillis()): Long? {
+        val durationMillis = (activeDurationMinutes() ?: return null) * MILLIS_PER_MINUTE
+        val deadline = when (getMode()) {
+            SleepTimerMode.STRICT -> prefs.getLong(KEY_EXPIRES_AT_MILLIS, 0L)
+            SleepTimerMode.IDLE_AWARE ->
+                prefs.getLong(KEY_IDLE_SINCE_MILLIS, 0L).let { if (it > 0L) it + durationMillis else 0L }
+        }
+        return if (deadline > nowMillis) deadline - nowMillis else durationMillis
+    }
+
+    /** Adds time to the running countdown without restarting it. */
+    fun extendTimer(minutes: Int) {
+        val durationMinutes = activeDurationMinutes() ?: return
+        val expiresAt = prefs.getLong(KEY_EXPIRES_AT_MILLIS, 0L)
+        if (getMode() == SleepTimerMode.STRICT && expiresAt > System.currentTimeMillis()) {
+            prefs.edit().putLong(KEY_EXPIRES_AT_MILLIS, expiresAt + minutes * MILLIS_PER_MINUTE).apply()
+        } else {
+            prefs.edit().putInt(KEY_DURATION_MINUTES, durationMinutes + minutes).apply()
+        }
+    }
+
     private fun remainingStrictMillis(durationMillis: Long): Long {
         migrateLegacyTimerIfNeeded(durationMillis)
         var expiresAt = prefs.getLong(KEY_EXPIRES_AT_MILLIS, 0L)

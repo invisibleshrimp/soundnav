@@ -36,7 +36,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.asPaddingValues
@@ -57,6 +59,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Album
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -245,6 +249,7 @@ import se.soundnav.app.ui.create.CreateSeriesDialog
 import se.soundnav.app.ui.home.homeColorBackdrop
 import se.soundnav.app.ui.home.HomeContentFilterPills
 import se.soundnav.app.ui.home.HomeScreen
+import se.soundnav.app.ui.home.HomeSectionScreen
 import se.soundnav.app.ui.library.DeviceMusicScreen
 import se.soundnav.app.ui.library.LibraryScreen
 import se.soundnav.app.ui.library.LibrarySourceMode
@@ -692,7 +697,20 @@ internal fun MainScreen(
             currentRoute = currentRoute,
         )
     }
-    val showBottomBar = isBottomTabRoute(currentRoute) || isNestedDetailRoute(currentRoute)
+    // Tablets and landscape phones get the tabs at the side instead of along the bottom.
+    val useSideNavigation = LocalConfiguration.current.screenWidthDp >= SIDE_NAVIGATION_MIN_WIDTH_DP
+    val showTabs = isBottomTabRoute(currentRoute) || isNestedDetailRoute(currentRoute)
+    val showBottomBar = showTabs && !useSideNavigation
+    val openTab: (SoundnavDestination) -> Unit = { destination ->
+        showCreateSheet = false
+        navController.navigate(destination.route) {
+            popUpTo(navController.graph.findStartDestination().id) {
+                saveState = true
+            }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
     fun openNotificationSettings() {
         drawerSettingsCategory = SettingsCategory.Notifications
         scope.launch { drawerState.open() }
@@ -733,6 +751,7 @@ internal fun MainScreen(
         currentRoute?.startsWith("album/") != true &&
         currentRoute?.startsWith("artist/") != true &&
         currentRoute?.startsWith("genre/") != true &&
+        currentRoute?.startsWith("home-section/") != true &&
         currentRoute?.startsWith("series/") != true &&
         currentRoute?.startsWith("audiobook-collection/") != true &&
         currentRoute?.startsWith("audiobook-author/") != true &&
@@ -1569,6 +1588,34 @@ internal fun MainScreen(
                             },
                         ),
                     )
+                    song.albumId?.takeIf { it.isNotBlank() }?.let { albumId ->
+                        add(
+                            ItemAction(
+                                label = context.getString(R.string.item_action_open_album),
+                                subtitle = song.album,
+                                icon = Icons.Default.Album,
+                                onClick = {
+                                    navController.navigate(
+                                        SoundnavDestination.albumDetail(albumId, song.album.orEmpty()),
+                                    )
+                                },
+                            ),
+                        )
+                    }
+                    song.artistId?.takeIf { it.isNotBlank() }?.let { artistId ->
+                        add(
+                            ItemAction(
+                                label = context.getString(R.string.player_open_artist),
+                                subtitle = song.artist,
+                                icon = Icons.Default.Person,
+                                onClick = {
+                                    navController.navigate(
+                                        SoundnavDestination.artistDetail(artistId, song.artist.orEmpty()),
+                                    )
+                                },
+                            ),
+                        )
+                    }
                     add(
                         ItemAction(
                             label = context.getString(R.string.item_action_get_info),
@@ -2775,9 +2822,15 @@ internal fun MainScreen(
         val sleepTimerPrefs = container.sleepTimerPreferenceStore
         var sleepTimerMinutes by remember { mutableStateOf(sleepTimerPrefs.activeDurationMinutes()) }
         val chapterSleepTarget by sleepTimerPrefs.chapterTarget.collectAsStateWithLifecycle()
+        var sleepRemainingMillis by remember { mutableStateOf(sleepTimerPrefs.displayRemainingMillis()) }
+        fun refreshSleepTimer() {
+            sleepTimerMinutes = sleepTimerPrefs.activeDurationMinutes()
+            sleepRemainingMillis = sleepTimerPrefs.displayRemainingMillis()
+        }
         LaunchedEffect(showFullScreenPlayer) {
-            if (showFullScreenPlayer) {
-                sleepTimerMinutes = sleepTimerPrefs.activeDurationMinutes()
+            while (showFullScreenPlayer) {
+                refreshSleepTimer()
+                delay(1_000)
             }
         }
         val bookTiming = remember(playerAbsTracks, trackId, playbackState.durationMs, playerBookDurationSeconds) {
@@ -2803,11 +2856,17 @@ internal fun MainScreen(
             isDownloaded = trackId != null && trackId in offlineState.songIds,
             downloadProgress = trackId?.let { offlineState.songProgress[it] },
             sleepTimerMinutes = sleepTimerMinutes,
+            sleepRemainingMillis = sleepRemainingMillis,
+            onSleepTimerExtend = {
+                sleepTimerPrefs.extendTimer(se.soundnav.app.ui.player.SLEEP_TIMER_EXTEND_MINUTES)
+                refreshSleepTimer()
+                context.startService(PlaybackCommands.refreshSleepTimerIntent(context))
+            },
             chapterSleepActive = chapterSleepTarget != null,
             onSleepAtChapterEnd = if (currentChapterSleepTarget() != null) {
                 {
-                    sleepTimerMinutes = null
                     armChapterSleepTimer()
+                    refreshSleepTimer()
                 }
             } else null,
             chapters = playerAbsChapters,
@@ -2824,7 +2883,7 @@ internal fun MainScreen(
                         container.repository.getSongLyrics(songId, artist, title)
                     }
                     LyricsSource.LRCLIB -> {
-                        container.lrcLibClient.getPlainLyrics(artist, title, durationSeconds)
+                        container.lrcLibClient.getLyrics(artist, title, durationSeconds)
                     }
                 }
             },
@@ -2840,16 +2899,15 @@ internal fun MainScreen(
             onSkipNext = playbackViewModel::skipNext,
             onToggleShuffle = playbackViewModel::toggleShuffle,
             onCycleRepeat = playbackViewModel::cycleRepeat,
-            onCyclePlaybackSpeed = {
-                val speeds = floatArrayOf(0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
-                val current = playbackState.playbackSpeed
-                val currentIndex = speeds.indexOfFirst { kotlin.math.abs(it - current) < 0.01f }
-                val next = speeds[if (currentIndex == -1) 1 else (currentIndex + 1) % speeds.size]
-                playerAbsBookId?.let { container.audiobooksPreferenceStore.setPlaybackSpeedForBook(it, next) }
-                playbackViewModel.cyclePlaybackSpeed()
+            onPlaybackSpeedChange = { speed ->
+                playerAbsBookId?.let { container.audiobooksPreferenceStore.setPlaybackSpeedForBook(it, speed) }
+                playbackViewModel.setPlaybackSpeed(speed)
             },
             onPlayQueueIndex = playbackViewModel::playQueueIndex,
             onRemoveQueueItem = playbackViewModel::removeQueueItem,
+            onRestoreQueueItem = { track, index ->
+                context.startService(PlaybackCommands.restoreQueueItemIntent(context, track.id, index))
+            },
             onMoveQueueItem = playbackViewModel::moveQueueItem,
             onClearUpcomingQueue = playbackViewModel::clearUpcomingQueue,
             onClearAllQueue = playbackViewModel::clearAllQueue,
@@ -2865,9 +2923,7 @@ internal fun MainScreen(
                             playerLiked = true
                         }
                     } catch (e: Exception) {
-                        toastHostState.showMessage(
-                            context.getString(R.string.item_action_unlike),
-                        )
+                        toastHostState.showWarning(context.getString(R.string.error_generic))
                     }
                 }
             },
@@ -2927,7 +2983,7 @@ internal fun MainScreen(
                 } else {
                     sleepTimerPrefs.setTimer(minutes)
                 }
-                sleepTimerMinutes = minutes
+                refreshSleepTimer()
                 context.startService(PlaybackCommands.refreshSleepTimerIntent(context))
             },
             onChapterSelected = { chapter ->
@@ -3045,6 +3101,7 @@ internal fun MainScreen(
         CompositionLocalProvider(
             LocalLayoutDirection provides LayoutDirection.Rtl,
             LocalSoundnavToastHostState provides toastHostState,
+            se.soundnav.app.ui.common.LocalSideNavigation provides useSideNavigation,
             se.soundnav.app.ui.common.LocalFilterPillStyle provides (scheduledAppearance?.filterPillStyle ?: filterPillStyle),
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
@@ -3523,8 +3580,36 @@ internal fun MainScreen(
                     } else {
                         StatsSourceFilter.ALL
                     }
+                    Row(modifier = Modifier.fillMaxSize().background(PitchBlack)) {
+                    if (showTabs && useSideNavigation) {
+                        SoundnavSideBar(
+                            selectedTabRoute = selectedBottomTab,
+                            includeMusic = musicTabVisible,
+                            includeAudiobooks = audiobooksTabVisible,
+                            includeStats = statsTabVisible,
+                            iconPreferences = effectiveBottomNavIcons,
+                            tabOrder = effectiveBottomNavTabOrder,
+                            colors = bottomNavPalette,
+                            showLabels = effectiveBottomNavLabelMode.showLabels,
+                            tabHeight = bottomBarHeight,
+                            selectionStyle = effectiveBottomNavSelectionStyle,
+                            onDestinationClick = openTab,
+                        )
+                    }
                     Scaffold(
-                        modifier = homeBackdropModifier,
+                        modifier = Modifier
+                            .weight(1f)
+                            .then(
+                                if (showTabs && useSideNavigation) {
+                                    // The side bar already keeps clear of a cutout or system bar on this edge.
+                                    Modifier.consumeWindowInsets(
+                                        WindowInsets.safeDrawing.only(WindowInsetsSides.Left),
+                                    )
+                                } else {
+                                    Modifier
+                                },
+                            )
+                            .then(homeBackdropModifier),
                         containerColor = if (showHomeColorBackdrop) Color.Transparent else PitchBlack,
                         // A transparent container has no matching content colour, so Compose would
                         // fall back to black text; keep the theme's text colour instead.
@@ -3753,6 +3838,7 @@ internal fun MainScreen(
                                         SearchTopBarField(
                                             query = searchState.query,
                                             onQueryChange = searchViewModel::updateQuery,
+                                            onSearch = searchViewModel::commitQuery,
                                             autoFocus = searchFocusConsumed != searchFocusToken,
                                             onAutoFocusConsumed = {
                                                 searchFocusConsumed = searchFocusToken
@@ -4157,6 +4243,10 @@ internal fun MainScreen(
                                                     ),
                                                 )
                                             },
+                                            onOverflow = { overflowTarget = it },
+                                            onShowAll = { section ->
+                                                navController.navigate(SoundnavDestination.homeSection(section.id))
+                                            },
                                             onMessage = { message ->
                                                 scope.launch { toastHostState.showMessage(message) }
                                             },
@@ -4168,6 +4258,44 @@ internal fun MainScreen(
                                             isPlaying = playbackState.isPlaying,
                                             isEditMode = false,
                                         )
+                                    }
+                                    composable(
+                                        route = SoundnavDestination.HOME_SECTION,
+                                        arguments = listOf(
+                                            navArgument("section") { type = NavType.StringType },
+                                        ),
+                                    ) { entry ->
+                                        HomeSectionId.fromId(entry.arguments?.getString("section").orEmpty())?.let { section ->
+                                            HomeSectionScreen(
+                                                container = container,
+                                                section = section,
+                                                onBack = { navController.popBackStack() },
+                                                onSongSelected = onSongTapped,
+                                                onAlbumSelected = { album ->
+                                                    navController.navigate(
+                                                        SoundnavDestination.albumDetail(album.id, album.displayTitle),
+                                                    )
+                                                },
+                                                onAudiobookSelected = { book ->
+                                                    navController.navigate(
+                                                        SoundnavDestination.audiobookDetail(book.id, book.title),
+                                                    )
+                                                },
+                                                onSeriesSelected = { series ->
+                                                    navController.navigate(
+                                                        SoundnavDestination.seriesDetail(series.id, series.name),
+                                                    )
+                                                },
+                                                onAuthorSelected = { author ->
+                                                    navController.navigate(
+                                                        SoundnavDestination.authorDetail(author.id, author.name),
+                                                    )
+                                                },
+                                                onOverflow = { overflowTarget = it },
+                                                currentTrackId = playbackState.currentTrackId,
+                                                isPlaying = playbackState.isPlaying,
+                                            )
+                                        }
                                     }
                                     composable(SoundnavDestination.Search.route) {
                                         SearchScreen(
@@ -4227,6 +4355,7 @@ internal fun MainScreen(
                                             onAudiobookOverflow = { book ->
                                                 overflowTarget = OverflowTarget.AbsBookItem(book)
                                             },
+                                            onCollectionOverflow = { overflowTarget = it },
                                             currentTrackId = playbackState.currentTrackId,
                                             isPlaying = playbackState.isPlaying,
                                             viewModel = searchViewModel,
@@ -4572,17 +4701,11 @@ internal fun MainScreen(
                                         onPlayPause = playbackViewModel::playPause,
                                         onSkipPrevious = playbackViewModel::skipPrevious,
                                         onSkipNext = playbackViewModel::skipNext,
-                                        chapters = playerAbsChapters,
-                                        onChapterSelected = { chapter ->
-                                            val start = AbsBook(
-                                                id = "",
-                                                title = "",
-                                                currentTimeSeconds = chapter.startSeconds,
-                                                isFinished = false,
-                                            ).resumeStartPosition(playerAbsTracks)
-                                            bookTrackQueueIndex(playbackState.queue, playerAbsTracks, start.trackIndex)
-                                                ?.let { playbackViewModel.seekToQueueItem(it, start.positionMs) }
-                                        },
+                                        skipBackSeconds = container.audiobooksPreferenceStore
+                                            .getSkipIntervalSeconds(forward = false).seconds,
+                                        skipForwardSeconds = container.audiobooksPreferenceStore
+                                            .getSkipIntervalSeconds(forward = true).seconds,
+                                        onSeekRelative = playbackViewModel::seekRelative,
                                         docked = miniPlayerDocked,
                                         onDockedChange = { dockedMiniPlayer = it },
                                         style = effectiveMiniPlayerStyle,
@@ -4866,21 +4989,13 @@ internal fun MainScreen(
                                         showLabels = effectiveBottomNavLabelMode.showLabels,
                                         barHeight = bottomBarHeight,
                                         selectionStyle = effectiveBottomNavSelectionStyle,
-                                        onDestinationClick = { destination ->
-                                            showCreateSheet = false
-                                            navController.navigate(destination.route) {
-                                                popUpTo(navController.graph.findStartDestination().id) {
-                                                    saveState = true
-                                                }
-                                                launchSingleTop = true
-                                                restoreState = true
-                                            }
-                                        },
+                                        onDestinationClick = openTab,
                                         modifier = Modifier.align(Alignment.BottomCenter),
                                     )
                                 }
                             }
                         }
+                    }
                     }
                 }
             }
@@ -5000,6 +5115,58 @@ private fun settingsPageTransition(opening: Boolean) = if (opening) {
 } else {
     (slideInHorizontally { -it / 4 } + fadeIn()) togetherWith
         (slideOutHorizontally { it } + fadeOut())
+}
+
+/** From this width (Material's "medium" class) the tabs move to the side. */
+private const val SIDE_NAVIGATION_MIN_WIDTH_DP = 600
+
+/** The bottom menu's tabs as a column, for landscape phones and tablets. */
+@Composable
+private fun SoundnavSideBar(
+    selectedTabRoute: String?,
+    includeMusic: Boolean,
+    includeAudiobooks: Boolean,
+    includeStats: Boolean,
+    iconPreferences: BottomNavIconPreferences,
+    tabOrder: List<BottomNavTabId>,
+    colors: BottomNavColors,
+    showLabels: Boolean,
+    tabHeight: Dp,
+    selectionStyle: BottomNavSelectionStyle,
+    onDestinationClick: (SoundnavDestination) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxHeight()
+            .background(colors.container)
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Left + WindowInsetsSides.Vertical),
+            )
+            .width(96.dp)
+            .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        soundnavBottomTabs(
+            includeMusic = includeMusic,
+            includeAudiobooks = includeAudiobooks,
+            includeStats = includeStats,
+            order = tabOrder,
+        ).forEach { destination ->
+            val selected = destination.route == selectedTabRoute
+            val icons = iconPreferences.iconPairFor(destination)
+            BottomBarTab(
+                icon = if (selected) icons.filled else icons.outlined,
+                label = stringResource(destination.labelRes),
+                tint = if (selected) colors.selected else colors.unselected,
+                selected = selected,
+                selectionStyle = selectionStyle,
+                showLabel = showLabels,
+                onClick = { onDestinationClick(destination) },
+                modifier = Modifier.fillMaxWidth().height(tabHeight),
+            )
+        }
+    }
 }
 
 @Composable

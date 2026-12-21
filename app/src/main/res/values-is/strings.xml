@@ -85,8 +85,6 @@
     <string name="library_search_all">Leita í tónlist</string>
     <string name="library_search_no_results">Engar samsvaranir</string>
     <string name="pull_search_hint">Dragðu niður efst á síðunni til að leita.</string>
-    <string name="library_songs_count">%d lög</string>
-    <string name="library_albums_count">%d plötur</string>
     <string name="library_owner">eftir %1$s</string>
     <string name="library_updated">Uppfært %1$s</string>
     <string name="library_empty">Engir spilunarlistar enn. Ýttu til að reyna aftur.</string>
@@ -375,7 +373,6 @@
     <string name="series_delete_message">Eyða “%1$s”? Bækurnar verða áfram í bókasafninu þínu.</string>
     <string name="series_delete_deleting">Eyðir…</string>
     <string name="playlist_track_not_found">Fannst ekki staðbundið</string>
-    <string name="playlist_song_count">%1$d lög</string>
     <string name="playlist_song_count_with_missing">%1$d lög · %2$d fundust ekki</string>
     <string name="item_actions_menu">Fleiri valkostir</string>
     <string name="item_action_add_to_queue">Bæta við spilunarbiðröð</string>
@@ -483,7 +480,6 @@
     <string name="audiobooks_empty_author_content">Engar bækur eða raðir fundust fyrir þennan höfund</string>
     <string name="audiobooks_author_books">Bækur</string>
     <string name="audiobooks_author_series">Raðir</string>
-    <string name="audiobooks_books_count">%d bækur</string>
     <string name="audiobooks_setup_title">Audiobookshelf er ekki stillt</string>
     <string name="audiobooks_setup_hint">Bættu Audiobookshelf-þjóni við í Stillingum til að skoða hljóðbækur.</string>
     <string name="audiobooks_open_settings">Opna stillingar</string>
@@ -1274,4 +1270,25 @@
     <string name="playlist_rematch_done">Athugun á lögum sem vantar lokið</string>
     <string name="playlist_youtube_source">Opna á YouTube</string>
     <string name="playlist_youtube_unavailable">YouTube-lagið er ekki tiltækt</string>
+    <string name="common_undo">Afturkalla</string>
+    <string name="common_show_all">Sýna allt</string>
+    <string name="player_queue_removed">Fjarlægt úr biðröð</string>
+    <string name="player_queue_reorder">Dragðu til að endurraða</string>
+    <string name="player_paused">Í bið</string>
+    <string name="sleep_timer_custom">Sérsniðinn tími</string>
+    <string name="item_action_open_album">Opna plötu</string>
+    <string name="playlist_name_label">Heiti</string>
+    <string name="playlist_rename_title">Endurnefna spilunarlista</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d lag</item>
+        <item quantity="other">%1$d lög</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d plata</item>
+        <item quantity="other">%1$d plötur</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d bók</item>
+        <item quantity="other">%1$d bækur</item>
+    </plurals>
 </resources>

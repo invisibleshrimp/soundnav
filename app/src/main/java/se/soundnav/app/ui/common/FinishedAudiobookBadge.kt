@@ -16,7 +16,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import se.soundnav.app.R
 import se.soundnav.app.ui.theme.DownloadedGreen
 import se.soundnav.app.ui.theme.SoundnavPurple
 
@@ -56,7 +58,7 @@ fun FinishedAudiobookBadge(
     ) {
         Icon(
             imageVector = Icons.Default.Check,
-            contentDescription = "Finished",
+            contentDescription = stringResource(R.string.library_filter_progress_finished),
             tint = Color.Black,
             modifier = Modifier.size(13.dp),
         )

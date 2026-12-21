@@ -62,6 +62,16 @@ val miniPlayerOverlap = LocalMiniPlayerOverlap.current
 
 Do not rely on Scaffold `innerPadding` alone — the bar is overlaid in `MainScreen`.
 
+From 600 dp screen width the tabs move to `SoundnavSideBar` and `showBottomBar` is false. The full-screen player puts the cover beside the controls when the screen is wider than it is tall.
+
+### Counts
+
+Use the `songs_count`, `albums_count` and `books_count` plurals through `songsCountLabel`, `albumsCountLabel` and `booksCountLabel` (`ui/common/CountLabels.kt`), never a plain `%d songs` string.
+
+### Queue undo
+
+Removed queue tracks are restored with `PlaybackCommands.restoreQueueItemIntent`. Do not add tracks through the `MediaController`: that runs `onAddMediaItems`, which replaces the service's internal queue.
+
 ### Audiobookshelf listening stats
 
 ABS `/api/me/listening-stats` **days/today** come from **playback sessions**, not from `PATCH /api/me/progress`.

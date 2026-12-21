@@ -775,22 +775,20 @@ class NavidromeRepository(
     }
 
     /**
-     * Fetches plain lyrics for a song. Prefers OpenSubsonic [getLyricsBySongId],
-     * then falls back to classic artist/title [getLyrics].
+     * Fetches lyrics for a song, timed when the server has them. Prefers OpenSubsonic
+     * [getLyricsBySongId], then falls back to classic artist/title [getLyrics].
      */
     suspend fun getSongLyrics(
         songId: String,
         artist: String?,
         title: String?,
-    ): String? = withContext(Dispatchers.IO) {
+    ): SongLyrics? = withContext(Dispatchers.IO) {
         if (songId.isNotBlank()) {
             val byId = runCatching {
                 val response = unwrap(api().getLyricsBySongId(authParams(), songId).response)
-                response.lyricsList?.toPlainText()
+                response.lyricsList?.toSongLyrics()
             }.getOrNull()
-            if (!byId.isNullOrBlank()) {
-                return@withContext LyricsText.normalize(byId)
-            }
+            if (byId != null) return@withContext byId
         }
 
         val artistQuery = artist?.trim().orEmpty()
@@ -802,19 +800,18 @@ class NavidromeRepository(
             response.lyrics?.value
         }.getOrNull()
 
-        classic?.takeIf { it.isNotBlank() }?.let(LyricsText::normalize)
+        classic?.let(LyricsText::parse)
     }
 
-    private fun LyricsList.toPlainText(): String? {
-        val preferred = structuredLyrics.firstOrNull {
-            it.kind.equals("main", ignoreCase = true) && it.line.isNotEmpty()
-        } ?: structuredLyrics.firstOrNull { it.line.isNotEmpty() }
-        if (preferred == null) return null
-        return preferred.line
-            .map { it.value.trim() }
-            .filter { it.isNotEmpty() }
-            .joinToString("\n")
-            .ifBlank { null }
+    private fun LyricsList.toSongLyrics(): SongLyrics? {
+        val candidates = structuredLyrics.filter { entry -> entry.line.any { it.value.isNotBlank() } }
+        val main = candidates.filter { it.kind.equals("main", ignoreCase = true) }.ifEmpty { candidates }
+        val preferred = main.firstOrNull { it.synced } ?: main.firstOrNull() ?: return null
+        return if (preferred.synced && preferred.line.all { it.start != null }) {
+            SongLyrics(preferred.line.map { SongLyricsLine(it.start, it.value.trim()) }.sortedBy { it.startMs })
+        } else {
+            LyricsText.parse(preferred.line.joinToString("\n") { it.value.trim() })
+        }
     }
 
     suspend fun getArtistSongs(artistId: String): List<Song> {

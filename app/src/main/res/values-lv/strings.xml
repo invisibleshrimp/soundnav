@@ -85,8 +85,6 @@
     <string name="library_search_all">Meklēt mūziku</string>
     <string name="library_search_no_results">Nav rezultātu</string>
     <string name="pull_search_hint">Lai meklētu, velciet uz leju lapas augšdaļā.</string>
-    <string name="library_songs_count">%d dziesmas</string>
-    <string name="library_albums_count">%d albumi</string>
     <string name="library_owner">no %1$s</string>
     <string name="library_updated">Atjaunināts %1$s</string>
     <string name="library_empty">Vēl nav atskaņošanas sarakstu. Pieskarieties, lai mēģinātu vēlreiz.</string>
@@ -375,7 +373,6 @@
     <string name="series_delete_message">Dzēst “%1$s”? Grāmatas paliks bibliotēkā.</string>
     <string name="series_delete_deleting">Dzēš…</string>
     <string name="playlist_track_not_found">Lokāli nav atrasts</string>
-    <string name="playlist_song_count">%1$d dziesmas</string>
     <string name="playlist_song_count_with_missing">%1$d dziesmas · %2$d nav atrastas</string>
     <string name="item_actions_menu">Vairāk opciju</string>
     <string name="item_action_add_to_queue">Pievienot atskaņošanas rindai</string>
@@ -483,7 +480,6 @@
     <string name="audiobooks_empty_author_content">Šim autoram nav atrastas grāmatas vai sērijas</string>
     <string name="audiobooks_author_books">Grāmatas</string>
     <string name="audiobooks_author_series">Sērijas</string>
-    <string name="audiobooks_books_count">%d grāmatas</string>
     <string name="audiobooks_setup_title">Audiobookshelf nav konfigurēts</string>
     <string name="audiobooks_setup_hint">Pievienojiet Audiobookshelf serveri iestatījumos, lai pārlūkotu audiogrāmatas.</string>
     <string name="audiobooks_open_settings">Atvērt iestatījumus</string>
@@ -1274,4 +1270,28 @@
     <string name="playlist_rematch_done">Trūkstošās dziesmas pārbaudītas</string>
     <string name="playlist_youtube_source">Atvērt pakalpojumā YouTube</string>
     <string name="playlist_youtube_unavailable">YouTube dziesma nav pieejama</string>
+    <string name="common_undo">Atsaukt</string>
+    <string name="common_show_all">Rādīt visu</string>
+    <string name="player_queue_removed">Noņemts no rindas</string>
+    <string name="player_queue_reorder">Velciet, lai pārkārtotu</string>
+    <string name="player_paused">Pauzēts</string>
+    <string name="sleep_timer_custom">Pielāgots laiks</string>
+    <string name="item_action_open_album">Atvērt albumu</string>
+    <string name="playlist_name_label">Nosaukums</string>
+    <string name="playlist_rename_title">Pārdēvēt atskaņošanas sarakstu</string>
+    <plurals name="songs_count">
+        <item quantity="zero">%1$d dziesmu</item>
+        <item quantity="one">%1$d dziesma</item>
+        <item quantity="other">%1$d dziesmas</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="zero">%1$d albumu</item>
+        <item quantity="one">%1$d albums</item>
+        <item quantity="other">%1$d albumi</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="zero">%1$d grāmatu</item>
+        <item quantity="one">%1$d grāmata</item>
+        <item quantity="other">%1$d grāmatas</item>
+    </plurals>
 </resources>

@@ -60,6 +60,7 @@ import se.soundnav.app.ui.common.ErrorStateContent
 import se.soundnav.app.ui.common.HeroGlassIconButton
 import se.soundnav.app.ui.common.OverflowTarget
 import se.soundnav.app.ui.common.SoundnavListRowDensity
+import se.soundnav.app.ui.common.booksCountLabel
 import se.soundnav.app.ui.common.isAudiobookTrackForBook
 import se.soundnav.app.ui.player.LocalMiniPlayerOverlap
 import se.soundnav.app.ui.theme.LocalSoundnavColors
@@ -195,7 +196,7 @@ fun SeriesDetailScreen(
                                 uiState.books.size,
                                 uiState.missingBookCount,
                             )
-                            else -> stringResource(R.string.audiobooks_books_count, uiState.books.size)
+                            else -> booksCountLabel(uiState.books.size)
                         },
                         showPlay = uiState.books.isNotEmpty(),
                         showShuffle = uiState.books.isNotEmpty(),

@@ -85,8 +85,6 @@
     <string name="library_search_all">Ieškoti muzikos</string>
     <string name="library_search_no_results">Nėra atitikmenų</string>
     <string name="pull_search_hint">Norėdami ieškoti, traukite žemyn puslapio viršuje.</string>
-    <string name="library_songs_count">%d dainos</string>
-    <string name="library_albums_count">%d albumai</string>
     <string name="library_owner">iš %1$s</string>
     <string name="library_updated">Atnaujinta %1$s</string>
     <string name="library_empty">Dar nėra grojaraščių. Bakstelėkite, kad bandytumėte dar kartą.</string>
@@ -375,7 +373,6 @@
     <string name="series_delete_message">Ištrinti “%1$s”? Knygos liks bibliotekoje.</string>
     <string name="series_delete_deleting">Trinama…</string>
     <string name="playlist_track_not_found">Vietiškai nerasta</string>
-    <string name="playlist_song_count">%1$d dainos</string>
     <string name="playlist_song_count_with_missing">%1$d dainos · %2$d nerasta</string>
     <string name="item_actions_menu">Daugiau parinkčių</string>
     <string name="item_action_add_to_queue">Pridėti į grojimo eilę</string>
@@ -483,7 +480,6 @@
     <string name="audiobooks_empty_author_content">Šio autoriaus knygų ar serijų nerasta</string>
     <string name="audiobooks_author_books">Knygos</string>
     <string name="audiobooks_author_series">Serijos</string>
-    <string name="audiobooks_books_count">%d knygos</string>
     <string name="audiobooks_setup_title">Audiobookshelf nesukonfigūruotas</string>
     <string name="audiobooks_setup_hint">Pridėkite Audiobookshelf serverį nustatymuose, kad naršytumėte audioknygas.</string>
     <string name="audiobooks_open_settings">Atidaryti nustatymus</string>
@@ -1274,4 +1270,31 @@
     <string name="playlist_rematch_done">Trūkstamų dainų paieška baigta</string>
     <string name="playlist_youtube_source">Atidaryti per YouTube</string>
     <string name="playlist_youtube_unavailable">YouTube daina nepasiekiama</string>
+    <string name="common_undo">Anuliuoti</string>
+    <string name="common_show_all">Rodyti viską</string>
+    <string name="player_queue_removed">Pašalinta iš eilės</string>
+    <string name="player_queue_reorder">Vilkite, kad pertvarkytumėte</string>
+    <string name="player_paused">Pristabdyta</string>
+    <string name="sleep_timer_custom">Pasirinktinis laikas</string>
+    <string name="item_action_open_album">Atidaryti albumą</string>
+    <string name="playlist_name_label">Pavadinimas</string>
+    <string name="playlist_rename_title">Pervadinti grojaraštį</string>
+    <plurals name="songs_count">
+        <item quantity="one">%1$d daina</item>
+        <item quantity="few">%1$d dainos</item>
+        <item quantity="many">%1$d dainos</item>
+        <item quantity="other">%1$d dainų</item>
+    </plurals>
+    <plurals name="albums_count">
+        <item quantity="one">%1$d albumas</item>
+        <item quantity="few">%1$d albumai</item>
+        <item quantity="many">%1$d albumo</item>
+        <item quantity="other">%1$d albumų</item>
+    </plurals>
+    <plurals name="books_count">
+        <item quantity="one">%1$d knyga</item>
+        <item quantity="few">%1$d knygos</item>
+        <item quantity="many">%1$d knygos</item>
+        <item quantity="other">%1$d knygų</item>
+    </plurals>
 </resources>
