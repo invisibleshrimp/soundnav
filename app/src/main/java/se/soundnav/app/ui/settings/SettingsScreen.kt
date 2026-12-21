@@ -163,7 +163,6 @@ enum class SettingsCategory {
     LibraryLayout,
     MusicLayout,
     AudiobookLayout,
-    StatsLayout,
     MenuLayout,
     App,
     Notifications,
@@ -190,7 +189,6 @@ val SettingsCategory.titleRes: Int
         SettingsCategory.LibraryLayout -> R.string.settings_layout_library
         SettingsCategory.MusicLayout -> R.string.settings_layout_music
         SettingsCategory.AudiobookLayout -> R.string.settings_layout_audiobooks
-        SettingsCategory.StatsLayout -> R.string.settings_layout_stats
         SettingsCategory.MenuLayout -> R.string.settings_layout_menus
         SettingsCategory.App -> R.string.settings_title_app
         SettingsCategory.Notifications -> R.string.settings_title_notifications
@@ -209,7 +207,6 @@ val SettingsCategory.parent: SettingsCategory?
         SettingsCategory.LibraryLayout,
         SettingsCategory.MusicLayout,
         SettingsCategory.AudiobookLayout,
-        SettingsCategory.StatsLayout,
         SettingsCategory.MenuLayout,
         -> SettingsCategory.Layout
         else -> null
@@ -575,7 +572,6 @@ fun SettingsScreen(
             SettingsCategory.LibraryLayout,
             SettingsCategory.MusicLayout,
             SettingsCategory.AudiobookLayout,
-            SettingsCategory.StatsLayout,
             SettingsCategory.MenuLayout,
             -> {
                 readAppearancePreferences()
@@ -643,6 +639,7 @@ fun SettingsScreen(
                 statsMusicEnabled = statsPrefs.isMusicStatsEnabled()
                 statsSoundnavEnabled = statsPrefs.isSoundnavStatsEnabled()
                 statsRecentSessionsEnabled = statsPrefs.isRecentSessionsEnabled()
+                statsChartTheme = appPrefs.getStatsChartTheme()
             }
             SettingsCategory.Notifications -> {
                 followedArtistNotificationsEnabled = musicPrefs.isFollowedArtistNotificationsEnabled()
@@ -1320,12 +1317,6 @@ fun SettingsScreen(
                             title = stringResource(R.string.settings_layout_audiobooks),
                             subtitle = stringResource(R.string.settings_layout_audiobooks_hint),
                             onClick = { onOpenCategory(SettingsCategory.AudiobookLayout) },
-                            showDivider = true,
-                        )
-                        SettingsClickRow(
-                            title = stringResource(R.string.settings_layout_stats),
-                            subtitle = stringResource(R.string.settings_layout_stats_hint),
-                            onClick = { onOpenCategory(SettingsCategory.StatsLayout) },
                         )
                     }
                 }
@@ -1678,25 +1669,6 @@ fun SettingsScreen(
 
                 SettingsCategory.MenuLayout -> MenuSheetSettings(appearance, appPrefs::setAppearanceOptions)
 
-                SettingsCategory.StatsLayout -> {
-                    SettingsHubSection(title = stringResource(R.string.settings_section_appearance_stats)) {
-                        SettingsFieldBlock(
-                            title = stringResource(R.string.settings_stats_chart_theme),
-                            subtitle = stringResource(R.string.settings_stats_chart_theme_hint),
-                            icon = Icons.Default.Palette,
-                        ) {
-                            StatsChartThemePicker(
-                                selected = statsChartTheme,
-                                onSelected = { theme ->
-                                    statsChartTheme = theme
-                                    appPrefs.setStatsChartTheme(theme)
-                                    onStatsChartThemeChanged(theme)
-                                },
-                            )
-                        }
-                    }
-                }
-
                 SettingsCategory.Data -> {
                     BackupSettingsSection(backupService = container.backupService)
                     val saveSearchHistory by container.searchHistoryStore.enabled.collectAsState()
@@ -1952,17 +1924,6 @@ fun SettingsScreen(
                             )
                         }
                         SettingsToggleRow(
-                            title = stringResource(R.string.settings_cover_fallback_toggle),
-                            subtitle = stringResource(R.string.settings_cover_fallback_toggle_hint),
-                            icon = Icons.Default.Image,
-                            checked = onlineCoverFallbackEnabled,
-                            onCheckedChange = { enabled ->
-                                onlineCoverFallbackEnabled = enabled
-                                musicPrefs.setOnlineCoverFallbackEnabled(enabled)
-                            },
-                            showDivider = true,
-                        )
-                        SettingsToggleRow(
                             title = stringResource(R.string.settings_music_lyrics),
                             subtitle = stringResource(R.string.settings_music_lyrics_hint),
                             icon = Icons.Default.Lyrics,
@@ -2040,6 +2001,17 @@ fun SettingsScreen(
                             icon = Icons.Default.Category,
                             enabled = credentials != null && !isLoadingGenres && availableGenres.isNotEmpty(),
                             onClick = { showHiddenGenresEditor = true },
+                            showDivider = true,
+                        )
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_cover_fallback_toggle),
+                            subtitle = stringResource(R.string.settings_cover_fallback_toggle_hint),
+                            icon = Icons.Default.Image,
+                            checked = onlineCoverFallbackEnabled,
+                            onCheckedChange = { enabled ->
+                                onlineCoverFallbackEnabled = enabled
+                                musicPrefs.setOnlineCoverFallbackEnabled(enabled)
+                            },
                         )
                     }
                 }
@@ -2142,11 +2114,14 @@ fun SettingsScreen(
                                 },
                                 showDivider = true,
                             )
+                            val supportsNotCompleted = defaultAudiobooksFilter == null ||
+                                defaultAudiobooksFilter == AudiobooksFilter.Books ||
+                                defaultAudiobooksFilter == AudiobooksFilter.Series
                             SettingsFieldBlock(
                                 title = stringResource(R.string.settings_audiobooks_default_view),
                                 subtitle = stringResource(R.string.settings_audiobooks_default_view_hint),
                                 icon = Icons.Default.FilterList,
-                                showDivider = true,
+                                showDivider = supportsNotCompleted,
                             ) {
                                 AudiobooksFilterDropdown(
                                     selected = defaultAudiobooksFilter,
@@ -2165,9 +2140,6 @@ fun SettingsScreen(
                                     },
                                 )
                             }
-                            val supportsNotCompleted = defaultAudiobooksFilter == null ||
-                                defaultAudiobooksFilter == AudiobooksFilter.Books ||
-                                defaultAudiobooksFilter == AudiobooksFilter.Series
                             if (supportsNotCompleted) {
                                 SettingsToggleRow(
                                     title = stringResource(R.string.settings_audiobooks_default_not_completed),
@@ -2178,9 +2150,10 @@ fun SettingsScreen(
                                         audiobooksPrefs.setDefaultShowOnlyNotCompleted(enabled)
                                         onAudiobooksDefaultViewChanged()
                                     },
-                                    showDivider = true,
                                 )
                             }
+                        }
+                        SettingsHubSection(title = stringResource(R.string.settings_section_playback)) {
                             SettingsFieldBlock(
                                 title = stringResource(R.string.settings_audiobook_speed),
                                 subtitle = stringResource(R.string.settings_audiobook_speed_hint),
@@ -2273,6 +2246,22 @@ fun SettingsScreen(
                                 onStatsChanged()
                             },
                         )
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_appearance)) {
+                        SettingsFieldBlock(
+                            title = stringResource(R.string.settings_stats_chart_theme),
+                            subtitle = stringResource(R.string.settings_stats_chart_theme_hint),
+                            icon = Icons.Default.Palette,
+                        ) {
+                            StatsChartThemePicker(
+                                selected = statsChartTheme,
+                                onSelected = { theme ->
+                                    statsChartTheme = theme
+                                    appPrefs.setStatsChartTheme(theme)
+                                    onStatsChartThemeChanged(theme)
+                                },
+                            )
+                        }
                     }
                 }
                 SettingsCategory.Downloaded,

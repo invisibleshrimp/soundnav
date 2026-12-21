@@ -1119,7 +1119,7 @@
     <string name="settings_hub_players_subtitle">Miniplayer, helskärmsspelare och indikator</string>
     <string name="settings_hub_layout_subtitle">Flikar, bottenmeny, hemskärm och bibliotek</string>
     <string name="settings_hub_app_details_subtitle">Språk, haptik, rotation och uppdateringar</string>
-    <string name="settings_hub_stats_sources_subtitle">Källor för lyssningsstatistik</string>
+    <string name="settings_hub_stats_sources_subtitle">Källor och diagramfärger</string>
     <string name="settings_hub_data_backup_subtitle">Säkerhetskopia, import och rensning av lokal data</string>
     <string name="settings_download_manage">Hantera nedladdningar</string>
     <string name="settings_notifications_history_count">%1$d sparade</string>

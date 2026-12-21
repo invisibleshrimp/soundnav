@@ -1125,7 +1125,7 @@
     <string name="settings_hub_players_subtitle">Mini player, full-screen player and indicator</string>
     <string name="settings_hub_layout_subtitle">Tabs, bottom menu, home screen and library</string>
     <string name="settings_hub_app_details_subtitle">Language, haptics, rotation and updates</string>
-    <string name="settings_hub_stats_sources_subtitle">Sources for listening statistics</string>
+    <string name="settings_hub_stats_sources_subtitle">Sources and chart colours</string>
     <string name="settings_hub_data_backup_subtitle">Backup, import and clearing local data</string>
     <string name="settings_download_manage">Manage downloads</string>
     <string name="settings_notifications_history_count">%1$d saved</string>

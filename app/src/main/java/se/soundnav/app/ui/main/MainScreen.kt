@@ -300,8 +300,6 @@ import se.soundnav.app.ui.notifications.NotificationInboxScreen
 import se.soundnav.app.ui.settings.SettingsScreen
 import se.soundnav.app.ui.settings.SettingsSearchField
 import se.soundnav.app.ui.settings.SettingsSearchResults
-import se.soundnav.app.ui.settings.SettingsStatusCard
-import se.soundnav.app.ui.settings.SettingsStatusItem
 import se.soundnav.app.ui.settings.SettingsTileColors
 import se.soundnav.app.ui.settings.parent
 import se.soundnav.app.ui.theme.DownloadedGreen
@@ -3094,35 +3092,6 @@ internal fun MainScreen(
                                                     onOpenCategory = { drawerSettingsCategory = it },
                                                 )
                                             } else {
-                                            val connectedLabel = stringResource(R.string.settings_status_connected)
-                                            val notConnectedLabel = stringResource(R.string.settings_status_not_connected)
-                                            val musicConnected = container.credentialsStore.hasCredentials()
-                                            val audiobooksConnected = container.audiobookshelfCredentialsStore.hasCredentials()
-                                            SettingsStatusCard(
-                                                items = listOf(
-                                                    SettingsStatusItem(
-                                                        title = stringResource(R.string.settings_title_music),
-                                                        status = if (musicConnected) connectedLabel else notConnectedLabel,
-                                                        ok = musicConnected,
-                                                        icon = Icons.Outlined.LibraryMusic,
-                                                        detail = container.credentialsStore.getCredentials()
-                                                            ?.displayLabel()
-                                                            ?.substringAfter("://")
-                                                            ?.trimEnd('/'),
-                                                    ),
-                                                    SettingsStatusItem(
-                                                        title = stringResource(R.string.settings_title_audiobooks),
-                                                        status = if (audiobooksConnected) connectedLabel else notConnectedLabel,
-                                                        ok = audiobooksConnected,
-                                                        icon = Icons.AutoMirrored.Outlined.MenuBook,
-                                                        detail = container.audiobookshelfCredentialsStore.getCredentials()
-                                                            ?.displayLabel()
-                                                            ?.substringAfter("://")
-                                                            ?.trimEnd('/'),
-                                                    ),
-                                                ),
-                                                onClick = { drawerSettingsCategory = SettingsCategory.Servers },
-                                            )
                                             SettingsHubSection(
                                                 title = stringResource(R.string.settings_hub_section_accounts),
                                             ) {

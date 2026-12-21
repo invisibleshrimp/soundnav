@@ -138,7 +138,6 @@ val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.settings_genre_covers, SettingsCategory.MusicLayout),
     SettingsSearchEntry(R.string.appearance_audiobook_density, SettingsCategory.AudiobookLayout),
     SettingsSearchEntry(R.string.settings_audiobook_progress_style, SettingsCategory.AudiobookLayout),
-    SettingsSearchEntry(R.string.settings_stats_chart_theme, SettingsCategory.StatsLayout),
     // App
     SettingsSearchEntry(R.string.settings_language, SettingsCategory.App),
     SettingsSearchEntry(R.string.settings_orientation_lock, SettingsCategory.App),
@@ -154,6 +153,7 @@ val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.settings_stats_audiobooks, SettingsCategory.Stats),
     SettingsSearchEntry(R.string.settings_stats_music, SettingsCategory.Stats),
     SettingsSearchEntry(R.string.settings_stats_recent_sessions, SettingsCategory.Stats),
+    SettingsSearchEntry(R.string.settings_stats_chart_theme, SettingsCategory.Stats),
     // Data
     SettingsSearchEntry(R.string.settings_save_search_history, SettingsCategory.Data),
     SettingsSearchEntry(R.string.settings_section_clear_data, SettingsCategory.Data),
