@@ -21,6 +21,14 @@ import se.soundnav.app.data.local.PillFillStyle
 import se.soundnav.app.data.local.PillShapeStyle
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedButton
+import se.soundnav.app.ui.theme.SoundnavRadii
+import se.soundnav.app.ui.theme.SoundnavSpacing
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.AlertDialog
@@ -433,38 +441,58 @@ internal fun AppearanceProfilesSettings(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        Spacer(modifier = Modifier.height(SoundnavSpacing.Md))
         if (names.isNotEmpty()) {
             SettingsDropdown(
                 selectedLabel = selectedName ?: stringResource(R.string.appearance_profile_select),
                 options = names.map { it to it },
                 onOptionSelected = { selected = it },
             )
+            Spacer(modifier = Modifier.height(SoundnavSpacing.Md))
             if (selectedName != null) {
-                TextButton(
-                    enabled = !applying,
-                    onClick = {
-                        val reloadSettings = preferences.profileIncludesSettings(selectedName)
-                        applying = true
-                        scope.launch {
-                            val applied = withContext(Dispatchers.IO) {
-                                runCatching { preferences.applyAppearanceProfile(selectedName) }.getOrDefault(false)
-                            }
-                            applying = false
-                            when {
-                                !applied -> toastHost.showWarning(context.getString(R.string.error_generic))
-                                reloadSettings -> restartApp(context)
-                                else -> onApplied()
-                            }
-                        }
-                    },
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(SoundnavSpacing.Sm),
                 ) {
-                    Text(stringResource(R.string.appearance_profile_apply))
-                }
-                if (!preferences.isBuiltInAppearanceProfile(selectedName)) {
-                    TextButton(enabled = !applying, onClick = { deleteName = selectedName }) {
-                        Text(stringResource(R.string.appearance_profile_delete))
+                    SettingsPrimaryButton(
+                        modifier = Modifier.weight(1f),
+                        enabled = !applying,
+                        onClick = {
+                            val reloadSettings = preferences.profileIncludesSettings(selectedName)
+                            applying = true
+                            scope.launch {
+                                val applied = withContext(Dispatchers.IO) {
+                                    runCatching { preferences.applyAppearanceProfile(selectedName) }.getOrDefault(false)
+                                }
+                                applying = false
+                                when {
+                                    !applied -> toastHost.showWarning(context.getString(R.string.error_generic))
+                                    reloadSettings -> restartApp(context)
+                                    else -> onApplied()
+                                }
+                            }
+                        },
+                    ) {
+                        Text(stringResource(R.string.appearance_profile_apply))
+                    }
+                    if (!preferences.isBuiltInAppearanceProfile(selectedName)) {
+                        OutlinedButton(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(56.dp),
+                            enabled = !applying,
+                            onClick = { deleteName = selectedName },
+                            shape = RoundedCornerShape(SoundnavRadii.Pill),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.65f)),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                contentColor = MaterialTheme.colorScheme.error,
+                            ),
+                        ) {
+                            Text(stringResource(R.string.appearance_profile_delete))
+                        }
                     }
                 }
+                Spacer(modifier = Modifier.height(SoundnavSpacing.Sm))
             }
         }
         SettingsOutlineButton(enabled = !applying, onClick = { showSave = true }) {
