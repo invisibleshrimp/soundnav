@@ -33,12 +33,19 @@ internal class PreferenceSnapshots(private val prefsProvider: (String) -> Shared
         }
     }
 
-    fun restore(values: Map<String, Map<String, Any>>, profile: Boolean) {
+    fun restore(
+        values: Map<String, Map<String, Any>>,
+        profile: Boolean,
+        preserve: (file: String, key: String) -> Boolean = { _, _ -> false },
+    ) {
         values.forEach { (name, entries) ->
             val target = prefsProvider(name)
             val editor = target.edit()
-            target.all.keys.filter { it !in entries && isIncluded(name, it, profile) }.forEach(editor::remove)
-            entries.forEach { (key, value) -> editor.putTyped(key, value) }
+            target.all.keys.filter { it !in entries && isIncluded(name, it, profile) && !preserve(name, it) }
+                .forEach(editor::remove)
+            entries.forEach { (key, value) ->
+                if (!preserve(name, key)) editor.putTyped(key, value)
+            }
             check(editor.commit()) { "Could not restore preferences: $name" }
         }
     }

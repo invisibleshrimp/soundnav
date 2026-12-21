@@ -5,7 +5,7 @@ import android.content.SharedPreferences
 import org.json.JSONArray
 import org.json.JSONObject
 
-class HomeSectionConfigStore(context: Context) {
+class HomeSectionConfigStore(context: Context, private val defaultLayout: String) {
 
     private val prefs: SharedPreferences =
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -15,6 +15,8 @@ class HomeSectionConfigStore(context: Context) {
         return runCatching { parseConfig(saved) }
             .getOrDefault(HomeSectionId.defaultConfig())
     }
+
+    internal fun defaultConfig(): List<HomeSectionEntry> = parseConfig(defaultLayout)
 
     fun saveConfig(entries: List<HomeSectionEntry>) {
         val serialized = JSONArray().apply {

@@ -10,8 +10,9 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
-import se.soundnav.app.data.network.CastServerUrlPreference
+import se.soundnav.app.data.backup.DefaultSettings
 import se.soundnav.app.data.backup.PreferenceSnapshots
+import se.soundnav.app.data.network.CastServerUrlPreference
 
 enum class SoundnavAccentColor(val storageValue: String) {
     PINK("pink"),
@@ -115,10 +116,12 @@ enum class SoundnavThemeMode(val storageValue: String) {
 class AppPreferenceStore internal constructor(
     private val prefs: SharedPreferences,
     private val profilePreferences: PreferenceSnapshots? = null,
+    private val defaultSettings: DefaultSettings? = null,
 ) {
-    constructor(context: Context) : this(
+    internal constructor(context: Context, defaultSettings: DefaultSettings) : this(
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE),
         PreferenceSnapshots { context.applicationContext.getSharedPreferences(it, Context.MODE_PRIVATE) },
+        defaultSettings,
     )
 
     private val mutableAppearanceOptions =
@@ -195,16 +198,29 @@ class AppPreferenceStore internal constructor(
             .getOrDefault(emptyMap())
     }
 
+    private val defaultAppearanceProfile by lazy {
+        defaultSettings?.let { appearanceSnapshot(it.appPreferences) }
+    }
+
+    private fun findAppearanceProfile(name: String): Map<String, JsonPrimitive>? =
+        readAppearanceProfiles()[name] ?: defaultAppearanceProfile.takeIf { name == DEFAULT_PROFILE_NAME }
+
+    internal fun isBuiltInAppearanceProfile(name: String): Boolean =
+        name == DEFAULT_PROFILE_NAME && defaultSettings != null && name !in readAppearanceProfiles()
+
     private val mutableAppearanceProfileRevision = MutableStateFlow(0)
     internal val appearanceProfileRevision = mutableAppearanceProfileRevision.asStateFlow()
 
     private val mutableAppearanceProfileSchedule = MutableStateFlow(readAppearanceProfileSchedule())
     val appearanceProfileSchedule = mutableAppearanceProfileSchedule.asStateFlow()
 
-    fun appearanceProfileNames(): List<String> = readAppearanceProfiles().keys.sorted()
+    fun appearanceProfileNames(): List<String> = buildSet {
+        if (defaultSettings != null) add(DEFAULT_PROFILE_NAME)
+        addAll(readAppearanceProfiles().keys)
+    }.sorted()
 
     fun setAppearanceProfileSchedule(schedule: AppearanceProfileSchedule) {
-        val profile = schedule.profileName?.takeIf { it in readAppearanceProfiles() }
+        val profile = schedule.profileName?.takeIf { findAppearanceProfile(it) != null }
         val normalized = schedule.copy(
             profileName = profile,
             enabled = schedule.enabled && profile != null,
@@ -217,7 +233,7 @@ class AppPreferenceStore internal constructor(
 
     private fun readAppearanceProfileSchedule(): AppearanceProfileSchedule {
         val defaults = AppearanceProfileSchedule()
-        val profile = prefs.getString(KEY_SCHEDULED_PROFILE, null)?.takeIf { it in readAppearanceProfiles() }
+        val profile = prefs.getString(KEY_SCHEDULED_PROFILE, null)?.takeIf { findAppearanceProfile(it) != null }
         return AppearanceProfileSchedule(
             profileName = profile,
             enabled = profile != null && prefs.getBoolean(KEY_APPEARANCE_SCHEDULE_ENABLED, false),
@@ -233,7 +249,7 @@ class AppPreferenceStore internal constructor(
             .putInt(KEY_APPEARANCE_SCHEDULE_END, value.endMinutes)
 
     internal fun scheduledAppearance(name: String): ScheduledAppearance? {
-        val snapshot = readAppearanceProfiles()[name] ?: return null
+        val snapshot = findAppearanceProfile(name) ?: return null
         val profilePreferences = object : SharedPreferences by prefs {
             override fun getString(key: String, defValue: String?): String? =
                 if (key in appearanceKeys) snapshot[key]?.takeIf { it.isString }?.content ?: defValue
@@ -246,17 +262,18 @@ class AppPreferenceStore internal constructor(
         return ScheduledAppearance(AppPreferenceStore(profilePreferences))
     }
 
-    fun saveAppearanceProfile(name: String) {
-        val snapshot = buildMap {
-            val current = prefs.all
-            for (key in appearanceKeys) {
-                when (val value = current[key]) {
-                    is String -> put(key, JsonPrimitive(value))
-                    is Boolean -> put(key, JsonPrimitive(value))
-                    else -> Unit
-                }
+    private fun appearanceSnapshot(values: Map<String, *>): Map<String, JsonPrimitive> = buildMap {
+        for (key in appearanceKeys) {
+            when (val value = values[key]) {
+                is String -> put(key, JsonPrimitive(value))
+                is Boolean -> put(key, JsonPrimitive(value))
             }
         }
+    }
+
+    fun saveAppearanceProfile(name: String) {
+        if (isBuiltInAppearanceProfile(name)) return
+        val snapshot = appearanceSnapshot(prefs.all)
         val settings = profilePreferences?.capture(profile = true)
         val profile = if (settings == null) snapshot else {
             // Keep the original appearance keys readable by the scheduler and by older app versions.
@@ -266,24 +283,38 @@ class AppPreferenceStore internal constructor(
     }
 
     internal fun profileIncludesSettings(name: String): Boolean =
-        profilePreferences != null && readAppearanceProfiles()[name]?.containsKey(PROFILE_SETTINGS) == true
+        isBuiltInAppearanceProfile(name) ||
+            (profilePreferences != null && readAppearanceProfiles()[name]?.containsKey(PROFILE_SETTINGS) == true)
 
     fun applyAppearanceProfile(name: String): Boolean {
-        val snapshot = readAppearanceProfiles()[name] ?: return false
-        val settings = snapshot[PROFILE_SETTINGS]
-        if (settings != null && profilePreferences != null) {
-            val encoded = Json.decodeFromString<JsonObject>(settings.content)
-            val decoded = profilePreferences.decode(encoded, profile = true)
-            profilePreferences.restore(decoded, profile = true)
+        if (defaultSettings != null && isBuiltInAppearanceProfile(name)) {
+            defaultSettings.apply()
         } else {
-            applyLegacyAppearance(snapshot)
+            val snapshot = readAppearanceProfiles()[name] ?: return false
+            val settings = snapshot[PROFILE_SETTINGS]
+            if (settings != null && profilePreferences != null) {
+                val encoded = Json.decodeFromString<JsonObject>(settings.content)
+                val decoded = profilePreferences.decode(encoded, profile = true)
+                profilePreferences.restore(decoded, profile = true)
+            } else {
+                applyAppearanceSnapshot(snapshot)
+            }
         }
-        mutableAppearanceOptions.value = AppearanceOptions.decode(prefs.getString(KEY_APPEARANCE_OPTIONS, null))
+        reloadAppearanceOptions()
         return true
     }
 
-    private fun applyLegacyAppearance(snapshot: Map<String, JsonPrimitive>) {
-        // Older profiles only captured appearance. Keep the current behavior settings.
+    internal fun resetAppearance() {
+        val snapshot = defaultAppearanceProfile ?: return
+        applyAppearanceSnapshot(snapshot)
+        reloadAppearanceOptions()
+    }
+
+    private fun reloadAppearanceOptions() {
+        mutableAppearanceOptions.value = AppearanceOptions.decode(prefs.getString(KEY_APPEARANCE_OPTIONS, null))
+    }
+
+    private fun applyAppearanceSnapshot(snapshot: Map<String, JsonPrimitive>) {
         val editor = prefs.edit()
         for (key in appearanceKeys) {
             val value = snapshot[key]
@@ -298,13 +329,16 @@ class AppPreferenceStore internal constructor(
     }
 
     fun deleteAppearanceProfile(name: String) {
+        if (isBuiltInAppearanceProfile(name)) return
         writeAppearanceProfiles(readAppearanceProfiles() - name)
     }
 
     private fun writeAppearanceProfiles(profiles: Map<String, Map<String, JsonPrimitive>>) {
         val schedule = appearanceProfileSchedule.value
         val editor = prefs.edit().putString(KEY_APPEARANCE_PROFILES, Json.encodeToString(profiles))
-        if (schedule.profileName != null && schedule.profileName !in profiles) {
+        val scheduledProfileExists = schedule.profileName in profiles ||
+            (defaultSettings != null && schedule.profileName == DEFAULT_PROFILE_NAME)
+        if (schedule.profileName != null && !scheduledProfileExists) {
             val cleared = schedule.copy(profileName = null, enabled = false)
             editor.writeAppearanceProfileSchedule(cleared).apply()
             mutableAppearanceProfileSchedule.value = cleared
@@ -717,6 +751,7 @@ class AppPreferenceStore internal constructor(
         const val KEY_APPEARANCE_SCHEDULE_END = "appearance_schedule_end"
         const val KEY_APPEARANCE_PROFILES = "appearance_profiles"
         const val PROFILE_SETTINGS = "settings_snapshot"
+        const val DEFAULT_PROFILE_NAME = "Default"
         const val KEY_NOTIFICATIONS_PERMISSION_PROMPTED = "notifications_permission_prompted"
 
         val appearanceBooleanKeys = setOf(

@@ -108,13 +108,13 @@ private val ExploreLibraryCardAspectRatio = 176f / 132f
 private val ExploreLibraryTypePillShape = RoundedCornerShape(SoundnavRadii.Sm)
 private val ExploreLibraryTypePillHeight = 22.dp
 
-private val SearchBrowseSectionHeaderTopPadding = SoundnavSpacing.Xl
+private val SearchBrowseSectionHeaderTopPadding = SoundnavSpacing.Sm
 private val SearchBrowseSectionHeaderBottomPadding = SoundnavSpacing.Sm
 private val SearchRecentSearchesHeaderTopPadding = SoundnavSpacing.Md
 private val SearchRecentSearchesHeaderBottomPadding = SoundnavSpacing.Sm
 private val SearchRecentSearchRowVerticalPadding = SoundnavSpacing.Sm
 private val SearchBrowseLazyColumnItemSpacing = 0.dp
-private val ExploreLibrariesRowBottomPadding = SoundnavSpacing.Md
+private val ExploreLibrariesRowBottomPadding = SoundnavSpacing.Sm
 
 private val GenreCardHeight = 112.dp
 private val GenreCardCornerRadius = SoundnavRadii.Md

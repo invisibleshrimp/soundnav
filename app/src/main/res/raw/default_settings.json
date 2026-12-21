@@ -1,0 +1,80 @@
+{
+  "soundnav_app_prefs": {
+    "accent_color": {"t": "s", "v": "white"},
+    "appearance_options": {"t": "s", "v": "{\"backdrop\":\"BLURRED_COVER\",\"musicPlayerLayout\":\"LARGE_ARTWORK\",\"audiobookPlayerLayout\":\"CHAPTER_FOCUS\",\"bottomNavHeight\":\"HIGH\",\"homeColorBackdrop\":true,\"homeBackdropStyle\":\"ACCENT\",\"menuIconShape\":\"NONE\",\"menuIconColor\":\"ACCENT_TINT\",\"menuIconSize\":\"SMALL\",\"audiobookProgressStyle\":\"THIN_BAR\",\"nowPlayingIndicatorBackground\":false,\"musicPlayerShortcuts\":[\"SPEED\",\"SLEEP\",\"SHUFFLE\",\"REPEAT\",\"LYRICS\",\"QUEUE\"],\"audiobookPlayerShortcuts\":[\"SPEED\",\"SLEEP\",\"CHAPTERS\",\"BOOKMARKS\",\"QUEUE\"],\"bottomNavBlur\":true}"},
+    "artwork_treatment": {"t": "s", "v": "soft_shadow"},
+    "bottom_nav_icon_audiobooks": {"t": "s", "v": "import_contacts"},
+    "bottom_nav_icon_home": {"t": "s", "v": "space_dashboard"},
+    "bottom_nav_icon_music": {"t": "s", "v": "graphic_eq"},
+    "bottom_nav_icon_search": {"t": "s", "v": "search"},
+    "bottom_nav_icon_stats": {"t": "s", "v": "timeline"},
+    "bottom_nav_label_mode": {"t": "s", "v": "labels"},
+    "bottom_nav_opacity_level": {"t": "s", "v": "heavy"},
+    "bottom_nav_selection_style": {"t": "s", "v": "icon_tint"},
+    "bottom_nav_tab_order": {"t": "s", "v": "search,music,home,audiobooks,stats"},
+    "compact_genre_grid_enabled": {"t": "b", "v": false},
+    "cover_corner_style": {"t": "s", "v": "sharp"},
+    "default_home_filter": {"t": "s", "v": "Audiobooks"},
+    "filter_pill_fill": {"t": "s", "v": "filled"},
+    "filter_pill_shape": {"t": "s", "v": "round"},
+    "full_player_color_mode": {"t": "s", "v": "from_cover"},
+    "full_player_look_preset": {"t": "s", "v": "vivid"},
+    "genre_covers_enabled": {"t": "b", "v": true},
+    "haptic_feedback_level": {"t": "s", "v": "light"},
+    "library_density_level": {"t": "s", "v": "compact"},
+    "match_accent_to_cover": {"t": "b", "v": false},
+    "mini_player_color_mode": {"t": "s", "v": "from_cover"},
+    "mini_player_compact": {"t": "b", "v": true},
+    "mini_player_play_button_style": {"t": "s", "v": "transparent"},
+    "mini_player_style": {"t": "s", "v": "joined"},
+    "motion_intensity_level": {"t": "s", "v": "playful"},
+    "now_playing_indicator_style": {"t": "s", "v": "animated_bars"},
+    "on_accent_color": {"t": "s", "v": "auto"},
+    "screen_orientation_lock": {"t": "s", "v": "portrait"},
+    "search_field_color": {"t": "s", "v": "contrast"},
+    "search_field_shadow": {"t": "s", "v": "soft"},
+    "search_field_shape": {"t": "s", "v": "pill"},
+    "startup_tab": {"t": "s", "v": "Home"},
+    "stats_chart_theme": {"t": "s", "v": "sunset"},
+    "theme_mode": {"t": "s", "v": "dark"},
+    "transparent_bottom_nav_enabled": {"t": "b", "v": true}
+  },
+  "soundnav_locale_prefs": {
+    "app_language": {"t": "s", "v": "en"}
+  },
+  "soundnav_music_prefs": {
+    "autoplay_enabled": {"t": "b", "v": true},
+    "crossfade_seconds": {"t": "i", "v": 3},
+    "equalizer_enabled": {"t": "b", "v": false},
+    "equalizer_preset": {"t": "s", "v": "rock"},
+    "lyrics_enabled": {"t": "b", "v": false},
+    "music_tab_enabled": {"t": "b", "v": true},
+    "online_cover_fallback_enabled": {"t": "b", "v": true},
+    "replay_gain_mode": {"t": "s", "v": "auto"}
+  },
+  "soundnav_audiobooks_prefs": {
+    "audiobooks_tab_enabled": {"t": "b", "v": true},
+    "default_audiobooks_filter": {"t": "s", "v": "series"},
+    "hide_library_pills": {"t": "b", "v": false},
+    "missing_series_source_goodreads": {"t": "b", "v": true},
+    "show_missing_series_books": {"t": "b", "v": true}
+  },
+  "soundnav_stats_prefs": {
+    "stats_tab_enabled": {"t": "b", "v": true}
+  },
+  "soundnav_download_prefs": {
+    "auto_cleanup_days": {"t": "i", "v": 0}
+  },
+  "soundnav_sleep_timer": {
+    "auto_sleep_timer_enabled": {"t": "b", "v": true}
+  },
+  "soundnav_search_history": {
+    "search_history_enabled": {"t": "b", "v": false}
+  },
+  "soundnav_update_prefs": {
+    "auto_check_enabled": {"t": "b", "v": true}
+  },
+  "soundnav_home_sections": {
+    "sections": {"t": "s", "v": "[{\"id\":\"continue_listening\",\"visible\":true,\"layout\":\"Carousel\"},{\"id\":\"forgotten_favorites\",\"visible\":false,\"layout\":\"Carousel\"},{\"id\":\"recently_added_series\",\"visible\":true,\"layout\":\"Grid\",\"itemLimit\":4},{\"id\":\"recently_played_albums\",\"visible\":true,\"layout\":\"CompactList\",\"itemLimit\":12},{\"id\":\"recently_added_songs\",\"visible\":false,\"layout\":\"CompactList\",\"itemLimit\":12},{\"id\":\"favorites\",\"visible\":false,\"layout\":\"Carousel\",\"itemLimit\":12},{\"id\":\"liked\",\"visible\":false,\"layout\":\"CompactList\"},{\"id\":\"recently_added_audiobooks\",\"visible\":false,\"layout\":\"Grid\",\"itemLimit\":12},{\"id\":\"top_rated\",\"visible\":false,\"layout\":\"Grid\",\"itemLimit\":4},{\"id\":\"genre_discovery\",\"visible\":true,\"layout\":\"Carousel\",\"itemLimit\":12},{\"id\":\"newest_authors\",\"visible\":false,\"layout\":\"Grid\",\"itemLimit\":8},{\"id\":\"recently_played_songs\",\"visible\":true,\"layout\":\"Carousel\",\"itemLimit\":12},{\"id\":\"recently_added_albums\",\"visible\":true,\"layout\":\"Carousel\"}]"}
+  }
+}

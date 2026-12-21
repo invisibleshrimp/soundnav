@@ -137,7 +137,7 @@ fun HomeLayoutSettingsCard(
         SettingsGroupContent {
             SettingsOutlineButton(
                 onClick = {
-                    persist(HomeSectionId.defaultConfig() + sections.filter { it.pin != null }
+                    persist(homeSectionConfigStore.defaultConfig() + sections.filter { it.pin != null }
                         .map { it.copy(layout = HomeSectionLayout.Carousel, itemLimit = null) })
                 },
             ) {

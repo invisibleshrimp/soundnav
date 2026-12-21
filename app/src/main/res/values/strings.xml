@@ -1221,6 +1221,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14260_title">Version 1.4.26</string>
+    <string name="changelog_v14260_body">- New installations start with recommended settings. Updating keeps your current settings.\n- A built-in Default profile under Theme &amp; colors restores the recommended settings and keeps hidden genres, library filters, playback speeds and pinned Home sections. Reset to defaults uses the same look.\n- Tighter spacing on the Search page.</string>
     <string name="changelog_v14250_title">Version 1.4.25</string>
     <string name="changelog_v14250_body">- Home and Stats filters stay in the top bar while you scroll. The Stats introduction has been removed.\n- Backups and new appearance profiles capture appearance and behavior settings, including Home layout, library views and playback.</string>
     <string name="changelog_v14240_title">Version 1.4.24</string>

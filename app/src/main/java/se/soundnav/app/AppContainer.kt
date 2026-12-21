@@ -2,6 +2,7 @@ package se.soundnav.app
 
 import android.content.Context
 import se.soundnav.app.data.audiobookshelf.AudiobookshelfRepository
+import se.soundnav.app.data.backup.DefaultSettings
 import se.soundnav.app.data.local.AudiobookshelfCredentialsStore
 import se.soundnav.app.data.local.AudiobooksPreferenceStore
 import se.soundnav.app.data.local.AppPreferenceStore
@@ -45,9 +46,16 @@ const val PROJECT_URL = "https://github.com/invisibleshrimp/soundnav"
 
 class AppContainer(context: Context) {
     val applicationContext: Context = context.applicationContext
+    private val defaultSettings = DefaultSettings(applicationContext).apply {
+        initialize {
+            @Suppress("DEPRECATION")
+            val installed = applicationContext.packageManager.getPackageInfo(applicationContext.packageName, 0)
+            installed.firstInstallTime == installed.lastUpdateTime
+        }
+    }
     val credentialsStore = ServerCredentialsStore(context.applicationContext)
     val localePreferenceStore = LocalePreferenceStore(context.applicationContext)
-    val appPreferenceStore = AppPreferenceStore(context.applicationContext)
+    val appPreferenceStore = AppPreferenceStore(applicationContext, defaultSettings)
     val audiobookshelfCredentialsStore = AudiobookshelfCredentialsStore(context.applicationContext)
     val audiobooksPreferenceStore = AudiobooksPreferenceStore(context.applicationContext)
     val musicPreferenceStore = MusicPreferenceStore(context.applicationContext)
@@ -66,7 +74,7 @@ class AppContainer(context: Context) {
     val lastPlayedSongsStore = LastPlayedSongsStore(context.applicationContext)
     val localListeningStatsStore = LocalListeningStatsStore(context.applicationContext)
     val homeFeedCacheStore = HomeFeedCacheStore(context.applicationContext)
-    val homeSectionConfigStore = HomeSectionConfigStore(context.applicationContext)
+    val homeSectionConfigStore = HomeSectionConfigStore(applicationContext, defaultSettings.homeLayout)
     val sleepTimerPreferenceStore = SleepTimerPreferenceStore(context.applicationContext)
     val searchHistoryStore = SearchHistoryStore(context.applicationContext)
     val followedArtistsStore = FollowedArtistsStore(context.applicationContext)

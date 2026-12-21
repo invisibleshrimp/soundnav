@@ -460,8 +460,10 @@ internal fun AppearanceProfilesSettings(
                 ) {
                     Text(stringResource(R.string.appearance_profile_apply))
                 }
-                TextButton(enabled = !applying, onClick = { deleteName = selectedName }) {
-                    Text(stringResource(R.string.appearance_profile_delete))
+                if (!preferences.isBuiltInAppearanceProfile(selectedName)) {
+                    TextButton(enabled = !applying, onClick = { deleteName = selectedName }) {
+                        Text(stringResource(R.string.appearance_profile_delete))
+                    }
                 }
             }
         }

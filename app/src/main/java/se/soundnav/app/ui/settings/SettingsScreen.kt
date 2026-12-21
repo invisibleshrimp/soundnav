@@ -116,7 +116,6 @@ import se.soundnav.app.data.local.MotionIntensityLevel
 import se.soundnav.app.data.local.NowPlayingIndicatorStyle
 import se.soundnav.app.data.local.PlayerColorMode
 import se.soundnav.app.data.local.AccentSource
-import se.soundnav.app.data.local.AppearanceDefaults
 import se.soundnav.app.data.local.RandomNavigation
 import se.soundnav.app.data.local.randomHomeSections
 import se.soundnav.app.data.local.ScreenOrientationLock
@@ -2329,6 +2328,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v14260_title to R.string.changelog_v14260_body,
                             R.string.changelog_v14250_title to R.string.changelog_v14250_body,
                             R.string.changelog_v14240_title to R.string.changelog_v14240_body,
                             R.string.changelog_v14230_title to R.string.changelog_v14230_body,
@@ -2413,7 +2413,7 @@ fun SettingsScreen(
                 TextButton(
                     onClick = {
                         showAppearanceResetConfirm = false
-                        AppearanceDefaults.reset(appPrefs)
+                        appPrefs.resetAppearance()
                         applyAppearancePreferences()
                         toastScope.launch {
                             toastHostState.showSuccess(
