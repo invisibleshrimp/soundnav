@@ -1046,7 +1046,7 @@
     <string name="appearance_motion_off">Išjungta</string>
     <string name="appearance_motion_system">Pagal Android</string>
     <string name="appearance_profiles">Išvaizdos profiliai</string>
-    <string name="appearance_profiles_hint">Išsaugokite dabartinę išvaizdą ir perjunkite profilius. Įrenginio atsarginėse kopijose išsaugomi ir profiliai.</string>
+    <string name="appearance_profiles_hint">Išsaugokite dabartinius išvaizdos ir veikimo nustatymus. Pritaikius naują profilį „Soundnav“ paleidžiama iš naujo. Atsarginėse kopijose išsaugomi profiliai.</string>
     <string name="appearance_profile_select">Pasirinkite profilį</string>
     <string name="appearance_profile_apply">Taikyti profilį</string>
     <string name="appearance_profile_delete">Ištrinti profilį</string>

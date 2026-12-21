@@ -1046,7 +1046,7 @@
     <string name="appearance_motion_off">Wyłączone</string>
     <string name="appearance_motion_system">Zgodnie z Androidem</string>
     <string name="appearance_profiles">Profile wyglądu</string>
-    <string name="appearance_profiles_hint">Zapisz bieżący wygląd i przełączaj profile. Kopie zapasowe urządzenia obejmują zapisane profile.</string>
+    <string name="appearance_profiles_hint">Zapisz bieżące ustawienia wyglądu i działania. Zastosowanie nowego profilu uruchamia ponownie Soundnav. Kopie zapasowe zawierają zapisane profile.</string>
     <string name="appearance_profile_select">Wybierz profil</string>
     <string name="appearance_profile_apply">Zastosuj profil</string>
     <string name="appearance_profile_delete">Usuń profil</string>

@@ -1062,7 +1062,7 @@
     <string name="appearance_motion_off">बंद</string>
     <string name="appearance_motion_system">Android का पालन करें</string>
     <string name="appearance_profiles">दिखावट प्रोफ़ाइल</string>
-    <string name="appearance_profiles_hint">मौजूदा दिखावट सेव करें और प्रोफ़ाइलें बदलें। डिवाइस बैकअप में सेव की गई प्रोफ़ाइलें शामिल हैं।</string>
+    <string name="appearance_profiles_hint">रूप और व्यवहार की मौजूदा सेटिंग सहेजें। नई प्रोफ़ाइल लागू करने पर Soundnav फिर से शुरू होता है। बैकअप में सहेजी गई प्रोफ़ाइल शामिल होती हैं।</string>
     <string name="appearance_profile_select">प्रोफ़ाइल चुनें</string>
     <string name="appearance_profile_apply">प्रोफ़ाइल लागू करें</string>
     <string name="appearance_profile_delete">प्रोफ़ाइल मिटाएं</string>

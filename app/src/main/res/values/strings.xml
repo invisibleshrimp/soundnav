@@ -1103,7 +1103,7 @@
     <string name="appearance_motion_off">Off</string>
     <string name="appearance_motion_system">Follow Android</string>
     <string name="appearance_profiles">Appearance profiles</string>
-    <string name="appearance_profiles_hint">Save your current look and switch between profiles. Device backups include saved profiles.</string>
+    <string name="appearance_profiles_hint">Save your current appearance and behavior settings. Applying a new profile restarts Soundnav. Device backups include saved profiles.</string>
     <string name="appearance_profile_select">Choose a profile</string>
     <string name="appearance_profile_apply">Apply profile</string>
     <string name="appearance_profile_delete">Delete profile</string>
@@ -1221,6 +1221,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14250_title">Version 1.4.25</string>
+    <string name="changelog_v14250_body">- Home and Stats filters stay in the top bar while you scroll. The Stats introduction has been removed.\n- Backups and new appearance profiles capture appearance and behavior settings, including Home layout, library views and playback.</string>
     <string name="changelog_v14240_title">Version 1.4.24</string>
     <string name="changelog_v14240_body">- Enable Background blur under Settings → Customization → Layout &amp; navigation → Bottom menu on Android 12 or later.</string>
     <string name="changelog_v14230_title">Version 1.4.23</string>

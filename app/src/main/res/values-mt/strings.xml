@@ -1046,7 +1046,7 @@
     <string name="appearance_motion_off">Mitfi</string>
     <string name="appearance_motion_system">Segwi Android</string>
     <string name="appearance_profiles">Profili tad-dehra</string>
-    <string name="appearance_profiles_hint">Issejvja d-dehra attwali u aqleb bejn il-profili. Il-kopji ta’ riżerva jinkludu l-profili ssejvjati.</string>
+    <string name="appearance_profiles_hint">Issejvja s-settings attwali tad-dehra u tal-imġiba. Soundnav jerġa’ jibda meta tapplika profil ġdid. Il-backups jinkludu l-profili ssejvjati.</string>
     <string name="appearance_profile_select">Agħżel profil</string>
     <string name="appearance_profile_apply">Applika l-profil</string>
     <string name="appearance_profile_delete">Ħassar il-profil</string>

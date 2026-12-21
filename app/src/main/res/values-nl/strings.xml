@@ -1046,7 +1046,7 @@
     <string name="appearance_motion_off">Uit</string>
     <string name="appearance_motion_system">Volg Android</string>
     <string name="appearance_profiles">Weergaveprofielen</string>
-    <string name="appearance_profiles_hint">Sla het huidige uiterlijk op en wissel tussen profielen. Back-ups bevatten opgeslagen profielen.</string>
+    <string name="appearance_profiles_hint">Sla je huidige instellingen voor uiterlijk en gedrag op. Soundnav start opnieuw wanneer je een nieuw profiel toepast. Back-ups bevatten opgeslagen profielen.</string>
     <string name="appearance_profile_select">Kies een profiel</string>
     <string name="appearance_profile_apply">Profiel toepassen</string>
     <string name="appearance_profile_delete">Profiel verwijderen</string>

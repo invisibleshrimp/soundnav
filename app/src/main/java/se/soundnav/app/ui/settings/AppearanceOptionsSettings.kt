@@ -33,10 +33,15 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import se.soundnav.app.R
 import se.soundnav.app.data.local.AccentSource
 import se.soundnav.app.data.local.AppPreferenceStore
@@ -44,6 +49,7 @@ import se.soundnav.app.data.local.AppearanceOptions
 import se.soundnav.app.data.local.LibraryDensityLevel
 import se.soundnav.app.data.local.PlayerBackdrop
 import se.soundnav.app.data.local.PlayerLayout
+import se.soundnav.app.ui.common.LocalSoundnavToastHostState
 import java.text.NumberFormat
 
 @Composable
@@ -411,6 +417,10 @@ internal fun AppearanceProfilesSettings(
     preferences: AppPreferenceStore,
     onApplied: () -> Unit,
 ) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val toastHost = LocalSoundnavToastHostState.current
+    var applying by remember { mutableStateOf(false) }
     val revision by preferences.appearanceProfileRevision.collectAsState()
     val names = remember(preferences, revision) { preferences.appearanceProfileNames() }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
@@ -430,15 +440,32 @@ internal fun AppearanceProfilesSettings(
                 onOptionSelected = { selected = it },
             )
             if (selectedName != null) {
-                TextButton(onClick = { if (preferences.applyAppearanceProfile(selectedName)) onApplied() }) {
+                TextButton(
+                    enabled = !applying,
+                    onClick = {
+                        val reloadSettings = preferences.profileIncludesSettings(selectedName)
+                        applying = true
+                        scope.launch {
+                            val applied = withContext(Dispatchers.IO) {
+                                runCatching { preferences.applyAppearanceProfile(selectedName) }.getOrDefault(false)
+                            }
+                            applying = false
+                            when {
+                                !applied -> toastHost.showWarning(context.getString(R.string.error_generic))
+                                reloadSettings -> restartApp(context)
+                                else -> onApplied()
+                            }
+                        }
+                    },
+                ) {
                     Text(stringResource(R.string.appearance_profile_apply))
                 }
-                TextButton(onClick = { deleteName = selectedName }) {
+                TextButton(enabled = !applying, onClick = { deleteName = selectedName }) {
                     Text(stringResource(R.string.appearance_profile_delete))
                 }
             }
         }
-        SettingsOutlineButton(onClick = { showSave = true }) {
+        SettingsOutlineButton(enabled = !applying, onClick = { showSave = true }) {
             Text(stringResource(R.string.appearance_profile_save))
         }
     }

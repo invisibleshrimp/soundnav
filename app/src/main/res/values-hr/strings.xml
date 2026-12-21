@@ -1046,7 +1046,7 @@
     <string name="appearance_motion_off">Isključeno</string>
     <string name="appearance_motion_system">Slijedi Android</string>
     <string name="appearance_profiles">Profili izgleda</string>
-    <string name="appearance_profiles_hint">Spremite trenutačni izgled i prebacujte se između profila. Sigurnosne kopije uključuju spremljene profile.</string>
+    <string name="appearance_profiles_hint">Spremite trenutne postavke izgleda i ponašanja. Soundnav se ponovno pokreće pri primjeni novog profila. Sigurnosne kopije uključuju spremljene profile.</string>
     <string name="appearance_profile_select">Odaberite profil</string>
     <string name="appearance_profile_apply">Primijeni profil</string>
     <string name="appearance_profile_delete">Izbriši profil</string>

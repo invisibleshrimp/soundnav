@@ -1062,7 +1062,7 @@
     <string name="appearance_motion_off">Desactivado</string>
     <string name="appearance_motion_system">Seguir Android</string>
     <string name="appearance_profiles">Perfiles de apariencia</string>
-    <string name="appearance_profiles_hint">Guarda el aspecto actual y cambia de perfil. Las copias de seguridad incluyen los perfiles guardados.</string>
+    <string name="appearance_profiles_hint">Guarda los ajustes actuales de apariencia y comportamiento. Soundnav se reinicia al aplicar un perfil nuevo. Las copias de seguridad incluyen los perfiles guardados.</string>
     <string name="appearance_profile_select">Elegir un perfil</string>
     <string name="appearance_profile_apply">Aplicar perfil</string>
     <string name="appearance_profile_delete">Eliminar perfil</string>

@@ -1046,7 +1046,7 @@
     <string name="appearance_motion_off">Απενεργοποίηση</string>
     <string name="appearance_motion_system">Σύμφωνα με το Android</string>
     <string name="appearance_profiles">Προφίλ εμφάνισης</string>
-    <string name="appearance_profiles_hint">Αποθηκεύστε την τρέχουσα εμφάνιση και εναλλάξτε προφίλ. Τα αντίγραφα ασφαλείας περιλαμβάνουν τα αποθηκευμένα προφίλ.</string>
+    <string name="appearance_profiles_hint">Αποθηκεύστε τις τρέχουσες ρυθμίσεις εμφάνισης και συμπεριφοράς. Η εφαρμογή νέου προφίλ επανεκκινεί το Soundnav. Τα αντίγραφα ασφαλείας περιλαμβάνουν τα αποθηκευμένα προφίλ.</string>
     <string name="appearance_profile_select">Επιλογή προφίλ</string>
     <string name="appearance_profile_apply">Εφαρμογή προφίλ</string>
     <string name="appearance_profile_delete">Διαγραφή προφίλ</string>

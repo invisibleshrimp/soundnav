@@ -1047,7 +1047,7 @@
     <string name="appearance_motion_off">Aus</string>
     <string name="appearance_motion_system">Wie Android</string>
     <string name="appearance_profiles">Darstellungsprofile</string>
-    <string name="appearance_profiles_hint">Speichere das aktuelle Erscheinungsbild und wechsle zwischen Profilen. Gerätesicherungen enthalten gespeicherte Profile.</string>
+    <string name="appearance_profiles_hint">Speichere deine aktuellen Einstellungen für Aussehen und Verhalten. Beim Anwenden eines neuen Profils startet Soundnav neu. Gespeicherte Profile sind in Sicherungen enthalten.</string>
     <string name="appearance_profile_select">Profil auswählen</string>
     <string name="appearance_profile_apply">Profil anwenden</string>
     <string name="appearance_profile_delete">Profil löschen</string>

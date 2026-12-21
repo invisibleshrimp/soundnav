@@ -7,9 +7,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import se.soundnav.app.data.network.CastServerUrlPreference
+import se.soundnav.app.data.backup.PreferenceSnapshots
 
 enum class SoundnavAccentColor(val storageValue: String) {
     PINK("pink"),
@@ -110,9 +112,13 @@ enum class SoundnavThemeMode(val storageValue: String) {
     }
 }
 
-class AppPreferenceStore internal constructor(private val prefs: SharedPreferences) {
+class AppPreferenceStore internal constructor(
+    private val prefs: SharedPreferences,
+    private val profilePreferences: PreferenceSnapshots? = null,
+) {
     constructor(context: Context) : this(
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE),
+        PreferenceSnapshots { context.applicationContext.getSharedPreferences(it, Context.MODE_PRIVATE) },
     )
 
     private val mutableAppearanceOptions =
@@ -251,12 +257,33 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
                 }
             }
         }
-        writeAppearanceProfiles(readAppearanceProfiles() + (name to snapshot))
+        val settings = profilePreferences?.capture(profile = true)
+        val profile = if (settings == null) snapshot else {
+            // Keep the original appearance keys readable by the scheduler and by older app versions.
+            snapshot + (PROFILE_SETTINGS to JsonPrimitive(settings.toString()))
+        }
+        writeAppearanceProfiles(readAppearanceProfiles() + (name to profile))
     }
+
+    internal fun profileIncludesSettings(name: String): Boolean =
+        profilePreferences != null && readAppearanceProfiles()[name]?.containsKey(PROFILE_SETTINGS) == true
 
     fun applyAppearanceProfile(name: String): Boolean {
         val snapshot = readAppearanceProfiles()[name] ?: return false
-        // Recreate the saved appearance in one transaction. Missing keys use normal app defaults.
+        val settings = snapshot[PROFILE_SETTINGS]
+        if (settings != null && profilePreferences != null) {
+            val encoded = Json.decodeFromString<JsonObject>(settings.content)
+            val decoded = profilePreferences.decode(encoded, profile = true)
+            profilePreferences.restore(decoded, profile = true)
+        } else {
+            applyLegacyAppearance(snapshot)
+        }
+        mutableAppearanceOptions.value = AppearanceOptions.decode(prefs.getString(KEY_APPEARANCE_OPTIONS, null))
+        return true
+    }
+
+    private fun applyLegacyAppearance(snapshot: Map<String, JsonPrimitive>) {
+        // Older profiles only captured appearance. Keep the current behavior settings.
         val editor = prefs.edit()
         for (key in appearanceKeys) {
             val value = snapshot[key]
@@ -268,8 +295,6 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
             }
         }
         editor.apply()
-        mutableAppearanceOptions.value = AppearanceOptions.decode(prefs.getString(KEY_APPEARANCE_OPTIONS, null))
-        return true
     }
 
     fun deleteAppearanceProfile(name: String) {
@@ -691,6 +716,7 @@ class AppPreferenceStore internal constructor(private val prefs: SharedPreferenc
         const val KEY_APPEARANCE_SCHEDULE_START = "appearance_schedule_start"
         const val KEY_APPEARANCE_SCHEDULE_END = "appearance_schedule_end"
         const val KEY_APPEARANCE_PROFILES = "appearance_profiles"
+        const val PROFILE_SETTINGS = "settings_snapshot"
         const val KEY_NOTIFICATIONS_PERMISSION_PROMPTED = "notifications_permission_prompted"
 
         val appearanceBooleanKeys = setOf(

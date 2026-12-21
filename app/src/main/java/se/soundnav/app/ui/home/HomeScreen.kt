@@ -54,7 +54,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.draw.shadow
@@ -152,6 +151,7 @@ private fun HomeContentFilter.includes(id: HomeSectionId): Boolean = when (this)
 fun HomeScreen(
     container: AppContainer,
     onSongSelected: (List<Song>, Int, String) -> Unit,
+    contentFilter: HomeContentFilter,
     onAlbumSelected: (Album) -> Unit = {},
     onOpenPinnedSection: (HomeSectionEntry) -> Unit = {},
     onAudiobookSelected: (AbsBook) -> Unit = {},
@@ -192,11 +192,6 @@ fun HomeScreen(
         }
     }
     val hasVisiblePins = sectionsForConnection.any { it.visible && it.pin != null }
-    val defaultFilter = remember(refreshToken) { container.appPreferenceStore.getDefaultHomeFilter() }
-    var contentFilter by rememberSaveable(defaultFilter) { mutableStateOf(defaultFilter) }
-    // Pills only make sense when both music and audiobooks are connected.
-    val showContentFilter = container.credentialsStore.hasCredentials() &&
-        container.audiobookshelfRepository.hasConfiguredBackend()
     var draggingSectionId by remember { mutableStateOf<String?>(null) }
     var dragOffsetY by remember { mutableFloatStateOf(0f) }
     var sectionHeightsPx by remember { mutableStateOf<Map<String, Float>>(emptyMap()) }
@@ -353,11 +348,10 @@ fun HomeScreen(
                 }
                 else -> {
                     val miniPlayerOverlap = LocalMiniPlayerOverlap.current
-                    val activeFilter = if (showContentFilter) contentFilter else HomeContentFilter.All
                     val displaySections = if (isEditMode) {
                         pendingSections
                     } else {
-                        sectionsForConnection.filter { it.visible && activeFilter.includes(it.id) }
+                        sectionsForConnection.filter { it.visible && contentFilter.includes(it.id) }
                     }
                     val editCallbacks = if (isEditMode) {
                         HomeSectionEditCallbacks(
@@ -399,14 +393,6 @@ fun HomeScreen(
                             bottom = 24.dp + miniPlayerOverlap,
                         ),
                     ) {
-                        if (showContentFilter && !isEditMode) {
-                            item(key = "home-content-filter") {
-                                HomeContentFilterPills(
-                                    selected = contentFilter,
-                                    onSelected = { contentFilter = it },
-                                )
-                            }
-                        }
                         if (showingSaved && !feed.isEmpty) {
                             item(key = "saved-home") {
                                 Text(stringResource(R.string.home_saved_content),
@@ -462,13 +448,14 @@ fun HomeScreen(
 private val HomeSectionEditHeaderHeight = 48.dp
 
 @Composable
-private fun HomeContentFilterPills(
+internal fun HomeContentFilterPills(
     selected: HomeContentFilter,
     onSelected: (HomeContentFilter) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val options = HomeContentFilter.entries
     LazyRow(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {

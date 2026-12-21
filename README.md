@@ -69,7 +69,7 @@ Every customization option is free. Open **Settings → Customization** and use 
 - **Home and menus:** reorder or pin Home sections, choose carousels, grids, or compact lists, and control how many items appear. Customize the bottom sheets, search field and filter buttons to match the rest of the app.
 - **Library and covers:** optionally remember the view and sort order per content type. Choose separate cover sizes for music and audiobook grids, with a shared library density as the fallback. The genre grid, cover corners and artwork treatment can also be adjusted.
 - **Typography, readability and motion:** choose Plus Jakarta Sans, Inter, or Manrope. Adjust text size, high contrast, app animations, the stats chart theme and the now-playing indicator.
-- **Appearance profiles:** save the current appearance under a name and switch profiles without restarting. Under Theme & colors, pick a profile and a daily start and end time. The app uses that profile during the selected hours and returns to your usual appearance afterwards. The JSON backup includes saved profiles and the schedule.
+- **Appearance profiles:** save your appearance, layouts and behavior settings under a name. Applying a newly saved profile restarts Soundnav to load those settings. Under Theme & colors, pick a profile and a daily start and end time to switch appearance automatically. The JSON backup includes saved profiles and the schedule.
 
 ## 28 languages
 

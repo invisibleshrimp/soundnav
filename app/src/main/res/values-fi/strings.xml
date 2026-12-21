@@ -1046,7 +1046,7 @@
     <string name="appearance_motion_off">Pois</string>
     <string name="appearance_motion_system">Androidin mukaan</string>
     <string name="appearance_profiles">Ulkoasuprofiilit</string>
-    <string name="appearance_profiles_hint">Tallenna nykyinen ulkoasu ja vaihda profiilia. Varmuuskopiot sisältävät tallennetut profiilit.</string>
+    <string name="appearance_profiles_hint">Tallenna nykyiset ulkoasu- ja toiminta-asetukset. Soundnav käynnistyy uudelleen, kun otat uuden profiilin käyttöön. Varmuuskopiot sisältävät tallennetut profiilit.</string>
     <string name="appearance_profile_select">Valitse profiili</string>
     <string name="appearance_profile_apply">Käytä profiilia</string>
     <string name="appearance_profile_delete">Poista profiili</string>

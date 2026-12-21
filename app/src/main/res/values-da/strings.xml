@@ -1047,7 +1047,7 @@
     <string name="appearance_motion_off">Fra</string>
     <string name="appearance_motion_system">Følg Android</string>
     <string name="appearance_profiles">Udseendeprofiler</string>
-    <string name="appearance_profiles_hint">Gem det aktuelle udseende, og skift mellem profiler. Gemte profiler følger med i sikkerhedskopien.</string>
+    <string name="appearance_profiles_hint">Gem dine nuværende indstillinger for udseende og adfærd. Soundnav genstarter, når du anvender en ny profil. Sikkerhedskopier inkluderer gemte profiler.</string>
     <string name="appearance_profile_select">Vælg en profil</string>
     <string name="appearance_profile_apply">Anvend profil</string>
     <string name="appearance_profile_delete">Slet profil</string>

@@ -1046,7 +1046,7 @@
     <string name="appearance_motion_off">Slökkt</string>
     <string name="appearance_motion_system">Fylgja Android</string>
     <string name="appearance_profiles">Útlitssnið</string>
-    <string name="appearance_profiles_hint">Vistaðu núverandi útlit og skiptu á milli sniða. Vistuð snið fylgja með í öryggisafritum.</string>
+    <string name="appearance_profiles_hint">Vistaðu núverandi stillingar fyrir útlit og hegðun. Soundnav endurræsist þegar nýtt snið er virkjað. Vistuð snið fylgja afritum.</string>
     <string name="appearance_profile_select">Veldu snið</string>
     <string name="appearance_profile_apply">Nota snið</string>
     <string name="appearance_profile_delete">Eyða sniði</string>

@@ -1046,7 +1046,7 @@
     <string name="appearance_motion_off">Désactivé</string>
     <string name="appearance_motion_system">Suivre Android</string>
     <string name="appearance_profiles">Profils d’apparence</string>
-    <string name="appearance_profiles_hint">Enregistrez l’apparence actuelle et changez de profil. Les sauvegardes de l’appareil incluent les profils enregistrés.</string>
+    <string name="appearance_profiles_hint">Enregistrez vos réglages actuels d’apparence et de comportement. Soundnav redémarre quand vous appliquez un nouveau profil. Les sauvegardes incluent les profils enregistrés.</string>
     <string name="appearance_profile_select">Choisir un profil</string>
     <string name="appearance_profile_apply">Appliquer le profil</string>
     <string name="appearance_profile_delete">Supprimer le profil</string>

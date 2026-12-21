@@ -1046,7 +1046,7 @@
     <string name="appearance_motion_off">As</string>
     <string name="appearance_motion_system">Lean Android</string>
     <string name="appearance_profiles">Próifílí cuma</string>
-    <string name="appearance_profiles_hint">Sábháil an chuma reatha agus athraigh idir próifílí. Cuirtear próifílí sábháilte san áireamh sna cúltacaí.</string>
+    <string name="appearance_profiles_hint">Sábháil do shocruithe reatha cuma agus iompair. Atosaíonn Soundnav nuair a chuireann tú próifíl nua i bhfeidhm. Cuimsíonn cúltacaí na próifílí sábháilte.</string>
     <string name="appearance_profile_select">Roghnaigh próifíl</string>
     <string name="appearance_profile_apply">Cuir an phróifíl i bhfeidhm</string>
     <string name="appearance_profile_delete">Scrios an phróifíl</string>

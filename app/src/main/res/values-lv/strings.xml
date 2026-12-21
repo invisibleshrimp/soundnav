@@ -1046,7 +1046,7 @@
     <string name="appearance_motion_off">Izslēgts</string>
     <string name="appearance_motion_system">Pēc Android iestatījuma</string>
     <string name="appearance_profiles">Izskata profili</string>
-    <string name="appearance_profiles_hint">Saglabājiet pašreizējo izskatu un pārslēdziet profilus. Ierīces dublējumos ir iekļauti saglabātie profili.</string>
+    <string name="appearance_profiles_hint">Saglabājiet pašreizējos izskata un darbības iestatījumus. Piemērojot jaunu profilu, Soundnav tiek restartēta. Dublējumos ir iekļauti saglabātie profili.</string>
     <string name="appearance_profile_select">Izvēlieties profilu</string>
     <string name="appearance_profile_apply">Lietot profilu</string>
     <string name="appearance_profile_delete">Dzēst profilu</string>

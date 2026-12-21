@@ -1062,7 +1062,7 @@
     <string name="appearance_motion_off">关闭</string>
     <string name="appearance_motion_system">跟随 Android</string>
     <string name="appearance_profiles">外观配置</string>
-    <string name="appearance_profiles_hint">保存当前外观并在配置之间切换。设备备份包含已保存的配置。</string>
+    <string name="appearance_profiles_hint">保存当前的外观和行为设置。应用新建的配置后，Soundnav 会重新启动。备份包含已保存的配置。</string>
     <string name="appearance_profile_select">选择配置</string>
     <string name="appearance_profile_apply">应用配置</string>
     <string name="appearance_profile_delete">删除配置</string>

@@ -7,6 +7,10 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import se.soundnav.app.data.local.AppPreferenceStore
+import se.soundnav.app.data.local.AppearanceOptions
+import se.soundnav.app.data.local.HomeContentFilter
+import se.soundnav.app.data.local.ScreenOrientationLock
 import se.soundnav.app.testing.MemoryPreferences
 
 class BackupServiceTest {
@@ -16,6 +20,7 @@ class BackupServiceTest {
         val filesDir: File = Files.createTempDirectory("soundnav-backup").toFile()
         val service = BackupService({ name -> prefs.getOrPut(name) { MemoryPreferences() } }, filesDir)
         fun prefs(name: String) = prefs.getOrPut(name) { MemoryPreferences() }
+        fun appPreferences() = AppPreferenceStore(prefs("soundnav_app_prefs"), PreferenceSnapshots(::prefs))
     }
 
     @Test
@@ -64,6 +69,7 @@ class BackupServiceTest {
             .putBoolean("timer_enabled", true)
             .putLong("expires_at_millis", 123L)
             .putInt("duration_minutes", 30)
+            .putInt("auto_sleep_timer_duration_minutes", 45)
             .commit()
 
         val json = source.service.export(appVersion = "1.2.0")
@@ -72,24 +78,107 @@ class BackupServiceTest {
         assertFalse(json.contains("soundnav_server_credentials"))
         assertFalse(json.contains("soundnav_audiobook_progress"))
         assertFalse(json.contains("expires_at_millis"))
-        assertTrue(json.contains("duration_minutes"))
+        assertFalse(json.contains("\"duration_minutes\""))
+        assertTrue(json.contains("auto_sleep_timer_duration_minutes"))
     }
 
     @Test
     fun restoreKeepsLocalTransientKeysAndIgnoresUnknownFiles() {
         val source = Device()
-        source.prefs("soundnav_sleep_timer").edit().putInt("duration_minutes", 45).commit()
+        source.prefs("soundnav_sleep_timer").edit().putInt("auto_sleep_timer_duration_minutes", 45).commit()
         val json = source.service.export(appVersion = "1.2.0")
             .replace("\"preferences\": {", "\"preferences\": {\n\"soundnav_server_credentials_v2\": {\"password\": {\"t\": \"s\", \"v\": \"injected\"}},")
 
         val target = Device()
-        target.prefs("soundnav_sleep_timer").edit().putBoolean("timer_enabled", true).commit()
+        target.prefs("soundnav_sleep_timer").edit()
+            .putBoolean("timer_enabled", true)
+            .putInt("duration_minutes", 20)
+            .commit()
         target.service.restore(json)
 
         val sleep = target.prefs("soundnav_sleep_timer")
-        assertEquals(45, sleep.getInt("duration_minutes", 0))
+        assertEquals(45, sleep.getInt("auto_sleep_timer_duration_minutes", 0))
+        assertEquals(20, sleep.getInt("duration_minutes", 0))
         assertTrue("running timer on this device is left alone", sleep.getBoolean("timer_enabled", false))
         assertNull(target.prefs("soundnav_server_credentials_v2").getString("password", null))
+    }
+
+    @Test
+    fun fullProfileSurvivesBackupAndRestoresAppearanceAndBehaviorAcrossStores() {
+        val source = Device()
+        val app = source.appPreferences()
+        val look = AppearanceOptions(bottomNavBlur = true, homeColorBackdrop = true)
+        app.setAppearanceOptions(look)
+        app.setDefaultHomeFilter(HomeContentFilter.Audiobooks)
+        app.setScreenOrientationLock(ScreenOrientationLock.LANDSCAPE)
+        source.prefs("soundnav_locale_prefs").edit().putString("app_language", "sv").commit()
+        source.prefs("soundnav_home_sections").edit().putString("sections", "[]").commit()
+        source.prefs("soundnav_music_prefs").edit()
+            .putBoolean("autoplay_enabled", true)
+            .putStringSet("hidden_genres", setOf("Podcast"))
+            .putString("library_view_mode_albums", "grid")
+            .commit()
+        source.prefs("soundnav_music_exclusions").edit().putString("account", "[]").commit()
+        source.prefs("soundnav_audiobooks_prefs").edit().putFloat("default_playback_speed", 1.5f).commit()
+        source.prefs("soundnav_stats_prefs").edit().putBoolean("stats_tab_enabled", false).commit()
+        source.prefs("soundnav_download_prefs").edit().putLong("storage_limit_bytes", 7_000_000_000L).commit()
+        source.prefs("soundnav_search_history").edit()
+            .putBoolean("search_history_enabled", false)
+            .putString("recent_queries", """["old query"]""")
+            .commit()
+        source.prefs("soundnav_sleep_timer").edit().putInt("auto_sleep_timer_duration_minutes", 50).commit()
+        source.prefs("soundnav_update_prefs").edit().putBoolean("auto_check_enabled", false).commit()
+        app.saveAppearanceProfile("Custom")
+        app.setAppearanceOptions(AppearanceOptions())
+        app.setDefaultHomeFilter(HomeContentFilter.All)
+        source.prefs("soundnav_music_prefs").edit().clear().commit()
+
+        val target = Device()
+        target.service.restore(source.service.export(appVersion = "1.4.24"))
+        val settings = target.appPreferences()
+        settings.saveAppearanceProfile("Other")
+        target.prefs("soundnav_search_history").edit().putString("recent_queries", """["new query"]""").commit()
+        target.prefs("soundnav_sleep_timer").edit().putInt("duration_minutes", 30).commit()
+
+        assertTrue(settings.profileIncludesSettings("Custom"))
+        assertEquals(look, settings.scheduledAppearance("Custom")?.options)
+        assertTrue(settings.applyAppearanceProfile("Custom"))
+        assertEquals(look, settings.appearanceOptions.value)
+        assertEquals(HomeContentFilter.Audiobooks, settings.getDefaultHomeFilter())
+        assertEquals(ScreenOrientationLock.LANDSCAPE, settings.getScreenOrientationLock())
+        assertEquals(listOf("Custom", "Other"), settings.appearanceProfileNames())
+        assertEquals("sv", target.prefs("soundnav_locale_prefs").getString("app_language", null))
+        assertEquals("[]", target.prefs("soundnav_home_sections").getString("sections", null))
+        val music = target.prefs("soundnav_music_prefs")
+        assertTrue(music.getBoolean("autoplay_enabled", false))
+        assertEquals(setOf("Podcast"), music.getStringSet("hidden_genres", null))
+        assertEquals("grid", music.getString("library_view_mode_albums", null))
+        assertEquals("[]", target.prefs("soundnav_music_exclusions").getString("account", null))
+        assertEquals(1.5f, target.prefs("soundnav_audiobooks_prefs").getFloat("default_playback_speed", 1f))
+        assertFalse(target.prefs("soundnav_stats_prefs").getBoolean("stats_tab_enabled", true))
+        assertEquals(7_000_000_000L, target.prefs("soundnav_download_prefs").getLong("storage_limit_bytes", 0L))
+        val searchHistory = target.prefs("soundnav_search_history")
+        assertFalse(searchHistory.getBoolean("search_history_enabled", true))
+        assertEquals("""["new query"]""", searchHistory.getString("recent_queries", null))
+        val sleep = target.prefs("soundnav_sleep_timer")
+        assertEquals(50, sleep.getInt("auto_sleep_timer_duration_minutes", 0))
+        assertEquals(30, sleep.getInt("duration_minutes", 0))
+        assertFalse(target.prefs("soundnav_update_prefs").getBoolean("auto_check_enabled", true))
+    }
+
+    @Test
+    fun defaultBackupAndProfileClearStoredOverrides() {
+        val source = Device()
+        source.appPreferences().saveAppearanceProfile("Defaults")
+        val target = Device()
+        val music = target.prefs("soundnav_music_prefs")
+        music.edit().putBoolean("autoplay_enabled", true).commit()
+        target.service.restore(source.service.export(appVersion = "1.4.24"))
+        assertFalse(music.contains("autoplay_enabled"))
+
+        music.edit().putBoolean("autoplay_enabled", true).commit()
+        assertTrue(target.appPreferences().applyAppearanceProfile("Defaults"))
+        assertFalse(music.contains("autoplay_enabled"))
     }
 
     @Test(expected = BackupService.InvalidBackupException::class)

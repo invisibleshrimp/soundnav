@@ -1047,7 +1047,7 @@
     <string name="appearance_motion_off">Vypnuto</string>
     <string name="appearance_motion_system">Podle Androidu</string>
     <string name="appearance_profiles">Profily vzhledu</string>
-    <string name="appearance_profiles_hint">Uložte aktuální vzhled a přepínejte mezi profily. Zálohy zařízení obsahují uložené profily.</string>
+    <string name="appearance_profiles_hint">Uložte aktuální nastavení vzhledu a chování. Při použití nového profilu se Soundnav restartuje. Zálohy obsahují uložené profily.</string>
     <string name="appearance_profile_select">Vyberte profil</string>
     <string name="appearance_profile_apply">Použít profil</string>
     <string name="appearance_profile_delete">Smazat profil</string>

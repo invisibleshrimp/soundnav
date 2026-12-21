@@ -1046,7 +1046,7 @@
     <string name="appearance_motion_off">Av</string>
     <string name="appearance_motion_system">Følg Android</string>
     <string name="appearance_profiles">Utseendeprofiler</string>
-    <string name="appearance_profiles_hint">Lagre gjeldende utseende og bytt mellom profiler. Lagrede profiler inkluderes i sikkerhetskopien.</string>
+    <string name="appearance_profiles_hint">Lagre gjeldende innstillinger for utseende og oppførsel. Soundnav starter på nytt når du bruker en ny profil. Sikkerhetskopier inkluderer lagrede profiler.</string>
     <string name="appearance_profile_select">Velg en profil</string>
     <string name="appearance_profile_apply">Bruk profil</string>
     <string name="appearance_profile_delete">Slett profil</string>

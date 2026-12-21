@@ -1046,7 +1046,7 @@
     <string name="appearance_motion_off">Dezactivat</string>
     <string name="appearance_motion_system">După setarea Android</string>
     <string name="appearance_profiles">Profiluri de aspect</string>
-    <string name="appearance_profiles_hint">Salvează aspectul curent și comută între profiluri. Copiile de siguranță includ profilurile salvate.</string>
+    <string name="appearance_profiles_hint">Salvează setările curente de aspect și comportament. Soundnav repornește când aplici un profil nou. Copiile de rezervă includ profilurile salvate.</string>
     <string name="appearance_profile_select">Alege un profil</string>
     <string name="appearance_profile_apply">Aplică profilul</string>
     <string name="appearance_profile_delete">Șterge profilul</string>

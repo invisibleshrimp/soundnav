@@ -1046,7 +1046,7 @@
     <string name="appearance_motion_off">Väljas</string>
     <string name="appearance_motion_system">Androidi järgi</string>
     <string name="appearance_profiles">Välimuse profiilid</string>
-    <string name="appearance_profiles_hint">Salvesta praegune välimus ja vaheta profiile. Seadme varukoopiad sisaldavad salvestatud profiile.</string>
+    <string name="appearance_profiles_hint">Salvesta praegused välimuse ja käitumise seaded. Uue profiili rakendamisel taaskäivitub Soundnav. Varukoopiad sisaldavad salvestatud profiile.</string>
     <string name="appearance_profile_select">Vali profiil</string>
     <string name="appearance_profile_apply">Rakenda profiil</string>
     <string name="appearance_profile_delete">Kustuta profiil</string>

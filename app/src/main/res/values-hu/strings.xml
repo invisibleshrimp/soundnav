@@ -1046,7 +1046,7 @@
     <string name="appearance_motion_off">Ki</string>
     <string name="appearance_motion_system">Android-beállítás szerint</string>
     <string name="appearance_profiles">Megjelenési profilok</string>
-    <string name="appearance_profiles_hint">Mentsd a jelenlegi megjelenést, és válts a profilok között. Az eszköz biztonsági mentése tartalmazza a mentett profilokat.</string>
+    <string name="appearance_profiles_hint">Mentsd a jelenlegi megjelenési és működési beállításokat. Új profil alkalmazásakor a Soundnav újraindul. A biztonsági mentések tartalmazzák a mentett profilokat.</string>
     <string name="appearance_profile_select">Profil kiválasztása</string>
     <string name="appearance_profile_apply">Profil alkalmazása</string>
     <string name="appearance_profile_delete">Profil törlése</string>

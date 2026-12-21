@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
@@ -25,11 +26,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -38,11 +35,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import java.time.DayOfWeek
 import java.time.LocalDate
-import se.soundnav.app.AppContainer
 import se.soundnav.app.R
 import se.soundnav.app.data.audiobookshelf.AbsListeningItemStat
 import se.soundnav.app.data.audiobookshelf.AbsListeningSessionStat
@@ -62,25 +56,16 @@ private data class RecentListeningDay(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun StatsScreen(
-    container: AppContainer,
-    viewModel: StatsViewModel = viewModel(factory = StatsViewModelFactory(container)),
+internal fun StatsScreen(
+    uiState: StatsUiState,
+    activeFilter: StatsSourceFilter,
+    onRefresh: () -> Unit,
 ) {
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
     val pullRefreshState = rememberPullToRefreshState()
     val miniPlayerOverlap = LocalMiniPlayerOverlap.current
     val bottomContentPadding = 24.dp + miniPlayerOverlap
     ReportScrollToTop(listState = listState)
-    // Source filter pills: all enabled sources, or just one of them.
-    var sourceFilter by rememberSaveable { mutableStateOf(StatsSourceFilter.ALL) }
-    val enabledSources = buildList {
-        if (uiState.showSoundnavStats) add(StatsSourceFilter.SOUNDNAV)
-        if (uiState.showAudiobookStats) add(StatsSourceFilter.AUDIOBOOKS)
-        if (uiState.showMusicStats) add(StatsSourceFilter.MUSIC)
-    }
-    val activeFilter = sourceFilter.takeIf { it == StatsSourceFilter.ALL || it in enabledSources }
-        ?: StatsSourceFilter.ALL
     val showSoundnavSection = uiState.showSoundnavStats &&
         (activeFilter == StatsSourceFilter.ALL || activeFilter == StatsSourceFilter.SOUNDNAV)
     val showAudiobookSection = uiState.showAudiobookStats &&
@@ -90,7 +75,7 @@ fun StatsScreen(
 
     PullToRefreshBox(
         isRefreshing = uiState.isRefreshing,
-        onRefresh = { viewModel.refresh() },
+        onRefresh = onRefresh,
         state = pullRefreshState,
         indicator = {
             PullToRefreshDefaults.Indicator(
@@ -131,24 +116,6 @@ fun StatsScreen(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     modifier = Modifier.fillMaxSize(),
                 ) {
-                    item {
-                        Text(
-                            text = stringResource(R.string.stats_subtitle),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-
-                    if (enabledSources.size > 1) {
-                        item(key = "stats-source-filter") {
-                            StatsSourcePills(
-                                sources = enabledSources,
-                                selected = activeFilter,
-                                onSelected = { sourceFilter = it },
-                            )
-                        }
-                    }
-
                     if (showSoundnavSection) {
                         item {
                             StatsSectionHeader(stringResource(R.string.stats_section_soundnav))
@@ -383,18 +350,20 @@ fun StatsScreen(
 }
 
 /** Which statistics source(s) the Stats page shows. */
-private enum class StatsSourceFilter { ALL, SOUNDNAV, AUDIOBOOKS, MUSIC }
+internal enum class StatsSourceFilter { ALL, SOUNDNAV, AUDIOBOOKS, MUSIC }
 
 @Composable
-private fun StatsSourcePills(
+internal fun StatsSourcePills(
     sources: List<StatsSourceFilter>,
     selected: StatsSourceFilter,
     onSelected: (StatsSourceFilter) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val options = listOf(StatsSourceFilter.ALL) + sources
-    androidx.compose.foundation.lazy.LazyRow(
+    LazyRow(
+        modifier = modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.fillMaxWidth(),
     ) {
         items(options.size) { index ->
             val option = options[index]

@@ -173,6 +173,7 @@ import se.soundnav.app.data.local.ArtworkTreatment
 import se.soundnav.app.data.local.BottomNavTabId
 import se.soundnav.app.data.local.CoverCornerStyle
 import se.soundnav.app.data.local.FullPlayerLookPreset
+import se.soundnav.app.data.local.HomeContentFilter
 import se.soundnav.app.data.local.HomeSectionId
 import se.soundnav.app.data.local.LibraryDensityLevel
 import se.soundnav.app.data.local.LyricsSource
@@ -242,6 +243,7 @@ import se.soundnav.app.ui.create.CreateOptionsSheet
 import se.soundnav.app.ui.create.RadioBuilderDialog
 import se.soundnav.app.ui.create.CreateSeriesDialog
 import se.soundnav.app.ui.home.homeColorBackdrop
+import se.soundnav.app.ui.home.HomeContentFilterPills
 import se.soundnav.app.ui.home.HomeScreen
 import se.soundnav.app.ui.library.DeviceMusicScreen
 import se.soundnav.app.ui.library.LibraryScreen
@@ -283,6 +285,8 @@ import se.soundnav.app.ui.search.SearchTopBarField
 import se.soundnav.app.ui.search.SearchViewModel
 import se.soundnav.app.ui.search.SearchViewModelFactory
 import se.soundnav.app.ui.stats.StatsScreen
+import se.soundnav.app.ui.stats.StatsSourceFilter
+import se.soundnav.app.ui.stats.StatsSourcePills
 import se.soundnav.app.ui.stats.StatsViewModel
 import se.soundnav.app.ui.stats.StatsViewModelFactory
 import se.soundnav.app.ui.settings.SettingsCategory
@@ -378,6 +382,8 @@ internal fun MainScreen(
     val searchViewModel: SearchViewModel = viewModel(factory = SearchViewModelFactory(container))
     val searchState by searchViewModel.uiState.collectAsStateWithLifecycle()
     val statsViewModel: StatsViewModel = viewModel(factory = StatsViewModelFactory(container))
+    val statsState by statsViewModel.uiState.collectAsStateWithLifecycle()
+    var statsSourceFilter by rememberSaveable { mutableStateOf(StatsSourceFilter.ALL) }
     val playbackViewModel: SoundnavPlaybackViewModel = viewModel(
         factory = SoundnavPlaybackViewModelFactory(context, container.audiobookSeekUndoStore),
     )
@@ -603,6 +609,8 @@ internal fun MainScreen(
         mutableStateOf<se.soundnav.app.data.audiobookshelf.AbsSeries?>(null)
     }
     var homeRefreshToken by remember { mutableIntStateOf(0) }
+    val defaultHomeFilter = remember(homeRefreshToken) { container.appPreferenceStore.getDefaultHomeFilter() }
+    var homeContentFilter by rememberSaveable(defaultHomeFilter) { mutableStateOf(defaultHomeFilter) }
     var seriesDetailRefreshToken by remember { mutableIntStateOf(0) }
     var overflowTarget by remember { mutableStateOf<OverflowTarget?>(null) }
     var absEditBook by remember {
@@ -3491,6 +3499,18 @@ internal fun MainScreen(
                             Modifier.homeColorBackdrop(colors.background, colors.isDark, style, accent)
                         }
                     } else Modifier
+                    val showHomeFilter = container.credentialsStore.hasCredentials() &&
+                        container.audiobookshelfRepository.hasConfiguredBackend()
+                    val enabledStatsSources = buildList {
+                        if (statsState.showSoundnavStats) add(StatsSourceFilter.SOUNDNAV)
+                        if (statsState.showAudiobookStats) add(StatsSourceFilter.AUDIOBOOKS)
+                        if (statsState.showMusicStats) add(StatsSourceFilter.MUSIC)
+                    }
+                    val activeStatsFilter = if (statsSourceFilter in enabledStatsSources) {
+                        statsSourceFilter
+                    } else {
+                        StatsSourceFilter.ALL
+                    }
                     Scaffold(
                         modifier = homeBackdropModifier,
                         containerColor = if (showHomeColorBackdrop) Color.Transparent else PitchBlack,
@@ -3954,7 +3974,29 @@ internal fun MainScreen(
                                             windowInsets = topBarInsets,
                                         )
                                     } else {
-                                        regularTopBar()
+                                        Column {
+                                            regularTopBar()
+                                            val filterRowModifier = Modifier.windowInsetsPadding(
+                                                topBarInsets.only(WindowInsetsSides.Horizontal),
+                                            )
+                                            if (topBarRoute == SoundnavDestination.Home.route && showHomeFilter) {
+                                                HomeContentFilterPills(
+                                                    selected = homeContentFilter,
+                                                    onSelected = { homeContentFilter = it },
+                                                    modifier = filterRowModifier,
+                                                )
+                                            }
+                                            if (topBarRoute == SoundnavDestination.Stats.route &&
+                                                !statsState.isLoading && enabledStatsSources.size > 1
+                                            ) {
+                                                StatsSourcePills(
+                                                    sources = enabledStatsSources,
+                                                    selected = activeStatsFilter,
+                                                    onSelected = { statsSourceFilter = it },
+                                                    modifier = filterRowModifier,
+                                                )
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -4060,6 +4102,7 @@ internal fun MainScreen(
                                         HomeScreen(
                                             container = container,
                                             onSongSelected = onSongTapped,
+                                            contentFilter = if (showHomeFilter) homeContentFilter else HomeContentFilter.All,
                                             onAlbumSelected = { album ->
                                                 navController.navigate(
                                                     SoundnavDestination.albumDetail(
@@ -4282,8 +4325,9 @@ internal fun MainScreen(
                                     }
                                     composable(SoundnavDestination.Stats.route) {
                                         StatsScreen(
-                                            container = container,
-                                            viewModel = statsViewModel,
+                                            uiState = statsState,
+                                            activeFilter = activeStatsFilter,
+                                            onRefresh = { statsViewModel.refresh() },
                                         )
                                     }
                                     composable(

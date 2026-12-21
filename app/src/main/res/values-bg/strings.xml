@@ -1047,7 +1047,7 @@
     <string name="appearance_motion_off">Изключено</string>
     <string name="appearance_motion_system">Според Android</string>
     <string name="appearance_profiles">Профили за външен вид</string>
-    <string name="appearance_profiles_hint">Запазете текущия изглед и превключвайте между профили. Архивите включват запазените профили.</string>
+    <string name="appearance_profiles_hint">Запазете текущите настройки за облик и поведение. При прилагане на нов профил Soundnav се рестартира. Резервните копия включват запазените профили.</string>
     <string name="appearance_profile_select">Изберете профил</string>
     <string name="appearance_profile_apply">Прилагане на профила</string>
     <string name="appearance_profile_delete">Изтриване на профила</string>
