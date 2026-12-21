@@ -510,6 +510,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Paslēpt Audiobookshelf bibliotēkas izvēli Audiogrāmatu lapas augšpusē. Bibliotēkas joprojām var pārslēgt šeit iestatījumos.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Jautāt, ja pozīcija atšķiras</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Ja audiogrāmatas pozīcija ir mainīta citā ierīcē, jautāt, vai izmantot šīs ierīces vai servera pozīciju. Izslēgts: vienmēr uzvar šī ierīce.</string>
+    <string name="settings_audiobooks_continue_other_device">Turpināt no citām ierīcēm</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Piedāvāt turpināt audiogrāmatu, ko pēdējo reizi klausījāties citā ierīcē. Progress joprojām tiek sinhronizēts ar Audiobookshelf, kad šis ir izslēgts.</string>
+    <string name="settings_music_queue_sync">Turpināt citās ierīcēs</string>
+    <string name="settings_music_queue_sync_hint">Saglabāt atskaņošanas rindu mūzikas serverī un piedāvāt turpināt mūziku, ko pēdējo reizi atskaņojāt citā ierīcē. Rindu redz arī citas lietotnes, kas pieteikušās tajā pašā kontā.</string>
+    <string name="handoff_title">Turpināt no citas ierīces</string>
+    <string name="handoff_title_device">Turpināt no %1$s</string>
+    <string name="handoff_continue_here">Turpināt šeit</string>
     <string name="settings_audiobooks_show_missing_series_books">Rādīt trūkstošās sērijas grāmatas</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Meklēt internetā sērijā trūkstošus nosaukumus un rādīt tos pelēkus sarakstā. Tikai informatīvi — Soundnav nepalīdzēs tos lejupielādēt.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

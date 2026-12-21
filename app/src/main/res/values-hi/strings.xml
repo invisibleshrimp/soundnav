@@ -513,6 +513,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">ऑडियोबुक्स पेज के ऊपर Audiobookshelf लाइब्रेरी चयनकर्ता छिपाएँ। सेटिंग्स में अभी भी लाइब्रेरी बदल सकते हैं।</string>
     <string name="settings_audiobooks_ask_progress_conflict">स्थिति अलग होने पर पूछें</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">अगर ऑडियोबुक की स्थिति किसी दूसरे डिवाइस पर बदली गई है, तो पूछें कि इस डिवाइस की या सर्वर की स्थिति इस्तेमाल करें। बंद: हमेशा यह डिवाइस जीतता है।</string>
+    <string name="settings_audiobooks_continue_other_device">दूसरे डिवाइस से जारी रखें</string>
+    <string name="settings_audiobooks_continue_other_device_hint">किसी दूसरे डिवाइस पर पिछली बार सुनी गई ऑडियोबुक को जारी रखने का सुझाव दें। बंद होने पर भी प्रगति Audiobookshelf के साथ सिंक होती रहती है।</string>
+    <string name="settings_music_queue_sync">दूसरे डिवाइस पर जारी रखें</string>
+    <string name="settings_music_queue_sync_hint">प्लेबैक कतार को अपने म्यूज़िक सर्वर पर सहेजें और किसी दूसरे डिवाइस पर पिछली बार चलाया गया संगीत जारी रखने का सुझाव दें। उसी खाते में साइन इन किए गए दूसरे ऐप भी कतार देख सकते हैं।</string>
+    <string name="handoff_title">दूसरे डिवाइस से जारी रखें</string>
+    <string name="handoff_title_device">%1$s से जारी रखें</string>
+    <string name="handoff_continue_here">यहाँ जारी रखें</string>
     <string name="settings_audiobooks_show_missing_series_books">श्रृंखला की अनुपलब्ध पुस्तकें दिखाएँ</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">श्रृंखला में गायब शीर्षकों को ऑनलाइन खोजें और सूची में धूसर दिखाएँ। केवल जानकारी के लिए — Soundnav उन्हें डाउनलोड करने में मदद नहीं करेगा।</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

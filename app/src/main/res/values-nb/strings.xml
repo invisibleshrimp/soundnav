@@ -511,6 +511,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Skjul Audiobookshelf-bibliotekvelgeren øverst på lydboksiden. Du kan fortsatt bytte bibliotek her under Innstillinger.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Spør ved ulik posisjon</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Hvis lydbokposisjonen er endret på en annen enhet, spør om enhetens eller serverens posisjon skal brukes. Av: denne enheten vinner alltid.</string>
+    <string name="settings_audiobooks_continue_other_device">Fortsett fra andre enheter</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Tilby å fortsette en lydbok du sist lyttet til på en annen enhet. Fremdriften synkroniseres fortsatt med Audiobookshelf når dette er av.</string>
+    <string name="settings_music_queue_sync">Fortsett på andre enheter</string>
+    <string name="settings_music_queue_sync_hint">Lagre avspillingskøen på musikkserveren og tilby å fortsette musikk du sist spilte på en annen enhet. Andre apper som er logget inn på samme konto, kan også se køen.</string>
+    <string name="handoff_title">Fortsett fra en annen enhet</string>
+    <string name="handoff_title_device">Fortsett fra %1$s</string>
+    <string name="handoff_continue_here">Fortsett her</string>
     <string name="settings_audiobooks_show_missing_series_books">Vis manglende seriebøker</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Søk på nettet etter titler som mangler i en serie, og vis dem nedtonet i serielisten. Kun informasjon — Soundnav hjelper deg ikke å laste dem ned.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

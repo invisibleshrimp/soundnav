@@ -510,6 +510,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Απόκρυψη του επιλογέα βιβλιοθήκης Audiobookshelf στην κορυφή της σελίδας Ηχητικά βιβλία. Μπορείτε ακόμα να αλλάξετε βιβλιοθήκες εδώ στις Ρυθμίσεις.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Ερώτηση όταν διαφέρει η θέση</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Αν η θέση του ηχοβιβλίου άλλαξε σε άλλη συσκευή, ερώτηση αν θα χρησιμοποιηθεί η θέση αυτής της συσκευής ή του διακομιστή. Ανενεργό: κερδίζει πάντα αυτή η συσκευή.</string>
+    <string name="settings_audiobooks_continue_other_device">Συνέχεια από άλλες συσκευές</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Πρόταση συνέχειας ενός ηχοβιβλίου που ακούσατε τελευταία σε άλλη συσκευή. Η πρόοδος συνεχίζει να συγχρονίζεται με το Audiobookshelf όταν αυτό είναι ανενεργό.</string>
+    <string name="settings_music_queue_sync">Συνέχεια σε άλλες συσκευές</string>
+    <string name="settings_music_queue_sync_hint">Αποθήκευση της ουράς αναπαραγωγής στον διακομιστή μουσικής και πρόταση συνέχειας της μουσικής που παίξατε τελευταία σε άλλη συσκευή. Την ουρά βλέπουν και άλλες εφαρμογές συνδεδεμένες στον ίδιο λογαριασμό.</string>
+    <string name="handoff_title">Συνέχεια από άλλη συσκευή</string>
+    <string name="handoff_title_device">Συνέχεια από %1$s</string>
+    <string name="handoff_continue_here">Συνέχεια εδώ</string>
     <string name="settings_audiobooks_show_missing_series_books">Εμφάνιση βιβλίων που λείπουν από τη σειρά</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Αναζήτηση στο διαδίκτυο για τίτλους που λείπουν από μια σειρά και εμφάνισή τους γκριζαρισμένα στη λίστα. Μόνο ενημερωτικό — το Soundnav δεν βοηθά στη λήψη τους.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

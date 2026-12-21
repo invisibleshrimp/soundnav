@@ -511,6 +511,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Verberg de Audiobookshelf-bibliotheekkiezer bovenaan de pagina Luisterboeken. Je kunt hier in Instellingen nog steeds van bibliotheek wisselen.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Vragen bij afwijkende positie</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Als de positie van het luisterboek op een ander apparaat is gewijzigd, vragen of de positie van dit apparaat of van de server moet worden gebruikt. Uit: dit apparaat wint altijd.</string>
+    <string name="settings_audiobooks_continue_other_device">Doorgaan vanaf andere apparaten</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Aanbieden om verder te gaan met een luisterboek dat je het laatst op een ander apparaat hebt afgespeeld. De voortgang wordt nog steeds met Audiobookshelf gesynchroniseerd als dit uit staat.</string>
+    <string name="settings_music_queue_sync">Doorgaan op andere apparaten</string>
+    <string name="settings_music_queue_sync_hint">De afspeelwachtrij op je muziekserver opslaan en aanbieden om verder te gaan met muziek die je het laatst op een ander apparaat hebt afgespeeld. Andere apps die met hetzelfde account zijn aangemeld, kunnen de wachtrij ook zien.</string>
+    <string name="handoff_title">Doorgaan vanaf een ander apparaat</string>
+    <string name="handoff_title_device">Doorgaan vanaf %1$s</string>
+    <string name="handoff_continue_here">Hier doorgaan</string>
     <string name="settings_audiobooks_show_missing_series_books">Ontbrekende serieboeken tonen</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Zoek online naar titels die in een serie ontbreken en toon ze grijs in de serielijst. Alleen ter informatie — Soundnav helpt je niet ze te downloaden.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

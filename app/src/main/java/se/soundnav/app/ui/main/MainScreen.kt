@@ -417,10 +417,29 @@ internal fun MainScreen(
         if (playbackViewModel.undoSeek(point)) seekUndoNotice = null
         else scope.launch { toastHostState.showMessage(context.getString(R.string.player_seek_restore_failed)) }
     }
+    // "Continue here" offer for music or an audiobook last played on another device.
+    var handoffOffer by remember { mutableStateOf<se.soundnav.app.data.sync.HandoffOffer?>(null) }
+    var handoffCheckedAtMs by remember { mutableStateOf(0L) }
+    fun checkHandoffOffer() {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (handoffCheckedAtMs != 0L && now - handoffCheckedAtMs < HANDOFF_RECHECK_MS) return
+        handoffCheckedAtMs = now
+        scope.launch {
+            val state = playbackViewModel.uiState.value
+            val offer = container.deviceHandoff.findOffer(
+                se.soundnav.app.data.sync.LocalPlaybackSnapshot(state.isPlaying, state.currentTrackId, state.positionMs),
+            )
+            if (!playbackViewModel.uiState.value.isPlaying) handoffOffer = offer
+        }
+    }
+    LaunchedEffect(playbackState.isPlaying) {
+        if (playbackState.isPlaying) handoffOffer = null
+    }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         // The service can outlive this Activity and its ViewModels. Rebind so its existing
         // player queue immediately repopulates the mini player after returning to the app.
         playbackViewModel.reconnectToSession()
+        checkHandoffOffer()
     }
 
     var showFullScreenPlayer by remember { mutableStateOf(false) }
@@ -1223,6 +1242,30 @@ internal fun MainScreen(
                 throw error
             } catch (error: Exception) {
                 playbackViewModel.requestFailed(error)
+            }
+        }
+    }
+
+    fun continueHandoff(offer: se.soundnav.app.data.sync.HandoffOffer) {
+        container.deviceHandoff.dismiss(offer)
+        handoffOffer = null
+        when (offer) {
+            is se.soundnav.app.data.sync.MusicHandoffOffer -> {
+                audiobookPlayJob?.cancel()
+                val intent = PlaybackCommands.playSongsIntent(context, offer.songs, offer.startIndex, offer.positionMs)
+                retryPlaybackRequest = { startPlaybackService(intent) }
+                playbackViewModel.beginLoading(offer.title)
+                playbackViewModel.ensureConnected()
+                playbackViewModel.setPlayingFrom(offer.deviceName ?: offer.title)
+                startPlaybackService(intent)
+            }
+            is se.soundnav.app.data.sync.AudiobookHandoffOffer -> {
+                // The other device's position wins, even if it is behind this device's.
+                container.audiobookProgressStore.acceptServerForPlayback(offer.bookId, offer.remote)
+                playAudiobook(
+                    AbsBook(id = offer.bookId, title = offer.title, author = offer.subtitle),
+                    startAtSeconds = offer.remote.currentTimeSeconds,
+                )
             }
         }
     }
@@ -4917,6 +4960,16 @@ internal fun MainScreen(
                             }
                         })
                 }
+                handoffOffer?.let { offer ->
+                    se.soundnav.app.ui.player.HandoffBanner(
+                        offer = offer,
+                        onContinue = { continueHandoff(offer) },
+                        onDismiss = {
+                            container.deviceHandoff.dismiss(offer)
+                            handoffOffer = null
+                        },
+                    )
+                }
                 seekUndoNotice?.takeIf { playbackViewModel.canUndoSeek(it) }?.let { point ->
                     SeekUndoBanner(onUndo = { undoTimelineSeek(point) }, onDismiss = { seekUndoNotice = null })
                 }
@@ -4937,6 +4990,9 @@ internal fun MainScreen(
             }
         }
 }
+
+/** Minimum time between "continue from another device" checks when returning to the app. */
+private const val HANDOFF_RECHECK_MS = 15_000L
 
 private fun settingsPageTransition(opening: Boolean) = if (opening) {
     (slideInHorizontally { it } + fadeIn()) togetherWith

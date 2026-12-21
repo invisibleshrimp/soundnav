@@ -510,6 +510,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Скрива избора на библиотека Audiobookshelf в горната част на страницата Аудиокниги. Все още можете да сменяте библиотеки тук в Настройки.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Питай при различна позиция</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Ако позицията в аудиокнигата е променена на друго устройство, питай дали да се използва позицията на това устройство или на сървъра. Изключено: винаги печели това устройство.</string>
+    <string name="settings_audiobooks_continue_other_device">Продължаване от други устройства</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Предлага да продължите аудиокнига, която последно сте слушали на друго устройство. Напредъкът продължава да се синхронизира с Audiobookshelf, когато това е изключено.</string>
+    <string name="settings_music_queue_sync">Продължаване на други устройства</string>
+    <string name="settings_music_queue_sync_hint">Запазва опашката за възпроизвеждане на музикалния сървър и предлага да продължите музиката, пускана последно на друго устройство. Други приложения, влезли в същия акаунт, също виждат опашката.</string>
+    <string name="handoff_title">Продължаване от друго устройство</string>
+    <string name="handoff_title_device">Продължаване от %1$s</string>
+    <string name="handoff_continue_here">Продължи тук</string>
     <string name="settings_audiobooks_show_missing_series_books">Показвай липсващи книги от поредицата</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Търси онлайн заглавия, липсващи в поредица, и ги показвай сиви в списъка. Само за информация — Soundnav няма да помогне за изтеглянето им.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

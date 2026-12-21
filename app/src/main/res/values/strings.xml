@@ -658,6 +658,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Hide the Audiobookshelf library chooser at the top of the Audiobooks page. You can still switch libraries here in Settings.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Ask when progress differs</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">When your audiobook position changed on another device, ask whether to keep this device\'s or the server\'s position. Off: this device always wins.</string>
+    <string name="settings_audiobooks_continue_other_device">Continue from other devices</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Offer to continue an audiobook you last played on another device. Progress still syncs with Audiobookshelf when this is off.</string>
+    <string name="settings_music_queue_sync">Continue on other devices</string>
+    <string name="settings_music_queue_sync_hint">Save the play queue on your music server and offer to continue music you last played on another device. Other apps signed in to the same account can also see the queue.</string>
+    <string name="handoff_title">Continue from another device</string>
+    <string name="handoff_title_device">Continue from %1$s</string>
+    <string name="handoff_continue_here">Continue here</string>
     <string name="settings_audiobooks_show_missing_series_books">Show missing series books</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Look online for titles missing from a series and show them greyed out in the series list. Informational only — Soundnav will not help you download them.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>
@@ -1223,6 +1230,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14290_title">Version 1.4.29</string>
+    <string name="changelog_v14290_body">- Continue on another device: Soundnav saves your music queue on your Navidrome server. When you open the app on another device, a banner offers to continue the song from where you left off.\n- The same works for audiobooks: if you last listened on another device, Soundnav offers to continue from there.\n- Turn it off under Settings → Music and Settings → Audiobooks.</string>
     <string name="changelog_v14280_title">Version 1.4.28</string>
     <string name="changelog_v14280_body">- Appearance profiles under Theme &amp; colors have more spacing, a clear Apply button and Delete next to it.\n- On the Players page, Music and Audiobooks are now a clear switch that shows which player you are editing.\n- Tidier player shortcut list with spacing between icon and name.</string>
     <string name="changelog_v14270_title">Version 1.4.27</string>

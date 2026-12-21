@@ -31,6 +31,7 @@ val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
     // Music
     SettingsSearchEntry(R.string.settings_stream_bitrate, SettingsCategory.Music),
     SettingsSearchEntry(R.string.settings_music_autoplay, SettingsCategory.Music),
+    SettingsSearchEntry(R.string.settings_music_queue_sync, SettingsCategory.Music),
     SettingsSearchEntry(R.string.settings_music_exclusions, SettingsCategory.Music),
     SettingsSearchEntry(R.string.settings_crossfade, SettingsCategory.Music),
     SettingsSearchEntry(R.string.settings_replay_gain, SettingsCategory.Music),
@@ -52,6 +53,7 @@ val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.settings_audiobooks_skip_back, SettingsCategory.Audiobooks),
     SettingsSearchEntry(R.string.settings_audiobooks_skip_forward, SettingsCategory.Audiobooks),
     SettingsSearchEntry(R.string.settings_audiobooks_ask_progress_conflict, SettingsCategory.Audiobooks),
+    SettingsSearchEntry(R.string.settings_audiobooks_continue_other_device, SettingsCategory.Audiobooks),
     // Sleep timer
     SettingsSearchEntry(R.string.settings_sleep_timer, SettingsCategory.SleepTimer),
     SettingsSearchEntry(R.string.settings_sleep_timer_mode, SettingsCategory.SleepTimer),

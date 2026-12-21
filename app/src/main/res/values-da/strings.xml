@@ -511,6 +511,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Skjul Audiobookshelf-biblioteksvælgeren øverst på lydbogssiden. Du kan stadig skifte bibliotek her under Indstillinger.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Spørg ved forskellig position</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Hvis lydbogens position er ændret på en anden enhed, spørg om enhedens eller serverens position skal bruges. Fra: denne enhed vinder altid.</string>
+    <string name="settings_audiobooks_continue_other_device">Fortsæt fra andre enheder</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Tilbyd at fortsætte en lydbog, du senest lyttede til på en anden enhed. Fremskridt synkroniseres stadig med Audiobookshelf, når dette er slået fra.</string>
+    <string name="settings_music_queue_sync">Fortsæt på andre enheder</string>
+    <string name="settings_music_queue_sync_hint">Gem afspilningskøen på musikserveren, og tilbyd at fortsætte musik, du senest afspillede på en anden enhed. Andre apps, der er logget ind på samme konto, kan også se køen.</string>
+    <string name="handoff_title">Fortsæt fra en anden enhed</string>
+    <string name="handoff_title_device">Fortsæt fra %1$s</string>
+    <string name="handoff_continue_here">Fortsæt her</string>
     <string name="settings_audiobooks_show_missing_series_books">Vis manglende seriebøger</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Søg online efter titler, der mangler i en serie, og vis dem nedtonet på serielisten. Kun til information — Soundnav hjælper dig ikke med at downloade dem.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

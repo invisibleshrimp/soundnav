@@ -510,6 +510,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Aħbi l-għażla tal-librerija Audiobookshelf fuq nett tal-paġna tal-Kotba awdjo. Xorta tista\' taqleb il-libreriji hawn fis-Settings.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Staqsi meta l-pożizzjoni tkun differenti</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Jekk il-pożizzjoni tal-audiobook inbidlet fuq apparat ieħor, staqsi jekk tużax il-pożizzjoni ta\' dan l-apparat jew tas-server. Mitfi: dan l-apparat dejjem jirbaħ.</string>
+    <string name="settings_audiobooks_continue_other_device">Kompli minn apparati oħra</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Offri li tkompli audiobook li smajt l-aħħar fuq apparat ieħor. Il-progress xorta jiġi sinkronizzat ma\' Audiobookshelf meta dan ikun mitfi.</string>
+    <string name="settings_music_queue_sync">Kompli fuq apparati oħra</string>
+    <string name="settings_music_queue_sync_hint">Issejvja l-kju tad-daqq fuq is-server tal-mużika u offri li tkompli l-mużika li daqqejt l-aħħar fuq apparat ieħor. Apps oħra li daħlu fl-istess kont jistgħu jaraw il-kju wkoll.</string>
+    <string name="handoff_title">Kompli minn apparat ieħor</string>
+    <string name="handoff_title_device">Kompli minn %1$s</string>
+    <string name="handoff_continue_here">Kompli hawn</string>
     <string name="settings_audiobooks_show_missing_series_books">Uri kotba nieqsa mis-serje</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Fittex online għal titli nieqsa minn serje u urihom griżi fil-lista. Informattiv biss — Soundnav mhux se jgħinek tniżżilhom.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

@@ -513,6 +513,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">隐藏有声书页面顶部的 Audiobookshelf 媒体库选择器。仍可在设置中切换媒体库。</string>
     <string name="settings_audiobooks_ask_progress_conflict">进度不同时询问</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">当有声书进度在其他设备上被更改时，询问使用本设备还是服务器的进度。关闭：始终以本设备为准。</string>
+    <string name="settings_audiobooks_continue_other_device">从其他设备继续</string>
+    <string name="settings_audiobooks_continue_other_device_hint">提示继续播放上次在其他设备上收听的有声书。关闭后，进度仍会与 Audiobookshelf 同步。</string>
+    <string name="settings_music_queue_sync">在其他设备上继续</string>
+    <string name="settings_music_queue_sync_hint">将播放队列保存到音乐服务器，并提示继续播放上次在其他设备上播放的音乐。登录同一账户的其他应用也能看到该队列。</string>
+    <string name="handoff_title">从其他设备继续</string>
+    <string name="handoff_title_device">从 %1$s 继续</string>
+    <string name="handoff_continue_here">在此继续</string>
     <string name="settings_audiobooks_show_missing_series_books">显示系列中缺失的书籍</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">在线查找系列中缺失的书名，并以灰色显示在系列列表中。仅供参考 — Soundnav 不会帮你下载。</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

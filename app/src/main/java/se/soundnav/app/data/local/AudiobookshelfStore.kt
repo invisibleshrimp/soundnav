@@ -288,6 +288,14 @@ class AudiobooksPreferenceStore(context: Context) {
         prefs.edit().putBoolean(KEY_ASK_ON_PROGRESS_CONFLICT, enabled).apply()
     }
 
+    /** Offer to continue an audiobook that was last played on another device. */
+    fun isContinueFromOtherDeviceEnabled(): Boolean =
+        prefs.getBoolean(KEY_CONTINUE_FROM_OTHER_DEVICE, true)
+
+    fun setContinueFromOtherDeviceEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_CONTINUE_FROM_OTHER_DEVICE, enabled).apply()
+    }
+
     fun isMissingSeriesSourceEnabled(source: SeriesLookupSource): Boolean =
         prefs.getBoolean(sourcePrefKey(source), source == SeriesLookupSource.Hardcover)
 
@@ -356,6 +364,7 @@ class AudiobooksPreferenceStore(context: Context) {
         const val KEY_SHOW_MISSING_SERIES_BOOKS = "show_missing_series_books"
         const val KEY_FOLLOWED_AUTHOR_NOTIFICATIONS = "followed_author_notifications_enabled"
         const val KEY_ASK_ON_PROGRESS_CONFLICT = "ask_on_progress_conflict"
+        const val KEY_CONTINUE_FROM_OTHER_DEVICE = "continue_from_other_device"
         const val KEY_LIBRARY_VIEW_MODE = "audiobooks_view_mode"
         const val KEY_LIBRARY_SORT_ORDER = "audiobooks_sort_order"
         const val KEY_SECONDARY_FILTER_TYPE = "audiobooks_secondary_filter_type"

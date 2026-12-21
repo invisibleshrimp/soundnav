@@ -165,6 +165,12 @@ class SoundnavMusicService : MediaLibraryService() {
     private var absPlaybackSessionScope: String? = null
     private var absSessionLastSyncElapsedMs: Long = 0L
 
+    private lateinit var deviceHandoffStore: se.soundnav.app.data.local.DeviceHandoffStore
+    private var musicQueueSyncJob: Job? = null
+    private val musicQueueSaveMutex = Mutex()
+    private var lastSavedMusicQueueSignature: String? = null
+    private var musicQueuePlayedSinceSave = false
+
     private lateinit var musicExclusions: MusicExclusionStore
     private val queue = ArrayList<Song>()
     private var currentIndex = -1
@@ -224,6 +230,7 @@ class SoundnavMusicService : MediaLibraryService() {
             musicPreferenceStore = app.container.musicPreferenceStore
             musicExclusions = app.container.musicExclusionStore
             appPreferenceStore = app.container.appPreferenceStore
+            deviceHandoffStore = app.container.deviceHandoffStore
             audiobooksVisible = app.container.isAudiobooksTabVisible()
 
             audioEffects = EqualizerController(musicPreferenceStore)
@@ -259,10 +266,13 @@ class SoundnavMusicService : MediaLibraryService() {
                     if (activePlayer().isPlaying) {
                         beginLocalListeningSegment()
                     }
+                    saveMusicQueueToServer()
                 }
 
                 override fun onIsPlayingChanged(isPlaying: Boolean) {
+                    if (isPlaying) musicQueuePlayedSinceSave = true
                     if (!isPlaying) {
+                        saveMusicQueueToServer()
                         flushLocalListening(continueIfPlaying = false)
                         if (skipNextPauseProgressSave) {
                             skipNextPauseProgressSave = false
@@ -401,6 +411,7 @@ class SoundnavMusicService : MediaLibraryService() {
             scheduleSleepTimer()
             startAudiobookProgressSync()
             startLocalListeningSync()
+            startMusicQueueSync()
             crossfadeController = CrossfadeController(
                 context = this,
                 primary = exoPlayer,
@@ -582,6 +593,7 @@ class SoundnavMusicService : MediaLibraryService() {
         restorePlayerVolumeIfNeeded()
         audiobookProgressJob?.cancel()
         localListeningJob?.cancel()
+        musicQueueSyncJob?.cancel()
         unregisterPhoneAndAudioRouteMonitors()
         if (::exoPlayer.isInitialized) {
             flushLocalListening(continueIfPlaying = false)
@@ -1855,6 +1867,53 @@ class SoundnavMusicService : MediaLibraryService() {
                     }
                 } else if (localListeningSegmentStartMs > 0L) {
                     flushLocalListening(continueIfPlaying = false)
+                }
+            }
+        }
+    }
+
+    /** Keeps the server play queue fresh while music plays (also covers Cast, which has no exoPlayer events). */
+    private fun startMusicQueueSync() {
+        musicQueueSyncJob?.cancel()
+        musicQueueSyncJob = serviceScope.launch {
+            while (true) {
+                delay(MUSIC_QUEUE_SYNC_INTERVAL_MS)
+                if (activePlayer().isPlaying) {
+                    musicQueuePlayedSinceSave = true
+                    saveMusicQueueToServer()
+                }
+            }
+        }
+    }
+
+    /**
+     * Saves the music queue on Navidrome (Subsonic `savePlayQueue`) so other devices can continue
+     * it. Only after something actually played here, so restoring a paused queue never overwrites
+     * what another device saved. Audiobook and on-device tracks are left out.
+     */
+    private fun saveMusicQueueToServer() {
+        if (!::musicPreferenceStore.isInitialized || !musicPreferenceStore.isQueueSyncEnabled()) return
+        if (!musicQueuePlayedSinceSave || credentialsStore.getCredentials() == null) return
+        val player = activePlayer()
+        val current = queue.getOrNull(currentIndex) ?: return
+        fun isServerTrack(id: String) = !audiobookshelfRepository.isAbsTrackId(id) && !isDeviceMusicTrack(id)
+        if (!isServerTrack(current.id)) return
+        val ids = queue.map { it.id }.filter(::isServerTrack)
+        val positionMs = player.currentPosition.coerceAtLeast(0L)
+        val signature = "${ids.hashCode()}|${current.id}|${positionMs / 5_000L}"
+        if (signature == lastSavedMusicQueueSignature) return
+        lastSavedMusicQueueSignature = signature
+        if (!player.isPlaying) musicQueuePlayedSinceSave = false
+        val clientName = deviceHandoffStore.musicClientName()
+        serviceScope.launch {
+            musicQueueSaveMutex.withLock {
+                try {
+                    repository.savePlayQueue(ids, current.id, positionMs, clientName)
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    Log.w(TAG, "Could not save play queue", error)
+                    if (lastSavedMusicQueueSignature == signature) lastSavedMusicQueueSignature = null
                 }
             }
         }
@@ -4200,6 +4259,7 @@ class SoundnavMusicService : MediaLibraryService() {
         const val EXTRA_START_POSITION_MS = "extra_start_position_ms"
         private const val AUDIOBOOK_PROGRESS_SYNC_INTERVAL_MS = 20_000L
         private const val LOCAL_LISTENING_FLUSH_INTERVAL_MS = 15_000L
+        private const val MUSIC_QUEUE_SYNC_INTERVAL_MS = 30_000L
         private const val MIN_LOCAL_LISTENING_SECONDS = 1L
         private const val MIN_LOCAL_LISTENING_PLAY_SECONDS = 5L
         private const val AUDIOBOOK_PROGRESS_REWIND_EPSILON_SECONDS = 2.0

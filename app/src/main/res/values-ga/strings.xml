@@ -510,6 +510,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Folaigh roghnóir leabharlainne Audiobookshelf ag barr an leathanaigh Closleabhair. Is féidir leat leabharlanna a athrú fós anseo sna Socruithe.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Fiafraigh nuair a bhíonn an suíomh difriúil</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Má athraíodh suíomh an chlosleabhair ar ghléas eile, fiafraigh cé acu suíomh an ghléis seo nó an fhreastalaí atá le húsáid. As: buaileann an gléas seo i gcónaí.</string>
+    <string name="settings_audiobooks_continue_other_device">Lean ar aghaidh ó ghléasanna eile</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Tairg leanúint ar aghaidh le closleabhar ar éist tú leis go deireanach ar ghléas eile. Sioncronaítear an dul chun cinn le Audiobookshelf fós nuair atá sé seo as.</string>
+    <string name="settings_music_queue_sync">Lean ar aghaidh ar ghléasanna eile</string>
+    <string name="settings_music_queue_sync_hint">Sábháil an scuaine seinnte ar do fhreastalaí ceoil agus tairg leanúint ar aghaidh le ceol a sheinn tú go deireanach ar ghléas eile. Is féidir le haipeanna eile atá logáilte isteach sa chuntas céanna an scuaine a fheiceáil freisin.</string>
+    <string name="handoff_title">Lean ar aghaidh ó ghléas eile</string>
+    <string name="handoff_title_device">Lean ar aghaidh ó %1$s</string>
+    <string name="handoff_continue_here">Lean ar aghaidh anseo</string>
     <string name="settings_audiobooks_show_missing_series_books">Taispeáin leabhair sraithe atá ar iarraidh</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Cuardaigh ar líne teidil atá ar iarraidh ó shraith agus taispeáin iad liath sa liosta. Eolas amháin — ní chabhróidh Soundnav leat iad a íoslódáil.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

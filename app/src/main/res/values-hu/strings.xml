@@ -510,6 +510,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Az Audiobookshelf könyvtárválasztó elrejtése a Hangoskönyvek oldal tetején. A könyvtárakat továbbra is válthatod itt a Beállításokban.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Kérdezzen eltérő pozíciónál</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Ha a hangoskönyv pozíciója egy másik eszközön megváltozott, kérdezze meg, hogy ennek az eszköznek vagy a szervernek a pozícióját használja. Ki: mindig ez az eszköz nyer.</string>
+    <string name="settings_audiobooks_continue_other_device">Folytatás más eszközökről</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Felajánlja egy másik eszközön utoljára hallgatott hangoskönyv folytatását. Kikapcsolva is szinkronizálódik a haladás az Audiobookshelffel.</string>
+    <string name="settings_music_queue_sync">Folytatás más eszközökön</string>
+    <string name="settings_music_queue_sync_hint">A lejátszási sor mentése a zeneszerverre, és egy másik eszközön utoljára játszott zene folytatásának felajánlása. Az ugyanabba a fiókba bejelentkezett más alkalmazások is látják a sort.</string>
+    <string name="handoff_title">Folytatás másik eszközről</string>
+    <string name="handoff_title_device">Folytatás innen: %1$s</string>
+    <string name="handoff_continue_here">Folytatás itt</string>
     <string name="settings_audiobooks_show_missing_series_books">Hiányzó sorozatkönyvek megjelenítése</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Keressen online a sorozatból hiányzó címeket, és jelenítse meg őket szürkén a listában. Csak tájékoztató — a Soundnav nem segít letölteni őket.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

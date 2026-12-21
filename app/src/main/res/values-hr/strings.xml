@@ -510,6 +510,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Sakrij izbornik knjižnice Audiobookshelf na vrhu stranice Audioknjige. Knjižnice i dalje možete mijenjati ovdje u Postavkama.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Pitaj kad se položaj razlikuje</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Ako je položaj audioknjige promijenjen na drugom uređaju, pitaj koristiti li položaj ovog uređaja ili poslužitelja. Isključeno: uvijek pobjeđuje ovaj uređaj.</string>
+    <string name="settings_audiobooks_continue_other_device">Nastavi s drugih uređaja</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Ponudi nastavak audioknjige koju ste zadnji put slušali na drugom uređaju. Napredak se i dalje sinkronizira s Audiobookshelfom kad je ovo isključeno.</string>
+    <string name="settings_music_queue_sync">Nastavi na drugim uređajima</string>
+    <string name="settings_music_queue_sync_hint">Spremi red reprodukcije na glazbeni poslužitelj i ponudi nastavak glazbe koju ste zadnji put reproducirali na drugom uređaju. Red mogu vidjeti i druge aplikacije prijavljene na isti račun.</string>
+    <string name="handoff_title">Nastavi s drugog uređaja</string>
+    <string name="handoff_title_device">Nastavi s uređaja %1$s</string>
+    <string name="handoff_continue_here">Nastavi ovdje</string>
     <string name="settings_audiobooks_show_missing_series_books">Prikaži nedostajuće knjige serije</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Traži online naslove koji nedostaju u seriji i prikaži ih sivo na popisu. Samo informativno — Soundnav neće pomoći pri preuzimanju.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

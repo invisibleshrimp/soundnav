@@ -40,6 +40,9 @@ import se.soundnav.app.data.local.connectionScope
 import se.soundnav.app.data.local.AudiobookSeekUndoStore
 import se.soundnav.app.data.local.progressScope
 import se.soundnav.app.data.sync.AudiobookProgressSync
+import se.soundnav.app.data.sync.DeviceHandoff
+import se.soundnav.app.data.local.DeviceHandoffStore
+import se.soundnav.app.data.audiobookshelf.AbsClientDevice
 
 /** Public project page; used as contact info in User-Agent headers for open metadata APIs. */
 const val PROJECT_URL = "https://github.com/invisibleshrimp/soundnav"
@@ -91,7 +94,25 @@ class AppContainer(context: Context) {
     val openLibraryAuthorClient = OpenLibraryAuthorClient(
         userAgent = "Soundnav/${BuildConfig.VERSION_NAME} ($PROJECT_URL)",
     )
-    val audiobookshelfRepository = AudiobookshelfRepository(audiobookshelfCredentialsStore, audiobookProgressStore::observeServer)
+    val deviceHandoffStore = DeviceHandoffStore(context.applicationContext)
+    val audiobookshelfRepository = AudiobookshelfRepository(audiobookshelfCredentialsStore, audiobookProgressStore::observeServer) {
+        AbsClientDevice(
+            deviceId = deviceHandoffStore.audiobookDeviceId(),
+            manufacturer = android.os.Build.MANUFACTURER,
+            model = android.os.Build.MODEL,
+            clientVersion = BuildConfig.VERSION_NAME,
+        )
+    }
+    val deviceHandoff = DeviceHandoff(
+        handoffStore = deviceHandoffStore,
+        credentialsStore = credentialsStore,
+        audiobookshelfCredentialsStore = audiobookshelfCredentialsStore,
+        musicPreferenceStore = musicPreferenceStore,
+        audiobooksPreferenceStore = audiobooksPreferenceStore,
+        audiobookProgressStore = audiobookProgressStore,
+        repository = repository,
+        audiobookshelfRepository = audiobookshelfRepository,
+    )
     val audiobookSearchIndex = AudiobookSearchIndex(context.applicationContext,
         scopeProvider = { audiobookshelfCredentialsStore.getCredentials()?.let {
             // Not the token: ABS 3.x renews it hourly, and the index belongs to the account, not to one token.

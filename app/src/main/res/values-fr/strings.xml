@@ -511,6 +511,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Masquer le sélecteur de bibliothèque Audiobookshelf en haut de la page Livres audio. Vous pouvez toujours changer de bibliothèque ici dans Paramètres.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Demander si la position diffère</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Si la position du livre audio a changé sur un autre appareil, demander s\'il faut garder celle de cet appareil ou celle du serveur. Désactivé : cet appareil l\'emporte toujours.</string>
+    <string name="settings_audiobooks_continue_other_device">Reprendre depuis d\'autres appareils</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Proposer de reprendre un livre audio écouté en dernier sur un autre appareil. La progression reste synchronisée avec Audiobookshelf lorsque cette option est désactivée.</string>
+    <string name="settings_music_queue_sync">Reprendre sur d\'autres appareils</string>
+    <string name="settings_music_queue_sync_hint">Enregistrer la file de lecture sur votre serveur de musique et proposer de reprendre la musique écoutée en dernier sur un autre appareil. Les autres applis connectées au même compte peuvent aussi voir la file.</string>
+    <string name="handoff_title">Reprendre depuis un autre appareil</string>
+    <string name="handoff_title_device">Reprendre depuis %1$s</string>
+    <string name="handoff_continue_here">Reprendre ici</string>
     <string name="settings_audiobooks_show_missing_series_books">Afficher les livres manquants d\'une série</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Rechercher en ligne les titres manquants d\'une série et les afficher grisés dans la liste. Informatif uniquement — Soundnav ne vous aidera pas à les télécharger.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

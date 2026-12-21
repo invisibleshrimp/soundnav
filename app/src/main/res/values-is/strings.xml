@@ -510,6 +510,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Fela Audiobookshelf-bókasafnsval efst á hljóðbókarsíðunni. Þú getur samt skipt um bókasafn hér í Stillingum.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Spyrja ef staða er ólík</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Ef staða hljóðbókar hefur breyst í öðru tæki, spyrja hvort nota eigi stöðu þessa tækis eða þjónsins. Slökkt: þetta tæki vinnur alltaf.</string>
+    <string name="settings_audiobooks_continue_other_device">Halda áfram frá öðrum tækjum</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Bjóða að halda áfram með hljóðbók sem þú hlustaðir síðast á í öðru tæki. Framvinda samstillist áfram við Audiobookshelf þegar slökkt er á þessu.</string>
+    <string name="settings_music_queue_sync">Halda áfram í öðrum tækjum</string>
+    <string name="settings_music_queue_sync_hint">Vista spilunarröðina á tónlistarþjóninum og bjóða að halda áfram með tónlist sem þú spilaðir síðast í öðru tæki. Önnur forrit sem eru skráð inn á sama aðgang geta líka séð röðina.</string>
+    <string name="handoff_title">Halda áfram frá öðru tæki</string>
+    <string name="handoff_title_device">Halda áfram frá %1$s</string>
+    <string name="handoff_continue_here">Halda áfram hér</string>
     <string name="settings_audiobooks_show_missing_series_books">Sýna vantar bækur í seríu</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Leita á netinu að titlum sem vantar í seríu og sýna þá gráa á listanum. Aðeins upplýsingar — Soundnav hjálpar ekki við niðurhal.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

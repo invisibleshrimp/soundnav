@@ -510,6 +510,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Skrij izbirnik knjižnice Audiobookshelf na vrhu strani Zvočne knjige. Knjižnice lahko še vedno preklopite tukaj v Nastavitvah.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Vprašaj, ko se položaj razlikuje</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Če je bil položaj zvočne knjige spremenjen v drugi napravi, vprašaj, ali naj se uporabi položaj te naprave ali strežnika. Izklopljeno: vedno zmaga ta naprava.</string>
+    <string name="settings_audiobooks_continue_other_device">Nadaljuj iz drugih naprav</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Ponudi nadaljevanje zvočne knjige, ki ste jo nazadnje poslušali v drugi napravi. Napredek se še vedno sinhronizira z Audiobookshelf, ko je to izklopljeno.</string>
+    <string name="settings_music_queue_sync">Nadaljuj v drugih napravah</string>
+    <string name="settings_music_queue_sync_hint">Shrani čakalno vrsto predvajanja na glasbeni strežnik in ponudi nadaljevanje glasbe, ki ste jo nazadnje predvajali v drugi napravi. Vrsto lahko vidijo tudi druge aplikacije, prijavljene v isti račun.</string>
+    <string name="handoff_title">Nadaljuj iz druge naprave</string>
+    <string name="handoff_title_device">Nadaljuj iz naprave %1$s</string>
+    <string name="handoff_continue_here">Nadaljuj tukaj</string>
     <string name="settings_audiobooks_show_missing_series_books">Prikaži manjkajoče knjige serije</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Išči na spletu naslove, ki manjkajo v seriji, in jih prikaži sivih na seznamu. Samo informativno — Soundnav ne pomaga pri prenosu.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

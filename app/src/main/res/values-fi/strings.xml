@@ -511,6 +511,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Piilota Audiobookshelf-kirjastonvalitsin äänikirjasivun yläosasta. Voit silti vaihtaa kirjastoa täällä Asetuksissa.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Kysy, jos sijainti eroaa</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Jos äänikirjan sijainti on muuttunut toisella laitteella, kysy käytetäänkö tämän laitteen vai palvelimen sijaintia. Pois: tämä laite voittaa aina.</string>
+    <string name="settings_audiobooks_continue_other_device">Jatka muilta laitteilta</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Tarjoa jatkamaan äänikirjaa, jota kuuntelit viimeksi toisella laitteella. Edistyminen synkronoidaan silti Audiobookshelfin kanssa, kun tämä on pois päältä.</string>
+    <string name="settings_music_queue_sync">Jatka muilla laitteilla</string>
+    <string name="settings_music_queue_sync_hint">Tallenna toistojono musiikkipalvelimelle ja tarjoa jatkamaan musiikkia, jota soitit viimeksi toisella laitteella. Myös muut samalla tilillä kirjautuneet sovellukset näkevät jonon.</string>
+    <string name="handoff_title">Jatka toiselta laitteelta</string>
+    <string name="handoff_title_device">Jatka laitteelta %1$s</string>
+    <string name="handoff_continue_here">Jatka tässä</string>
     <string name="settings_audiobooks_show_missing_series_books">Näytä puuttuvat sarjakirjat</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Etsi verkosta sarjasta puuttuvia nimikkeitä ja näytä ne harmaana sarjaluettelossa. Vain tiedoksi — Soundnav ei auta lataamaan niitä.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

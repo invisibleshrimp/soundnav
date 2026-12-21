@@ -510,6 +510,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Skryť výber knižnice Audiobookshelf hore na stránke Audioknihy. Knižnice môžete stále prepínať tu v Nastaveniach.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Opýtať sa pri rozdielnej pozícii</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Ak sa pozícia audioknihy zmenila na inom zariadení, opýtať sa, či použiť pozíciu tohto zariadenia alebo servera. Vypnuté: vždy vyhráva toto zariadenie.</string>
+    <string name="settings_audiobooks_continue_other_device">Pokračovať z iných zariadení</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Ponúknuť pokračovanie audioknihy, ktorú ste naposledy počúvali na inom zariadení. Postup sa aj po vypnutí naďalej synchronizuje s Audiobookshelf.</string>
+    <string name="settings_music_queue_sync">Pokračovať na iných zariadeniach</string>
+    <string name="settings_music_queue_sync_hint">Ukladať frontu prehrávania na hudobný server a ponúkať pokračovanie hudby naposledy prehrávanej na inom zariadení. Frontu vidia aj ďalšie aplikácie prihlásené k rovnakému účtu.</string>
+    <string name="handoff_title">Pokračovať z iného zariadenia</string>
+    <string name="handoff_title_device">Pokračovať z: %1$s</string>
+    <string name="handoff_continue_here">Pokračovať tu</string>
     <string name="settings_audiobooks_show_missing_series_books">Zobraziť chýbajúce knihy série</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Hľadať online tituly chýbajúce v sérii a zobraziť ich sivé v zozname. Len informatívne — Soundnav nepomôže s ich stiahnutím.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

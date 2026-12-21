@@ -41,6 +41,13 @@ class MusicPreferenceStore(context: Context) {
         prefs.edit().putBoolean("autoplay_enabled", enabled).apply()
     }
 
+    /** Save the play queue on the music server and offer to continue it from other devices. */
+    fun isQueueSyncEnabled(): Boolean = prefs.getBoolean(KEY_QUEUE_SYNC, true)
+
+    fun setQueueSyncEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_QUEUE_SYNC, enabled).apply()
+    }
+
     /** 0 = original quality (no maxBitRate param). Otherwise kbps for Subsonic stream.view. */
     fun getMaxBitRateKbps(): Int = prefs.getInt(KEY_MAX_BITRATE_KBPS, DEFAULT_MAX_BITRATE_KBPS)
 
@@ -221,6 +228,7 @@ class MusicPreferenceStore(context: Context) {
     private companion object {
         const val PREFS_NAME = "soundnav_music_prefs"
         const val KEY_TAB_ENABLED = "music_tab_enabled"
+        const val KEY_QUEUE_SYNC = "queue_sync_enabled"
         const val KEY_MAX_BITRATE_KBPS = "max_bitrate_kbps"
         const val KEY_ONLINE_COVER_FALLBACK = "online_cover_fallback_enabled"
         const val KEY_LYRICS_ENABLED = "lyrics_enabled"

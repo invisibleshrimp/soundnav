@@ -510,6 +510,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Slėpti Audiobookshelf bibliotekos pasirinkiklį Audioknygų puslapio viršuje. Bibliotekas vis tiek galite perjungti čia nustatymuose.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Klausti, kai padėtis skiriasi</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Jei audioknygos padėtis pakeista kitame įrenginyje, klausti, ar naudoti šio įrenginio ar serverio padėtį. Išjungta: visada laimi šis įrenginys.</string>
+    <string name="settings_audiobooks_continue_other_device">Tęsti iš kitų įrenginių</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Siūlyti tęsti audioknygą, kurios paskutinį kartą klausėtės kitame įrenginyje. Išjungus pažanga vis tiek sinchronizuojama su Audiobookshelf.</string>
+    <string name="settings_music_queue_sync">Tęsti kituose įrenginiuose</string>
+    <string name="settings_music_queue_sync_hint">Išsaugoti grojimo eilę muzikos serveryje ir siūlyti tęsti muziką, kurią paskutinį kartą grojote kitame įrenginyje. Eilę mato ir kitos programos, prisijungusios prie tos pačios paskyros.</string>
+    <string name="handoff_title">Tęsti iš kito įrenginio</string>
+    <string name="handoff_title_device">Tęsti iš %1$s</string>
+    <string name="handoff_continue_here">Tęsti čia</string>
     <string name="settings_audiobooks_show_missing_series_books">Rodyti trūkstamas serijos knygas</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Ieškoti internete serijoje trūkstamų pavadinimų ir rodyti juos papilkintus sąraše. Tik informacijai — Soundnav nepadės jų atsisiųsti.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

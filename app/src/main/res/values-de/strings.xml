@@ -511,6 +511,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Audiobookshelf-Bibliotheksauswahl oben auf der Hörbuchseite ausblenden. Du kannst Bibliotheken weiterhin hier in den Einstellungen wechseln.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Bei abweichender Position fragen</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Wenn die Hörbuchposition auf einem anderen Gerät geändert wurde, fragen, ob die Position dieses Geräts oder des Servers verwendet werden soll. Aus: Dieses Gerät gewinnt immer.</string>
+    <string name="settings_audiobooks_continue_other_device">Von anderen Geräten fortsetzen</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Anbieten, ein Hörbuch fortzusetzen, das zuletzt auf einem anderen Gerät lief. Der Fortschritt wird weiterhin mit Audiobookshelf synchronisiert, wenn dies aus ist.</string>
+    <string name="settings_music_queue_sync">Auf anderen Geräten fortsetzen</string>
+    <string name="settings_music_queue_sync_hint">Die Warteschlange auf dem Musikserver speichern und anbieten, Musik fortzusetzen, die zuletzt auf einem anderen Gerät lief. Andere Apps mit demselben Konto können die Warteschlange ebenfalls sehen.</string>
+    <string name="handoff_title">Von einem anderen Gerät fortsetzen</string>
+    <string name="handoff_title_device">Von %1$s fortsetzen</string>
+    <string name="handoff_continue_here">Hier fortsetzen</string>
     <string name="settings_audiobooks_show_missing_series_books">Fehlende Serienbücher anzeigen</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Online nach Titeln suchen, die in einer Serie fehlen, und sie ausgegraut in der Serienliste anzeigen. Nur zur Information — Soundnav hilft nicht beim Herunterladen.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Devices
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.foundation.layout.padding
@@ -356,6 +357,7 @@ fun SettingsScreen(
     var lyricsSource by remember { mutableStateOf(musicPrefs.getLyricsSource()) }
     var showMusicExclusions by remember { mutableStateOf(false) }
     var autoplayEnabled by remember { mutableStateOf(musicPrefs.isAutoplayEnabled()) }
+    var queueSyncEnabled by remember { mutableStateOf(musicPrefs.isQueueSyncEnabled()) }
     var crossfadeSeconds by remember { mutableStateOf(musicPrefs.getCrossfadeDurationSeconds()) }
     var followedArtistNotificationsEnabled by remember {
         mutableStateOf(musicPrefs.isFollowedArtistNotificationsEnabled())
@@ -377,6 +379,9 @@ fun SettingsScreen(
     }
     var askOnProgressConflict by remember {
         mutableStateOf(audiobooksPrefs.isAskOnProgressConflictEnabled())
+    }
+    var continueFromOtherDevice by remember {
+        mutableStateOf(audiobooksPrefs.isContinueFromOtherDeviceEnabled())
     }
     var showMissingSeriesBooks by remember {
         mutableStateOf(audiobooksPrefs.showMissingSeriesBooks())
@@ -591,6 +596,7 @@ fun SettingsScreen(
                 lyricsEnabled = musicPrefs.isLyricsEnabled()
                 lyricsSource = musicPrefs.getLyricsSource()
                 autoplayEnabled = musicPrefs.isAutoplayEnabled()
+                queueSyncEnabled = musicPrefs.isQueueSyncEnabled()
                 crossfadeSeconds = musicPrefs.getCrossfadeDurationSeconds()
                 defaultMusicFilter = musicPrefs.getDefaultLibraryFilter()
                 hiddenGenres = musicPrefs.getHiddenGenres()
@@ -615,6 +621,7 @@ fun SettingsScreen(
                 defaultAudiobooksNotCompleted = audiobooksPrefs.isDefaultShowOnlyNotCompleted()
                 hideLibraryPills = audiobooksPrefs.hideLibraryPills()
                 askOnProgressConflict = audiobooksPrefs.isAskOnProgressConflictEnabled()
+                continueFromOtherDevice = audiobooksPrefs.isContinueFromOtherDeviceEnabled()
                 showMissingSeriesBooks = audiobooksPrefs.showMissingSeriesBooks()
                 missingSeriesSourceHardcover =
                     audiobooksPrefs.isMissingSeriesSourceEnabled(SeriesLookupSource.Hardcover)
@@ -1903,6 +1910,17 @@ fun SettingsScreen(
                             },
                             showDivider = true,
                         )
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_music_queue_sync),
+                            subtitle = stringResource(R.string.settings_music_queue_sync_hint),
+                            icon = Icons.Default.Devices,
+                            checked = queueSyncEnabled,
+                            onCheckedChange = { enabled ->
+                                queueSyncEnabled = enabled
+                                musicPrefs.setQueueSyncEnabled(enabled)
+                            },
+                            showDivider = true,
+                        )
                         SettingsClickRow(
                             title = stringResource(R.string.settings_music_exclusions),
                             subtitle = stringResource(R.string.settings_music_exclusions_hint),
@@ -2192,11 +2210,21 @@ fun SettingsScreen(
                                 title = stringResource(R.string.settings_audiobooks_ask_progress_conflict),
                                 subtitle = stringResource(R.string.settings_audiobooks_ask_progress_conflict_hint),
                                 checked = askOnProgressConflict,
+                                showDivider = true,
                                 onCheckedChange = { enabled ->
                                     askOnProgressConflict = enabled
                                     audiobooksPrefs.setAskOnProgressConflictEnabled(enabled)
                                     // Turning it off resolves any waiting conflicts in favour of the device.
                                     if (!enabled) se.soundnav.app.data.sync.AudiobookProgressSyncWorker.schedule(context)
+                                },
+                            )
+                            SettingsToggleRow(
+                                title = stringResource(R.string.settings_audiobooks_continue_other_device),
+                                subtitle = stringResource(R.string.settings_audiobooks_continue_other_device_hint),
+                                checked = continueFromOtherDevice,
+                                onCheckedChange = { enabled ->
+                                    continueFromOtherDevice = enabled
+                                    audiobooksPrefs.setContinueFromOtherDeviceEnabled(enabled)
                                 },
                             )
                         }
@@ -2319,6 +2347,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v14290_title to R.string.changelog_v14290_body,
                             R.string.changelog_v14280_title to R.string.changelog_v14280_body,
                             R.string.changelog_v14270_title to R.string.changelog_v14270_body,
                             R.string.changelog_v14260_title to R.string.changelog_v14260_body,

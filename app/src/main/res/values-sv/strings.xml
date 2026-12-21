@@ -648,6 +648,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Dölj Audiobookshelf-biblioteksväljaren högst upp på Ljudböcker-sidan. Du kan fortfarande byta bibliotek här i Inställningar.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Fråga vid olika position</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Om ljudbokens position har ändrats på en annan enhet, fråga om enhetens eller serverns position ska användas. Av: enhetens position används alltid.</string>
+    <string name="settings_audiobooks_continue_other_device">Fortsätt från andra enheter</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Erbjud att fortsätta en ljudbok som du senast lyssnade på på en annan enhet. Förloppet synkas fortfarande med Audiobookshelf när detta är av.</string>
+    <string name="settings_music_queue_sync">Fortsätt på andra enheter</string>
+    <string name="settings_music_queue_sync_hint">Spara spelkön på musikservern och erbjud att fortsätta musik som du senast spelade på en annan enhet. Andra appar som är inloggade på samma konto kan också se kön.</string>
+    <string name="handoff_title">Fortsätt från en annan enhet</string>
+    <string name="handoff_title_device">Fortsätt från %1$s</string>
+    <string name="handoff_continue_here">Fortsätt här</string>
     <string name="settings_audiobooks_show_missing_series_books">Visa saknade böcker i serier</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Sök på nätet efter titlar som saknas i en serie och visa dem nedtonade i serielistan. Endast information — Soundnav hjälper dig inte att ladda ner dem.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>
@@ -1214,6 +1221,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14290_title">Version 1.4.29</string>
+    <string name="changelog_v14290_body">- Fortsätt på en annan enhet: Soundnav sparar musikkön på din Navidrome-server. När du öppnar appen på en annan enhet visas en banner som erbjuder att fortsätta låten där du slutade.\n- Samma sak fungerar för ljudböcker: om du senast lyssnade på en annan enhet erbjuder Soundnav att fortsätta därifrån.\n- Stäng av det under Inställningar → Musik och Inställningar → Ljudböcker.</string>
     <string name="changelog_v14280_title">Version 1.4.28</string>
     <string name="changelog_v14280_body">- Utseendeprofiler under Tema och färger har mer luft, en tydlig knapp för Använd profil och Radera profil bredvid.\n- På sidan Spelare är Musik och Ljudböcker nu en tydlig växlare som visar vilken spelare du ändrar.\n- Snyggare lista med spelargenvägar med mellanrum mellan ikon och namn.</string>
     <string name="changelog_v14270_title">Version 1.4.27</string>

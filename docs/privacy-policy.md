@@ -1,6 +1,6 @@
 # Soundnav Privacy Policy
 
-**Last updated:** 19 December 2026
+**Last updated:** 21 December 2026
 **App:** Soundnav (`se.soundnav.app`)
 **Contact:** open an issue at <https://github.com/invisibleshrimp/soundnav/issues>
 
@@ -34,6 +34,8 @@ When you add a Navidrome/Subsonic or Audiobookshelf server, Soundnav connects to
 - **Cleartext HTTP** on a local / trusted network (for example `http://192.168.x.x`), which the app allows so self-hosted LAN servers work.
 
 Credentials and media requests go to **your** infrastructure. Music playback may report plays (scrobble) to your Navidrome / Subsonic server. Lyrics may be requested from your music server when that source is selected.
+
+To let you continue on another device, Soundnav saves your music play queue (track IDs, current track and position) on your Navidrome / Subsonic server, labelled with this device's name and a random per-install ID. It also reads the latest queue and the latest Audiobookshelf listening session. Audiobookshelf sessions include the same random ID and the device manufacturer and model. Other apps signed in to the same server account can see the saved queue. Turn off queue saving under **Settings → Music** and the audiobook offer under **Settings → Audiobooks**.
 
 ### External playlist imports
 

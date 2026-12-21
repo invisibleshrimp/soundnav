@@ -219,9 +219,29 @@ fun AbsBook.resumeStartPosition(tracks: List<Song>): AudiobookStartPosition {
 
 class AudiobookshelfException(message: String, val statusCode: Int? = null) : Exception(message)
 
+/** This install as reported to Audiobookshelf in playback sessions. */
+data class AbsClientDevice(
+    val deviceId: String,
+    val manufacturer: String? = null,
+    val model: String? = null,
+    val clientVersion: String? = null,
+)
+
+/** A listening session as listed by `/api/me/listening-sessions`. */
+data class AbsListeningSessionSummary(
+    val id: String,
+    val bookId: String,
+    val title: String,
+    val author: String?,
+    val updatedAtMs: Long?,
+    val deviceId: String?,
+    val deviceLabel: String?,
+)
+
 class AudiobookshelfRepository(
     private val credentialsStore: AudiobookshelfCredentialsStore,
     private val observeProgress: (String, String, RemoteAudiobookProgress) -> Unit = { _, _, _ -> },
+    private val clientDevice: () -> AbsClientDevice? = { null },
 ) {
     private val http = OkHttpClient.Builder()
         .connectTimeout(20, TimeUnit.SECONDS)
@@ -577,7 +597,7 @@ class AudiobookshelfRepository(
         val session = postJson(
             creds,
             "/api/items/$bookId/play",
-            """{"forceDirectPlay":true,"mediaPlayer":"soundnav","deviceInfo":{"clientName":"Soundnav","deviceId":"soundnav-android"}}""",
+            """{"forceDirectPlay":true,"mediaPlayer":"soundnav","deviceInfo":${deviceInfoJson()}}""",
         )
         val tracks = session["audioTracks"]?.jsonArray.orEmpty()
         if (tracks.isEmpty()) {
@@ -818,11 +838,55 @@ class AudiobookshelfRepository(
         val session = postJson(
             creds,
             "/api/items/$bookId/play",
-            """{"mediaPlayer":"soundnav","deviceInfo":{"clientName":"Soundnav","deviceId":"soundnav-android"}}""",
+            """{"mediaPlayer":"soundnav","deviceInfo":${deviceInfoJson()}}""",
         )
         val id = session["id"]?.jsonPrimitive?.contentOrNull
             ?: throw AudiobookshelfException("Audiobookshelf play session id missing")
         AbsPlaybackSession(id = id, bookId = bookId)
+    }
+
+    /** Identifies this install in ABS sessions so other devices can tell where a book was played. */
+    private fun deviceInfoJson(): String {
+        val device = clientDevice()
+        return buildJsonObject {
+            put("clientName", "Soundnav")
+            put("deviceId", device?.deviceId ?: LEGACY_DEVICE_ID)
+            device?.manufacturer?.takeIf { it.isNotBlank() }?.let { put("manufacturer", it) }
+            device?.model?.takeIf { it.isNotBlank() }?.let { put("model", it) }
+            device?.clientVersion?.takeIf { it.isNotBlank() }?.let { put("clientVersion", it) }
+        }.toString()
+    }
+
+    /** The user's most recently updated listening session on any device, or null. */
+    suspend fun getLatestListeningSession(): AbsListeningSessionSummary? = withContext(Dispatchers.IO) {
+        val creds = requireCredentials()
+        val session = getJson(creds, "/api/me/listening-sessions?itemsPerPage=1&page=0")["sessions"]
+            ?.let { it as? JsonArray }?.firstOrNull() as? JsonObject ?: return@withContext null
+        val mediaType = session["mediaType"]?.jsonPrimitive?.contentOrNull
+        if (mediaType != null && mediaType != "book") return@withContext null
+        val bookId = session["libraryItemId"]?.jsonPrimitive?.contentOrNull?.ifBlank { null }
+            ?: return@withContext null
+        val device = session["deviceInfo"] as? JsonObject
+        fun deviceField(name: String) = device?.get(name)?.let { it as? JsonPrimitive }?.contentOrNull?.trim().orEmpty()
+        val manufacturer = deviceField("manufacturer")
+        val model = deviceField("model")
+        val label = when {
+            model.isNotBlank() && manufacturer.isNotBlank() && !model.startsWith(manufacturer, ignoreCase = true) ->
+                "${manufacturer.replaceFirstChar { it.uppercase() }} $model"
+            model.isNotBlank() -> model
+            deviceField("browserName").isNotBlank() ->
+                listOf(deviceField("browserName"), deviceField("osName")).filter { it.isNotBlank() }.joinToString(" · ")
+            else -> deviceField("clientName").ifBlank { deviceField("osName") }
+        }
+        AbsListeningSessionSummary(
+            id = session["id"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+            bookId = bookId,
+            title = session["displayTitle"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+            author = session["displayAuthor"]?.jsonPrimitive?.contentOrNull?.ifBlank { null },
+            updatedAtMs = session["updatedAt"]?.jsonPrimitive?.longOrNull,
+            deviceId = deviceField("deviceId").ifBlank { null },
+            deviceLabel = label.ifBlank { null },
+        )
     }
 
     /**
@@ -2002,6 +2066,8 @@ class AudiobookshelfRepository(
 
     companion object {
         const val ABS_TRACK_PREFIX = "abs:"
+        /** Shared device id used by Soundnav before per-install ids. */
+        const val LEGACY_DEVICE_ID = "soundnav-android"
         private const val FINISHED_PROGRESS_THRESHOLD = 0.995
         private val NUMERIC_SEQUENCE = Regex("""\d+(?:\.\d+)?""")
         private val SEQUENCE_NAME_PATTERNS = listOf(

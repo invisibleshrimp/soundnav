@@ -510,6 +510,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Ascunde selectorul de bibliotecă Audiobookshelf din partea de sus a paginii Audiobookuri. Poți schimba bibliotecile aici, în Setări.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Întreabă când poziția diferă</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Dacă poziția cărții audio s-a schimbat pe alt dispozitiv, întreabă dacă se folosește poziția acestui dispozitiv sau a serverului. Dezactivat: acest dispozitiv câștigă mereu.</string>
+    <string name="settings_audiobooks_continue_other_device">Continuă de pe alte dispozitive</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Oferă continuarea unei cărți audio ascultate ultima dată pe alt dispozitiv. Progresul se sincronizează în continuare cu Audiobookshelf când opțiunea este dezactivată.</string>
+    <string name="settings_music_queue_sync">Continuă pe alte dispozitive</string>
+    <string name="settings_music_queue_sync_hint">Salvează coada de redare pe serverul de muzică și oferă continuarea muzicii redate ultima dată pe alt dispozitiv. Și alte aplicații conectate la același cont pot vedea coada.</string>
+    <string name="handoff_title">Continuă de pe alt dispozitiv</string>
+    <string name="handoff_title_device">Continuă de pe %1$s</string>
+    <string name="handoff_continue_here">Continuă aici</string>
     <string name="settings_audiobooks_show_missing_series_books">Afișează cărțile lipsă din serie</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Caută online titluri lipsă dintr-o serie și afișează-le gri în listă. Doar informativ — Soundnav nu te ajută să le descarci.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

@@ -510,6 +510,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Peida Audiobookshelf teegi valija Heliraamatute lehe ülaosas. Teeke saad ikka vahetada siin Seadetes.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Küsi, kui asukoht erineb</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Kui audioraamatu asukohta muudeti teises seadmes, küsi, kas kasutada selle seadme või serveri asukohta. Väljas: alati võidab see seade.</string>
+    <string name="settings_audiobooks_continue_other_device">Jätka teistest seadmetest</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Paku jätkata audioraamatut, mida viimati teises seadmes kuulasid. Edenemine sünkroonitakse Audiobookshelfiga ka siis, kui see on väljas.</string>
+    <string name="settings_music_queue_sync">Jätka teistes seadmetes</string>
+    <string name="settings_music_queue_sync_hint">Salvesta esitusjärjekord muusikaserverisse ja paku jätkata muusikat, mida viimati teises seadmes esitasid. Järjekorda näevad ka teised samasse kontosse sisse logitud rakendused.</string>
+    <string name="handoff_title">Jätka teisest seadmest</string>
+    <string name="handoff_title_device">Jätka seadmest %1$s</string>
+    <string name="handoff_continue_here">Jätka siin</string>
     <string name="settings_audiobooks_show_missing_series_books">Näita puuduvaid sarjaraamatuid</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Otsi internetist sarjast puuduvaid pealkirju ja näita neid hallina nimekirjas. Ainult teavitamiseks — Soundnav ei aita neid alla laadida.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

@@ -511,6 +511,13 @@
     <string name="settings_audiobooks_hide_library_pills_hint">Ukryj wybór biblioteki Audiobookshelf u góry strony Audiobooki. Nadal możesz przełączać biblioteki tutaj w Ustawieniach.</string>
     <string name="settings_audiobooks_ask_progress_conflict">Pytaj, gdy pozycja się różni</string>
     <string name="settings_audiobooks_ask_progress_conflict_hint">Jeśli pozycja audiobooka zmieniła się na innym urządzeniu, zapytaj, czy użyć pozycji z tego urządzenia, czy z serwera. Wyłączone: zawsze wygrywa to urządzenie.</string>
+    <string name="settings_audiobooks_continue_other_device">Kontynuuj z innych urządzeń</string>
+    <string name="settings_audiobooks_continue_other_device_hint">Proponuj kontynuowanie audiobooka, którego ostatnio słuchano na innym urządzeniu. Postęp nadal synchronizuje się z Audiobookshelf, gdy to jest wyłączone.</string>
+    <string name="settings_music_queue_sync">Kontynuuj na innych urządzeniach</string>
+    <string name="settings_music_queue_sync_hint">Zapisuj kolejkę odtwarzania na serwerze muzyki i proponuj kontynuowanie muzyki ostatnio odtwarzanej na innym urządzeniu. Inne aplikacje zalogowane na to samo konto również widzą kolejkę.</string>
+    <string name="handoff_title">Kontynuuj z innego urządzenia</string>
+    <string name="handoff_title_device">Kontynuuj z: %1$s</string>
+    <string name="handoff_continue_here">Kontynuuj tutaj</string>
     <string name="settings_audiobooks_show_missing_series_books">Pokaż brakujące książki serii</string>
     <string name="settings_audiobooks_show_missing_series_books_hint">Szukaj online tytułów brakujących w serii i pokaż je wyszarzone na liście. Tylko informacyjnie — Soundnav nie pomoże ich pobrać.</string>
     <string name="settings_audiobooks_missing_series_source_hardcover">Hardcover</string>

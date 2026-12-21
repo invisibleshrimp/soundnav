@@ -16,6 +16,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.contentOrNull
+import okhttp3.FormBody
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
@@ -43,6 +44,7 @@ import se.soundnav.app.data.network.model.SubsonicResponse
 import se.soundnav.app.data.network.model.SubsonicResponseWrapper
 import se.soundnav.app.data.network.model.parseSong
 import se.soundnav.app.data.network.model.softInt
+import se.soundnav.app.data.network.model.softLong
 import se.soundnav.app.data.network.model.softString
 import java.time.Instant
 
@@ -560,6 +562,96 @@ class NavidromeRepository(
         }
     }
 
+    /**
+     * The play queue saved on the server (Subsonic `getPlayQueue`), shared by every client of
+     * this account. Returns null when nothing is saved.
+     */
+    suspend fun getPlayQueue(): ServerPlayQueue? = withContext(Dispatchers.IO) {
+        val raw = fetchSubsonicRaw("getPlayQueue.view")
+        val response = json.parseToJsonElement(raw).jsonObject["subsonic-response"]?.jsonObject
+            ?: return@withContext null
+        if (softString(response["status"]) != "ok") {
+            val message = (response["error"] as? JsonObject)?.get("message")?.let(::softString)
+            throw SubsonicApiException(message?.ifBlank { null } ?: "getPlayQueue failed")
+        }
+        val queue = response["playQueue"] as? JsonObject ?: return@withContext null
+        val entries = when (val entry = queue["entry"]) {
+            is JsonArray -> entry
+            is JsonObject -> JsonArray(listOf(entry))
+            else -> JsonArray(emptyList())
+        }
+        val songs = entries.mapNotNull(::parseSong)
+        if (songs.isEmpty()) return@withContext null
+        ServerPlayQueue(
+            songs = songs,
+            currentId = softString(queue["current"]).ifBlank { null },
+            positionMs = softLong(queue["position"])?.coerceAtLeast(0L) ?: 0L,
+            changedAtMs = parseSongCreatedInstant(softString(queue["changed"]))?.toEpochMilli(),
+            changedBy = softString(queue["changedBy"]).ifBlank { null },
+        )
+    }
+
+    /**
+     * Saves the play queue on the server (Subsonic `savePlayQueue`). [clientName] replaces the
+     * usual client id so the server records which device wrote the queue (`changedBy`).
+     */
+    suspend fun savePlayQueue(
+        songIds: List<String>,
+        currentId: String,
+        positionMs: Long,
+        clientName: String,
+    ) = withContext(Dispatchers.IO) {
+        if (songIds.isEmpty() || currentId !in songIds) return@withContext
+        val credentials = requireCredentials()
+        val url = "${credentials.serverUrl}/rest/savePlayQueue.view".toHttpUrlOrNull()
+            ?: throw IllegalArgumentException("Invalid server URL")
+        // Long queues only fit in a form body; servers without OpenSubsonic formPost get a
+        // shorter window around the current song in the URL instead.
+        val usePost = supportsFormPost(credentials)
+        val ids = queueWindow(songIds, currentId, if (usePost) MAX_POST_QUEUE_IDS else MAX_GET_QUEUE_IDS)
+        val fields = (NavidromeAuth.authParams(credentials.username, credentials.password) + ("c" to clientName))
+            .toList() + ids.map { "id" to it } +
+            listOf("current" to currentId, "position" to positionMs.coerceAtLeast(0L).toString())
+        val builder = if (usePost) {
+            val form = FormBody.Builder().apply { fields.forEach { (key, value) -> add(key, value) } }.build()
+            Request.Builder().url(url).post(form)
+        } else {
+            val query = url.newBuilder().apply { fields.forEach { (key, value) -> addQueryParameter(key, value) } }
+            Request.Builder().url(query.build()).get()
+        }
+        httpClient.newCall(builder.header("Accept", "application/json").build()).execute().use { response ->
+            val body = response.body?.string().orEmpty()
+            if (!response.isSuccessful) throw SubsonicApiException("HTTP ${response.code} from savePlayQueue")
+            val status = runCatching {
+                softString(json.parseToJsonElement(body).jsonObject["subsonic-response"]?.jsonObject?.get("status"))
+            }.getOrNull()
+            if (status != "ok") throw SubsonicApiException("savePlayQueue failed")
+        }
+        Unit
+    }
+
+    private var formPostSupport: Pair<String, Boolean>? = null
+
+    private fun supportsFormPost(credentials: ServerCredentials): Boolean {
+        formPostSupport?.takeIf { it.first == credentials.serverUrl }?.let { return it.second }
+        val supported = runCatching {
+            val raw = fetchSubsonicRaw("getOpenSubsonicExtensions.view")
+            val response = json.parseToJsonElement(raw).jsonObject["subsonic-response"]?.jsonObject
+            (response?.get("openSubsonicExtensions") as? JsonArray).orEmpty().any { extension ->
+                softString((extension as? JsonObject)?.get("name")) == "formPost"
+            }
+        }.getOrDefault(false)
+        formPostSupport = credentials.serverUrl to supported
+        return supported
+    }
+
+    private fun queueWindow(ids: List<String>, currentId: String, max: Int): List<String> {
+        if (ids.size <= max) return ids
+        val index = ids.indexOf(currentId).coerceAtLeast(0)
+        val start = (index - max / 5).coerceIn(0, ids.size - max)
+        return ids.subList(start, start + max)
+    }
+
     fun streamUrl(songId: String, maxBitRateKbps: Int? = null): String =
         getStreamUrl(songId, maxBitRateKbps)
 
@@ -922,6 +1014,8 @@ class NavidromeRepository(
 
     private companion object {
         const val TAG = "NavidromeRepository"
+        const val MAX_POST_QUEUE_IDS = 1000
+        const val MAX_GET_QUEUE_IDS = 100
 
         fun parseSongCreatedInstant(created: String?): Instant? {
             if (created.isNullOrBlank()) return null
@@ -945,3 +1039,12 @@ private data class NativeLoginResponse(
 )
 
 class SubsonicApiException(message: String) : Exception(message)
+
+/** Play queue saved on the music server by any client of the same account. */
+data class ServerPlayQueue(
+    val songs: List<Song>,
+    val currentId: String?,
+    val positionMs: Long,
+    val changedAtMs: Long?,
+    val changedBy: String?,
+)
