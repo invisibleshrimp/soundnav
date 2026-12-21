@@ -16,6 +16,8 @@ data class AudiobookshelfCredentials(
     val serverName: String? = null,
     val internalUrl: String? = null,
     val externalUrl: String? = null,
+    /** ABS 2.26+/3.x refresh token; null on older servers, whose [token] never expires. */
+    val refreshToken: String? = null,
 ) {
     fun displayLabel(): String = serverName?.takeIf { it.isNotBlank() } ?: serverUrl
 }
@@ -35,7 +37,7 @@ class AudiobookshelfCredentialsStore(context: Context) {
             migratePlaintextSecrets(
                 legacyPrefs = legacyPrefs,
                 encryptedPrefs = encryptedPrefs,
-                secretKeys = setOf(KEY_PASSWORD, KEY_TOKEN),
+                secretKeys = setOf(KEY_PASSWORD, KEY_TOKEN, KEY_REFRESH_TOKEN),
                 migrationFlagKey = KEY_MIGRATION_DONE,
                 copyKeys = setOf(
                     KEY_SERVER_URL,
@@ -69,6 +71,7 @@ class AudiobookshelfCredentialsStore(context: Context) {
             serverName = readString(KEY_SERVER_NAME)?.trim()?.takeIf { it.isNotBlank() },
             internalUrl = normalizeOptionalServerUrl(readString(KEY_INTERNAL_URL)),
             externalUrl = normalizeOptionalServerUrl(readString(KEY_EXTERNAL_URL)),
+            refreshToken = readString(KEY_REFRESH_TOKEN)?.takeIf { it.isNotBlank() },
         )
     }
 
@@ -81,7 +84,10 @@ class AudiobookshelfCredentialsStore(context: Context) {
         serverName: String? = null,
         internalUrl: String? = null,
         externalUrl: String? = null,
+        // Re-saving the same login (server name, URLs) keeps its refresh token; a new login passes its own.
+        refreshToken: String? = getCredentials()?.takeIf { it.token == token }?.refreshToken,
     ) {
+        putOptionalString(KEY_REFRESH_TOKEN, refreshToken)
         prefs.edit()
             .putString(KEY_SERVER_URL, normalizeServerUrl(serverUrl))
             .putString(KEY_USERNAME, username.trim())
@@ -103,12 +109,19 @@ class AudiobookshelfCredentialsStore(context: Context) {
             .apply()
     }
 
+    /** Stores renewed tokens for the current login (ABS access tokens expire after about an hour). */
+    fun updateTokens(token: String, refreshToken: String?) {
+        prefs.edit().putString(KEY_TOKEN, token).apply()
+        putOptionalString(KEY_REFRESH_TOKEN, refreshToken)
+    }
+
     fun updateLibraryId(libraryId: String) {
         prefs.edit().putString(KEY_LIBRARY_ID, libraryId).apply()
     }
 
     fun clearCredentials() {
         prefs.edit()
+            .remove(KEY_REFRESH_TOKEN)
             .remove(KEY_SERVER_URL)
             .remove(KEY_SERVER_NAME)
             .remove(KEY_USERNAME)
@@ -165,6 +178,7 @@ class AudiobookshelfCredentialsStore(context: Context) {
         const val KEY_USERNAME = "username"
         const val KEY_PASSWORD = "password"
         const val KEY_TOKEN = "token"
+        const val KEY_REFRESH_TOKEN = "refresh_token"
         const val KEY_LIBRARY_ID = "library_id"
         const val KEY_MIGRATION_DONE = "encrypted_migration_done"
     }

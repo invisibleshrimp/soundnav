@@ -84,7 +84,8 @@ class AppContainer(context: Context) {
     val audiobookshelfRepository = AudiobookshelfRepository(audiobookshelfCredentialsStore, audiobookProgressStore::observeServer)
     val audiobookSearchIndex = AudiobookSearchIndex(context.applicationContext,
         scopeProvider = { audiobookshelfCredentialsStore.getCredentials()?.let {
-            connectionScope(it.serverUrl, it.username, it.libraryId, it.token) } },
+            // Not the token: ABS 3.x renews it hourly, and the index belongs to the account, not to one token.
+            connectionScope(it.serverUrl, it.username, it.libraryId) } },
         loadBooks = audiobookshelfRepository::getBooks)
     val audiobookProgressSync = AudiobookProgressSync(audiobookProgressStore,
         readRemote = { audiobookshelfRepository.getRemoteProgress(it.bookId, it.scope) },
@@ -123,7 +124,7 @@ class AppContainer(context: Context) {
         val music = credentialsStore.getCredentials()
         val books = audiobookshelfCredentialsStore.getCredentials()
         return connectionScope(music?.serverUrl.orEmpty(), music?.username.orEmpty(),
-            books?.serverUrl.orEmpty(), books?.username.orEmpty(), books?.libraryId.orEmpty(), books?.token.orEmpty())
+            books?.serverUrl.orEmpty(), books?.username.orEmpty(), books?.libraryId.orEmpty())
     }
 
     fun homePlaylistScope(): String? = credentialsStore.getCredentials()?.let {

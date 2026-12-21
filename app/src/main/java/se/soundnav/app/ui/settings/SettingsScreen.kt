@@ -2303,6 +2303,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v14220_title to R.string.changelog_v14220_body,
                             R.string.changelog_v14210_title to R.string.changelog_v14210_body,
                             R.string.changelog_v14200_title to R.string.changelog_v14200_body,
                             R.string.changelog_v14190_title to R.string.changelog_v14190_body,

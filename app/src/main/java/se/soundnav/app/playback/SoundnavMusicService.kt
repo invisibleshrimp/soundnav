@@ -224,6 +224,11 @@ class SoundnavMusicService : MediaLibraryService() {
             exoPlayer = ExoPlayer.Builder(this, gainRenderersFactory(this, gainProcessor))
                 .setAudioAttributes(AudioAttributes.DEFAULT, /* handleAudioFocus= */ true)
                 .setHandleAudioBecomingNoisy(true)
+                // Audiobook stream URLs get a fresh ABS token each time they are opened (tokens expire hourly).
+                .setMediaSourceFactory(androidx.media3.exoplayer.source.DefaultMediaSourceFactory(
+                    androidx.media3.datasource.ResolvingDataSource.Factory(
+                        androidx.media3.datasource.DefaultDataSource.Factory(this),
+                        se.soundnav.app.data.audiobookshelf.AbsStreamTokenResolver(audiobookshelfRepository))))
                 .build()
             exoPlayer.volume = 1f
             audioEffects.apply(exoPlayer.audioSessionId)

@@ -1219,6 +1219,8 @@
     <string name="player_repeat_label_off">Repeat</string>
     <string name="player_repeat_label_all">All</string>
     <string name="player_repeat_label_one">One</string>
+    <string name="changelog_v14220_title">Version 1.4.22</string>
+    <string name="changelog_v14220_body">- Works with Audiobookshelf 3.0. ABS 3.0 no longer accepts the old sign-in token, so audiobooks stopped loading. Soundnav now uses the new short-lived tokens and renews them automatically, also during long playback and downloads.\n- Older Audiobookshelf servers keep working with their old tokens.\n- An account saved before the update signs in again by itself with the saved password.</string>
     <string name="changelog_v14210_title">Version 1.4.21</string>
     <string name="changelog_v14210_body">- The player shows the real audio output. A car or headset connected over Bluetooth is no longer shown as the output while music is playing on the phone.</string>
     <string name="changelog_v14200_title">Version 1.4.20</string>

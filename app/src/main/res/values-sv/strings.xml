@@ -1210,6 +1210,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14220_title">Version 1.4.22</string>
+    <string name="changelog_v14220_body">- Fungerar med Audiobookshelf 3.0. ABS 3.0 tar inte längre emot den gamla inloggningsnyckeln, så ljudböckerna slutade laddas. Soundnav använder nu de nya kortlivade nycklarna och förnyar dem automatiskt, även under lång uppspelning och nedladdning.\n- Äldre Audiobookshelf-servrar fungerar som förut med sina gamla nycklar.\n- Ett konto som sparades före uppdateringen loggar in igen av sig självt med det sparade lösenordet.</string>
     <string name="changelog_v14210_title">Version 1.4.21</string>
     <string name="changelog_v14210_body">- Spelaren visar rätt ljudutgång. En bil eller ett headset som är anslutet via Bluetooth visas inte längre som utgång när musiken spelar på telefonen.</string>
     <string name="changelog_v14200_title">Version 1.4.20</string>

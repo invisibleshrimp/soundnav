@@ -235,12 +235,25 @@ class AudiobookshelfRepository(
 
     fun authenticatedAudioPath(path: String): String? {
         if (!path.startsWith("/") || path.startsWith("//")) return null
-        val creds = credentialsStore.getCredentials() ?: return null
+        val stored = credentialsStore.getCredentials() ?: return null
+        // Downloads run in the background; renew an expiring ABS 3.x token first (falls back to the stored one).
+        val creds = runCatching { freshCredentials(stored) }.getOrDefault(stored)
         return (creds.serverUrl.trimEnd('/') + path).toHttpUrlOrNull()?.newBuilder()
             ?.addQueryParameter("token", creds.token)?.build()?.toString()
     }
 
     fun hasConfiguredBackend(): Boolean = credentialsStore.hasCredentials()
+
+    /**
+     * A valid token for an audiobook stream URL on this account's server (any of its addresses), renewed
+     * when it is about to expire; null for other URLs or when no token can be had. Background thread only.
+     */
+    fun streamToken(url: String): String? {
+        val creds = credentialsStore.getCredentials() ?: return null
+        val bases = listOfNotNull(creds.serverUrl, creds.internalUrl, creds.externalUrl).map { it.trimEnd('/') + "/" }
+        if (bases.none { url.startsWith(it) }) return null
+        return runCatching { freshCredentials(creds).token }.getOrNull()
+    }
 
     suspend fun loginAndSave(
         serverUrl: String,
@@ -255,6 +268,8 @@ class AudiobookshelfRepository(
         val request = Request.Builder()
             .url("$base/login")
             .header("Content-Type", "application/json")
+            // ABS 2.26+/3.x then also returns a refresh token in the body; older servers ignore the header.
+            .header("x-return-tokens", "true")
             .post(body.toRequestBody(JSON_MEDIA))
             .build()
         http.newCall(request).execute().use { response ->
@@ -268,9 +283,10 @@ class AudiobookshelfRepository(
                 )
             }
             val root = json.parseToJsonElement(text).jsonObject
-            val user = root["user"]?.jsonObject
+            root["user"]?.jsonObject
                 ?: throw AudiobookshelfException("Login response missing user")
-            val token = user["token"]?.jsonPrimitive?.contentOrNull
+            // accessToken on ABS 2.26+/3.x, the old never-expiring user token on older servers.
+            val (token, refreshToken) = AbsTokens.fromLoginResponse(root)
                 ?: throw AudiobookshelfException("Login response missing token")
             val libraries = fetchLibraries(base, token)
             val bookLibrary = libraries.firstOrNull { it.mediaType.equals("book", ignoreCase = true) }
@@ -296,6 +312,7 @@ class AudiobookshelfRepository(
                 serverName = existing?.serverName,
                 internalUrl = existing?.internalUrl,
                 externalUrl = existing?.externalUrl,
+                refreshToken = refreshToken,
             )
             credentials
         }
@@ -437,7 +454,7 @@ class AudiobookshelfRepository(
 
     suspend fun getLibraries(bookOnly: Boolean = true): List<AbsLibrary> = withContext(Dispatchers.IO) {
         val creds = requireCredentials()
-        fetchLibraries(creds.serverUrl, creds.token)
+        fetchLibraries(creds)
             .map { AbsLibrary(id = it.id, name = it.name, mediaType = it.mediaType) }
             .let { list ->
                 if (bookOnly) list.filter { it.mediaType.equals("book", ignoreCase = true) }
@@ -449,7 +466,7 @@ class AudiobookshelfRepository(
 
     suspend fun setLibraryId(libraryId: String) = withContext(Dispatchers.IO) {
         val creds = requireCredentials()
-        val libraries = fetchLibraries(creds.serverUrl, creds.token)
+        val libraries = fetchLibraries(creds)
         val match = libraries.firstOrNull { it.id == libraryId }
             ?: throw AudiobookshelfException("Library not found")
         credentialsStore.updateLibraryId(match.id)
@@ -1253,6 +1270,83 @@ class AudiobookshelfRepository(
         return sequence?.toBigDecimalOrNull()
     }
 
+    /** Serializes token renewal: one refresh at a time; callers that waited reuse its result. */
+    private val authLock = Any()
+
+    /**
+     * Credentials whose token is usable now. ABS 2.26+/3.x access tokens expire after about an hour, so
+     * they are renewed shortly before expiry; old servers' tokens have no expiry and are used as they are.
+     */
+    internal fun freshCredentials(creds: AudiobookshelfCredentials = requireCredentials()): AudiobookshelfCredentials =
+        if (AbsTokens.expiresSoon(creds.token)) renewToken(creds) else creds
+
+    /**
+     * Gets a new access token: with the refresh token when the server issued one, otherwise (old servers,
+     * logins from before ABS 3.0, or a refresh token the server no longer accepts) by logging in again with
+     * the saved username and password. Runs on the caller's (background) thread.
+     */
+    internal fun renewToken(stale: AudiobookshelfCredentials): AudiobookshelfCredentials {
+        synchronized(authLock) {
+            val current = credentialsStore.getCredentials()
+                ?: throw AudiobookshelfException("Audiobookshelf is not configured")
+            // Another caller already renewed the token while this one waited.
+            if (current.token != stale.token && !AbsTokens.expiresSoon(current.token)) return current
+            val renewed = current.refreshToken?.let { refreshTokens(current.serverUrl, it) }
+                ?: loginTokens(current.serverUrl, current.username, current.password)
+                ?: throw AudiobookshelfException("Audiobookshelf session expired, sign in again", 401)
+            credentialsStore.updateTokens(renewed.first, renewed.second)
+            return current.copy(token = renewed.first, refreshToken = renewed.second)
+        }
+    }
+
+    private fun refreshTokens(base: String, refreshToken: String): Pair<String, String?>? {
+        val request = Request.Builder()
+            .url("$base/auth/refresh")
+            .header("x-refresh-token", refreshToken)
+            .post("".toRequestBody(JSON_MEDIA))
+            .build()
+        return runCatching {
+            http.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) return@use null
+                AbsTokens.fromLoginResponse(json.parseToJsonElement(response.body?.string().orEmpty()).jsonObject)
+            }
+        }.getOrNull()
+    }
+
+    private fun loginTokens(base: String, username: String, password: String): Pair<String, String?>? {
+        if (username.isBlank() || password.isEmpty()) return null
+        val body = json.encodeToString(AbsLoginRequest.serializer(), AbsLoginRequest(username = username.trim(), password = password))
+        val request = Request.Builder()
+            .url("$base/login")
+            .header("Content-Type", "application/json")
+            .header("x-return-tokens", "true")
+            .post(body.toRequestBody(JSON_MEDIA))
+            .build()
+        http.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) return null
+            return AbsTokens.fromLoginResponse(json.parseToJsonElement(response.body?.string().orEmpty()).jsonObject)
+        }
+    }
+
+    /**
+     * Runs an authorized request with a fresh token; on 401 the token is renewed once and the request
+     * repeated (covers tokens from before ABS 3.0 and tokens the server revoked).
+     */
+    private inline fun <T> authorized(creds: AudiobookshelfCredentials, build: (AudiobookshelfCredentials) -> Request,
+        handle: (okhttp3.Response) -> T): T {
+        var current = freshCredentials(creds)
+        repeat(2) { attempt ->
+            val response = http.newCall(build(current)).execute()
+            if (response.code == 401 && attempt == 0) {
+                response.close()
+                current = renewToken(current)
+                return@repeat
+            }
+            return response.use(handle)
+        }
+        error("unreachable")
+    }
+
     private fun fetchLibraries(base: String, token: String): List<AbsLibraryRef> {
         val request = Request.Builder()
             .url("$base/api/libraries")
@@ -1264,7 +1358,16 @@ class AudiobookshelfRepository(
             if (!response.isSuccessful) {
                 throw AudiobookshelfException("Could not load libraries (${response.code})")
             }
-            val root = json.parseToJsonElement(text).jsonObject
+            return libraryRefs(json.parseToJsonElement(text).jsonObject)
+        }
+    }
+
+    /** Libraries with a fresh token and one renewal on 401 (see [authorized]). */
+    private fun fetchLibraries(creds: AudiobookshelfCredentials): List<AbsLibraryRef> =
+        libraryRefs(getJson(creds, "/api/libraries"))
+
+    private fun libraryRefs(root: JsonObject): List<AbsLibraryRef> {
+        run {
             return root["libraries"]?.jsonArray.orEmpty().mapNotNull { element ->
                 val obj = element as? JsonObject ?: return@mapNotNull null
                 AbsLibraryRef(
@@ -1277,12 +1380,11 @@ class AudiobookshelfRepository(
     }
 
     private fun getJson(creds: AudiobookshelfCredentials, path: String): JsonObject {
-        val request = Request.Builder()
-            .url("${creds.serverUrl}$path")
-            .header("Authorization", "Bearer ${creds.token}")
+        return authorized(creds, { c -> Request.Builder()
+            .url("${c.serverUrl}$path")
+            .header("Authorization", "Bearer ${c.token}")
             .get()
-            .build()
-        http.newCall(request).execute().use { response ->
+            .build() }) { response ->
             val text = response.body?.string().orEmpty()
             if (!response.isSuccessful) {
                 throw AudiobookshelfException("Request failed (${response.code})", response.code)
@@ -1292,13 +1394,12 @@ class AudiobookshelfRepository(
     }
 
     private fun postJson(creds: AudiobookshelfCredentials, path: String, body: String): JsonObject {
-        val request = Request.Builder()
-            .url("${creds.serverUrl}$path")
-            .header("Authorization", "Bearer ${creds.token}")
+        return authorized(creds, { c -> Request.Builder()
+            .url("${c.serverUrl}$path")
+            .header("Authorization", "Bearer ${c.token}")
             .header("Content-Type", "application/json")
             .post(body.toRequestBody(JSON_MEDIA))
-            .build()
-        http.newCall(request).execute().use { response ->
+            .build() }) { response ->
             val text = response.body?.string().orEmpty()
             if (!response.isSuccessful) {
                 throw AudiobookshelfException("Request failed (${response.code})", response.code)
@@ -1316,13 +1417,12 @@ class AudiobookshelfRepository(
      * status code, so do not parse the response body here.
      */
     private fun patchJson(creds: AudiobookshelfCredentials, path: String, body: String) {
-        val request = Request.Builder()
-            .url("${creds.serverUrl}$path")
-            .header("Authorization", "Bearer ${creds.token}")
+        authorized(creds, { c -> Request.Builder()
+            .url("${c.serverUrl}$path")
+            .header("Authorization", "Bearer ${c.token}")
             .header("Content-Type", "application/json")
             .patch(body.toRequestBody(JSON_MEDIA))
-            .build()
-        http.newCall(request).execute().use { response ->
+            .build() }) { response ->
             if (!response.isSuccessful) {
                 throw AudiobookshelfException("Request failed (${response.code})", response.code)
             }
@@ -1330,12 +1430,11 @@ class AudiobookshelfRepository(
     }
 
     private fun deleteRequest(creds: AudiobookshelfCredentials, path: String) {
-        val request = Request.Builder()
-            .url("${creds.serverUrl}$path")
-            .header("Authorization", "Bearer ${creds.token}")
+        authorized(creds, { c -> Request.Builder()
+            .url("${c.serverUrl}$path")
+            .header("Authorization", "Bearer ${c.token}")
             .delete()
-            .build()
-        http.newCall(request).execute().use { response ->
+            .build() }) { response ->
             if (!response.isSuccessful) {
                 throw AudiobookshelfException("Request failed (${response.code})", response.code)
             }
