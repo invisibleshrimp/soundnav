@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Escolher aparência aleatória</string>
     <string name="settings_appearance_reset_defaults">Repor predefinição</string>
     <string name="settings_mini_player">Mini leitor</string>
+    <string name="settings_section_full_player">Leitor em ecrã inteiro</string>
+    <string name="settings_player_style">Estilo</string>
     <string name="settings_mini_player_hint">Escolha como o mini leitor aparece acima da navegação inferior.</string>
     <string name="settings_mini_player_floating">Flutuante</string>
     <string name="settings_mini_player_attached">Anexado</string>

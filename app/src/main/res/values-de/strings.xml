@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Zufälliges Aussehen</string>
     <string name="settings_appearance_reset_defaults">Auf Standard zurücksetzen</string>
     <string name="settings_mini_player">Mini-Player</string>
+    <string name="settings_section_full_player">Vollbild-Player</string>
+    <string name="settings_player_style">Stil</string>
     <string name="settings_mini_player_hint">Wähle, wie der Mini-Player über der unteren Navigation erscheint.</string>
     <string name="settings_mini_player_floating">Schwebend</string>
     <string name="settings_mini_player_attached">Angehängt</string>

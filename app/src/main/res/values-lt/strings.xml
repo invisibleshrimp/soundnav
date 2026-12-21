@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Atsitiktinė išvaizda</string>
     <string name="settings_appearance_reset_defaults">Atkurti numatytuosius</string>
     <string name="settings_mini_player">Mini grotuvas</string>
+    <string name="settings_section_full_player">Viso ekrano grotuvas</string>
+    <string name="settings_player_style">Stilius</string>
     <string name="settings_mini_player_hint">Pasirinkite, kaip mini grotuvas rodomas virš apatinės navigacijos.</string>
     <string name="settings_mini_player_floating">Plaukiojantis</string>
     <string name="settings_mini_player_attached">Pritvirtintas</string>

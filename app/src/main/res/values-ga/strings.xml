@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Cuma randamach</string>
     <string name="settings_appearance_reset_defaults">Athshocraigh go réamhshocrú</string>
     <string name="settings_mini_player">Mionseinnteoir</string>
+    <string name="settings_section_full_player">Seinnteoir lánscáileáin</string>
+    <string name="settings_player_style">Stíl</string>
     <string name="settings_mini_player_hint">Roghnaigh conas a thaispeántar an mionseinnteoir os cionn na nascleanúna bun.</string>
     <string name="settings_mini_player_floating">Snámhach</string>
     <string name="settings_mini_player_attached">Ceangailte</string>

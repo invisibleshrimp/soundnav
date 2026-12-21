@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Tilfældigt udseende</string>
     <string name="settings_appearance_reset_defaults">Nulstil til standard</string>
     <string name="settings_mini_player">Mini-afspiller</string>
+    <string name="settings_section_full_player">Fuldskærmsafspiller</string>
+    <string name="settings_player_style">Stil</string>
     <string name="settings_mini_player_hint">Vælg, hvordan mini-afspilleren vises over den nederste navigation.</string>
     <string name="settings_mini_player_floating">Flydende</string>
     <string name="settings_mini_player_attached">Fastgjort</string>

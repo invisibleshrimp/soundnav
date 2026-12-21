@@ -274,6 +274,8 @@
     <string name="settings_appearance_randomize">Randomize appearance</string>
     <string name="settings_appearance_reset_defaults">Reset to default</string>
     <string name="settings_mini_player">Mini player</string>
+    <string name="settings_section_full_player">Full-screen player</string>
+    <string name="settings_player_style">Style</string>
     <string name="settings_mini_player_hint">Choose how the mini player appears above the bottom navigation.</string>
     <string name="settings_mini_player_floating">Floating</string>
     <string name="settings_mini_player_attached">Attached</string>

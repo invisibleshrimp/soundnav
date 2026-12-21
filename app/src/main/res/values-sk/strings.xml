@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Náhodný vzhľad</string>
     <string name="settings_appearance_reset_defaults">Obnoviť predvolené</string>
     <string name="settings_mini_player">Mini prehrávač</string>
+    <string name="settings_section_full_player">Prehrávač na celú obrazovku</string>
+    <string name="settings_player_style">Štýl</string>
     <string name="settings_mini_player_hint">Zvoľte, ako sa mini prehrávač zobrazí nad spodnou navigáciou.</string>
     <string name="settings_mini_player_floating">Plávajúci</string>
     <string name="settings_mini_player_attached">Pripojený</string>

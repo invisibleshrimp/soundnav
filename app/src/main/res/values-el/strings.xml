@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Τυχαία εμφάνιση</string>
     <string name="settings_appearance_reset_defaults">Επαναφορά στην προεπιλογή</string>
     <string name="settings_mini_player">Μίνι αναπαραγωγέας</string>
+    <string name="settings_section_full_player">Αναπαραγωγή πλήρους οθόνης</string>
+    <string name="settings_player_style">Στυλ</string>
     <string name="settings_mini_player_hint">Επιλέξτε πώς εμφανίζεται ο μίνι αναπαραγωγέας πάνω από την κάτω πλοήγηση.</string>
     <string name="settings_mini_player_floating">Αιωρούμενο</string>
     <string name="settings_mini_player_attached">Προσαρτημένο</string>

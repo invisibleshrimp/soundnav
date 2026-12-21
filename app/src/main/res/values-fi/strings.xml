@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Arvo ulkoasu</string>
     <string name="settings_appearance_reset_defaults">Palauta oletus</string>
     <string name="settings_mini_player">Minisoitin</string>
+    <string name="settings_section_full_player">Koko näytön soitin</string>
+    <string name="settings_player_style">Tyyli</string>
     <string name="settings_mini_player_hint">Valitse, miten minisoitin näkyy alareunan navigoinnin yläpuolella.</string>
     <string name="settings_mini_player_floating">Kelluva</string>
     <string name="settings_mini_player_attached">Kiinnitetty</string>

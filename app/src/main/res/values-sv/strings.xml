@@ -272,6 +272,8 @@
     <string name="settings_appearance_randomize">Slumpa utseende</string>
     <string name="settings_appearance_reset_defaults">Återställ standard</string>
     <string name="settings_mini_player">Minispelare</string>
+    <string name="settings_section_full_player">Helskärmsspelare</string>
+    <string name="settings_player_style">Stil</string>
     <string name="settings_mini_player_hint">Välj hur minispelaren visas ovanför bottenmenyn.</string>
     <string name="settings_mini_player_floating">Flytande</string>
     <string name="settings_mini_player_attached">Fäst</string>

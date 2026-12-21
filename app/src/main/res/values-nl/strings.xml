@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Willekeurig uiterlijk</string>
     <string name="settings_appearance_reset_defaults">Standaard herstellen</string>
     <string name="settings_mini_player">Minispeler</string>
+    <string name="settings_section_full_player">Volledig-schermspeler</string>
+    <string name="settings_player_style">Stijl</string>
     <string name="settings_mini_player_hint">Kies hoe de minispeler boven de onderste navigatie verschijnt.</string>
     <string name="settings_mini_player_floating">Zwevend</string>
     <string name="settings_mini_player_attached">Vastgemaakt</string>

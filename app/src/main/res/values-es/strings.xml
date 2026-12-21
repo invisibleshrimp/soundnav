@@ -206,6 +206,8 @@
     <string name="settings_appearance_randomize">Aleatorizar la apariencia</string>
     <string name="settings_appearance_reset_defaults">Restablecer predeterminado</string>
     <string name="settings_mini_player">Minirreproductor</string>
+    <string name="settings_section_full_player">Reproductor a pantalla completa</string>
+    <string name="settings_player_style">Estilo</string>
     <string name="settings_mini_player_hint">Elige cómo aparece el minirreproductor sobre la navegación inferior.</string>
     <string name="settings_mini_player_floating">Flotante</string>
     <string name="settings_mini_player_attached">Adjuntado</string>

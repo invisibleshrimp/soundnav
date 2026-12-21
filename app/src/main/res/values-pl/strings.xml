@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Losuj wygląd</string>
     <string name="settings_appearance_reset_defaults">Przywróć domyślne</string>
     <string name="settings_mini_player">Mini odtwarzacz</string>
+    <string name="settings_section_full_player">Odtwarzacz pełnoekranowy</string>
+    <string name="settings_player_style">Styl</string>
     <string name="settings_mini_player_hint">Wybierz, jak mini odtwarzacz pojawia się nad dolną nawigacją.</string>
     <string name="settings_mini_player_floating">Pływający</string>
     <string name="settings_mini_player_attached">Przyklejony</string>

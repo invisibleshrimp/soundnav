@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Alege un aspect aleatoriu</string>
     <string name="settings_appearance_reset_defaults">Resetează la implicit</string>
     <string name="settings_mini_player">Mini redare</string>
+    <string name="settings_section_full_player">Player pe tot ecranul</string>
+    <string name="settings_player_style">Stil</string>
     <string name="settings_mini_player_hint">Alege cum apare mini playerul deasupra navigării de jos.</string>
     <string name="settings_mini_player_floating">Plutitor</string>
     <string name="settings_mini_player_attached">Atașat</string>

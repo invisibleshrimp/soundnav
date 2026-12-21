@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Nasumičan izgled</string>
     <string name="settings_appearance_reset_defaults">Vrati na zadano</string>
     <string name="settings_mini_player">Mini reproduktor</string>
+    <string name="settings_section_full_player">Reproduktor preko cijelog zaslona</string>
+    <string name="settings_player_style">Stil</string>
     <string name="settings_mini_player_hint">Odaberite kako se mini player prikazuje iznad donje navigacije.</string>
     <string name="settings_mini_player_floating">Plutajući</string>
     <string name="settings_mini_player_attached">Pričvršćen</string>

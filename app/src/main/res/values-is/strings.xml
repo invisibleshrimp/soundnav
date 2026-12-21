@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Velja útlit af handahófi</string>
     <string name="settings_appearance_reset_defaults">Endurstilla á sjálfgefið</string>
     <string name="settings_mini_player">Minnisspilari</string>
+    <string name="settings_section_full_player">Spilari á öllum skjánum</string>
+    <string name="settings_player_style">Stíll</string>
     <string name="settings_mini_player_hint">Veldu hvernig minnisspilarinn birtist fyrir ofan neðri leiðsögnina.</string>
     <string name="settings_mini_player_floating">Fljótandi</string>
     <string name="settings_mini_player_attached">Festur</string>

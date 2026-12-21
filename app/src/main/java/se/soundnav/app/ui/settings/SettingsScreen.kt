@@ -1093,9 +1093,9 @@ fun SettingsScreen(
                 }
 
                 SettingsCategory.Players -> {
-                    SettingsHubSection(title = stringResource(R.string.settings_section_players)) {
+                    SettingsHubSection(title = stringResource(R.string.settings_mini_player)) {
                         SettingsFieldBlock(
-                            title = stringResource(R.string.settings_mini_player),
+                            title = stringResource(R.string.settings_player_style),
                             subtitle = stringResource(R.string.settings_mini_player_hint),
                             icon = Icons.Default.MusicNote,
                             showDivider = true,
@@ -1141,7 +1141,7 @@ fun SettingsScreen(
                             title = stringResource(R.string.settings_mini_player_play_button),
                             subtitle = stringResource(R.string.settings_mini_player_play_button_hint),
                             icon = Icons.Default.PlayArrow,
-                            showDivider = true,
+                            showDivider = miniPlayerStyle != MiniPlayerStyle.JOINED,
                         ) {
                             MiniPlayerPlayButtonStylePicker(
                                 selected = miniPlayerPlayButtonStyle,
@@ -1157,7 +1157,6 @@ fun SettingsScreen(
                                 title = stringResource(R.string.settings_mini_player_color),
                                 subtitle = stringResource(R.string.settings_player_color_hint),
                                 icon = Icons.Default.Palette,
-                                showDivider = true,
                             ) {
                                 PlayerColorModePicker(
                                     selected = miniPlayerColorMode,
@@ -1187,6 +1186,8 @@ fun SettingsScreen(
                                 }
                             }
                         }
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_section_full_player)) {
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_full_player_look),
                             subtitle = stringResource(R.string.settings_full_player_look_hint),
@@ -1215,7 +1216,6 @@ fun SettingsScreen(
                             title = stringResource(R.string.settings_full_player_color),
                             subtitle = stringResource(R.string.settings_player_color_hint),
                             icon = Icons.Default.Palette,
-                            showDivider = true,
                         ) {
                             PlayerColorModePicker(
                                 selected = fullPlayerColorMode,
@@ -1244,8 +1244,10 @@ fun SettingsScreen(
                                 )
                             }
                         }
+                    }
+                    SettingsHubSection(title = stringResource(R.string.settings_now_playing_indicator_style)) {
                         SettingsFieldBlock(
-                            title = stringResource(R.string.settings_now_playing_indicator_style),
+                            title = stringResource(R.string.settings_player_style),
                             subtitle = stringResource(R.string.settings_now_playing_indicator_style_hint),
                             icon = Icons.Default.GraphicEq,
                             showDivider = nowPlayingIndicatorStyle != NowPlayingIndicatorStyle.COVER_BORDER,

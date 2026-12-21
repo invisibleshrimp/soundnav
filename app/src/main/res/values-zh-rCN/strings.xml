@@ -206,6 +206,8 @@
     <string name="settings_appearance_randomize">随机外观</string>
     <string name="settings_appearance_reset_defaults">恢复默认</string>
     <string name="settings_mini_player">迷你播放器</string>
+    <string name="settings_section_full_player">全屏播放器</string>
+    <string name="settings_player_style">样式</string>
     <string name="settings_mini_player_hint">选择迷你播放器在底部导航上方的显示方式。</string>
     <string name="settings_mini_player_floating">浮动</string>
     <string name="settings_mini_player_attached">贴合</string>

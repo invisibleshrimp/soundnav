@@ -206,6 +206,8 @@
     <string name="settings_appearance_randomize">रूप-रंग को यादृच्छिक करें</string>
     <string name="settings_appearance_reset_defaults">डिफ़ॉल्ट पर रीसेट करें</string>
     <string name="settings_mini_player">मिनी प्लेयर</string>
+    <string name="settings_section_full_player">फ़ुल-स्क्रीन प्लेयर</string>
+    <string name="settings_player_style">शैली</string>
     <string name="settings_mini_player_hint">चुनें कि मिनी प्लेयर नीचे के नेविगेशन के ऊपर कैसे दिखे।</string>
     <string name="settings_mini_player_floating">फ़्लोटिंग</string>
     <string name="settings_mini_player_attached">अटैच्ड</string>

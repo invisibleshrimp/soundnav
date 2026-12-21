@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Juhuslik välimus</string>
     <string name="settings_appearance_reset_defaults">Lähtesta vaikimisi</string>
     <string name="settings_mini_player">Mini-mängija</string>
+    <string name="settings_section_full_player">Täisekraanimängija</string>
+    <string name="settings_player_style">Stiil</string>
     <string name="settings_mini_player_hint">Vali, kuidas mini-mängija ilmub alumise navigeerimise kohal.</string>
     <string name="settings_mini_player_floating">Hõljuv</string>
     <string name="settings_mini_player_attached">Kinnitatud</string>

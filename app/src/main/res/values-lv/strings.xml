@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Nejaušs izskats</string>
     <string name="settings_appearance_reset_defaults">Atiestatīt uz noklusējumu</string>
     <string name="settings_mini_player">Mini atskaņotājs</string>
+    <string name="settings_section_full_player">Pilnekrāna atskaņotājs</string>
+    <string name="settings_player_style">Stils</string>
     <string name="settings_mini_player_hint">Izvēlieties, kā mini atskaņotājs parādās virs apakšējās navigācijas.</string>
     <string name="settings_mini_player_floating">Peldošs</string>
     <string name="settings_mini_player_attached">Piesprausts</string>

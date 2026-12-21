@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Dehra każwali</string>
     <string name="settings_appearance_reset_defaults">Irrisettja għad-default</string>
     <string name="settings_mini_player">Mini plejer</string>
+    <string name="settings_section_full_player">Plejer fuq skrin sħiħ</string>
+    <string name="settings_player_style">Stil</string>
     <string name="settings_mini_player_hint">Agħżel kif jidher il-mini player fuq in-navigazzjoni tal-qiegħ.</string>
     <string name="settings_mini_player_floating">F\'wiċċ l-ilma</string>
     <string name="settings_mini_player_attached">Imwaħħal</string>

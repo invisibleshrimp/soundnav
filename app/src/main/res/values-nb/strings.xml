@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Tilfeldig utseende</string>
     <string name="settings_appearance_reset_defaults">Tilbakestill til standard</string>
     <string name="settings_mini_player">Miniavspiller</string>
+    <string name="settings_section_full_player">Fullskjermspiller</string>
+    <string name="settings_player_style">Stil</string>
     <string name="settings_mini_player_hint">Velg hvordan miniavspilleren vises over bunnnavigasjonen.</string>
     <string name="settings_mini_player_floating">Flytende</string>
     <string name="settings_mini_player_attached">Festet</string>

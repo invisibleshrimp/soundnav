@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Choisir une apparence aléatoire</string>
     <string name="settings_appearance_reset_defaults">Réinitialiser par défaut</string>
     <string name="settings_mini_player">Mini-lecteur</string>
+    <string name="settings_section_full_player">Lecteur plein écran</string>
+    <string name="settings_player_style">Style</string>
     <string name="settings_mini_player_hint">Choisissez l\'apparence du mini-lecteur au-dessus de la navigation inférieure.</string>
     <string name="settings_mini_player_floating">Flottant</string>
     <string name="settings_mini_player_attached">Attaché</string>

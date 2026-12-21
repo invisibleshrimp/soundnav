@@ -201,6 +201,8 @@
     <string name="settings_appearance_randomize">Véletlenszerű megjelenés</string>
     <string name="settings_appearance_reset_defaults">Alapértelmezett visszaállítása</string>
     <string name="settings_mini_player">Mini lejátszó</string>
+    <string name="settings_section_full_player">Teljes képernyős lejátszó</string>
+    <string name="settings_player_style">Stílus</string>
     <string name="settings_mini_player_hint">Válaszd ki, hogyan jelenjen meg a mini lejátszó az alsó navigáció felett.</string>
     <string name="settings_mini_player_floating">Lebegő</string>
     <string name="settings_mini_player_attached">Csatolt</string>
