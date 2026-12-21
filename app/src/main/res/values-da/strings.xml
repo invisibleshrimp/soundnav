@@ -729,6 +729,8 @@
     <string name="settings_accent_white">Hvid accent</string>
     <string name="settings_bottom_nav_choose_icon">Vælg ikon til %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Tryk på en fane for at vælge ikon. Tryk længe og træk for at ændre rækkefølgen.</string>
+    <string name="settings_bottom_nav_blur">Sløring af baggrunden</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Kræver Android 12 eller nyere</string>
     <string name="settings_bottom_nav_opacity">Gennemsigtighed i bundmenu</string>
     <string name="settings_bottom_nav_opacity_heavy">Kraftig</string>
     <string name="settings_bottom_nav_opacity_hint">Hvor gennemsigtig bundmenuen er i mørkt og lyst tema.</string>

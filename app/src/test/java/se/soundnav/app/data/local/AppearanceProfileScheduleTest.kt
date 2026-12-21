@@ -3,6 +3,7 @@ package se.soundnav.app.data.local
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import se.soundnav.app.testing.MemoryPreferences
 
@@ -61,25 +62,30 @@ class AppearanceProfileScheduleTest {
     }
 
     @Test
-    fun joinedMiniPlayerAndBottomColourAreStoredWithTheProfile() {
+    fun joinedMiniPlayerAndBottomNavAppearanceAreStoredWithTheProfile() {
         val prefs = MemoryPreferences()
         val store = AppPreferenceStore(prefs)
-        store.setAppearanceOptions(AppearanceOptions(bottomNavColor = SoundnavAccentColor.TEAL))
+        store.setAppearanceOptions(
+            AppearanceOptions(bottomNavColor = SoundnavAccentColor.TEAL, bottomNavBlur = true),
+        )
         store.setMiniPlayerStyle(MiniPlayerStyle.JOINED)
         store.saveAppearanceProfile("Joined")
 
         val restored = AppPreferenceStore(prefs)
         assertEquals(MiniPlayerStyle.JOINED, restored.getMiniPlayerStyle())
         assertEquals(SoundnavAccentColor.TEAL, restored.appearanceOptions.value.bottomNavColor)
+        assertTrue(restored.appearanceOptions.value.bottomNavBlur)
         restored.setMiniPlayerStyle(MiniPlayerStyle.ATTACHED)
         restored.setAppearanceOptions(AppearanceOptions())
 
         val scheduled = checkNotNull(restored.scheduledAppearance("Joined"))
         assertEquals(MiniPlayerStyle.JOINED, scheduled.miniPlayerStyle)
         assertEquals(SoundnavAccentColor.TEAL, scheduled.options.bottomNavColor)
+        assertTrue(scheduled.options.bottomNavBlur)
         assertEquals(MiniPlayerStyle.ATTACHED, restored.getMiniPlayerStyle())
         assertNull(restored.appearanceOptions.value.bottomNavColor)
         assertNull(AppearanceOptions.decode("{}").bottomNavColor)
+        assertFalse(AppearanceOptions.decode("{}").bottomNavBlur)
     }
 
     @Test

@@ -728,6 +728,8 @@
     <string name="settings_accent_white">Bijeli naglasak</string>
     <string name="settings_bottom_nav_choose_icon">Odaberi ikonu za %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Dodirnite karticu za odabir ikone. Dugo pritisnite i povucite za promjenu redoslijeda.</string>
+    <string name="settings_bottom_nav_blur">Zamućenje pozadine</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Potreban je Android 12 ili noviji</string>
     <string name="settings_bottom_nav_opacity">Prozirnost donjeg izbornika</string>
     <string name="settings_bottom_nav_opacity_heavy">Jaka</string>
     <string name="settings_bottom_nav_opacity_hint">Koliko je proziran donji izbornik u tamnoj i svijetloj temi.</string>

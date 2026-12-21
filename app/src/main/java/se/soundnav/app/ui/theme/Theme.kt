@@ -141,7 +141,13 @@ fun SoundnavTheme(
     val colorScheme = if (appearance.highContrast) baseColorScheme.copy(outline = colors.onSurface)
     else baseColorScheme
 
-    val bottomNav = bottomNavColors(colors, appearance.bottomNavColor, bottomNavOpacity, palette.accent)
+    val bottomNav = bottomNavColors(
+        colors,
+        appearance.bottomNavColor,
+        bottomNavOpacity,
+        palette.accent,
+        blurEnabled = isBottomNavBlurSupported && appearance.bottomNavBlur,
+    )
     val view = LocalView.current
     val window = if (view.isInEditMode) null else (view.context as? Activity)?.window
     if (window != null) {

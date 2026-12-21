@@ -728,6 +728,8 @@
     <string name="settings_accent_white">Akkent abjad</string>
     <string name="settings_bottom_nav_choose_icon">Agħżel ikona għal %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Tektek tab biex tagħżel ikona. Agħfas twil u iġbed biex tbiddel l-ordni.</string>
+    <string name="settings_bottom_nav_blur">Ċajpir tal-isfond</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Jeħtieġ Android 12 jew verżjoni aktar ġdida</string>
     <string name="settings_bottom_nav_opacity">Opaċità tal-menu t\'isfel</string>
     <string name="settings_bottom_nav_opacity_heavy">Għoli</string>
     <string name="settings_bottom_nav_opacity_hint">Kemm hu trasparenti l-menu t\'isfel fit-temi skuri u d-dawl.</string>

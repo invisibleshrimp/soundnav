@@ -729,6 +729,8 @@
     <string name="settings_accent_white">Valkoinen korostus</string>
     <string name="settings_bottom_nav_choose_icon">Valitse kuvake kohteelle %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Napauta välilehte valitaksesi kuvakkeen. Paina pitkään ja vedä muuttaaksesi järjestystä.</string>
+    <string name="settings_bottom_nav_blur">Taustan sumennus</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Vaatii Android 12:n tai uudemman</string>
     <string name="settings_bottom_nav_opacity">Alavalikon läpinäkyvyys</string>
     <string name="settings_bottom_nav_opacity_heavy">Voimakas</string>
     <string name="settings_bottom_nav_opacity_hint">Kuinka läpinäkyvä alavalikko on tummassa ja vaaleassa teemassa.</string>

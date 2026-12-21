@@ -308,6 +308,8 @@
     <string name="settings_bottom_nav_preview">Förhandsvisning</string>
     <string name="settings_bottom_nav_interaction_hint">Tryck på en flik för att välja ikon. Tryck länge och dra för att ändra ordningen.</string>
     <string name="settings_bottom_nav_choose_icon">Välj ikon för %1$s</string>
+    <string name="settings_bottom_nav_blur">Oskarp bakgrund</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Kräver Android 12 eller senare</string>
     <string name="settings_bottom_nav_opacity">Bottenmenyns opacitet</string>
     <string name="settings_bottom_nav_opacity_hint">Hur genomskinlig bottenmenyn är i mörkt och ljust tema.</string>
     <string name="settings_bottom_nav_opacity_off">Av</string>
@@ -1210,6 +1212,8 @@
     <string name="player_repeat_label_off">Repetera</string>
     <string name="player_repeat_label_all">Alla</string>
     <string name="player_repeat_label_one">En</string>
+    <string name="changelog_v14240_title">Version 1.4.24</string>
+    <string name="changelog_v14240_body">- Slå på Oskarp bakgrund under Inställningar → Anpassning → Layout och navigering → Bottenmeny på Android 12 eller senare.</string>
     <string name="changelog_v14230_title">Version 1.4.23</string>
     <string name="changelog_v14230_body">- Exkludera genrer, album, låtar och artister under Inställningar → Musik → Exkluderad musik.\n- SoundNav hoppar över den musiken i spellistor, vid slumpning och autoplay samt i spelkön. Välj en exkluderad låt direkt i Sök för att spela den.</string>
     <string name="changelog_v14220_title">Version 1.4.22</string>

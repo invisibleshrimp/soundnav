@@ -131,6 +131,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import se.soundnav.app.ui.theme.BottomNavColors
 import se.soundnav.app.ui.theme.bottomNavColors
+import se.soundnav.app.ui.theme.isBottomNavBlurSupported
 import se.soundnav.app.ui.theme.LocalSoundnavColors
 import se.soundnav.app.ui.theme.DarkGray
 import androidx.compose.ui.draw.shadow
@@ -250,6 +251,7 @@ import se.soundnav.app.ui.library.LibraryViewModelFactory
 import se.soundnav.app.ui.library.nextDefaultPlaylistName
 import se.soundnav.app.ui.navigation.BottomNavTabContent
 import se.soundnav.app.ui.navigation.SoundnavDestination
+import se.soundnav.app.ui.navigation.bottomNavBackdropBlur
 import se.soundnav.app.ui.navigation.bottomNavBarHeight
 import se.soundnav.app.ui.navigation.iconPairFor
 import se.soundnav.app.ui.navigation.isBottomTabRoute
@@ -488,11 +490,13 @@ internal fun MainScreen(
     }
     val effectiveCompactGenreGrid = scheduledAppearance?.compactGenreGridEnabled ?: compactGenreGridEnabled
     val effectiveBottomNavOpacity = scheduledAppearance?.bottomNavOpacity ?: bottomNavOpacityLevel
+    val bottomNavBlurEnabled = isBottomNavBlurSupported && LocalAppearanceOptions.current.bottomNavBlur
     val bottomNavPalette = bottomNavColors(
         colors = LocalSoundnavColors.current,
         preference = LocalAppearanceOptions.current.bottomNavColor,
         opacity = effectiveBottomNavOpacity.alpha,
         accent = SoundnavPurple,
+        blurEnabled = bottomNavBlurEnabled,
     )
     val effectiveBottomNavIcons = scheduledAppearance?.bottomNavIcons ?: bottomNavIcons
     val effectiveBottomNavTabOrder = scheduledAppearance?.bottomNavTabOrder ?: bottomNavTabOrder
@@ -4024,6 +4028,11 @@ internal fun MainScreen(
                                 NavHost(
                                     navController = navController,
                                     startDestination = SoundnavDestination.Home.route,
+                                    modifier = if (showBottomBar && bottomNavBlurEnabled) {
+                                        Modifier.fillMaxSize().bottomNavBackdropBlur(
+                                            bottomChrome + if (joinedMiniPlayer) miniBarHeight else 0.dp,
+                                        )
+                                    } else Modifier,
                                 ) {
                                     composable(
                                         route = SoundnavDestination.NOTIFICATION_INBOX,

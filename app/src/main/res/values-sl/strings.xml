@@ -728,6 +728,8 @@
     <string name="settings_accent_white">Bel poudarek</string>
     <string name="settings_bottom_nav_choose_icon">Izberi ikono za %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Tapnite zavihek za izbiro ikone. Dolgo pritisnite in povlecite za spremembo vrstnega reda.</string>
+    <string name="settings_bottom_nav_blur">Zameglitev ozadja</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Zahteva Android 12 ali novejšo različico</string>
     <string name="settings_bottom_nav_opacity">Prosojnost spodnjega menija</string>
     <string name="settings_bottom_nav_opacity_heavy">Močna</string>
     <string name="settings_bottom_nav_opacity_hint">Kako prosojen je spodnji meni v temni in svetli temi.</string>

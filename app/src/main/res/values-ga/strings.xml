@@ -728,6 +728,8 @@
     <string name="settings_accent_white">Accent bán</string>
     <string name="settings_bottom_nav_choose_icon">Roghnaigh deilbhín do %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Tapáil cluaisín chun deilbhín a roghnú. Brúigh fada agus tarraing chun an ord a athrú.</string>
+    <string name="settings_bottom_nav_blur">Doiléiriú an chúlra</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Teastaíonn Android 12 nó leagan níos nuaí</string>
     <string name="settings_bottom_nav_opacity">Teimhneacht an roghchláir bhun</string>
     <string name="settings_bottom_nav_opacity_heavy">Trom</string>
     <string name="settings_bottom_nav_opacity_hint">Cé chomh trédhearcach is atá an roghchlár bun i dteamaí dorcha agus geala.</string>

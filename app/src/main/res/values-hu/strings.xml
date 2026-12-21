@@ -728,6 +728,8 @@
     <string name="settings_accent_white">Fehér kiemelés</string>
     <string name="settings_bottom_nav_choose_icon">Ikon választása ehhez: %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Érintse meg a lapot az ikon választásához. Hosszan nyomva húzza a sorrend módosításához.</string>
+    <string name="settings_bottom_nav_blur">Háttér elmosása</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Android 12 vagy újabb szükséges</string>
     <string name="settings_bottom_nav_opacity">Alsó menü átlátszósága</string>
     <string name="settings_bottom_nav_opacity_heavy">Erős</string>
     <string name="settings_bottom_nav_opacity_hint">Mennyire átlátszó az alsó menü sötét és világos témában.</string>

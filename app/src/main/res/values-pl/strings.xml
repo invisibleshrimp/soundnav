@@ -729,6 +729,8 @@
     <string name="settings_accent_white">Biały akcent</string>
     <string name="settings_bottom_nav_choose_icon">Wybierz ikonę dla %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Dotknij karty, aby wybrać ikonę. Przytrzymaj i przeciągnij, aby zmienić kolejność.</string>
+    <string name="settings_bottom_nav_blur">Rozmycie tła</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Wymaga Androida 12 lub nowszego</string>
     <string name="settings_bottom_nav_opacity">Przezroczystość dolnego menu</string>
     <string name="settings_bottom_nav_opacity_heavy">Silna</string>
     <string name="settings_bottom_nav_opacity_hint">Jak przezroczyste jest dolne menu w ciemnym i jasnym motywie.</string>

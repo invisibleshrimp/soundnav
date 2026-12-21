@@ -728,6 +728,8 @@
     <string name="settings_accent_white">Balta akcento spalva</string>
     <string name="settings_bottom_nav_choose_icon">Pasirinkti piktogramą %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Palieskite skirtuką, kad pasirinktumėte piktogramą. Ilgai paspauskite ir vilkite, kad pakeistumėte tvarką.</string>
+    <string name="settings_bottom_nav_blur">Fono suliejimas</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Reikia „Android 12“ arba naujesnės versijos</string>
     <string name="settings_bottom_nav_opacity">Apatinio meniu permatomumas</string>
     <string name="settings_bottom_nav_opacity_heavy">Stiprus</string>
     <string name="settings_bottom_nav_opacity_hint">Kaip permatomas apatinis meniu tamsioje ir šviesioje temoje.</string>

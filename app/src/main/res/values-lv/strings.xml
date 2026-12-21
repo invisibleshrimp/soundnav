@@ -728,6 +728,8 @@
     <string name="settings_accent_white">Balts akcents</string>
     <string name="settings_bottom_nav_choose_icon">Izvēlēties ikonu %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Pieskarieties cilnei, lai izvēlētos ikonu. Ilgi nospiediet un velciet, lai mainītu secību.</string>
+    <string name="settings_bottom_nav_blur">Fona izpludināšana</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Nepieciešama Android 12 vai jaunāka versija</string>
     <string name="settings_bottom_nav_opacity">Apakšējās izvēlnes caurspīdīgums</string>
     <string name="settings_bottom_nav_opacity_heavy">Spēcīgs</string>
     <string name="settings_bottom_nav_opacity_hint">Cik caurspīdīga ir apakšējā izvēlne tumšajā un gaišajā tēmā.</string>

@@ -97,6 +97,7 @@ import kotlinx.coroutines.withContext
 import se.soundnav.app.AppContainer
 import androidx.compose.ui.graphics.luminance
 import se.soundnav.app.R
+import se.soundnav.app.ui.theme.isBottomNavBlurSupported
 import se.soundnav.app.ui.theme.palette
 import se.soundnav.app.data.audiobookshelf.AbsLibrary
 import se.soundnav.app.data.local.BottomNavOpacityLevel
@@ -1542,6 +1543,22 @@ fun SettingsScreen(
                                 },
                             )
                         }
+                        SettingsToggleRow(
+                            title = stringResource(R.string.settings_bottom_nav_blur),
+                            subtitle = if (isBottomNavBlurSupported) {
+                                null
+                            } else {
+                                stringResource(R.string.settings_bottom_nav_blur_requires_android_12)
+                            },
+                            checked = isBottomNavBlurSupported && appearance.bottomNavBlur,
+                            onCheckedChange = { enabled ->
+                                appPrefs.setAppearanceOptions(
+                                    appPrefs.appearanceOptions.value.copy(bottomNavBlur = enabled),
+                                )
+                            },
+                            enabled = isBottomNavBlurSupported,
+                            showDivider = true,
+                        )
                         SettingsFieldBlock(
                             title = stringResource(R.string.settings_bottom_nav_selection_style),
                             subtitle = stringResource(R.string.settings_bottom_nav_selection_style_hint),
@@ -2312,6 +2329,7 @@ fun SettingsScreen(
                             )
                         }
                         val entries = listOf(
+                            R.string.changelog_v14240_title to R.string.changelog_v14240_body,
                             R.string.changelog_v14230_title to R.string.changelog_v14230_body,
                             R.string.changelog_v14220_title to R.string.changelog_v14220_body,
                             R.string.changelog_v14210_title to R.string.changelog_v14210_body,

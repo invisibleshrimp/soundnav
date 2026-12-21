@@ -729,6 +729,8 @@
     <string name="settings_accent_white">Accento bianco</string>
     <string name="settings_bottom_nav_choose_icon">Scegli icona per %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Tocca una scheda per scegliere un\'icona. Tieni premuto e trascina per cambiare l\'ordine.</string>
+    <string name="settings_bottom_nav_blur">Sfocatura dello sfondo</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Richiede Android 12 o versioni successive</string>
     <string name="settings_bottom_nav_opacity">Opacità menu inferiore</string>
     <string name="settings_bottom_nav_opacity_heavy">Forte</string>
     <string name="settings_bottom_nav_opacity_hint">Quanto trasparente è il menu inferiore nei temi scuro e chiaro.</string>

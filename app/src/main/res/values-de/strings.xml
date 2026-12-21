@@ -729,6 +729,8 @@
     <string name="settings_accent_white">Weißer Akzent</string>
     <string name="settings_bottom_nav_choose_icon">Symbol für %1$s wählen</string>
     <string name="settings_bottom_nav_interaction_hint">Tippe auf einen Tab, um ein Symbol zu wählen. Halte gedrückt und ziehe, um die Reihenfolge zu ändern.</string>
+    <string name="settings_bottom_nav_blur">Hintergrundunschärfe</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Erfordert Android 12 oder neuer</string>
     <string name="settings_bottom_nav_opacity">Deckkraft der unteren Menüleiste</string>
     <string name="settings_bottom_nav_opacity_heavy">Stark</string>
     <string name="settings_bottom_nav_opacity_hint">Wie durchsichtig die untere Menüleiste in dunklem und hellem Design ist.</string>

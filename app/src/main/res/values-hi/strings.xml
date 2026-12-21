@@ -744,6 +744,8 @@
     <string name="settings_accent_white">सफ़ेद एक्सेंट</string>
     <string name="settings_bottom_nav_choose_icon">%1$s के लिए आइकन चुनें</string>
     <string name="settings_bottom_nav_interaction_hint">आइकन चुनने के लिए टैब पर टैप करें। क्रम बदलने के लिए दबाकर रखें और खींचें।</string>
+    <string name="settings_bottom_nav_blur">बैकग्राउंड धुंधला करें</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Android 12 या नया वर्शन चाहिए</string>
     <string name="settings_bottom_nav_opacity">नीचे मेनू की पारदर्शिता</string>
     <string name="settings_bottom_nav_opacity_heavy">अधिक</string>
     <string name="settings_bottom_nav_opacity_hint">गहरे और हल्के थीम में नीचे मेनू कितना पारदर्शी है।</string>

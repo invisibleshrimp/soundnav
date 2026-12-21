@@ -52,6 +52,7 @@ internal fun randomAppearanceOptions(
         font = AppFont.entries.filterNot { it == current.font }.random(random),
         bottomNavHeight = BottomNavHeight.entries.random(random),
         bottomNavColor = (SoundnavAccentColor.entries + null).random(random),
+        bottomNavBlur = current.bottomNavBlur,
         homeColorBackdrop = random.nextBoolean(),
         homeBackdropStyle = HomeBackdropStyle.entries.random(random),
         menuIconShape = MenuIconShape.entries.random(random),

@@ -729,6 +729,8 @@
     <string name="settings_accent_white">Destaque branco</string>
     <string name="settings_bottom_nav_choose_icon">Escolher ícone para %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Toque num separador para escolher um ícone. Mantenha premido e arraste para alterar a ordem.</string>
+    <string name="settings_bottom_nav_blur">Desfoque do fundo</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Requer Android 12 ou posterior</string>
     <string name="settings_bottom_nav_opacity">Opacidade do menu inferior</string>
     <string name="settings_bottom_nav_opacity_heavy">Forte</string>
     <string name="settings_bottom_nav_opacity_hint">Quão transparente é o menu inferior nos temas escuro e claro.</string>

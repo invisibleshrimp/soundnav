@@ -26,6 +26,14 @@ class BottomNavColorsTest {
     }
 
     @Test
+    fun blurMakesAnOpaqueBarTranslucentAndRespectsLowerOpacity() {
+        val opaque = bottomNavColors(DarkSoundnavColors, null, 1f, Color.Blue, blurEnabled = true)
+        val translucent = bottomNavColors(DarkSoundnavColors, null, 0.52f, Color.Blue, blurEnabled = true)
+        assertEquals(0.88f, opaque.container.alpha, 0.01f)
+        assertEquals(0.52f, translucent.container.alpha, 0.01f)
+    }
+
+    @Test
     fun contrastAccountsForTheThemeBehindATranslucentBar() {
         val palette = bottomNavColors(LightSoundnavColors, SoundnavAccentColor.BLACK, 0.1f, Color.White)
         assertEquals(0.1f, palette.container.alpha, 0.01f)

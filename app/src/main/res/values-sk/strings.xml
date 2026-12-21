@@ -728,6 +728,8 @@
     <string name="settings_accent_white">Biely akcent</string>
     <string name="settings_bottom_nav_choose_icon">Vybrať ikonu pre %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Klepnite na kartu pre výber ikony. Dlho stlačte a potiahnite pre zmenu poradia.</string>
+    <string name="settings_bottom_nav_blur">Rozmazanie pozadia</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Vyžaduje Android 12 alebo novší</string>
     <string name="settings_bottom_nav_opacity">Priehľadnosť spodnej ponuky</string>
     <string name="settings_bottom_nav_opacity_heavy">Silná</string>
     <string name="settings_bottom_nav_opacity_hint">Ako priehľadná je spodná ponuka v tmavom a svetlom režime.</string>

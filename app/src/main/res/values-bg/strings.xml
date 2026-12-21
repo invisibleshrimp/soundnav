@@ -728,6 +728,8 @@
     <string name="settings_accent_white">Бял акцент</string>
     <string name="settings_bottom_nav_choose_icon">Избери икона за %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Докосни таб, за да избереш икона. Натисни и плъзни, за да промениш реда.</string>
+    <string name="settings_bottom_nav_blur">Замъгляване на фона</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Изисква Android 12 или по-нова версия</string>
     <string name="settings_bottom_nav_opacity">Прозрачност на долното меню</string>
     <string name="settings_bottom_nav_opacity_heavy">Силна</string>
     <string name="settings_bottom_nav_opacity_hint">Колко прозрачно е долното меню в тъмна и светла тема.</string>

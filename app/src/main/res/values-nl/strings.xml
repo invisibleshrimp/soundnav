@@ -729,6 +729,8 @@
     <string name="settings_accent_white">Witte accentkleur</string>
     <string name="settings_bottom_nav_choose_icon">Kies pictogram voor %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Tik op een tabblad om een pictogram te kiezen. Houd ingedrukt en sleep om de volgorde te wijzigen.</string>
+    <string name="settings_bottom_nav_blur">Achtergrond vervagen</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Vereist Android 12 of nieuwer</string>
     <string name="settings_bottom_nav_opacity">Doorzichtigheid ondermenu</string>
     <string name="settings_bottom_nav_opacity_heavy">Sterk</string>
     <string name="settings_bottom_nav_opacity_hint">Hoe doorzichtig het ondermenu is in donker en licht thema.</string>

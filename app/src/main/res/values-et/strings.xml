@@ -728,6 +728,8 @@
     <string name="settings_accent_white">Valge rõhk</string>
     <string name="settings_bottom_nav_choose_icon">Vali ikoon jaoks %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Puuduta vahekaarti ikooni valimiseks. Vajuta pikalt ja lohista järjekorra muutmiseks.</string>
+    <string name="settings_bottom_nav_blur">Tausta hägustamine</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Nõuab Android 12 või uuemat versiooni</string>
     <string name="settings_bottom_nav_opacity">Alumise menüü läbipaistvus</string>
     <string name="settings_bottom_nav_opacity_heavy">Tugev</string>
     <string name="settings_bottom_nav_opacity_hint">Kui läbipaistev on alumine menüü tumedas ja heledas teemas.</string>

@@ -729,6 +729,8 @@
     <string name="settings_accent_white">Hvit aksent</string>
     <string name="settings_bottom_nav_choose_icon">Velg ikon for %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Trykk på en fane for å velge ikon. Trykk lenge og dra for å endre rekkefølgen.</string>
+    <string name="settings_bottom_nav_blur">Uskarp bakgrunn</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Krever Android 12 eller nyere</string>
     <string name="settings_bottom_nav_opacity">Gjennomsiktighet i bunnmeny</string>
     <string name="settings_bottom_nav_opacity_heavy">Kraftig</string>
     <string name="settings_bottom_nav_opacity_hint">Hvor gjennomsiktig bunnmenyen er i mørkt og lyst tema.</string>

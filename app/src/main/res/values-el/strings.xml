@@ -728,6 +728,8 @@
     <string name="settings_accent_white">Λευκό accent</string>
     <string name="settings_bottom_nav_choose_icon">Επιλογή εικονιδίου για %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Πατήστε μια καρτέλα για επιλογή εικονιδίου. Πατήστε παρατεταμένα και σύρετε για αλλαγή σειράς.</string>
+    <string name="settings_bottom_nav_blur">Θόλωση φόντου</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Απαιτεί Android 12 ή νεότερη έκδοση</string>
     <string name="settings_bottom_nav_opacity">Διαφάνεια κάτω μενού</string>
     <string name="settings_bottom_nav_opacity_heavy">Έντονη</string>
     <string name="settings_bottom_nav_opacity_hint">Πόσο διαφανές είναι το κάτω μενού σε σκούρο και ανοιχτό θέμα.</string>

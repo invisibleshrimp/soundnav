@@ -728,6 +728,8 @@
     <string name="settings_accent_white">Bílý akcent</string>
     <string name="settings_bottom_nav_choose_icon">Vybrat ikonu pro %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Klepněte na záložku pro výběr ikony. Dlouze stiskněte a přetáhněte pro změnu pořadí.</string>
+    <string name="settings_bottom_nav_blur">Rozostření pozadí</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Vyžaduje Android 12 nebo novější</string>
     <string name="settings_bottom_nav_opacity">Průhlednost spodního menu</string>
     <string name="settings_bottom_nav_opacity_heavy">Silná</string>
     <string name="settings_bottom_nav_opacity_hint">Jak průhledné je spodní menu ve tmavém a světlém režimu.</string>

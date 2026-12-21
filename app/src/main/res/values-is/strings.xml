@@ -728,6 +728,8 @@
     <string name="settings_accent_white">Hvítur áherslulitur</string>
     <string name="settings_bottom_nav_choose_icon">Veldu tákn fyrir %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Bankaðu á flipa til að velja tákn. Haltu inni og dragðu til að breyta röð.</string>
+    <string name="settings_bottom_nav_blur">Óskýr bakgrunnur</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Krefst Android 12 eða nýrri útgáfu</string>
     <string name="settings_bottom_nav_opacity">Gegnsæi neðra valmyndar</string>
     <string name="settings_bottom_nav_opacity_heavy">Mikið</string>
     <string name="settings_bottom_nav_opacity_hint">Hversu gegnsæ neðri valmyndin er í dökku og ljósu þema.</string>

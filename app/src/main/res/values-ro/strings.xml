@@ -728,6 +728,8 @@
     <string name="settings_accent_white">Accent alb</string>
     <string name="settings_bottom_nav_choose_icon">Alege pictograma pentru %1$s</string>
     <string name="settings_bottom_nav_interaction_hint">Atinge un tab pentru a alege o pictogramă. Apasă lung și trage pentru a schimba ordinea.</string>
+    <string name="settings_bottom_nav_blur">Estomparea fundalului</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">Necesită Android 12 sau o versiune mai nouă</string>
     <string name="settings_bottom_nav_opacity">Opacitate meniu inferior</string>
     <string name="settings_bottom_nav_opacity_heavy">Puternică</string>
     <string name="settings_bottom_nav_opacity_hint">Cât de transparent este meniul inferior în temele întunecat și deschis.</string>

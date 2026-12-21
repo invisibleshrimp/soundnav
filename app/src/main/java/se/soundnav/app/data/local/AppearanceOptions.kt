@@ -110,6 +110,7 @@ data class AppearanceOptions(
     val audiobookPlayerShortcuts: List<String>? = null,
     val musicPlayerTimeDisplay: PlayerTimeDisplay = PlayerTimeDisplay.TRACK_REMAINING,
     val audiobookPlayerTimeDisplay: PlayerTimeDisplay = PlayerTimeDisplay.TRACK_REMAINING,
+    val bottomNavBlur: Boolean = false,
 ) {
     fun playerTimeDisplay(isAudiobook: Boolean): PlayerTimeDisplay {
         val saved = if (isAudiobook) audiobookPlayerTimeDisplay else musicPlayerTimeDisplay

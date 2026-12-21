@@ -744,6 +744,8 @@
     <string name="settings_accent_white">白色强调色</string>
     <string name="settings_bottom_nav_choose_icon">为 %1$s 选择图标</string>
     <string name="settings_bottom_nav_interaction_hint">点击标签页选择图标。长按并拖动可更改顺序。</string>
+    <string name="settings_bottom_nav_blur">背景模糊</string>
+    <string name="settings_bottom_nav_blur_requires_android_12">需要 Android 12 或更高版本</string>
     <string name="settings_bottom_nav_opacity">底部菜单透明度</string>
     <string name="settings_bottom_nav_opacity_heavy">高</string>
     <string name="settings_bottom_nav_opacity_hint">底部菜单在深色和浅色主题中的透明程度。</string>

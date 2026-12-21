@@ -118,6 +118,7 @@ val settingsSearchEntries: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.settings_bottom_nav_labels, SettingsCategory.BottomNavLayout),
     SettingsSearchEntry(R.string.settings_bottom_nav_height, SettingsCategory.BottomNavLayout),
     SettingsSearchEntry(R.string.settings_bottom_nav_opacity, SettingsCategory.BottomNavLayout),
+    SettingsSearchEntry(R.string.settings_bottom_nav_blur, SettingsCategory.BottomNavLayout),
     SettingsSearchEntry(R.string.settings_bottom_nav_selection_style, SettingsCategory.BottomNavLayout),
     SettingsSearchEntry(R.string.settings_layout_menus, SettingsCategory.MenuLayout),
     SettingsSearchEntry(R.string.settings_menu_icon_shape, SettingsCategory.MenuLayout),
