@@ -13,21 +13,16 @@ Soundnav is a free, open-source Android player for self-hosted music and audiobo
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/01-home-music.png" alt="Home with liked songs and recently added music" width="200">
-  <img src="docs/screenshots/10-player.png" alt="Now playing: full-screen player with artwork, seek bar, skip, speed, sleep timer, shuffle, queue and cast" width="200">
   <img src="docs/screenshots/02-home-audiobooks.png" alt="Home with continue listening for audiobooks" width="200">
+  <img src="docs/screenshots/10-player.png" alt="Full-screen player for an audiobook with chapter, seek bar, skip buttons, speed, sleep timer, chapters, bookmarks and queue" width="200">
+  <img src="docs/screenshots/11-music.png" alt="Music library with filters for playlists, songs, albums and artists" width="200">
   <img src="docs/screenshots/03-search.png" alt="Search with library and genre exploration" width="200">
 </p>
 <p align="center">
-  <img src="docs/screenshots/11-music.png" alt="Music library with filters for playlists, songs, albums and artists" width="200">
   <img src="docs/screenshots/04-audiobooks.png" alt="Audiobooks library grouped by series with progress" width="200">
   <img src="docs/screenshots/05-stats.png" alt="Listening statistics for the last seven days" width="200">
   <img src="docs/screenshots/06-settings.png" alt="Settings overview with search" width="200">
-</p>
-<p align="center">
   <img src="docs/screenshots/09-appearance-navigation.png" alt="Layout and navigation settings: Home, bottom menu, menus and libraries" width="200">
-  <img src="docs/screenshots/07-appearance-theme.png" alt="Appearance: accent color and accent contrast" width="200">
-  <img src="docs/screenshots/08-appearance-players.png" alt="Appearance: mini player styles" width="200">
 </p>
 
 The screenshots show one possible look. Almost every part of the interface can be customized (see [Appearance](#appearance) below), so your Soundnav can look quite different.
